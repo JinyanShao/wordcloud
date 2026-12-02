@@ -13,7 +13,7 @@
     "graph:layout": "node scripts/layout.mjs",
     "graph:export": "python3 scripts/export_runtime.py",
     "summary:build": "python3 scripts/build_summary.py",
-    "check:runtime": "python3 scripts/validate_runtime.py",
+    "check:runtime": "python3 scripts/validate_runtime.py && python3 scripts/split_runtime.py --check && python3 scripts/validate_learning.py",
     "graph:build": "pnpm demonette:analyze && pnpm demonette:approve && pnpm dbnary:analyze && pnpm dbnary:approve && pnpm graph:candidates && pnpm graph:layout && pnpm graph:export",
     "check:full": "python3 scripts/validate_data.py",
     "check": "pnpm check:runtime && pnpm learner:sense:check",
@@ -22,7 +22,8 @@
     "learner:build": "python3 scripts/build_learner_content.py",
     "learner:check": "python3 scripts/validate_learner_content.py",
     "learner:sense:build": "python3 scripts/build_learner_sense_runtime.py",
-    "learner:sense:check": "python3 scripts/validate_learner_sense_reviewed_source.py && python3 scripts/validate_phase3_final_content.py && python3 scripts/validate_phase4_final_content.py && python3 scripts/validate_learner_sense_runtime.py"
+    "learner:sense:check": "python3 scripts/validate_learner_sense_reviewed_source.py && python3 scripts/validate_phase3_final_content.py && python3 scripts/validate_phase4_final_content.py && python3 scripts/validate_learner_sense_runtime.py",
+    "learning:meta:build": "python3 scripts/build_lexicon_meta.py"
   },
   "devDependencies": {
     "graphology": "^0.25.4",

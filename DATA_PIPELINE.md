@@ -1,6 +1,6 @@
 # wordcloud data pipeline
 
-The browser consumes `graph-data.js`. Raw downloads, SQLite databases, intermediate JSON, and generated reports are intentionally not committed to keep the repository small.
+The browser starts with `graph-core.js` and loads hashed JSON from `graph-senses/` when a node detail opens. Both are derived from the complete `graph-data.js` export. Serve the site over HTTP so the browser can fetch the JSON. Raw downloads, SQLite databases, intermediate JSON, and generated reports are intentionally not committed to keep the repository small.
 
 ## Install build dependencies
 
@@ -13,7 +13,7 @@ The browser artifact itself has no package runtime dependency.
 
 ## Validation gates
 
-`pnpm check` runs the lightweight runtime/repository gate used by GitHub Actions. It only depends on committed files and verifies `graph-data.js`, `data/build-summary.json`, README/DATA_PIPELINE public counts, runtime endpoints, duplicate relations, review statuses, senses, and connected-component claims.
+`pnpm check` runs the lightweight runtime/repository gate used by GitHub Actions. It only depends on committed files and verifies `graph-data.js`, `data/build-summary.json`, README/DATA_PIPELINE public counts, runtime endpoints, duplicate relations, review statuses, senses, connected-component claims, and browser asset parity.
 
 `pnpm check:full` runs `scripts/validate_data.py`. It is the full rebuild/data-quality gate and requires the ignored raw downloads, SQLite database, processed analysis files, and generated reports to exist locally.
 
@@ -71,7 +71,8 @@ Outputs:
 
 - `data/processed/graph-input.json`: combined layout graph
 - `data/processed/layout-positions.json`: deterministic browser coordinates
-- `graph-data.js`: compact static browser payload
+- `graph-data.js`: complete reference runtime used by existing data validators
+- `graph-core.js` and `graph-senses/`: browser startup payload and on-demand senses. `python3 scripts/split_runtime.py` regenerates them from the current reference runtime without a database.
 - `data/build-summary.json`: checked public build manifest used by README and validation
 - `data/reports/build-validation.md`: build evidence and invariant checks
 
@@ -152,3 +153,10 @@ Drafts live in `data/processed/ai-first-edge-drafts.json` (durable store, idempo
 - `official_edges` are sourced or project-reviewed claims shown to learners; only `sourced` means an external source directly supports the relation.
 - `personal_links` remain browser-local under `wordcloud.personal.v2` and are not stored in this database.
 - `CLUSTERS` in the original `data.js` are hand-authored prototype scaffolding, not Lexique data.
+
+
+## Learning assets
+
+`python3 scripts/build_form_index.py` uses the checked Lexique 4 snapshot to derive a bucketed search index for exact graph lemmas and parts of speech. Regenerate the index when the graph lexeme IDs or Lexique input change. The browser fetches a bucket while searching and keeps it in memory.
+
+`learning/contexts.json` contains reviewed-for-inclusion sense bindings and AI-assisted teaching text, with independently identified BEL-RL-fr excerpts. It opens from the existing detail panel and is fetched on demand. `python3 scripts/validate_learning.py --atilf <local BEL export directory>` checks excerpts and source IDs in addition to the runtime checks. See [learning data sources](learning/SOURCES.md).

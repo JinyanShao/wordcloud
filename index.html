@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>wordcloud · 法语词网</title>
   <meta name="description" content="从疏密与连接中探索法语词汇。">
-  <link rel="stylesheet" href="styles.css?v=family-scale-3">
+  <link rel="stylesheet" href="styles.css?v=learning-2">
 </head>
 <body>
   <header class="topbar">
@@ -14,10 +14,14 @@
       <small>法语词网</small>
     </a>
     <div class="searchbox">
-      <input id="search" type="search" placeholder="搜索一个法语词" autocomplete="off" spellcheck="false" aria-label="搜索法语词">
+      <input id="search" type="search" placeholder="搜索一个法语词或词形 (/)" autocomplete="off" spellcheck="false" aria-label="搜索法语词">
       <div id="search-results" class="search-results hidden" role="listbox"></div>
     </div>
-    <button id="reset" class="quiet-button" type="button">全图</button>
+    <div class="topbar-actions">
+      <button id="reader-open" class="quiet-button" type="button">阅读</button>
+      <button id="study-open" class="quiet-button" type="button">学习<span id="study-badge" class="study-badge hidden"></span></button>
+      <button id="reset" class="quiet-button" type="button">全图</button>
+    </div>
   </header>
 
   <main id="viewport">
@@ -30,6 +34,10 @@
       <div id="trail"></div>
     </nav>
     <div id="tooltip" class="tooltip hidden"></div>
+    <div class="zoom-controls" aria-label="缩放词网">
+      <button id="zoom-in" type="button" aria-label="放大词网" title="放大">+</button>
+      <button id="zoom-out" type="button" aria-label="缩小词网" title="缩小">−</button>
+    </div>
     <div id="stats" class="stats"></div>
 
     <aside id="legend" class="legend">
@@ -39,7 +47,8 @@
         <p><i class="line layout"></i><span>词群线索<br><small>只影响角度，不等于正式关系</small></span></p>
         <p><i class="line official"></i><span>来源确认 / 证据检查</span></p>
         <p><i class="line personal"></i><span>我的词与关系</span></p>
-        <p class="source">FLELex · Lexique 4 · Démonette 2<br>Wiktionnaire / DBnary · CFDICT</p>
+        <p><i class="study-key"></i><span>学习中（蓝圈）· 已掌握（蓝点）<br><small>可在“我的学习”切换显示</small></span></p>
+        <p class="source">FLELex · Lexique 4 · Démonette 2<br>Wiktionnaire / DBnary · CFDICT<br>RL-fr / BEL-RL-fr · ts-fsrs</p>
       </div>
     </aside>
 
@@ -69,7 +78,12 @@
       <h2 id="add-title">添加一个词</h2>
       <label>法语词<input id="add-word" required autocomplete="off" spellcheck="false" placeholder="例如 approfondir"></label>
       <label>中文提示<input id="add-gloss" autocomplete="off" placeholder="用你自己的话"></label>
-      <label>连接到<input id="add-target" autocomplete="off" spellcheck="false" placeholder="输入一个已有词（可选）"></label>
+      <label>连接到
+        <div class="target-picker">
+          <input id="add-target" autocomplete="off" spellcheck="false" placeholder="输入一个已有词（可选）">
+          <div id="add-target-results" class="search-results hidden" role="listbox"></div>
+        </div>
+      </label>
       <label>我为什么连接它们<input id="add-relation" autocomplete="off" placeholder="例如：总是一起想起"></label>
       <p id="add-error" class="form-error"></p>
       <div class="dialog-actions">
@@ -79,9 +93,49 @@
     </form>
   </div>
 
-  <script src="graph-data.js?v=senses-v3"></script>
+  <dialog id="study-dialog" class="modal-dialog" aria-labelledby="study-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">记忆与复习 · FSRS</div>
+          <h2 id="study-title">我的学习</h2>
+        </div>
+        <button class="panel-close modal-close" type="button" data-study-close aria-label="关闭学习面板">×</button>
+      </div>
+      <p class="candidate-note" data-study-status role="status"></p>
+      <div data-study-body></div>
+    </div>
+  </dialog>
+
+  <dialog id="reader-dialog" class="modal-dialog reader-modal" aria-labelledby="reader-title">
+    <div class="modal-card reader-card-shell">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">真实文本联动 · Lexique 4</div>
+          <h2 id="reader-title">阅读辅助</h2>
+        </div>
+        <button class="panel-close modal-close" type="button" data-reader-close aria-label="关闭阅读辅助">×</button>
+      </div>
+      <div class="reader-toolbar">
+        <div id="reader-samples" class="study-actions"></div>
+        <textarea id="reader-input" rows="3" lang="fr" spellcheck="false" placeholder="粘贴一段法语课文、新闻或句子，点击解析后即可逐词查义、听发音、加入词网复习…"></textarea>
+        <div class="study-actions">
+          <button id="reader-analyze" class="primary-button" type="button">解析文本</button>
+          <button id="reader-speak-all" class="word-action" type="button">▷ 朗读全段</button>
+        </div>
+        <p class="candidate-note" data-reader-status role="status"></p>
+      </div>
+      <div class="reader-split">
+        <div id="reader-passage" class="reader-passage" lang="fr"></div>
+        <div id="reader-card" class="reader-inspector"></div>
+      </div>
+      <div id="reader-vocab" class="reader-vocab"></div>
+    </div>
+  </dialog>
+
+  <script src="graph-core.js?v=split-senses-1"></script>
   <script src="learner-content.js?v=phase-1"></script>
   <script src="learner-sense-content.js?v=phase-2c"></script>
-  <script src="app.js?v=phase-2c"></script>
+  <script src="app.js?v=learning-2"></script>
 </body>
 </html>

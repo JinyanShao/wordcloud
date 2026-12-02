@@ -10,6 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from runtime_graph import build_summary
+from split_runtime import write_browser_assets
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -162,6 +163,7 @@ def main() -> None:
         f"const GRAPH_SENSES={compact_json(sense_groups)};\n"
     )
     RUNTIME_PATH.write_text(payload, encoding="utf-8")
+    write_browser_assets(RUNTIME_PATH)
     summary = build_summary({
         "meta": meta,
         "nodes": runtime_nodes,

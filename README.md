@@ -69,17 +69,19 @@ python3 scripts/validate_data.py           # full rebuild / data-quality 校验�
 | 来源 | 用途 | 许可 |
 |---|---|---|
 | [FLELex / Beacco](https://cental.uclouvain.be/cefrlex/flelex/download/) | CEFR 等级与频率 | CC BY-NC-SA 4.0（**非商业**） |
-| [Lexique 4.00](https://www.lexique.org/) | 词形、读音、频率 | CC BY-SA 4.0 |
+| [Lexique 4.00](https://www.lexique.org/) | 词形索引、IPA 音标、名词性别与频率 | CC BY-SA 4.0 |
 | [Démonette 2.0](https://demonette.fr/) | 直接派生与词族 | CC BY-SA 4.0 |
-| [DBnary（Wiktionnaire）](https://kaiko.getalp.org/about-dbnary/) | 法语义项、明示近义/反义 | CC BY-SA 3.0+ |
+| [DBnary（Wiktionnaire）](https://kaiko.getalp.org/about-dbnary/) | 法语义项、例句、明示近义/反义 | CC BY-SA 3.0+ |
 | [CFDICT](https://chine.in/mandarin/dictionnaire/CFDICT/) | 中文释义提示 | CC BY-SA 3.0 |
+| [RL-fr / BEL-RL-fr v3.2（ATILF）](https://doi.org/10.82270/lexical-system-fr/v3.2) | 语境搭配与真实语料短摘录 | CC BY 4.0（原引文作品版权独立） |
+| [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | FSRS 间隔重复记忆调度 | MIT（见 `learning/vendor/ts-fsrs.LICENSE.txt`） |
 
-每个来源的版本、哈希与用途登记在 `data/sources.json`。
+每个核心构建来源的版本、哈希与用途登记在 `data/sources.json`；学习资源署名与边界说明见 [learning/SOURCES.md](learning/SOURCES.md)。
 
 ## 许可
 
-- 代码：暂未指定开源许可（保留所有权利，待补充 LICENSE 文件）
-- 数据产物：受上表各来源许可约束。**注意 FLELex 为 CC BY-NC-SA 4.0，本项目及其衍生数据产物不得用于商业用途**，再分发时需保留署名并以相同方式共享。
+- **软件代码**：本项目自有源码采用 MIT 许可证发布（见 [LICENSE](LICENSE)）。
+- **第三方语言学数据与衍生词网产物**：受上表各上游数据源许可约束，**不属于 MIT 授权范围**。**特别注意 FLELex 为 CC BY-NC-SA 4.0，包含其分级或频率衍生信息的词网数据产物不得用于商业用途**；再分发基于 Lexique 4 / Démonette 2 / DBnary / CFDICT 的数据产物时，须保留署名并以相同方式共享（CC BY-SA），同时遵守 `data/sources.json` 中对局部审校种子（`data.js`）的限制声明。
 
 ## 仓库结构
 

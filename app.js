@@ -131,7 +131,7 @@
     const memberIds = familyGroups.get(node.id);
     const others = memberIds.filter(id => id !== node.id).map(id=>nodeById.get(id)).sort((a,b)=>b.freq-a.freq || a.word.localeCompare(b.word,"fr"));
     const direct = new Map(edges.map(e=>[e.other,e]));
-    const links = others.map(other => `<button class="relation-item official" style="--relation-color:#3477b8" data-node="${escapeHtml(other.id)}"><strong>${escapeHtml(other.word)}</strong><em>${escapeHtml(posNames[other.pos] || other.pos)}</em><small>${escapeHtml(direct.has(other.id) ? morphologyCaption(direct.get(other.id)) : "经其他成员相连 · 同词族")}</small></button>`).join("");
+    const links = others.map(other => `<button class="relation-item official" style="--relation-color:#3477b8" data-node="${escapeHtml(other.id)}"><strong>${escapeHtml(other.word)}</strong><em>${escapeHtml(posNames[other.pos] || other.pos)}</em><small>${escapeHtml(direct.has(other.id) ? morphologyCaption(direct.get(other.id)) : "经其他成员相连 · 同词族")}</small>${glossPreview(other)}</button>`).join("");
     const patterns = [...new Map(edges.map((edge) => {
       const relation = learnerRelationFor(edge);
       const pattern = relation?.observed_pattern_key && learnerPatterns[relation.observed_pattern_key];
@@ -145,13 +145,16 @@
         return `<button class="relation-item" data-node="${escapeHtml(from)}"><strong>${escapeHtml(nodeById.get(from).word)} ${other.direction.known ? "→" : "↔"} ${escapeHtml(nodeById.get(to).word)}</strong><small>打开这个词族</small></button>`;
       }).join("")}</div></details>`;
     }).join("");
-    return `<section class="panel-section family-section"><h3>一起认识 · ${memberIds.length} 个词</h3><div class="relation-list">${links}</div><p class="candidate-note">当前收录的部分词族；间接成员不表示彼此直接派生。</p>${patterns?`<h3>同结构的其他词族</h3>${patterns}<p class="candidate-note">这是多个来源确认词族中观察到的相同结构，不表示可机械套用的规则。</p>`:""}<a class="sense-source" href="https://demonette.fr/" target="_blank" rel="noopener noreferrer">构词来源：Démonette 2 · CC BY-SA 4.0 ↗</a></section>`;
+    return `<section class="panel-section family-section"><h2>一起认识 · ${memberIds.length} 个词</h2><div class="relation-list">${links}</div><p class="candidate-note">当前收录的部分词族；间接成员不表示彼此直接派生。</p>${patterns?`<h2>同结构的其他词族</h2>${patterns}<p class="candidate-note">这是多个来源确认词族中观察到的相同结构，不表示可机械套用的规则。</p>`:""}<a class="sense-source" href="https://demonette.fr/" target="_blank" rel="noopener noreferrer">构词来源：Démonette 2 · CC BY-SA 4.0 ↗</a></section>`;
   }
 
   let personal = loadPersonal();
   let personalNodes = [];
   let personalEdges = [];
   let allNodes = [];
+  let searchIndex = [];
+  const normalizeSearch = word => word.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const officialSearchIndex = officialNodes.map(node => ({ node, key: normalizeSearch(node.word) }));
   let selected = null;
   let hovered = null;
   let focusConnections = [];
@@ -173,17 +176,85 @@
   const activePointers = new Map();
   let pinchStart = null;
 
+  let studyApi = null;
+  let studyPromise = null;
+  let readerApi = null;
+  let readerPromise = null;
+
   function loadPersonal() {
     try {
       const value = JSON.parse(localStorage.getItem(PERSONAL_KEY) || "{}");
-      return { nodes: Array.isArray(value.nodes) ? value.nodes : [], edges: Array.isArray(value.edges) ? value.edges : [] };
+      return {
+        nodes: Array.isArray(value.nodes) ? value.nodes : [],
+        edges: Array.isArray(value.edges) ? value.edges : [],
+        notes: value.notes && typeof value.notes === "object" && !Array.isArray(value.notes) ? value.notes : {},
+      };
     } catch (_) {
-      return { nodes: [], edges: [] };
+      return { nodes: [], edges: [], notes: {} };
     }
   }
 
   function savePersonal() {
     localStorage.setItem(PERSONAL_KEY, JSON.stringify(personal));
+  }
+
+  function personalKeyFor(node) {
+    if (!node || node.status === "sample") return "";
+    return node.personal ? `mine:${node.id}` : `${node.word}|${node.pos}`;
+  }
+
+  function getNote(node) {
+    const key = personalKeyFor(node);
+    if (key && typeof personal.notes[key] === "string" && personal.notes[key]) return personal.notes[key];
+    return node?.personal && typeof node.note === "string" ? node.note : "";
+  }
+
+  function setNote(node, text) {
+    const key = personalKeyFor(node);
+    if (!key) return;
+    const clean = String(text || "").trim();
+    if (clean) personal.notes[key] = clean;
+    else delete personal.notes[key];
+    if (node.personal) {
+      const raw = personal.nodes.find((item) => String(item.id) === String(node.id));
+      if (raw) raw.note = clean;
+    }
+    savePersonal();
+    rebuildPersonal();
+  }
+
+  function addPersonalEdge(fromNode, targetNode, label) {
+    if (!fromNode || !targetNode || fromNode.id === targetNode.id) return false;
+    const key = pairKey(fromNode.id, targetNode.id);
+    const exists = personal.edges.some((edge) => pairKey(String(edge.a), String(edge.b)) === key);
+    if (exists) return false;
+    personal.edges.push({ a: fromNode.id, b: targetNode.id, label: (label || "").trim() || "我的联想" });
+    savePersonal();
+    rebuildPersonal();
+    return true;
+  }
+
+  function removePersonalEdge(aId, bId) {
+    const key = pairKey(String(aId), String(bId));
+    const next = personal.edges.filter((edge) => pairKey(String(edge.a), String(edge.b)) !== key);
+    if (next.length === personal.edges.length) return false;
+    personal.edges = next;
+    savePersonal();
+    rebuildPersonal();
+    return true;
+  }
+
+  function deletePersonalNode(id) {
+    const targetId = String(id);
+    const raw = personal.nodes.find((item) => String(item.id) === targetId);
+    if (!raw) return false;
+    personal.nodes = personal.nodes.filter((item) => String(item.id) !== targetId);
+    personal.edges = personal.edges.filter((edge) => String(edge.a) !== targetId && String(edge.b) !== targetId);
+    delete personal.notes[`mine:${targetId}`];
+    savePersonal();
+    rebuildPersonal();
+    studyApi?.syncNodes(allNodes);
+    return true;
   }
 
   function rebuildPersonal() {
@@ -200,6 +271,7 @@
     for (const node of personalNodes) nodeById.set(node.id, node);
     for (const node of familyNodes) nodeById.set(node.id, node);
     allNodes = officialNodes.concat(personalNodes, familyNodes);
+    searchIndex = officialSearchIndex.concat(personalNodes.filter(node => typeof node.word === "string").map(node => ({ node, key: normalizeSearch(node.word) })));
   }
   rebuildPersonal();
 
@@ -245,6 +317,7 @@
   }
 
   function fitHome(animate = true) {
+    activeSpeech?.stop();
     homeView = computeHomeView();
     selected = null;
     hovered = null;
@@ -264,6 +337,10 @@
     $("#legend").classList.remove("focus-hidden");
     $("#map-copy").classList.remove("quiet");
     $("#reset").textContent = "全图";
+    if (animate) {
+      search.value = "";
+      searchResults.classList.add("hidden");
+    }
     updateStats();
     if (animate) animateView(homeView, 520); else view = { ...homeView };
     requestDraw();
@@ -341,7 +418,13 @@
   function connectionsFor(id, limit = 16) {
     if (String(id).startsWith("family-")) return familyEdges.filter(([a,b]) => id === `family-${a}` || id === `family-${b}`).map(([a,b,label]) => ({ a:`family-${a}`, b:`family-${b}`, other:id === `family-${a}` ? `family-${b}` : `family-${a}`, kind:"lesson", relation:"fam", label, direction:"a_to_b" }));
     const learningEdges = familyAdj.get(id);
-    if (learningEdges?.length) return learningEdges.map(e=>({...e,kind:"official"})).sort((a,b)=>(nodeById.get(b.other).freq||0)-(nodeById.get(a.other).freq||0)).slice(0,limit);
+    if (learningEdges?.length) {
+      const merged = new Map();
+      for (const e of personalFor(id)) if (nodeById.has(e.other)) merged.set(e.other, e);
+      const sortedFamily = learningEdges.map(e=>({...e,kind:"official"})).sort((a,b)=>(nodeById.get(b.other).freq||0)-(nodeById.get(a.other).freq||0));
+      for (const e of sortedFamily) if (!merged.has(e.other)) merged.set(e.other, e);
+      return [...merged.values()].slice(0,limit);
+    }
     const byNeighbor = new Map();
     const officialByNeighbor = new Map();
     for (const edge of officialAdj.get(id) || []) {
@@ -481,7 +564,7 @@
     }
     focusStarted = performance.now();
     renderTrail();
-    renderPanel(node);
+    renderPanel(node, options);
     viewport.classList.add("is-focused", "panel-open");
     $("#map-copy").classList.add("quiet");
     focusBar.classList.remove("hidden");
@@ -707,9 +790,16 @@
       const p = screen(node);
       if (!visible(p, 16)) continue;
       const radius = nodeRadius(node);
+      const studyState = studyApi?.mark(node.id);
       ctx.globalAlpha = node.alpha;
-      ctx.fillStyle = node.personal ? RELATION_STYLE.personal.color : "#686963";
-      ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = studyState === "known" ? "#2664a8" : node.personal ? RELATION_STYLE.personal.color : "#686963";
+      ctx.beginPath(); ctx.arc(p.x, p.y, studyState === "known" ? Math.max(radius, 2.5) : radius, 0, Math.PI * 2); ctx.fill();
+      if (studyState === "learning") {
+        ctx.globalAlpha = Math.min(1, node.alpha * .92);
+        ctx.strokeStyle = "#3477b8";
+        ctx.lineWidth = 1.35;
+        ctx.beginPath(); ctx.arc(p.x, p.y, radius + 2.4, 0, Math.PI * 2); ctx.stroke();
+      }
       const labelByZoom = (view.scale > 1.18 && node.size > 4.4) || (view.scale > 2.15 && node.size > 3.1) || view.scale > 4.5;
       if (node.id === hovered || labelByZoom) labels.push({ node, p, priority: node.id === hovered ? 90 : node.size });
     }
@@ -804,26 +894,191 @@
     return String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
   }
 
+  function previewGloss(node) {
+    return learnerSenseByLexeme.get(node.id)?.gloss_zh_short || node.gloss;
+  }
+
+  function glossPreview(node) {
+    const gloss = previewGloss(node);
+    return gloss ? `<span class="relation-gloss">${escapeHtml(gloss)}</span>` : "";
+  }
+
   function relationButton(node, edge) {
     const visual = visualFor(edge);
     const caption = visual.note ? `${visual.label} · ${visual.note}` : visual.label;
-    return `<button class="relation-item ${edge.kind}" style="--relation-color:${visual.color}" data-node="${escapeHtml(node.id)}"><strong>${escapeHtml(node.word)}</strong><em>${escapeHtml(node.pos)}</em><small>${escapeHtml(caption)}</small></button>`;
+    return `<button class="relation-item ${edge.kind}" style="--relation-color:${visual.color}" data-node="${escapeHtml(node.id)}"><strong>${escapeHtml(node.word)}</strong><em>${escapeHtml(node.pos)}</em><small>${escapeHtml(caption)}</small>${glossPreview(node)}</button>`;
   }
 
-  function renderSenseGroups(node) {
-    const groups = GRAPH_SENSES[node.id] || [];
+  const senseMask = atob(GRAPH_SENSE_MASK);
+  const senseCache = new Map();
+  const metaBuckets = new Map();
+
+  function formatGender(genre) {
+    if (genre === "m") return "阳性 · m.";
+    if (genre === "f") return "阴性 · f.";
+    if (genre === "e") return "阴阳性同形 · m./f.";
+    return "";
+  }
+
+  function loadMeta(node) {
+    const id = Number(node?.id);
+    if (!Number.isSafeInteger(id) || id < 0) return Promise.resolve(null);
+    const bucket = id % 64;
+    if (!metaBuckets.has(bucket)) {
+      metaBuckets.set(bucket, fetch(`learning/meta/${bucket}.json?v=1`)
+        .then(response => {
+          if (!response.ok) throw new Error("meta unavailable");
+          return response.json();
+        }).catch(() => {
+          metaBuckets.delete(bucket);
+          return {};
+        }));
+    }
+    return metaBuckets.get(bucket).then(entries => {
+      const row = entries?.[String(id)];
+      if (!row) return null;
+      return { ipa: row[0] || "", genre: row[1] || "", genderLabel: formatGender(row[1] || "") };
+    });
+  }
+
+  function fetchSensesFor(node) {
+    const id = Number(node?.id);
+    if (!Number.isSafeInteger(id) || id < 0 || !(senseMask.charCodeAt(Math.floor(id / 8)) & (1 << (id % 8)))) {
+      return Promise.resolve([]);
+    }
+    const file = GRAPH_SENSE_FILES[id % GRAPH_SENSE_BUCKETS];
+    if (!senseCache.has(file)) {
+      const entry = {};
+      entry.request = fetch(file).then(response => {
+        if (!response.ok) throw new Error(`sense data: ${response.status}`);
+        return response.json();
+      }).then(groups => (entry.groups = groups)).catch(error => {
+        senseCache.delete(file);
+        throw error;
+      });
+      senseCache.set(file, entry);
+    }
+    const entry = senseCache.get(file);
+    if (entry.groups) return Promise.resolve(entry.groups[id] || []);
+    return entry.request.then(groups => groups[id] || []);
+  }
+
+  let contextsRequest;
+  let contexts;
+  function getContexts() {
+    if (!contextsRequest) {
+      contextsRequest = fetch("learning/contexts.json?v=1")
+        .then(response => {
+          if (!response.ok) throw new Error("contexts unavailable");
+          return response.json();
+        }).then(data => (contexts = data)).catch(() => {
+          contextsRequest = undefined;
+          return {};
+        });
+    }
+    return contextsRequest;
+  }
+
+  function loadSenses(node, container) {
+    const id = Number(node.id);
+    if (!Number.isSafeInteger(id) || id < 0 || !(senseMask.charCodeAt(Math.floor(id / 8)) & (1 << (id % 8)))) {
+      container.innerHTML = renderSenseGroups(node, []);
+      return;
+    }
+    const file = GRAPH_SENSE_FILES[id % GRAPH_SENSE_BUCKETS];
+    const cached = senseCache.get(file);
+    function display(groups) {
+      if (!container.isConnected) return;
+      container.innerHTML = renderSenseGroups(node, groups);
+      bindInlineSpeech(container);
+      if (!contexts) getContexts().then(data => {
+        if (!container.isConnected) return;
+        attachContexts(node, container, data);
+      });
+      else attachContexts(node, container, contexts);
+    }
+    getContexts();
+    if (cached?.groups) {
+      display(cached.groups[id]);
+      return;
+    }
+    container.innerHTML = '<p class="candidate-note" role="status">正在载入法语义项…</p>';
+    fetchSensesFor(node).then(groups => {
+      display(groups);
+    }).catch(() => {
+      if (!container.isConnected) return;
+      container.innerHTML = '<p class="candidate-note" role="status">法语义项暂时无法载入。 <button class="quiet-button" type="button">重试</button></p>';
+      container.querySelector("button").addEventListener("click", () => loadSenses(node, container));
+    });
+  }
+
+  function attachContexts(node, container, data) {
+    const records = data[node.id] || [];
+    for (const row of records) {
+      const slot = [...container.querySelectorAll("[data-context]")].find(el => el.dataset.context === `${row.entry}:${row.sense}`);
+      if (!slot) continue;
+      const sourceLabel = row.source.filter(([value,type]) => value && ["title","author","date","biblScope","publisher"].includes(type))
+        .map(([value]) => value).join(" · ");
+      slot.insertAdjacentHTML("beforeend", `<details class="sense-usage context-example">
+        <summary lang="fr">${escapeHtml(row.pattern || row.example)}</summary>
+        <p><strong>${escapeHtml(row.zh)}</strong> · 教学改写（AI 辅助）</p>
+        <p lang="fr">${escapeHtml(row.fr)}</p>
+        ${row.note ? `<p class="candidate-note">${escapeHtml(row.note)}</p>` : ""}
+        <p lang="fr"><q>${escapeHtml(row.example)}</q></p>
+        <p class="candidate-note">真实语料摘录 · ${escapeHtml(sourceLabel || "书目信息见 BEL-RL-fr")}</p>
+        <p class="candidate-note"><a class="sense-source" href="https://doi.org/10.82270/lexical-system-fr/v3.2" target="_blank" rel="noopener noreferrer">RL-fr ${row.rl}${row.lex ? " · " + escapeHtml(row.lex) : ""} ↗</a>
+        <a class="sense-source" href="https://doi.org/10.82270/examples-ls-fr/v3.2" target="_blank" rel="noopener noreferrer">BEL-RL-fr ${row.bel} · CC BY 4.0 ↗</a></p>
+      </details>`);
+    }
+    const details = [...container.querySelectorAll(".context-example")];
+    const button = panelContent.querySelector("[data-context-jump]");
+    if (!button || !details.length) return;
+    button.hidden = false;
+    button.textContent = `语境 · ${details.length}`;
+    button.onclick = () => {
+      const first = details[0];
+      const outer = first.parentElement.closest("details");
+      if (outer) outer.open = true;
+      first.open = true;
+      first.querySelector("summary").focus({ preventScroll: true });
+      first.scrollIntoView({block:"nearest"});
+    };
+  }
+
+  function usageForSense(node, group, sense) {
+    if (node.id !== "7199" || node.word !== "jour" || group.entry !== 1 || sense.number !== "8") return "";
+    return `<details class="sense-usage">
+      <summary>搭配与例证</summary>
+      <p lang="fr">Le jour se lève. · Le jour tombe.</p>
+      <p class="candidate-note">相关用法 · 黎明与入夜</p>
+      <p lang="fr"><q>le jour se levait à peine</q></p>
+      <p class="candidate-note"><cite lang="fr">37°2 le matin</cite> · Philippe Djian, 1985, p. 57 · 10879</p>
+      <p lang="fr"><q>le jour tombe vite</q></p>
+      <p class="candidate-note"><cite lang="fr">Tranquille</cite> · Anne-Marie Garat, 2013, p. 21 · 34030</p>
+      <a class="sense-source" href="https://doi.org/10.82270/lexical-system-fr/v3.2" target="_blank" rel="noopener noreferrer">ATILF · RL-fr v3.2 · jour I ↗</a>
+      <a class="sense-source" href="https://doi.org/10.82270/examples-ls-fr/v3.2" target="_blank" rel="noopener noreferrer">BEL-RL-fr v3.2 · CC BY 4.0 ↗</a>
+    </details>`;
+  }
+
+  function renderSenseExamples(sense) {
+    const examples = Array.isArray(sense.examples) ? sense.examples.filter(Boolean).slice(0, 3) : [];
+    if (!examples.length) return "";
+    return `<details class="sense-usage"><summary>Wiktionnaire 例句 · ${examples.length}</summary>${examples.map((ex) => `<p lang="fr"><q>${escapeHtml(ex)}</q><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="朗读例句">▷</button></p>`).join("")}</details>`;
+  }
+
+  function renderSenseGroups(node, groups = []) {
     const learner = learnerSenseByLexeme.get(String(node.id));
     if (!groups.length) return `<p class="candidate-note">暂缺法语义项；构词关系不能代替词义解释。</p>`;
     const flattened = groups.flatMap((group, groupIndex) => group.senses.map((sense) => ({ ...sense, groupIndex, sourceUrl: group.sourceUrl })));
     const renderItems = (items) => items.map((sense) => {
       const matching = learner && Number(groups[sense.groupIndex]?.entry) === Number(learner.entry_rank) && String(sense.number) === String(learner.sense_number);
-      return `<li${matching ? ' class="learner-sense-match"' : ''}><span>${groups.length > 1 ? `${sense.groupIndex + 1}.${escapeHtml(sense.number)}` : escapeHtml(sense.number)}</span><p>${escapeHtml(sense.definition)}${matching ? '<small>学习提示对应此义项</small>' : ''}</p></li>`;
+      return `<li${matching ? ' class="learner-sense-match"' : ''}><span>${groups.length > 1 ? `${sense.groupIndex + 1}.${escapeHtml(sense.number)}` : escapeHtml(sense.number)}</span><div><p>${escapeHtml(sense.definition)}${matching ? '<small>学习提示对应此义项</small>' : ''}</p>${usageForSense(node, groups[sense.groupIndex], sense)}${renderSenseExamples(sense)}<div data-context="${escapeHtml(groups[sense.groupIndex].entry)}:${escapeHtml(sense.number)}"></div></div></li>`;
     }).join("");
     const visible = flattened.slice(0, 5);
     const hidden = flattened.slice(5);
     const sourceUrl = groups[0]?.sourceUrl;
     return `<section class="panel-section sense-section">
-      <h3>法语义项 · ${flattened.length}</h3>
+      <h2>法语义项 · ${flattened.length}</h2>
       <ol class="sense-list">${renderItems(visible)}</ol>
       ${hidden.length ? `<details class="sense-more"><summary>查看其余 ${hidden.length} 个义项</summary><ol class="sense-list continued">${renderItems(hidden)}</ol></details>` : ""}
       ${sourceUrl ? `<a class="sense-source" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Wiktionnaire 来源 ↗</a>` : ""}
@@ -834,18 +1089,114 @@
     const record = learnerSenseByLexeme.get(String(node.id));
     if (!record) return "";
     return `<section class="panel-section learner-sense-section">
-      <h3>学习提示 · 对应法语义项 ${record.entry_rank > 1 ? `${record.entry_rank}.` : ''}${escapeHtml(record.sense_number)}${record.content_status === 'reviewed' ? ' · 已审核' : ''}</h3>
+      <h2>学习提示 · 对应法语义项 ${record.entry_rank > 1 ? `${record.entry_rank}.` : ''}${escapeHtml(record.sense_number)}${record.content_status === 'reviewed' ? ' · 已审核' : ''}</h2>
       <p class="learner-gloss"><span>中文提示</span>${escapeHtml(record.gloss_zh_short)}</p>
-      <p class="learner-example"><span>例句 · 学习示例</span><span lang="fr">${escapeHtml(record.example_fr)}</span><small>${escapeHtml(record.example_zh)}</small></p>
+      <p class="learner-example"><span>例句 · ${record.example_source_type === "ai_generated" ? "AI 辅助" : "学习示例"}</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="朗读例句">▷</button></span><small>${escapeHtml(record.example_zh)}</small></p>
       ${record.usage_note_zh ? `<p class="word-note">${escapeHtml(record.usage_note_zh)}</p>` : ""}
       <p class="learner-boundary">法语义项保留为来源事实；中文提示与例句是学习辅助。</p>
     </section>`;
   }
 
-  function renderPanel(node) {
+  const frenchSpeech = window.speechSynthesis;
+  frenchSpeech?.getVoices();
+  let activeSpeech;
+  const speakButton = '<button class="word-action" type="button" data-speak aria-label="听法语发音">▷ 发音</button>';
+  function speakText(text, button, feedback) {
+    const voices = frenchSpeech?.getVoices().filter(voice => /^fr(?:[-_]|$)/i.test(voice.lang) && voice.localService) || [];
+    const voice = voices.find(item => /^fr[-_]FR$/i.test(item.lang)) || voices[0];
+    if (!voice || typeof SpeechSynthesisUtterance !== "function") {
+      if (feedback) feedback.textContent = "此设备暂无法语本地语音。可在系统语音设置中添加法语。";
+      return;
+    }
+    activeSpeech?.stop();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.rate = text.includes(" ") ? .92 : .86;
+    const finish = message => {
+      if (activeSpeech?.utterance !== utterance) return;
+      clearTimeout(activeSpeech.timer);
+      activeSpeech = undefined;
+      button?.removeAttribute("aria-busy");
+      if (feedback) feedback.textContent = message;
+    };
+    activeSpeech = {
+      utterance,
+      timer: setTimeout(() => {
+        finish("发音未能开始，请重试或检查系统音频。");
+        frenchSpeech.cancel();
+      }, 5500),
+      stop: () => { finish(""); frenchSpeech.cancel(); },
+    };
+    button?.setAttribute("aria-busy", "true");
+    if (feedback) feedback.textContent = "正在准备法语发音…";
+    utterance.onstart = () => {
+      if (activeSpeech?.utterance !== utterance) return;
+      clearTimeout(activeSpeech.timer);
+      activeSpeech.timer = setTimeout(() => {
+        finish("发音未能完成，请重试。");
+        frenchSpeech.cancel();
+      }, 15000);
+      if (feedback) feedback.textContent = "正在播放 · 法语语音合成";
+    };
+    utterance.onend = () => finish("");
+    utterance.onerror = () => finish("发音失败，请重试或检查系统语音设置。");
+    try { frenchSpeech.speak(utterance); }
+    catch (_) { finish("发音失败，请检查浏览器的语音设置。"); }
+  }
+
+  function bindInlineSpeech(root) {
+    const feedback = panelContent.querySelector("[data-speech-status]");
+    root.querySelectorAll("[data-speak-text]").forEach((btn) => {
+      if (btn.dataset.speechBound) return;
+      btn.dataset.speechBound = "1";
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        speakText(btn.dataset.speakText, btn, feedback);
+      });
+    });
+  }
+
+  function bindPronunciation(node) {
+    const button = panelContent.querySelector("[data-speak]");
+    const feedback = panelContent.querySelector("[data-speech-status]");
+    button?.addEventListener("click", () => speakText(node.word, button, feedback));
+    bindInlineSpeech(panelContent);
+  }
+
+  function bindTargetAutocomplete(inputEl, listEl, onPick) {
+    if (!inputEl || !listEl) return;
+    const closeList = () => listEl.classList.add("hidden");
+    inputEl.addEventListener("input", () => {
+      const q = normalizeSearch(inputEl.value.trim());
+      if (!q) { closeList(); return; }
+      const rank = key => key === q ? 0 : key.startsWith(q) ? 1 : 2;
+      const matches = searchIndex
+        .filter(({ key }) => key.includes(q))
+        .sort((a, b) => rank(a.key) - rank(b.key) || (b.node.freq || 0) - (a.node.freq || 0) || a.node.word.localeCompare(b.node.word, "fr"))
+        .slice(0, 7);
+      if (!matches.length) { closeList(); return; }
+      listEl.innerHTML = matches.map(({ node }) => `<button class="search-result" type="button" data-pick-id="${escapeHtml(node.id)}" role="option"><strong>${escapeHtml(node.word)}</strong><em>${escapeHtml(posNames[node.pos] || node.pos)}</em><small>${escapeHtml(previewGloss(node) || node.level)}</small></button>`).join("");
+      listEl.classList.remove("hidden");
+    });
+    listEl.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-pick-id]");
+      if (!btn) return;
+      const picked = nodeById.get(btn.dataset.pickId);
+      if (!picked) return;
+      inputEl.value = picked.word;
+      closeList();
+      onPick?.(picked);
+    });
+    inputEl.addEventListener("blur", () => setTimeout(closeList, 160));
+  }
+
+  function renderPanel(node, options = {}) {
+    activeSpeech?.stop();
     if (node.status === "sample") {
       const [pos,rule,example,translation] = familyWords[node.word];
-      panelContent.innerHTML = `<h1 class="word-title" lang="fr">${node.word}</h1><div class="word-meta">${pos}</div><p class="word-gloss">${rule}</p><section class="panel-section"><h3>放进句子里</h3><p class="family-example" lang="fr">${example}</p><p>${translation}</p></section><section class="panel-section"><h3>同一个词族</h3><div class="relation-list">${familyNodes.filter(n => n.id !== node.id).map(n => `<button class="relation-item" data-family="${n.word}" style="--relation-color:#3477b8"><strong>${n.word}</strong><small>${n.pos}</small></button>`).join("")}</div></section><details class="panel-section"><summary>发现相同规律</summary><p>heureux → heureuse → heureusement</p><p>同样先取形容词阴性形式，再加 -ment。副词的意思还可能延伸为“幸好”。</p><p>Heureusement, le bus est arrivé.<br>幸好，公交车到了。</p></details><details class="panel-section"><summary>说明与来源</summary><p>阴性变化是同一个词的不同形式；副词和名词是派生词。后缀有适用条件，不能任意套用。</p><p>本词族为教学样例。中文解释为改写，例句为本站编写。构词参照 Wiktionnaire（CC BY-SA）。</p>${["lent","lentement","lenteur","heureusement"].map(w=>`<a class="sense-source" target="_blank" rel="noopener noreferrer" href="https://fr.wiktionary.org/wiki/${w}">${w} ↗</a>`).join(" · ")}</details>`;
+      panelContent.innerHTML = `<h1 class="word-title" lang="fr">${node.word}</h1><div class="word-meta">${pos}${speakButton}</div><p class="candidate-note speech-status" data-speech-status role="status"></p><p class="word-gloss">${rule}</p><section class="panel-section"><h2>放进句子里</h2><p class="family-example" lang="fr">${example}</p><p>${translation}</p></section><section class="panel-section"><h2>同一个词族</h2><div class="relation-list">${familyNodes.filter(n => n.id !== node.id).map(n => `<button class="relation-item" data-family="${n.word}" style="--relation-color:#3477b8"><strong>${n.word}</strong><small>${n.pos}</small></button>`).join("")}</div></section><details class="panel-section"><summary>发现相同规律</summary><p>heureux → heureuse → heureusement</p><p>同样先取形容词阴性形式，再加 -ment。副词的意思还可能延伸为“幸好”。</p><p>Heureusement, le bus est arrivé.<br>幸好，公交车到了。</p></details><details class="panel-section"><summary>说明与来源</summary><p>阴性变化是同一个词的不同形式；副词和名词是派生词。后缀有适用条件，不能任意套用。</p><p>本词族为教学样例。中文解释为改写，例句为本站编写。构词参照 Wiktionnaire（CC BY-SA）。</p>${["lent","lentement","lenteur","heureusement"].map(w=>`<a class="sense-source" target="_blank" rel="noopener noreferrer" href="https://fr.wiktionary.org/wiki/${w}">${w} ↗</a>`).join(" · ")}</details>`;
+      bindPronunciation(node);
       panelContent.querySelectorAll("[data-family]").forEach(b=>b.addEventListener("click",()=>enterFocus(`family-${b.dataset.family}`)));
       panel.classList.remove("hidden");
       return;
@@ -866,22 +1217,123 @@
     const nearby = (layoutAdj.get(node.id) || []).filter((edge) => !officialIds.has(edge.other) && !formIds.has(edge.other) && !(edge.mask & 2))
       .sort((a, b) => b.weight - a.weight).slice(0, 5).map((edge) => ({ edge, node: nodeById.get(edge.other) })).filter((item) => item.node);
     const badge = node.personal ? "我的词" : node.status === "eligible" ? `${node.level} 主词表` : "官方关系支撑词";
+    const personalNote = getNote(node);
+    const formNote = options.form && options.form !== node.word
+      ? `<p class="candidate-note">来自词形检索：<strong lang="fr">${escapeHtml(options.form)}</strong>${options.detail ? `（${escapeHtml(describeForm(node, options.detail))}）` : ""}</p>`
+      : "";
     panelContent.innerHTML = `
       <h1 class="word-title">${escapeHtml(node.word)}</h1>
-      <div class="word-meta"><span>${escapeHtml(node.pos)}</span><span>${escapeHtml(badge)}</span></div>
+      <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakButton}<button class="word-action" type="button" data-context-jump hidden></button></div>
+      <div class="panel-study-actions" data-study-actions></div>
+      <p class="candidate-note speech-status" data-speech-status role="status"></p>
+      ${formNote}
       <p class="word-gloss"><span>中文提示 · 可能不完整</span>${escapeHtml(node.gloss || "暂无")}</p>
-      ${node.note ? `<p class="word-note">${escapeHtml(node.note)}</p>` : ""}
+      ${node.note && !node.personal ? `<p class="word-note">${escapeHtml(node.note)}</p>` : ""}
+      <section class="panel-section">
+        <h2>我的笔记</h2>
+        <div class="personal-note-box">
+          <textarea id="panel-note-input" rows="2" placeholder="记录记忆法、易混提醒或课堂语境…">${escapeHtml(personalNote)}</textarea>
+          <div class="study-actions">
+            <button class="word-action" type="button" data-save-note>保存笔记</button>
+            ${node.personal ? `<button class="word-action" type="button" data-delete-personal>删除我的词</button>` : ""}
+            <span class="candidate-note" data-note-status role="status"></span>
+          </div>
+        </div>
+      </section>
       ${renderFamily(node)}
-      ${renderSenseGroups(node)}
+      <div data-sense-slot></div>
       ${renderLearnerSense(node)}
-      ${reviewed.length ? `<section class="panel-section"><h3>项目审校关系 · ${reviewed.length}</h3><div class="relation-list">${reviewed.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
-      ${sourced.length ? `<section class="panel-section"><h3>来源确认关系 · ${sourced.length}</h3><div class="relation-list">${sourced.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
-      ${mine.length ? `<section class="panel-section"><h3>我的关系 · ${mine.length}</h3><div class="relation-list">${mine.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
-      ${form.length ? `<section class="panel-section"><h3>形音线索 · 自动候选</h3><p class="candidate-note">只显示同时形似且音近的少量词，虚线不代表已确认的易混关系。</p><div class="relation-list">${form.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
-      ${structural.length ? `<section class="panel-section"><h3>构词线索 · 待核准</h3><p class="candidate-note">来自 Lexique 形态结构，只在图中以蓝色虚线显示，不等同于审校后的教学关系。</p><div class="relation-list">${structural.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      ${reviewed.length ? `<section class="panel-section"><h2>项目审校关系 · ${reviewed.length}</h2><div class="relation-list">${reviewed.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      ${sourced.length ? `<section class="panel-section"><h2>来源确认关系 · ${sourced.length}</h2><div class="relation-list">${sourced.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      <section class="panel-section">
+        <h2>我的关系 · ${mine.length}</h2>
+        ${mine.length ? `<div class="relation-list">${mine.map(({ edge, node: other }) => `<div class="relation-row">${relationButton(other, edge)}<button class="relation-remove" type="button" data-remove-personal-edge="${escapeHtml(other.id)}" aria-label="移除连接 ${escapeHtml(other.word)}">×</button></div>`).join("")}</div>` : `<p class="candidate-note">暂无个人连接，可以把这个词连到另一个你学过的词。</p>`}
+        <button class="word-action" type="button" data-toggle-link>+ 连接其他词</button>
+        <form class="personal-link-form hidden" data-link-form>
+          <div class="target-picker">
+            <input type="text" data-link-target autocomplete="off" spellcheck="false" placeholder="输入要连接的词，例如 jour">
+            <div class="search-results hidden" data-link-results role="listbox"></div>
+          </div>
+          <input type="text" data-link-reason autocomplete="off" placeholder="连接原因（可选，例如：常见搭配 / 易混）">
+          <p class="candidate-note" data-link-error></p>
+          <div class="study-actions">
+            <button class="primary-button" type="submit">添加连接</button>
+            <button class="quiet-button" type="button" data-link-cancel>取消</button>
+          </div>
+        </form>
+      </section>
+      ${form.length ? `<section class="panel-section"><h2>形音线索 · 自动候选</h2><p class="candidate-note">只显示同时形似且音近的少量词，虚线不代表已确认的易混关系。</p><div class="relation-list">${form.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      ${structural.length ? `<section class="panel-section"><h2>构词线索 · 待核准</h2><p class="candidate-note">来自 Lexique 形态结构，只在图中以蓝色虚线显示，不等同于审校后的教学关系。</p><div class="relation-list">${structural.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
       ${nearby.length ? `<details class="panel-section candidate-details"><summary>查看自动候选</summary><p class="candidate-note">这些词只保留为自动候选，不进入中心发散图，也不影响大词网位置。</p><div class="relation-list">${nearby.map(({ edge, node: other }) => relationButton(other, { ...edge, kind: "structural", relation: "syn", label: signals(edge.mask) })).join("")}</div></details>` : ""}
     `;
     panel.classList.remove("hidden");
+    bindPronunciation(node);
+    loadSenses(node, panelContent.querySelector("[data-sense-slot]"));
+    loadMeta(node).then((meta) => {
+      const slot = panelContent.querySelector("[data-meta-slot]");
+      if (!slot || !slot.isConnected || !meta) return;
+      slot.textContent = [meta.ipa ? `/${meta.ipa}/` : "", meta.genderLabel].filter(Boolean).join(" · ");
+    });
+    const studySlot = panelContent.querySelector("[data-study-actions]");
+    getStudy().then((study) => {
+      if (studySlot && studySlot.isConnected && selected === node.id) study.panelActions(node, studySlot);
+    }).catch(() => {});
+
+    const noteInput = panelContent.querySelector("#panel-note-input");
+    const noteStatus = panelContent.querySelector("[data-note-status]");
+    panelContent.querySelector("[data-save-note]")?.addEventListener("click", () => {
+      setNote(node, noteInput.value);
+      noteStatus.textContent = noteInput.value.trim() ? "笔记已保存" : "笔记已清除";
+    });
+    let armedDelete = false;
+    panelContent.querySelector("[data-delete-personal]")?.addEventListener("click", (event) => {
+      if (!armedDelete) {
+        armedDelete = true;
+        event.currentTarget.textContent = "确认删除此词";
+        noteStatus.textContent = "再次点击将删除该自建词及其连接";
+        return;
+      }
+      if (deletePersonalNode(node.id)) fitHome();
+    });
+    panelContent.querySelectorAll("[data-remove-personal-edge]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (removePersonalEdge(node.id, btn.dataset.removePersonalEdge)) {
+          enterFocus(node.id, { addTrail: false, preserveCenter: true });
+        }
+      });
+    });
+
+    const toggleLink = panelContent.querySelector("[data-toggle-link]");
+    const linkForm = panelContent.querySelector("[data-link-form]");
+    const linkTarget = panelContent.querySelector("[data-link-target]");
+    const linkResults = panelContent.querySelector("[data-link-results]");
+    const linkReason = panelContent.querySelector("[data-link-reason]");
+    const linkError = panelContent.querySelector("[data-link-error]");
+    let pickedTarget = null;
+    bindTargetAutocomplete(linkTarget, linkResults, (picked) => { pickedTarget = picked; });
+    toggleLink?.addEventListener("click", () => {
+      linkForm.classList.toggle("hidden");
+      if (!linkForm.classList.contains("hidden")) linkTarget.focus();
+    });
+    panelContent.querySelector("[data-link-cancel]")?.addEventListener("click", () => {
+      linkForm.classList.add("hidden");
+      linkError.textContent = "";
+    });
+    linkForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const rawTarget = linkTarget.value.trim().toLocaleLowerCase("fr");
+      const target = (pickedTarget && pickedTarget.word.toLocaleLowerCase("fr") === rawTarget)
+        ? pickedTarget
+        : allNodes.find((item) => item.word.toLocaleLowerCase("fr") === rawTarget);
+      if (!target) { linkError.textContent = "没有找到目标词，请从提示列表选择或输入完整词形。"; return; }
+      if (target.id === node.id) { linkError.textContent = "不能连接到词条自身。"; return; }
+      if (!addPersonalEdge(node, target, linkReason.value)) {
+        linkError.textContent = "这两个词之间已有你的个人连接。";
+        return;
+      }
+      enterFocus(node.id, { addTrail: false, preserveCenter: true });
+    });
+
     panelContent.querySelectorAll("[data-node]").forEach((button) => button.addEventListener("click", () => enterFocus(button.dataset.node)));
   }
 
@@ -912,8 +1364,12 @@
   }
 
   function showTooltip(node, event) {
-    if (!node || selected && ["center", "direct"].includes(node.focusRole)) { tooltip.classList.add("hidden"); return; }
-    tooltip.innerHTML = `<strong>${escapeHtml(node.word)}</strong><span>${escapeHtml(node.gloss || node.pos)}</span>`;
+    if (!node || (selected && node.focusRole === "center")) { tooltip.classList.add("hidden"); return; }
+    const connection = selected && focusConnections.find(edge => edge.other === node.id);
+    const label = connection ? visualFor(connection).label : "";
+    const gloss = selected ? previewGloss(node) : node.gloss;
+    const description = selected ? [posNames[node.pos] || node.pos, gloss].filter(Boolean).join(" · ") : gloss || node.pos;
+    tooltip.innerHTML = `<strong>${escapeHtml(node.word)}</strong><span>${escapeHtml(description)}</span>${label ? `<span>${escapeHtml(label)}</span>` : ""}`;
     tooltip.style.left = `${Math.min(window.innerWidth - 230, event.clientX + 13)}px`;
     tooltip.style.top = `${Math.min(window.innerHeight - 70, event.clientY + 13)}px`;
     tooltip.classList.remove("hidden");
@@ -1019,38 +1475,248 @@
   function openFamily(word = "lent") { enterFocus(`family-${word}`, { resetTrail: true }); }
   $("#family-start").addEventListener("click", () => openFamily());
 
-  function doSearch() {
-    const query = search.value.trim().toLocaleLowerCase("fr");
-    if (!query) { searchResults.classList.add("hidden"); return; }
-    if (Object.hasOwn(familyWords, query)) {
-      searchResults.innerHTML = `<button class="search-result" data-family-result="${query}" role="option"><strong>${query}</strong><small>学习 lent 词族 · 词形、例句与构词规律</small></button>`;
-      searchResults.classList.remove("hidden");
-      searchResults.firstElementChild.addEventListener("click", () => openFamily(query));
-      return;
+  const formBuckets = new Map();
+  let searchRevision = 0;
+  let searchPending = false;
+
+  function lookupForms(key) {
+    let bucket = 0;
+    for (const char of key) bucket = (bucket * 31 + char.codePointAt(0)) % 64;
+    if (!formBuckets.has(bucket)) {
+      formBuckets.set(bucket, fetch(`learning/forms/${bucket}.json?v=1`).then(response => {
+        if (!response.ok) throw new Error("form index unavailable");
+        return response.json();
+      }).catch(error => {
+        formBuckets.delete(bucket);
+        throw error;
+      }));
     }
-    const normalize = word => word.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const q = normalize(query);
-    const rank = node => { const w = normalize(node.word); return w === q ? 0 : w.startsWith(q) ? 1 : 2; };
-    const results = allNodes.filter(node => node.status !== "sample" && normalize(node.word).includes(q))
-      .sort((a,b)=>rank(a)-rank(b) || Number(familyGroups.has(b.id))-Number(familyGroups.has(a.id)) || (b.freq||0)-(a.freq||0) || a.word.localeCompare(b.word,"fr"))
-      .slice(0,12);
-    searchResults.innerHTML = results.length ? results.map((node) => `<button class="search-result" data-node="${escapeHtml(node.id)}" role="option"><strong>${escapeHtml(node.word)}</strong><em>${escapeHtml(node.pos)}</em><small>${escapeHtml(node.gloss || (node.personal ? "我的词" : node.level))}</small></button>`).join("") : `<div class="search-result"><small>没有找到；你可以用右下角的 + 添加它。</small></div>`;
-    searchResults.classList.remove("hidden");
-    searchResults.querySelectorAll("[data-node]").forEach((button) => button.addEventListener("click", () => enterFocus(button.dataset.node, { resetTrail: true })));
+    return formBuckets.get(bucket).then(entries => Object.hasOwn(entries,key) ? entries[key] : []);
   }
-  search.addEventListener("input", doSearch);
-  search.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.isComposing && !searchResults.classList.contains("hidden")) {
-      const familyResult = searchResults.querySelector("[data-family-result]");
-      if (familyResult) { event.preventDefault(); openFamily(familyResult.dataset.familyResult); return; }
+
+  function describeForm(node, detail) {
+    if (node.pos === "VER") return "动词变位";
+    return [detail.startsWith("f") ? "阴性" : detail.startsWith("m") ? "阳性" : "",
+      detail.endsWith("p") ? "复数" : detail.endsWith("s") ? "单数" : ""].filter(Boolean).join(" · ") || "语法词形";
+  }
+
+  function doSearch() {
+    const revision = ++searchRevision;
+    const query = search.value.trim().toLocaleLowerCase("fr");
+    const q = normalizeSearch(query);
+    searchPending = false;
+    searchResults.setAttribute("aria-busy", "false");
+    if (!q) { searchResults.classList.add("hidden"); return; }
+    const family = Object.hasOwn(familyWords, query);
+    const rank = key => key === q ? 0 : key.startsWith(q) ? 1 : 2;
+    const direct = searchIndex.filter(({ key }) => key.includes(q))
+      .sort((a,b)=>rank(a.key)-rank(b.key) || Number(familyGroups.has(b.node.id))-Number(familyGroups.has(a.node.id)) || (b.node.freq||0)-(a.node.freq||0) || a.node.word.localeCompare(b.node.word,"fr"))
+      .slice(0,12);
+    function render(forms = [], status = "") {
+      const candidates = new Map();
+      const exact = direct.filter(({key}) => key === q);
+      for (const {node} of exact) candidates.set(node.id, {node});
+      const orderedForms = [...forms].sort((a,b) => Number(b[1] === query)-Number(a[1] === query)
+        || (nodeById.get(String(b[0]))?.freq || 0) - (nodeById.get(String(a[0]))?.freq || 0));
+      for (const [id, form, detail] of orderedForms) {
+        const node = nodeById.get(String(id));
+        if (node && !candidates.has(node.id)) candidates.set(node.id, {node,form,detail});
+      }
+      const possible = candidates.size + Number(family);
+      for (const {node} of direct) if (!candidates.has(node.id)) candidates.set(node.id, {node});
+      const results = [...candidates.values()].slice(0,12);
+      searchResults.dataset.ambiguous = String(possible > 1);
+      searchResults.setAttribute("aria-busy", String(searchPending));
+      searchResults.innerHTML = family
+        ? `<button class="search-result" data-family-result="${escapeHtml(query)}" role="option"><strong>${escapeHtml(query)}</strong><small>学习 lent 词族 · 词形、例句与构词规律</small></button>`
+        : "";
+      searchResults.insertAdjacentHTML("beforeend", results.map(({node, form, detail}) => `<button class="search-result" data-node="${escapeHtml(node.id)}" data-form="${escapeHtml(form || "")}" data-detail="${escapeHtml(detail || "")}" role="option"><strong>${escapeHtml(form ? form + " → " + node.word : node.word)}</strong><em>${escapeHtml(posNames[node.pos] || node.pos)}</em><small>${escapeHtml(form ? describeForm(node, detail) + " · Lexique 4 · " : "")}${escapeHtml(previewGloss(node) || (node.personal ? "我的词" : node.level))}</small></button>`).join(""));
+      if (status || (!results.length && !family) || (forms.length && possible > 1)) {
+        searchResults.insertAdjacentHTML("beforeend", `<div class="search-result" role="status"><small>${status || (possible > 1 ? "有多个原形或词性。请选择一项。" : "没有找到；你可以用右下角的 + 添加它。")}</small></div>`);
+      }
+      searchResults.classList.remove("hidden");
     }
-    if (event.key === "Enter") { const first = searchResults.querySelector("[data-node]"); if (first) enterFocus(first.dataset.node, { resetTrail: true }); }
-    if (event.key === "Escape") searchResults.classList.add("hidden");
+    const eligible = (q === "a" || [...q].length >= 2) && !/\s/.test(q);
+    searchPending = eligible;
+    render([], eligible && !direct.length ? "正在查找词形…" : "");
+    if (eligible) lookupForms(q).then(forms => {
+      if (revision !== searchRevision) return;
+      searchPending = false;
+      render(forms);
+    }).catch(() => {
+      if (revision !== searchRevision) return;
+      searchPending = false;
+      render([], "词形索引暂不可用；可继续搜索原形。");
+    });
+  }
+
+  searchResults.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    searchRevision++;
+    searchPending = false;
+    if (button.dataset.familyResult) openFamily(button.dataset.familyResult);
+    else if (button.dataset.node) enterFocus(button.dataset.node, { resetTrail: true, form: button.dataset.form, detail: button.dataset.detail });
   });
+  searchResults.addEventListener("keydown", event => {
+    const buttons = [...searchResults.querySelectorAll("button")];
+    const index = buttons.indexOf(event.target);
+    if (event.key === "Escape") {
+      searchRevision++;
+      searchPending = false;
+      searchResults.classList.add("hidden");
+      search.focus();
+    } else if (index >= 0 && ["ArrowDown","ArrowUp"].includes(event.key)) {
+      event.preventDefault();
+      if (index === 0 && event.key === "ArrowUp") search.focus();
+      else buttons[index + (event.key === "ArrowDown" ? 1 : -1)]?.focus();
+    }
+  });
+  search.addEventListener("input", doSearch);
+  search.addEventListener("keydown", event => {
+    if (event.isComposing || searchResults.classList.contains("hidden")) return;
+    if (event.key === "Escape") {
+      searchRevision++;
+      searchPending = false;
+      searchResults.classList.add("hidden");
+    } else if (event.key === "ArrowDown" || (event.key === "Enter" && !searchPending)) {
+      event.preventDefault();
+      const first = searchResults.querySelector("button");
+      if (event.key === "ArrowDown" || searchResults.dataset.ambiguous === "true") first?.focus();
+      else first?.click();
+    }
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest(".searchbox") && !searchResults.classList.contains("hidden")) {
+      searchResults.classList.add("hidden");
+    }
+  });
+
+  function updateStudyBadge(dueCount) {
+    const badge = $("#study-badge");
+    if (!badge) return;
+    if (dueCount > 0) {
+      badge.textContent = String(dueCount);
+      badge.classList.remove("hidden");
+    } else {
+      badge.textContent = "";
+      badge.classList.add("hidden");
+    }
+  }
+
+  function syncStudyBadgeFromStorage() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("wordcloud.study.v1") || "{}");
+      const records = raw.records && typeof raw.records === "object" ? raw.records : {};
+      const now = Date.now();
+      let dueCount = 0;
+      for (const entry of Object.values(records)) {
+        if (!entry || (!entry.favorite && entry.mastery !== "learning" && !entry.card)) continue;
+        if (!entry.card || new Date(entry.card.due).getTime() <= now) dueCount += 1;
+      }
+      updateStudyBadge(dueCount);
+    } catch (_) {
+      updateStudyBadge(0);
+    }
+  }
+  syncStudyBadgeFromStorage();
+
+  function getStudy() {
+    if (studyApi) return Promise.resolve(studyApi);
+    if (!studyPromise) {
+      studyPromise = import("./learning/study.mjs").then(({ setupStudy }) => {
+        studyApi = setupStudy({
+          nodes: allNodes,
+          neighbors: (id) => connectionsFor(String(id), 16).map((edge) => edge.other),
+          selected: () => (selected ? nodeById.get(selected) : null),
+          go: (id, opts) => { search.value = ""; searchResults.classList.add("hidden"); enterFocus(id, { resetTrail: true, ...opts }); },
+          home: () => fitHome(),
+          redraw: () => requestDraw(),
+          gloss: (node) => previewGloss(node),
+          answer: async (node) => {
+            const groups = await fetchSensesFor(node);
+            const definitions = groups.flatMap((group) => group.senses.map((sense) => sense.definition));
+            const learner = learnerSenseByLexeme.get(String(node.id));
+            return {
+              gloss: previewGloss(node),
+              definitions,
+              exampleFr: learner?.example_fr || "",
+              exampleZh: learner?.example_zh || "",
+              note: getNote(node),
+            };
+          },
+          restorePersonal: () => {
+            personal = loadPersonal();
+            rebuildPersonal();
+            studyApi?.syncNodes(allNodes);
+            if (selected && nodeById.has(selected)) enterFocus(selected, { addTrail: false, preserveCenter: true });
+            else fitHome(false);
+          },
+          speak: (text, btn, feedbackEl) => speakText(text, btn, feedbackEl),
+          getNote,
+          getPersonalSummary: () => ({
+            nodes: personalNodes,
+            notes: Object.entries(personal.notes || {}).map(([key, note]) => {
+              const node = allNodes.find((item) => personalKeyFor(item) === key);
+              return node ? { node, note } : null;
+            }).filter(Boolean),
+          }),
+          onChange: (st) => updateStudyBadge(st.due),
+        });
+        return studyApi;
+      }).catch((err) => {
+        studyPromise = undefined;
+        throw err;
+      });
+    }
+    return studyPromise;
+  }
+
+  function getReader() {
+    if (readerApi) return Promise.resolve(readerApi);
+    if (!readerPromise) {
+      readerPromise = import("./learning/reader.mjs").then(({ setupReader }) => {
+        readerApi = setupReader({
+          lookupExact: (key, id) => (id ? nodeById.get(id) : searchIndex.filter((item) => item.key === key).map((item) => item.node)),
+          lookupForms,
+          describeForm,
+          loadMeta,
+          loadSenses: fetchSensesFor,
+          gloss: (node) => previewGloss(node),
+          posLabel: (pos) => posNames[pos] || pos,
+          speak: (text, btn, feedbackEl) => speakText(text, btn, feedbackEl),
+          go: (id, opts) => { search.value = ""; searchResults.classList.add("hidden"); enterFocus(id, { resetTrail: true, ...opts }); },
+          getStudy: () => studyApi,
+          redraw: () => requestDraw(),
+        });
+        return readerApi;
+      }).catch((err) => {
+        readerPromise = undefined;
+        throw err;
+      });
+    }
+    return readerPromise;
+  }
+
+  $("#study-open").addEventListener("click", () => {
+    getStudy().then((study) => study.open());
+  });
+  $("#reader-open").addEventListener("click", async () => {
+    await getStudy().catch(() => null);
+    const reader = await getReader();
+    reader?.open();
+  });
+
+  function zoomBy(factor) {
+    animateView({ x: view.x, y: view.y, scale: clampScale(view.scale * factor) }, 220);
+  }
+  $("#zoom-in")?.addEventListener("click", () => zoomBy(1.38));
+  $("#zoom-out")?.addEventListener("click", () => zoomBy(1 / 1.38));
 
   $("#panel-close").addEventListener("click", () => {
     panel.classList.add("hidden");
     viewport.classList.remove("panel-open");
+    activeSpeech?.stop();
     if (selected && focusCenter) animateView(focusViewTarget(focusCenter, focusScaleFor(focusConnections.length), false), 320);
   });
   $("#reset").addEventListener("click", () => fitHome());
@@ -1060,8 +1726,11 @@
     const body = $("#legend-body"); body.classList.toggle("hidden"); event.currentTarget.setAttribute("aria-expanded", String(!body.classList.contains("hidden")));
   });
 
-  function closeDialog() { $("#add-dialog").classList.add("hidden"); $("#add-error").textContent = ""; }
-  $("#add-open").addEventListener("click", () => { $("#add-dialog").classList.remove("hidden"); $("#add-word").focus(); });
+  let pickedAddTarget = null;
+  bindTargetAutocomplete($("#add-target"), $("#add-target-results"), (picked) => { pickedAddTarget = picked; });
+
+  function closeDialog() { $("#add-dialog").classList.add("hidden"); $("#add-error").textContent = ""; $("#add-target-results")?.classList.add("hidden"); }
+  $("#add-open").addEventListener("click", () => { pickedAddTarget = null; $("#add-dialog").classList.remove("hidden"); $("#add-word").focus(); });
   $("#add-cancel").addEventListener("click", closeDialog);
   $("#add-mask").addEventListener("click", closeDialog);
   $("#add-form").addEventListener("submit", (event) => {
@@ -1072,7 +1741,11 @@
     const relation = $("#add-relation").value.trim();
     const duplicate = allNodes.find((node) => node.word.toLocaleLowerCase("fr") === word.toLocaleLowerCase("fr"));
     if (duplicate) { $("#add-error").textContent = "这个词已经在图里了；你可以直接搜索并打开它。"; return; }
-    const target = targetWord ? allNodes.find((node) => node.word.toLocaleLowerCase("fr") === targetWord) : null;
+    const target = targetWord
+      ? ((pickedAddTarget && pickedAddTarget.word.toLocaleLowerCase("fr") === targetWord)
+        ? pickedAddTarget
+        : allNodes.find((node) => node.word.toLocaleLowerCase("fr") === targetWord))
+      : null;
     if (targetWord && !target) { $("#add-error").textContent = "没有找到要连接的词，请输入完整词形。"; return; }
     const center = target || { x: view.x, y: view.y };
     const angle = (personal.nodes.length * 2.399963 + .6) % (Math.PI * 2);
@@ -1080,7 +1753,22 @@
     const newNode = { id, word, pos: "我的词", gloss, note: relation, x: center.x + Math.cos(angle) * 34, y: center.y + Math.sin(angle) * 34, size: 3.4 };
     personal.nodes.push(newNode);
     if (target) personal.edges.push({ a: id, b: target.id, label: relation || "我的联想" });
-    savePersonal(); rebuildPersonal(); closeDialog(); event.currentTarget.reset(); enterFocus(id);
+    savePersonal(); rebuildPersonal(); studyApi?.syncNodes(allNodes); closeDialog(); event.currentTarget.reset(); enterFocus(id);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const tag = document.activeElement?.tagName;
+    const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    if (event.key === "/" && !typing && !document.querySelector("dialog[open]") && $("#add-dialog").classList.contains("hidden")) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    } else if (event.key === "Escape") {
+      if (!$("#add-dialog").classList.contains("hidden")) { closeDialog(); return; }
+      if (document.querySelector("dialog[open]")) return;
+      if (!searchResults.classList.contains("hidden")) { searchResults.classList.add("hidden"); return; }
+      if (selected) fitHome();
+    }
   });
 
   window.addEventListener("resize", resize);

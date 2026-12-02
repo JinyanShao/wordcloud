@@ -31,6 +31,8 @@ jobs:
           python3 scripts/build_summary.py --check-docs
           git diff --exit-code -- data/build-summary.json
           python3 scripts/validate_runtime.py
+          python3 scripts/split_runtime.py --check
+          python3 scripts/validate_learning.py
           python3 scripts/audit_families.py --check
           python3 scripts/validate_learner_content.py --runtime
           python3 -m unittest discover -s tests -p "test_*.py"
@@ -54,6 +56,8 @@ jobs:
           mkdir dist
           mkdir -p dist/data
           cp index.html app.js styles.css graph-data.js learner-content.js learner-sense-content.js data.js dict.js dist/
+          cp graph-core.js dist/
+          cp -R graph-senses learning dist/
           cp data/build-summary.json dist/data/
           touch dist/.nojekyll
 

@@ -1,0 +1,585 @@
+export function normalizeFrench(word) {
+  return String(word || '')
+    .toLocaleLowerCase('fr')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+export const FUNCTION_WORDS = {
+  le: ['定冠词（阳性单数）', '这个；那（用于阳性单数名词前）'],
+  la: ['定冠词（阴性单数）', '这个；那（用于阴性单数名词前）'],
+  les: ['定冠词（复数）', '这些；那些（复数名词前）'],
+  un: ['不定冠词（阳性单数）', '一个；某一个'],
+  une: ['不定冠词（阴性单数）', '一个；某一个'],
+  des: ['不定冠词 / 缩合冠词（复数）', '一些；de + les 的缩合'],
+  du: ['部分冠词 / 缩合冠词', '一些（不可数）；de + le 的缩合'],
+  au: ['缩合介词（à + le）', '去；在；向'],
+  aux: ['缩合介词（à + les）', '去；在；向（复数）'],
+  de: ['介词', '……的；从；关于'],
+  à: ['介词', '在；到；向；给'],
+  en: ['介词 / 副代词', '在……里；以……方式；代替 de + 名词'],
+  dans: ['介词', '在……里面；在……期间'],
+  sur: ['介词', '在……上面；关于'],
+  sous: ['介词', '在……下面'],
+  pour: ['介词', '为了；给；对于；前往'],
+  par: ['介词', '通过；由；被；每'],
+  avec: ['介词', '和；用；带着'],
+  sans: ['介词', '没有；无'],
+  chez: ['介词', '在……家；在……处'],
+  vers: ['介词', '朝向；大约'],
+  entre: ['介词', '在……之间'],
+  pendant: ['介词', '在……期间'],
+  puis: ['副词 / 连词', '然后；接着'],
+  mais: ['连词', '但是；可是'],
+  ou: ['连词', '或者；还是'],
+  et: ['连词', '和；并且'],
+  donc: ['连词', '所以；因此'],
+  car: ['连词', '因为（书面常用）'],
+  ni: ['连词', '也不（常与 ne 连用：ne ... ni ... ni）'],
+  que: ['连词 / 关系代词', '引导从句；比……；所……的'],
+  qui: ['关系代词 / 疑问代词', '作主语的“……的人/物”；谁'],
+  dont: ['关系代词', '代替 de + 先行词（其……）'],
+  où: ['关系副词 / 疑问副词', '在哪里；在……的时候/地方'],
+  parce: ['连词词组成分', 'parce que：因为'],
+  lorsque: ['连词', '当……的时候'],
+  puisque: ['连词', '既然；因为'],
+  ne: ['否定副词', '与 pas / plus / jamais 等搭配构成否定'],
+  pas: ['否定副词', '不（ne ... pas）'],
+  plus: ['副词', '更；不再（ne ... plus）'],
+  je: ['主语人称代词', '我'],
+  tu: ['主语人称代词', '你'],
+  il: ['主语人称代词', '他；它（或无人称主语）'],
+  elle: ['主语人称代词', '她；它'],
+  on: ['主语代词', '人们；大家；我们（口语）'],
+  nous: ['人称代词', '我们'],
+  vous: ['人称代词', '您；你们'],
+  ils: ['主语人称代词', '他们'],
+  elles: ['主语人称代词', '她们'],
+  me: ['宾语/自反代词', '我；自己'],
+  te: ['宾语/自反代词', '你；你自己'],
+  se: ['自反代词', '自己（构成代动词）'],
+  lui: ['重读/间接宾语代词', '他/她（重读）；给/对他/她'],
+  leur: ['代词 / 主有形容词', '给/对他们；他们的（单数名词前）'],
+  leurs: ['主有形容词', '他们的（复数名词前）'],
+  ce: ['指示代词 / 指示形容词', '这；这个（阳性辅音前）'],
+  cet: ['指示形容词', '这个（阳性元音或哑音 h 前）'],
+  cette: ['指示形容词', '这个（阴性单数）'],
+  ces: ['指示形容词', '这些；那些'],
+  mon: ['主有形容词', '我的（阳性单数或元音前）'],
+  ma: ['主有形容词', '我的（阴性单数）'],
+  mes: ['主有形容词', '我的（复数）'],
+  ton: ['主有形容词', '你的（阳性单数或元音前）'],
+  ta: ['主有形容词', '你的（阴性单数）'],
+  tes: ['主有形容词', '你的（复数）'],
+  son: ['主有形容词', '他/她的（阳性单数或元音前）'],
+  sa: ['主有形容词', '他/她的（阴性单数）'],
+  ses: ['主有形容词', '他/她的（复数）'],
+  notre: ['主有形容词', '我们的（单数）'],
+  nos: ['主有形容词', '我们的（复数）'],
+  votre: ['主有形容词', '您/你们的（单数）'],
+  vos: ['主有形容词', '您/你们的（复数）'],
+  y: ['副代词', '那里；代替 à + 事物'],
+};
+
+const ELISION_RE = /^([cdjlmnst]|qu|jusqu|lorsqu|puisqu|quoiqu)['’](.+)$/iu;
+const TOKEN_RE = /([A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)*)|([^A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)/g;
+
+export function tokenizeFrench(text) {
+  const input = String(text || '');
+  const tokens = [];
+  let sentenceIndex = 0;
+  for (const match of input.matchAll(TOKEN_RE)) {
+    const raw = match[0];
+    const wordPart = match[1];
+    if (!wordPart) {
+      tokens.push({ raw, isWord: false, sentenceIndex });
+      if (/[.!?…\n]/.test(raw)) sentenceIndex += 1;
+      continue;
+    }
+    const elision = raw.match(ELISION_RE);
+    if (elision && !/^aujourd['’]hui$/iu.test(raw)) {
+      tokens.push({ raw: raw.slice(0, elision[1].length + 1), isWord: false, sentenceIndex });
+      const stem = elision[2];
+      tokens.push({ raw: stem, isWord: true, sentenceIndex });
+    } else {
+      tokens.push({ raw, isWord: true, sentenceIndex });
+    }
+  }
+  return tokens;
+}
+
+export function extractSentences(tokens) {
+  const sentences = new Map();
+  for (const token of tokens) {
+    if (!sentences.has(token.sentenceIndex)) sentences.set(token.sentenceIndex, []);
+    sentences.get(token.sentenceIndex).push(token.raw);
+  }
+  const out = new Map();
+  for (const [idx, parts] of sentences) out.set(idx, parts.join('').trim());
+  return out;
+}
+
+const CORE_AUX_FORMS = new Set([
+  'suis', 'es', 'est', 'sommes', 'êtes', 'sont', 'étais', 'était', 'étions', 'étiez', 'étaient',
+  'serai', 'seras', 'sera', 'serons', 'serez', 'seront', 'sois', 'soit', 'soyons', 'soyez', 'soient',
+  'ai', 'as', 'a', 'avons', 'avez', 'ont', 'avais', 'avait', 'avions', 'aviez', 'avaient',
+  'aurai', 'auras', 'aura', 'aurons', 'aurez', 'auront', 'aie', 'ait', 'ayons', 'ayez', 'aient',
+]);
+
+export function rankResolvedCandidates(candidates, lowerToken) {
+  const preferCoreAux = CORE_AUX_FORMS.has(lowerToken);
+  return [...candidates].sort((a, b) => {
+    if (preferCoreAux) {
+      const auxA = a.node.pos === 'VER' && (a.node.word === 'être' || a.node.word === 'avoir') ? 1 : 0;
+      const auxB = b.node.pos === 'VER' && (b.node.word === 'être' || b.node.word === 'avoir') ? 1 : 0;
+      if (auxA !== auxB) return auxB - auxA;
+    }
+
+    const exactLemmaA = a.node.word.toLocaleLowerCase('fr') === lowerToken && !a.form ? 1 : 0;
+    const exactLemmaB = b.node.word.toLocaleLowerCase('fr') === lowerToken && !b.form ? 1 : 0;
+    if (exactLemmaA !== exactLemmaB) return exactLemmaB - exactLemmaA;
+
+    const exactFormA = (a.form || a.node.word).toLocaleLowerCase('fr') === lowerToken ? 1 : 0;
+    const exactFormB = (b.form || b.node.word).toLocaleLowerCase('fr') === lowerToken ? 1 : 0;
+    if (exactFormA !== exactFormB) return exactFormB - exactFormA;
+
+    return (b.node.freq || 0) - (a.node.freq || 0);
+  });
+}
+
+const SAMPLES = [
+  {
+    id: 'a1',
+    label: 'A1 · 日常',
+    text: "Le matin, je prends le bus pour aller à l'école. La route est parfois lente, mais j'aime lire un livre pendant le trajet. En arrivant, je retrouve mes amis dans la cour.",
+  },
+  {
+    id: 'a2',
+    label: 'A2 · 生活',
+    text: "Hier soir, nous sommes revenus tard à la maison parce qu'il pleuvait. Ma mère a préparé un repas chaud, puis nous avons parlé de notre journée et écouté de la musique.",
+  },
+  {
+    id: 'b1',
+    label: 'B1 · 语境',
+    text: "L'apprentissage d'une langue demande de la patience : on comprend d'abord les mots fréquents, puis on découvre leurs familles et leurs nuances dans de vraies phrases.",
+  },
+];
+
+export function setupReader({
+  lookupExact,
+  lookupForms,
+  describeForm,
+  loadMeta,
+  loadSenses,
+  gloss,
+  posLabel,
+  speak,
+  go,
+  getStudy,
+  redraw,
+}) {
+  const dialog = document.querySelector('#reader-dialog');
+  if (!dialog) return null;
+  const input = dialog.querySelector('#reader-input');
+  const analyzeBtn = dialog.querySelector('#reader-analyze');
+  const readAllBtn = dialog.querySelector('#reader-speak-all');
+  const passageEl = dialog.querySelector('#reader-passage');
+  const cardEl = dialog.querySelector('#reader-card');
+  const vocabEl = dialog.querySelector('#reader-vocab');
+  const statusEl = dialog.querySelector('[data-reader-status]');
+  const samplesEl = dialog.querySelector('#reader-samples');
+  const closeBtn = dialog.querySelector('[data-reader-close]');
+
+  let currentTokens = [];
+  let sentences = new Map();
+  let resolutions = new Map();
+  let activeTokenIndex = -1;
+  let activeCandidateIndex = 0;
+
+  if (samplesEl) {
+    samplesEl.replaceChildren(
+      ...SAMPLES.map((sample) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'word-action';
+        btn.textContent = sample.label;
+        btn.onclick = () => {
+          input.value = sample.text;
+          analyze();
+        };
+        return btn;
+      })
+    );
+  }
+
+  async function resolveWord(raw) {
+    const lower = raw.toLocaleLowerCase('fr');
+    const key = normalizeFrench(lower);
+    if (!key) return { fn: null, candidates: [] };
+    const fnEntry = Object.hasOwn(FUNCTION_WORDS, lower) ? FUNCTION_WORDS[lower] : null;
+    if (fnEntry) {
+      return { fn: { word: lower, role: fnEntry[0], gloss: fnEntry[1] }, candidates: [] };
+    }
+    const exact = lookupExact(key) || [];
+    let forms = [];
+    const eligible = (key === 'a' || [...key].length >= 2) && !/\s/.test(key);
+    if (eligible) {
+      try {
+        forms = await lookupForms(key);
+      } catch (_) {
+        forms = [];
+      }
+    }
+    const candidates = new Map();
+    for (const node of exact) {
+      const nodeLower = node.word.toLocaleLowerCase('fr');
+      if (nodeLower === lower || nodeLower === key) {
+        candidates.set(node.id, { node, form: nodeLower === lower ? '' : raw, detail: '' });
+      }
+    }
+    for (const [id, form, detail] of forms) {
+      const node = lookupExact(null, String(id));
+      if (node && !candidates.has(node.id)) {
+        candidates.set(node.id, { node, form, detail });
+      }
+    }
+    if (!candidates.size) {
+      for (const node of exact) {
+        if (!candidates.has(node.id)) candidates.set(node.id, { node, form: raw, detail: '' });
+      }
+    }
+    if (!candidates.size && raw.includes('-')) {
+      for (const part of raw.split('-')) {
+        const sub = await resolveWord(part);
+        for (const item of sub.candidates) {
+          if (!candidates.has(item.node.id)) candidates.set(item.node.id, item);
+        }
+      }
+    }
+    return { fn: null, candidates: rankResolvedCandidates(candidates.values(), lower) };
+  }
+
+  function masteryClass(node) {
+    const study = getStudy?.();
+    if (!study || !node) return '';
+    const rec = study.getRecord(node);
+    if (!rec) return '';
+    if (rec.mastery === 'known') return ' is-known';
+    if (rec.favorite || rec.mastery === 'learning') return ' is-learning';
+    return '';
+  }
+
+  function renderPassage() {
+    const frag = document.createDocumentFragment();
+    currentTokens.forEach((token, index) => {
+      if (!token.isWord) {
+        frag.append(document.createTextNode(token.raw));
+        return;
+      }
+      const lower = token.raw.toLocaleLowerCase('fr');
+      const resolved = resolutions.get(lower);
+      if (!resolved || (!resolved.fn && !resolved.candidates.length)) {
+        const span = document.createElement('span');
+        span.className = 'reader-plain';
+        span.textContent = token.raw;
+        frag.append(span);
+        return;
+      }
+      const primary = resolved.candidates[0]?.node;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.lang = 'fr';
+      btn.className = `reader-token${resolved.fn ? ' is-fn' : ''}${index === activeTokenIndex ? ' active' : ''}${masteryClass(primary)}`;
+      btn.textContent = token.raw;
+      btn.dataset.tokenIndex = String(index);
+      btn.onclick = () => selectToken(index, 0);
+      frag.append(btn);
+    });
+    passageEl.replaceChildren(frag);
+  }
+
+  function renderVocabSummary() {
+    const seen = new Map();
+    for (const token of currentTokens) {
+      if (!token.isWord) continue;
+      const resolved = resolutions.get(token.raw.toLocaleLowerCase('fr'));
+      if (!resolved || resolved.fn || !resolved.candidates.length) continue;
+      const item = resolved.candidates[0];
+      if (!seen.has(item.node.id)) seen.set(item.node.id, item);
+    }
+    const study = getStudy?.();
+    const items = [...seen.values()].sort((a, b) => {
+      const ra = study?.getRecord(a.node);
+      const rb = study?.getRecord(b.node);
+      const score = (r) => (r?.mastery === 'known' ? 2 : r?.favorite || r?.mastery === 'learning' ? 1 : 0);
+      return score(ra) - score(rb) || (b.node.freq || 0) - (a.node.freq || 0);
+    });
+    if (!items.length) {
+      vocabEl.replaceChildren();
+      return;
+    }
+    const heading = document.createElement('h3');
+    heading.textContent = `本段实词 · ${items.length} 个词`;
+    const list = document.createElement('div');
+    list.className = 'reader-vocab-grid';
+    for (const { node } of items.slice(0, 24)) {
+      const row = document.createElement('div');
+      row.className = 'reader-vocab-item';
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'relation-item';
+      const strong = document.createElement('strong');
+      strong.lang = 'fr';
+      strong.textContent = node.word;
+      const em = document.createElement('em');
+      em.textContent = `${posLabel(node.pos)} · ${node.level}`;
+      const small = document.createElement('small');
+      small.textContent = gloss(node) || '暂无中文提示';
+      jump.append(strong, em, small);
+      jump.onclick = () => {
+        dialog.close();
+        go(node.id);
+      };
+
+      const favBtn = document.createElement('button');
+      favBtn.type = 'button';
+      favBtn.className = 'word-action';
+      const syncFav = () => {
+        const rec = study?.getRecord(node);
+        const on = Boolean(rec?.favorite);
+        favBtn.textContent = on ? '★' : '☆';
+        favBtn.title = on ? '取消收藏' : '加入学习';
+        favBtn.setAttribute('aria-pressed', String(on));
+      };
+      syncFav();
+      favBtn.onclick = () => {
+        if (!study) return;
+        const rec = study.getRecord(node);
+        study.setQuickFavorite(node, !rec?.favorite);
+        syncFav();
+        renderPassage();
+      };
+      row.append(jump, favBtn);
+      list.append(row);
+    }
+    vocabEl.replaceChildren(heading, list);
+  }
+
+  async function selectToken(tokenIndex, candidateIndex = 0) {
+    activeTokenIndex = tokenIndex;
+    activeCandidateIndex = candidateIndex;
+    renderPassage();
+    const token = currentTokens[tokenIndex];
+    if (!token) return;
+    const resolved = resolutions.get(token.raw.toLocaleLowerCase('fr'));
+    if (!resolved) return;
+    const sentence = sentences.get(token.sentenceIndex) || '';
+
+    if (resolved.fn) {
+      const title = document.createElement('h3');
+      title.lang = 'fr';
+      title.textContent = token.raw;
+      const meta = document.createElement('span');
+      meta.className = 'reader-meta';
+      meta.textContent = `${resolved.fn.role} · 语法功能词（不占主词图节点）`;
+      const header = document.createElement('div');
+      header.className = 'reader-card-head';
+      header.append(title, meta);
+
+      const feedback = document.createElement('p');
+      feedback.className = 'candidate-note speech-status';
+      feedback.setAttribute('role', 'status');
+      const actions = document.createElement('div');
+      actions.className = 'study-actions';
+      const speakWord = document.createElement('button');
+      speakWord.type = 'button';
+      speakWord.className = 'word-action';
+      speakWord.textContent = '▷ 读词';
+      speakWord.onclick = () => speak(token.raw, speakWord, feedback);
+      actions.append(speakWord);
+      if (sentence) {
+        const speakSentence = document.createElement('button');
+        speakSentence.type = 'button';
+        speakSentence.className = 'word-action';
+        speakSentence.textContent = '▷ 读句';
+        speakSentence.onclick = () => speak(sentence, speakSentence, feedback);
+        actions.append(speakSentence);
+      }
+      const glossEl = document.createElement('p');
+      glossEl.className = 'study-gloss';
+      glossEl.textContent = resolved.fn.gloss;
+      cardEl.replaceChildren(header, actions, feedback, glossEl);
+      return;
+    }
+
+    const candidates = resolved.candidates;
+    const chosen = candidates[candidateIndex] || candidates[0];
+    if (!chosen) return;
+    const { node, form, detail } = chosen;
+    const study = getStudy?.();
+
+    const header = document.createElement('div');
+    header.className = 'reader-card-head';
+    const title = document.createElement('h3');
+    title.lang = 'fr';
+    title.textContent = node.word;
+    const meta = document.createElement('span');
+    meta.className = 'reader-meta';
+    meta.textContent = [
+      posLabel(node.pos),
+      node.level,
+      form && form !== node.word ? `词形：${token.raw}${detail ? `（${describeForm(node, detail)}）` : ''}` : '',
+    ].filter(Boolean).join(' · ');
+    header.append(title, meta);
+
+    const actions = document.createElement('div');
+    actions.className = 'study-actions';
+    const feedback = document.createElement('p');
+    feedback.className = 'candidate-note speech-status';
+    feedback.setAttribute('role', 'status');
+
+    const speakWord = document.createElement('button');
+    speakWord.type = 'button';
+    speakWord.className = 'word-action';
+    speakWord.textContent = '▷ 读词';
+    speakWord.onclick = () => speak(node.word, speakWord, feedback);
+    actions.append(speakWord);
+
+    if (sentence) {
+      const speakSentence = document.createElement('button');
+      speakSentence.type = 'button';
+      speakSentence.className = 'word-action';
+      speakSentence.textContent = '▷ 读句';
+      speakSentence.onclick = () => speak(sentence, speakSentence, feedback);
+      actions.append(speakSentence);
+    }
+
+    if (study) {
+      const rec = study.getRecord(node);
+      const fav = document.createElement('button');
+      fav.type = 'button';
+      fav.className = 'word-action';
+      fav.textContent = rec?.favorite ? '★ 已收藏' : '☆ 收藏学习';
+      fav.onclick = () => {
+        const cur = study.getRecord(node);
+        const next = study.setQuickFavorite(node, !cur?.favorite);
+        fav.textContent = next?.favorite ? '★ 已收藏' : '☆ 收藏学习';
+        renderPassage();
+        renderVocabSummary();
+        redraw?.();
+      };
+      actions.append(fav);
+    }
+
+    const openMap = document.createElement('button');
+    openMap.type = 'button';
+    openMap.className = 'primary-button';
+    openMap.textContent = '在词网中打开';
+    openMap.onclick = () => {
+      dialog.close();
+      go(node.id, { form, detail });
+    };
+    actions.append(openMap);
+
+    const children = [header];
+    if (candidates.length > 1) {
+      const switcher = document.createElement('div');
+      switcher.className = 'reader-candidates';
+      candidates.slice(0, 5).forEach((cand, idx) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `word-action${idx === activeCandidateIndex ? ' is-active' : ''}`;
+        pill.textContent = `${cand.node.word} (${posLabel(cand.node.pos)})`;
+        pill.onclick = () => selectToken(tokenIndex, idx);
+        switcher.append(pill);
+      });
+      children.push(switcher);
+    }
+
+    const metaSlot = document.createElement('p');
+    metaSlot.className = 'candidate-note';
+    const glossEl = document.createElement('p');
+    glossEl.className = 'study-gloss';
+    glossEl.textContent = gloss(node) || '暂无中文提示';
+    const defsSlot = document.createElement('div');
+    defsSlot.innerHTML = '<p class="candidate-note">正在载入法语义项…</p>';
+    children.push(actions, feedback, metaSlot, glossEl, defsSlot);
+    cardEl.replaceChildren(...children);
+
+    loadMeta?.(node).then((info) => {
+      if (!metaSlot.isConnected || !info) return;
+      const parts = [];
+      if (info.ipa) parts.push(`/${info.ipa}/`);
+      if (info.genderLabel) parts.push(info.genderLabel);
+      metaSlot.textContent = parts.join(' · ');
+    });
+
+    loadSenses?.(node).then((groups) => {
+      if (!defsSlot.isConnected) return;
+      const defs = (groups || []).flatMap((g) => g.senses || []).slice(0, 3);
+      if (!defs.length) {
+        defsSlot.replaceChildren();
+        return;
+      }
+      const ul = document.createElement('ul');
+      ul.className = 'study-defs';
+      for (const s of defs) {
+        const li = document.createElement('li');
+        li.lang = 'fr';
+        li.textContent = s.definition;
+        ul.append(li);
+      }
+      defsSlot.replaceChildren(ul);
+    }).catch(() => {
+      if (defsSlot.isConnected) defsSlot.replaceChildren();
+    });
+  }
+
+  async function analyze() {
+    const text = input.value.trim();
+    if (!text) {
+      statusEl.textContent = '请先输入或粘贴法语文本，或点击上方示例。';
+      return;
+    }
+    statusEl.textContent = '正在对照 Lexique 4 词形与词网…';
+    currentTokens = tokenizeFrench(text);
+    sentences = extractSentences(currentTokens);
+    const uniqueRaw = [...new Set(currentTokens.filter((t) => t.isWord).map((t) => t.raw))];
+    const resolvedEntries = await Promise.all(
+      uniqueRaw.map(async (raw) => [raw.toLocaleLowerCase('fr'), await resolveWord(raw)])
+    );
+    resolutions = new Map(resolvedEntries);
+    activeTokenIndex = currentTokens.findIndex((t) => {
+      if (!t.isWord) return false;
+      const r = resolutions.get(t.raw.toLocaleLowerCase('fr'));
+      return r && !r.fn && r.candidates.length > 0;
+    });
+    if (activeTokenIndex < 0) {
+      activeTokenIndex = currentTokens.findIndex((t) => t.isWord && resolutions.has(t.raw.toLocaleLowerCase('fr')));
+    }
+    statusEl.textContent = `已解析 ${currentTokens.filter((t) => t.isWord).length} 个词次，点击任意高亮词即可查义、朗读与收藏。`;
+    renderPassage();
+    renderVocabSummary();
+    if (activeTokenIndex >= 0) selectToken(activeTokenIndex, 0);
+    else cardEl.innerHTML = '<p class="candidate-note">这段文本中暂未匹配到词网主词条；你仍可点击上方朗读全段。</p>';
+  }
+
+  analyzeBtn?.addEventListener('click', analyze);
+  readAllBtn?.addEventListener('click', () => {
+    const text = input.value.trim();
+    if (text) speak(text, readAllBtn, statusEl);
+  });
+  closeBtn?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  return {
+    open(initialText = '') {
+      if (initialText) input.value = initialText;
+      else if (!input.value.trim()) input.value = SAMPLES[0].text;
+      dialog.showModal();
+      analyze();
+    },
+  };
+}

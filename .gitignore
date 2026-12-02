@@ -16,3 +16,5 @@ data/processed/dbnary-approved.json
 .env.local
 handover/
 .DS_Store
+__pycache__/
+*.pyc
