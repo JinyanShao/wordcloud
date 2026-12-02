@@ -273,9 +273,12 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
           ? (MASTERY_RANK[inc.mastery] >= MASTERY_RANK[cur.mastery] || inc.mastery !== 'new' ? inc.mastery : cur.mastery)
           : (MASTERY_RANK[inc.mastery] > MASTERY_RANK[cur.mastery] ? inc.mastery : cur.mastery);
         const favorite = Boolean(cur.favorite || inc.favorite);
-        const updatedAt = new Date(Math.max(curTime, incTime, Date.now())).toISOString();
-        mergedMap.set(key, { favorite, mastery, card, updatedAt });
-        updatedStudy += 1;
+        const updatedAt = incTime > curTime ? inc.updatedAt : (cur.updatedAt ?? inc.updatedAt);
+        const merged = { favorite, mastery, card, ...(updatedAt ? { updatedAt } : {}) };
+        if (JSON.stringify(merged) !== JSON.stringify(cur)) {
+          mergedMap.set(key, merged);
+          updatedStudy += 1;
+        }
       }
 
       const nodeById = new Map(currentPersonal.nodes.map((n) => [n.id, n]));

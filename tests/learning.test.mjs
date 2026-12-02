@@ -120,6 +120,22 @@ describe('createStudyStore', () => {
     expect(mergedPersonal.notes['jour|NOM']).toBe('笔记A');
     expect(mergedPersonal.notes['écrire|VER']).toBe('笔记B');
   });
+
+  it('keeps source timestamps when applying the same backup repeatedly', () => {
+    const original = {mastery: 'learning', favorite: false, card: null,
+      updatedAt: '2026-11-28T08:00:00.000Z'};
+    const received = {...original, mastery: 'known', updatedAt: '2026-11-29T08:00:00.000Z'};
+    const target = createStudyStore(makeStorage({
+      'wordcloud.study.v1': JSON.stringify({'écrire|VER': original}),
+    }));
+    const source = createStudyStore(makeStorage({
+      'wordcloud.study.v1': JSON.stringify({'écrire|VER': received}),
+    }));
+    const backup = source.exportBackup();
+    expect(target.mergeBackup(backup).updatedStudy).toBe(1);
+    expect(target.get('écrire|VER')).toEqual(received);
+    expect(target.mergeBackup(backup).updatedStudy).toBe(0);
+  });
 });
 
 describe('reader tokenization', () => {

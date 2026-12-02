@@ -33,7 +33,7 @@ async function shot(page, name) {
 async function runAxe(page) {
   if (!AxeBuilder) return null;
   const res = await new AxeBuilder({page}).analyze();
-  return res.violations.map((v) => ({id: v.id, impact: v.impact, nodes: v.nodes.length}));
+  return res.violations.map((v) => ({id: v.id, impact: v.impact, nodes: v.nodes.length, targets: v.nodes.map((node) => node.target)}));
 }
 
 try {

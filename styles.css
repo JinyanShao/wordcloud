@@ -275,6 +275,7 @@ button { color: inherit; }
 }
 .reader-card-shell { width: min(860px, calc(100vw - 28px)); }
 .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.modal-head .eyebrow { color: #8b4b16; }
 .modal-head h2 { margin: 4px 0 0; font-family: var(--serif); font-size: 26px; font-weight: 400; }
 .modal-close { position: static; flex: 0 0 auto; }
 
