@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'bun:test';
 import {createStudyStore, studyKey} from '../learning/study-store.mjs';
 import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, isAfterAuxiliary, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
+import {pickBestFrenchVoice, pickBestNativeAudio} from '../learning/speech.mjs';
 import {createEmptyCard, fsrs, Rating} from '../learning/vendor/ts-fsrs.mjs';
 
 function makeStorage(initial = {}) {
@@ -192,5 +193,40 @@ describe('reader tokenization', () => {
 
     expect(FUNCTION_WORDS.mais[0]).toContain('连词');
     expect(FUNCTION_WORDS.pendant[0]).toContain('介词');
+  });
+});
+
+describe('speech voice and native audio selection', () => {
+  it('avoids macOS novelty voices like Eddy and prefers neural or natural French voices', () => {
+    const macVoices = [
+      {name: 'Eddy (French (France))', lang: 'fr-FR', localService: true},
+      {name: 'Flo (French (France))', lang: 'fr-FR', localService: true},
+      {name: 'Thomas', lang: 'fr-FR', localService: true},
+      {name: 'Google français', lang: 'fr-FR', localService: false},
+    ];
+    expect(pickBestFrenchVoice(macVoices).name).toBe('Google français');
+
+    const localOnly = macVoices.filter((v) => v.localService);
+    expect(pickBestFrenchVoice(localOnly).name).toBe('Thomas');
+
+    const withEnhanced = [...macVoices, {name: 'Audrey (Enhanced)', lang: 'fr-FR', localService: true}];
+    expect(pickBestFrenchVoice(withEnhanced).name).toBe('Audrey (Enhanced)');
+  });
+
+  it('picks authentic French native recordings and ignores non-French or unsupported codecs', () => {
+    const entries = [
+      {title: 'File:En-us-table.ogg', url: 'https://upload.wikimedia.org/En-us-table.ogg'},
+      {title: 'Fichier:Fr-table.ogg', url: 'https://upload.wikimedia.org/Fr-table.ogg'},
+      {title: 'Fichier:LL-Q150 (fra)-Benoît Prieur-table.wav', url: 'https://upload.wikimedia.org/LL-Q150.wav'},
+    ];
+    const best = pickBestNativeAudio(entries, {ogg: true, wav: true, mp3: true});
+    expect(best.source).toBe('Lingua Libre');
+    expect(best.url).toContain('LL-Q150.wav');
+
+    const noWav = pickBestNativeAudio(entries, {ogg: true, wav: false, mp3: true});
+    expect(noWav.source).toBe('Wiktionnaire');
+
+    const safariOnly = pickBestNativeAudio(entries.slice(0, 2), {ogg: false, wav: true, mp3: true});
+    expect(safariOnly).toBeNull();
   });
 });

@@ -1108,52 +1108,24 @@
     </section>`;
   }
 
-  const frenchSpeech = window.speechSynthesis;
-  frenchSpeech?.getVoices();
-  let activeSpeech;
+  let speechApi = null;
+  let speechPromise = null;
+  function getSpeaker() {
+    if (speechApi) return Promise.resolve(speechApi);
+    if (!speechPromise) {
+      speechPromise = import("./learning/speech.mjs?v=learning-5").then(({ createFrenchSpeaker }) => {
+        speechApi = createFrenchSpeaker();
+        return speechApi;
+      });
+    }
+    return speechPromise;
+  }
+  const activeSpeech = { stop: () => speechApi?.stop() };
   const speakButton = '<button class="word-action" type="button" data-speak aria-label="听法语发音">▷ 发音</button>';
   function speakText(text, button, feedback) {
-    const voices = frenchSpeech?.getVoices().filter(voice => /^fr(?:[-_]|$)/i.test(voice.lang) && voice.localService) || [];
-    const voice = voices.find(item => /^fr[-_]FR$/i.test(item.lang)) || voices[0];
-    if (!voice || typeof SpeechSynthesisUtterance !== "function") {
-      if (feedback) feedback.textContent = "此设备暂无法语本地语音。可在系统语音设置中添加法语。";
-      return;
-    }
-    activeSpeech?.stop();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    utterance.rate = text.includes(" ") ? .92 : .86;
-    const finish = message => {
-      if (activeSpeech?.utterance !== utterance) return;
-      clearTimeout(activeSpeech.timer);
-      activeSpeech = undefined;
-      button?.removeAttribute("aria-busy");
-      if (feedback) feedback.textContent = message;
-    };
-    activeSpeech = {
-      utterance,
-      timer: setTimeout(() => {
-        finish("发音未能开始，请重试或检查系统音频。");
-        frenchSpeech.cancel();
-      }, 5500),
-      stop: () => { finish(""); frenchSpeech.cancel(); },
-    };
-    button?.setAttribute("aria-busy", "true");
-    if (feedback) feedback.textContent = "正在准备法语发音…";
-    utterance.onstart = () => {
-      if (activeSpeech?.utterance !== utterance) return;
-      clearTimeout(activeSpeech.timer);
-      activeSpeech.timer = setTimeout(() => {
-        finish("发音未能完成，请重试。");
-        frenchSpeech.cancel();
-      }, 15000);
-      if (feedback) feedback.textContent = "正在播放 · 法语语音合成";
-    };
-    utterance.onend = () => finish("");
-    utterance.onerror = () => finish("发音失败，请重试或检查系统语音设置。");
-    try { frenchSpeech.speak(utterance); }
-    catch (_) { finish("发音失败，请检查浏览器的语音设置。"); }
+    getSpeaker().then((speaker) => speaker.speak(text, button, feedback)).catch(() => {
+      if (feedback) feedback.textContent = "发音模块加载失败，请刷新页面重试。";
+    });
   }
 
   function bindInlineSpeech(root) {
