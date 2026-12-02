@@ -524,7 +524,17 @@ export function setupStudy({
     status.textContent = '';
     const file = document.createElement('input');
     file.type='file'; file.accept='.json,application/json';
+    file.className = 'sr-only-file';
     file.setAttribute('aria-label','选择 Wordcloud 备份');
+    const picker = document.createElement('label');
+    picker.className = 'backup-file-picker';
+    const pickerBtn = document.createElement('span');
+    pickerBtn.className = 'word-action backup-file-trigger';
+    pickerBtn.textContent = '选择备份文件（.json）';
+    const pickerName = document.createElement('span');
+    pickerName.className = 'candidate-note backup-file-name';
+    pickerName.textContent = '尚未选择文件（选择后自动启用“合并导入”与“恢复此备份”）';
+    picker.append(file, pickerBtn, pickerName);
     const mergeBtn = button('合并导入（保留双端进度）',()=>{});
     const restore = button('恢复此备份',()=>{});
     mergeBtn.disabled = true;
@@ -534,7 +544,11 @@ export function setupStudy({
       mergeBtn.disabled = true;
       restore.disabled = true;
       const selectedFile = file.files[0];
-      if (!selectedFile) return;
+      if (!selectedFile) {
+        pickerName.textContent = '尚未选择文件（选择后自动启用“合并导入”与“恢复此备份”）';
+        return;
+      }
+      pickerName.textContent = `已选择：${selectedFile.name}`;
       try {
         if (selectedFile.size > 8_000_000) throw new Error('size');
         const json = await selectedFile.text();
@@ -555,6 +569,7 @@ export function setupStudy({
         mergeBtn.disabled = true;
         restore.disabled = true;
         file.value = '';
+        pickerName.textContent = '尚未选择文件（选择后自动启用“合并导入”与“恢复此备份”）';
         status.textContent = `已合并：新增 ${res.addedStudy} / 更新 ${res.updatedStudy} 条复习记录，新增 ${res.addedPersonalNodes} 个自建词、${res.addedPersonalEdges} 条连接、${res.addedNotes} 条笔记。`;
       } catch (_) { status.textContent = '合并失败，原有数据已保留。'; }
     };
@@ -571,6 +586,7 @@ export function setupStudy({
         mergeBtn.disabled = true;
         restore.disabled = true;
         file.value = '';
+        pickerName.textContent = '尚未选择文件（选择后自动启用“合并导入”与“恢复此备份”）';
         archived = false;
         status.textContent = '已恢复备份。';
       } catch (_) { status.textContent = '恢复失败，原有数据已保留。'; }
@@ -592,8 +608,8 @@ export function setupStudy({
     body.replaceChildren(
       button('返回我的学习',showHome),
       paragraph('所有收藏、FSRS 复习进度、个人词、连接与笔记均保存在当前浏览器本地存储。跨设备建议使用“导出备份 + 合并导入”；“恢复此备份”则会完全替换当前数据。'),
-      actions,
-      file
+      picker,
+      actions
     );
   }
 

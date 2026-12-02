@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'bun:test';
 import {createStudyStore, studyKey} from '../learning/study-store.mjs';
-import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
+import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, isAfterAuxiliary, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
 import {createEmptyCard, fsrs, Rating} from '../learning/vendor/ts-fsrs.mjs';
 
 function makeStorage(initial = {}) {
@@ -180,6 +180,16 @@ describe('reader tokenization', () => {
       {node: {id: '14232', word: 'être', pos: 'VER', freq: 28371}, form: 'est', detail: ''},
     ], 'est');
     expect(rankedEst[0].node.word).toBe('être');
+
+    const pcTokens = tokenizeFrench("J'ai pris l'habitude d'écrire.");
+    const prisIdx = pcTokens.findIndex((t) => t.raw === 'pris');
+    expect(isAfterAuxiliary(pcTokens, prisIdx)).toBe(true);
+    const rankedPris = rankResolvedCandidates([
+      {node: {id: '100', word: 'pris', pos: 'ADJ', freq: 50}, form: '', detail: ''},
+      {node: {id: '101', word: 'prendre', pos: 'VER', freq: 2000}, form: 'pris', detail: 'verbe'},
+    ], 'pris', {afterAuxiliary: true});
+    expect(rankedPris[0].node.word).toBe('prendre');
+
     expect(FUNCTION_WORDS.mais[0]).toContain('连词');
     expect(FUNCTION_WORDS.pendant[0]).toContain('介词');
   });

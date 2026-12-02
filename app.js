@@ -686,11 +686,12 @@
     if (raw > .68 && (!edge.satellite || edge.kind === "lesson")) {
       const t = .52;
       const mx = pa.x + (pb.x - pa.x) * t, my = pa.y + (pb.y - pa.y) * t;
+      const edgeLen = Math.hypot(pb.x - pa.x, pb.y - pa.y);
       if (edge.relation === "trap" && edge.kind === "official") {
         ctx.globalAlpha = 1; ctx.strokeStyle = "#fbfaf7"; ctx.lineWidth = 5;
         ctx.beginPath(); ctx.moveTo(mx - 4, my - 4); ctx.lineTo(mx + 4, my + 4); ctx.moveTo(mx - 4, my + 4); ctx.lineTo(mx + 4, my - 4); ctx.stroke();
         ctx.strokeStyle = visual.color; ctx.lineWidth = 1.8; ctx.stroke();
-      } else {
+      } else if (!isMobileLayout() || edgeLen >= 152) {
         drawEdgeChip(visual.label, mx, my, visual.color, visual.alpha);
       }
     }
@@ -1034,7 +1035,7 @@
         <p><strong>${escapeHtml(row.zh)}</strong> · 教学改写（AI 辅助）</p>
         <p lang="fr">${escapeHtml(row.fr)}</p>
         ${row.note ? `<p class="candidate-note">${escapeHtml(row.note)}</p>` : ""}
-        <p lang="fr"><q>${escapeHtml(row.example)}</q></p>
+        <p lang="fr"><q>${escapeHtml(String(row.example || "").replace(/^[\s•]+|[\s•]+$/g, ""))}</q></p>
         <p class="candidate-note">真实语料摘录 · ${escapeHtml(sourceLabel || "书目信息见 BEL-RL-fr")}</p>
         <p class="candidate-note"><a class="sense-source" href="https://doi.org/10.82270/lexical-system-fr/v3.2" target="_blank" rel="noopener noreferrer">RL-fr ${row.rl}${row.lex ? " · " + escapeHtml(row.lex) : ""} ↗</a>
         <a class="sense-source" href="https://doi.org/10.82270/examples-ls-fr/v3.2" target="_blank" rel="noopener noreferrer">BEL-RL-fr ${row.bel} · CC BY 4.0 ↗</a></p>
@@ -1211,14 +1212,25 @@
     inputEl.addEventListener("blur", () => setTimeout(closeList, 160));
   }
 
+  let lastRenderedNodeId = null;
+  let activeFormContext = null;
+
   function renderPanel(node, options = {}) {
     activeSpeech?.stop();
+    const isSameNode = lastRenderedNodeId === node.id;
+    if (options.form && options.form !== node.word) {
+      activeFormContext = { id: node.id, form: options.form, detail: options.detail || "" };
+    } else if (!isSameNode) {
+      activeFormContext = null;
+    }
+    lastRenderedNodeId = node.id;
     if (node.status === "sample") {
       const [pos,rule,example,translation] = familyWords[node.word];
       panelContent.innerHTML = `<h1 class="word-title" lang="fr">${node.word}</h1><div class="word-meta">${pos}${speakButton}</div><p class="candidate-note speech-status" data-speech-status role="status"></p><p class="word-gloss">${rule}</p><section class="panel-section"><h2>放进句子里</h2><p class="family-example" lang="fr">${example}</p><p>${translation}</p></section><section class="panel-section"><h2>同一个词族</h2><div class="relation-list">${familyNodes.filter(n => n.id !== node.id).map(n => `<button class="relation-item" data-family="${n.word}" style="--relation-color:#3477b8"><strong>${n.word}</strong><small>${n.pos}</small></button>`).join("")}</div></section><details class="panel-section"><summary>发现相同规律</summary><p>heureux → heureuse → heureusement</p><p>同样先取形容词阴性形式，再加 -ment。副词的意思还可能延伸为“幸好”。</p><p>Heureusement, le bus est arrivé.<br>幸好，公交车到了。</p></details><details class="panel-section"><summary>说明与来源</summary><p>阴性变化是同一个词的不同形式；副词和名词是派生词。后缀有适用条件，不能任意套用。</p><p>本词族为教学样例。中文解释为改写，例句为本站编写。构词参照 Wiktionnaire（CC BY-SA）。</p>${["lent","lentement","lenteur","heureusement"].map(w=>`<a class="sense-source" target="_blank" rel="noopener noreferrer" href="https://fr.wiktionary.org/wiki/${w}">${w} ↗</a>`).join(" · ")}</details>`;
       bindPronunciation(node);
       panelContent.querySelectorAll("[data-family]").forEach(b=>b.addEventListener("click",()=>enterFocus(`family-${b.dataset.family}`)));
       panel.classList.remove("hidden");
+      if (!isSameNode) panel.scrollTop = 0;
       return;
     }
     const official = (officialAdj.get(node.id) || [])
@@ -1238,9 +1250,14 @@
       .sort((a, b) => b.weight - a.weight).slice(0, 5).map((edge) => ({ edge, node: nodeById.get(edge.other) })).filter((item) => item.node);
     const badge = node.personal ? "我的词" : node.status === "eligible" ? `${node.level} 主词表` : "官方关系支撑词";
     const personalNote = getNote(node);
-    const formNote = options.form && options.form !== node.word
-      ? `<p class="candidate-note">来自词形检索：<strong lang="fr">${escapeHtml(options.form)}</strong>${options.detail ? `（${escapeHtml(describeForm(node, options.detail))}）` : ""}</p>`
+    const formMeta = activeFormContext && activeFormContext.id === node.id ? activeFormContext : null;
+    const formNote = formMeta
+      ? `<p class="candidate-note">来自词形检索：<strong lang="fr">${escapeHtml(formMeta.form)}</strong>${formMeta.detail ? `（${escapeHtml(describeForm(node, formMeta.detail))}）` : ""}</p>`
       : "";
+    const learner = learnerSenseByLexeme.get(String(node.id));
+    const primaryGlossHtml = learner?.gloss_zh_short
+      ? `<p class="word-gloss"><span>核心学习释义${learner.content_status === "reviewed" ? " · 已审核" : ""}</span>${escapeHtml(learner.gloss_zh_short)}${node.gloss && node.gloss !== learner.gloss_zh_short ? `<small class="word-gloss-secondary">词典扩展提示（CFDICT）：${escapeHtml(node.gloss)}</small>` : ""}</p>`
+      : `<p class="word-gloss"><span>中文提示 · 可能不完整</span>${escapeHtml(node.gloss || "暂无")}</p>`;
     panelContent.innerHTML = `
       <h1 class="word-title">${escapeHtml(node.word)}</h1>
       <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakButton}<button class="word-action" type="button" data-context-jump hidden></button></div>
@@ -1248,7 +1265,7 @@
       <div class="forms-chip-row hidden" data-forms-slot></div>
       <p class="candidate-note speech-status" data-speech-status role="status"></p>
       ${formNote}
-      <p class="word-gloss"><span>中文提示 · 可能不完整</span>${escapeHtml(node.gloss || "暂无")}</p>
+      ${primaryGlossHtml}
       ${node.note && !node.personal ? `<p class="word-note">${escapeHtml(node.note)}</p>` : ""}
       <section class="panel-section">
         <h2>我的笔记</h2>
@@ -1294,6 +1311,7 @@
       ${nearby.length ? `<details class="panel-section candidate-details"><summary>查看自动候选</summary><p class="candidate-note">这些词只保留为自动候选，不进入中心发散图，也不影响大词网位置。</p><div class="relation-list">${nearby.map(({ edge, node: other }) => relationButton(other, { ...edge, kind: "structural", relation: "syn", label: signals(edge.mask) })).join("")}</div></details>` : ""}
     `;
     panel.classList.remove("hidden");
+    if (!isSameNode) panel.scrollTop = 0;
     bindPronunciation(node);
     loadSenses(node, panelContent.querySelector("[data-sense-slot]"));
     loadMeta(node).then((meta) => {
@@ -1664,7 +1682,7 @@
   function getStudy() {
     if (studyApi) return Promise.resolve(studyApi);
     if (!studyPromise) {
-      studyPromise = import("./learning/study.mjs").then(({ setupStudy }) => {
+      studyPromise = import("./learning/study.mjs?v=learning-4").then(({ setupStudy }) => {
         studyApi = setupStudy({
           nodes: allNodes,
           neighbors: (id) => connectionsFor(String(id), 16).map((edge) => edge.other),
@@ -1744,7 +1762,7 @@
   function getReader() {
     if (readerApi) return Promise.resolve(readerApi);
     if (!readerPromise) {
-      readerPromise = import("./learning/reader.mjs").then(({ setupReader }) => {
+      readerPromise = import("./learning/reader.mjs?v=learning-4").then(({ setupReader }) => {
         readerApi = setupReader({
           lookupExact: (key, id) => (id ? nodeById.get(id) : searchIndex.filter((item) => item.key === key).map((item) => item.node)),
           lookupForms,

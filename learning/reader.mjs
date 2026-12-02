@@ -181,13 +181,46 @@ const CORE_AUX_FORMS = new Set([
   'aurai', 'auras', 'aura', 'aurons', 'aurez', 'auront', 'aie', 'ait', 'ayons', 'ayez', 'aient',
 ]);
 
-export function rankResolvedCandidates(candidates, lowerToken) {
+const AUX_INTERVENING_ADVERBS = new Set([
+  'pas', 'plus', 'jamais', 'rien', 'point', 'guère', 'déjà', 'bien', 'mal', 'mieux',
+  'toujours', 'souvent', 'encore', 'vraiment', 'aussi', 'même', 'tout', 'trop', 'peu', 'vite',
+]);
+
+export function isAfterAuxiliary(tokens, tokenIndex) {
+  const current = tokens[tokenIndex];
+  if (!current || !current.isWord) return false;
+  let skippedAdverb = 0;
+  for (let i = tokenIndex - 1; i >= 0; i -= 1) {
+    const prev = tokens[i];
+    if (prev.sentenceIndex !== current.sentenceIndex) return false;
+    if (!prev.isWord) {
+      if (/[,;:()«»"“”]/.test(prev.raw)) return false;
+      continue;
+    }
+    const lower = prev.raw.toLocaleLowerCase('fr');
+    if (CORE_AUX_FORMS.has(lower)) return true;
+    if (skippedAdverb < 2 && AUX_INTERVENING_ADVERBS.has(lower)) {
+      skippedAdverb += 1;
+      continue;
+    }
+    return false;
+  }
+  return false;
+}
+
+export function rankResolvedCandidates(candidates, lowerToken, options = {}) {
   const preferCoreAux = CORE_AUX_FORMS.has(lowerToken);
+  const afterAuxiliary = Boolean(options.afterAuxiliary);
   return [...candidates].sort((a, b) => {
     if (preferCoreAux) {
       const auxA = a.node.pos === 'VER' && (a.node.word === 'être' || a.node.word === 'avoir') ? 1 : 0;
       const auxB = b.node.pos === 'VER' && (b.node.word === 'être' || b.node.word === 'avoir') ? 1 : 0;
       if (auxA !== auxB) return auxB - auxA;
+    }
+    if (afterAuxiliary) {
+      const verA = a.node.pos === 'VER' ? 1 : 0;
+      const verB = b.node.pos === 'VER' ? 1 : 0;
+      if (verA !== verB) return verB - verA;
     }
 
     const exactLemmaA = a.node.word.toLocaleLowerCase('fr') === lowerToken && !a.form ? 1 : 0;
@@ -359,6 +392,19 @@ export function setupReader({
     return '';
   }
 
+  function candidatesForToken(tokenIndex) {
+    const token = currentTokens[tokenIndex];
+    if (!token || !token.isWord) return [];
+    const lower = token.raw.toLocaleLowerCase('fr');
+    const resolved = resolutions.get(lower);
+    if (!resolved || resolved.fn || !resolved.candidates.length) return [];
+    if (resolved.candidates.length <= 1) return resolved.candidates;
+    if (isAfterAuxiliary(currentTokens, tokenIndex)) {
+      return rankResolvedCandidates(resolved.candidates, lower, { afterAuxiliary: true });
+    }
+    return resolved.candidates;
+  }
+
   function renderPassage() {
     const frag = document.createDocumentFragment();
     currentTokens.forEach((token, index) => {
@@ -388,7 +434,8 @@ export function setupReader({
         frag.append(span);
         return;
       }
-      const primary = resolved.candidates[0]?.node;
+      const ranked = resolved.fn ? [] : candidatesForToken(index);
+      const primary = ranked[0]?.node;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.lang = 'fr';
@@ -437,13 +484,13 @@ export function setupReader({
 
   function renderVocabSummary() {
     const seen = new Map();
-    for (const token of currentTokens) {
-      if (!token.isWord) continue;
-      const resolved = resolutions.get(token.raw.toLocaleLowerCase('fr'));
-      if (!resolved || resolved.fn || !resolved.candidates.length) continue;
-      const item = resolved.candidates[0];
+    currentTokens.forEach((token, index) => {
+      if (!token.isWord) return;
+      const ranked = candidatesForToken(index);
+      if (!ranked.length) return;
+      const item = ranked[0];
       if (!seen.has(item.node.id)) seen.set(item.node.id, item);
-    }
+    });
     const study = getStudy?.();
     const items = [...seen.values()].sort((a, b) => {
       const ra = study?.getRecord(a.node);
@@ -571,7 +618,7 @@ export function setupReader({
       return;
     }
 
-    const candidates = resolved.candidates;
+    const candidates = candidatesForToken(tokenIndex);
     const chosen = candidates[candidateIndex] || candidates[0];
     if (!chosen) return;
     const { node, form, detail } = chosen;
