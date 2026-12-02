@@ -1,6 +1,8 @@
 const STUDY_KEY = 'wordcloud.study.v1';
 const PERSONAL_KEY = 'wordcloud.personal.v2';
+const ACTIVITY_KEY = 'wordcloud.study.activity.v1';
 const VALID_MASTERY = new Set(['new', 'learning', 'known']);
+const MASTERY_RANK = { new: 0, learning: 1, known: 2 };
 
 export function studyKey(node) {
   if (!node || typeof node !== 'object' || node.status === 'sample') return '';
@@ -101,6 +103,22 @@ function sanitizePersonal(raw, officialIds) {
   return { nodes, edges, notes };
 }
 
+function pickMergedCard(aCard, bCard, aTime, bTime) {
+  if (!aCard) return bCard ? { ...bCard } : null;
+  if (!bCard) return { ...aCard };
+  const repsA = Number(aCard.reps || 0);
+  const repsB = Number(bCard.reps || 0);
+  if (repsA !== repsB) return repsB > repsA ? { ...bCard } : { ...aCard };
+  const lrA = aCard.last_review ? Date.parse(aCard.last_review) : 0;
+  const lrB = bCard.last_review ? Date.parse(bCard.last_review) : 0;
+  if (lrA !== lrB) return lrB > lrA ? { ...bCard } : { ...aCard };
+  return bTime > aTime ? { ...bCard } : { ...aCard };
+}
+
+function todayKey(date = new Date()) {
+  return date.toISOString().slice(0, 10);
+}
+
 export function createStudyStore(storage = globalThis.localStorage, options = {}) {
   const officialIds = options.officialIds instanceof Set ? options.officialIds : null;
   let records = readStudyMap(storage);
@@ -111,6 +129,11 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
     storage.setItem(STUDY_KEY, JSON.stringify({ version: 1, records: obj }));
   }
 
+  function readActivity() {
+    const raw = readJson(storage, ACTIVITY_KEY, {});
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  }
+
   return {
     get(key) {
       const value = records.get(key);
@@ -118,6 +141,24 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
     },
     entries() {
       return Array.from(records.entries(), ([k, v]) => [k, { ...v, card: v.card ? { ...v.card } : null }]);
+    },
+    recordReview(date = new Date()) {
+      try {
+        const day = todayKey(date);
+        const activity = readActivity();
+        activity[day] = Number(activity[day] || 0) + 1;
+        // Keep last 60 days only
+        const keys = Object.keys(activity).sort().slice(-60);
+        const pruned = {};
+        for (const k of keys) pruned[k] = activity[k];
+        storage.setItem(ACTIVITY_KEY, JSON.stringify(pruned));
+        return pruned[day];
+      } catch (_) {
+        return 0;
+      }
+    },
+    todayCount(date = new Date()) {
+      return Number(readActivity()[todayKey(date)] || 0);
     },
     update(key, patch) {
       if (!key) throw new Error('missing key');
@@ -201,6 +242,108 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
         personalNodes: prepared.personal.nodes.length,
         personalEdges: prepared.personal.edges.length,
       };
+    },
+    mergeBackup(json) {
+      const prepared = this.prepareBackup(json);
+      const prevStudy = storage.getItem(STUDY_KEY);
+      const prevPersonal = storage.getItem(PERSONAL_KEY);
+      const prevMap = records;
+
+      const rawCurrentPersonal = readJson(storage, PERSONAL_KEY, { nodes: [], edges: [], notes: {} });
+      const currentPersonal = sanitizePersonal({
+        nodes: Array.isArray(rawCurrentPersonal?.nodes) ? rawCurrentPersonal.nodes : [],
+        edges: Array.isArray(rawCurrentPersonal?.edges) ? rawCurrentPersonal.edges : [],
+        notes: rawCurrentPersonal?.notes && typeof rawCurrentPersonal.notes === 'object' ? rawCurrentPersonal.notes : {},
+      }, null);
+
+      let addedStudy = 0;
+      let updatedStudy = 0;
+      const mergedMap = new Map(records);
+      for (const [key, inc] of prepared.records) {
+        const cur = mergedMap.get(key);
+        if (!cur) {
+          mergedMap.set(key, inc);
+          addedStudy += 1;
+          continue;
+        }
+        const curTime = cur.updatedAt ? Date.parse(cur.updatedAt) : 0;
+        const incTime = inc.updatedAt ? Date.parse(inc.updatedAt) : 0;
+        const card = pickMergedCard(cur.card, inc.card, curTime, incTime);
+        const mastery = incTime > curTime
+          ? (MASTERY_RANK[inc.mastery] >= MASTERY_RANK[cur.mastery] || inc.mastery !== 'new' ? inc.mastery : cur.mastery)
+          : (MASTERY_RANK[inc.mastery] > MASTERY_RANK[cur.mastery] ? inc.mastery : cur.mastery);
+        const favorite = Boolean(cur.favorite || inc.favorite);
+        const updatedAt = new Date(Math.max(curTime, incTime, Date.now())).toISOString();
+        mergedMap.set(key, { favorite, mastery, card, updatedAt });
+        updatedStudy += 1;
+      }
+
+      const nodeById = new Map(currentPersonal.nodes.map((n) => [n.id, n]));
+      const nodeByWordPos = new Map(currentPersonal.nodes.map((n) => [`${n.word.toLocaleLowerCase('fr')}|${n.pos}`, n.id]));
+      const idRemap = new Map();
+      let addedPersonalNodes = 0;
+      for (const node of prepared.personal.nodes) {
+        const wp = `${node.word.toLocaleLowerCase('fr')}|${node.pos}`;
+        if (nodeById.has(node.id)) {
+          idRemap.set(node.id, node.id);
+        } else if (nodeByWordPos.has(wp)) {
+          idRemap.set(node.id, nodeByWordPos.get(wp));
+        } else {
+          nodeById.set(node.id, node);
+          nodeByWordPos.set(wp, node.id);
+          idRemap.set(node.id, node.id);
+          addedPersonalNodes += 1;
+        }
+      }
+
+      const edgePair = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+      const mergedEdges = [...currentPersonal.edges];
+      const seenPairs = new Set(mergedEdges.map((e) => edgePair(e.a, e.b)));
+      let addedPersonalEdges = 0;
+      for (const edge of prepared.personal.edges) {
+        const a = idRemap.get(edge.a) || edge.a;
+        const b = idRemap.get(edge.b) || edge.b;
+        if (a === b) continue;
+        const pk = edgePair(a, b);
+        if (!seenPairs.has(pk)) {
+          seenPairs.add(pk);
+          mergedEdges.push({ a, b, label: edge.label });
+          addedPersonalEdges += 1;
+        }
+      }
+
+      const mergedNotes = { ...currentPersonal.notes };
+      let addedNotes = 0;
+      for (const [k, v] of Object.entries(prepared.personal.notes)) {
+        const mappedKey = k.startsWith('mine:') ? `mine:${idRemap.get(k.slice(5)) || k.slice(5)}` : k;
+        if (!mergedNotes[mappedKey]) {
+          mergedNotes[mappedKey] = v;
+          addedNotes += 1;
+        }
+      }
+
+      try {
+        records = mergedMap;
+        persist();
+        storage.setItem(PERSONAL_KEY, JSON.stringify({
+          nodes: [...nodeById.values()],
+          edges: mergedEdges,
+          notes: mergedNotes,
+        }));
+      } catch (error) {
+        records = prevMap;
+        try {
+          if (prevStudy == null) storage.removeItem(STUDY_KEY);
+          else storage.setItem(STUDY_KEY, prevStudy);
+          if (prevPersonal == null) storage.removeItem(PERSONAL_KEY);
+          else storage.setItem(PERSONAL_KEY, prevPersonal);
+        } catch (_) {
+          // Ignore rollback failure
+        }
+        throw error;
+      }
+
+      return { addedStudy, updatedStudy, addedPersonalNodes, addedPersonalEdges, addedNotes };
     },
   };
 }

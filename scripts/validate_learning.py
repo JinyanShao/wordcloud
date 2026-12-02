@@ -65,9 +65,10 @@ for bucket in range(BUCKET_COUNT):
     for nid_str, payload in meta.items():
         nid = int(nid_str)
         assert nid in nodes and nid % BUCKET_COUNT == bucket, (nid_str, bucket)
-        assert isinstance(payload, list) and len(payload) == 2, (nid_str, payload)
-        ipa, genre = payload
+        assert isinstance(payload, list) and len(payload) == 3, (nid_str, payload)
+        ipa, genre, forms_list = payload
         assert isinstance(ipa, str) and genre in {'', 'm', 'f', 'e'}, (nid_str, payload)
+        assert isinstance(forms_list, list) and all(isinstance(x, list) and len(x) == 2 for x in forms_list), (nid_str, payload)
     num_meta += len(meta)
 
 print(json.dumps({'context_lexemes':len(contexts), 'context_senses':sum(len(rows) for rows in contexts.values()),

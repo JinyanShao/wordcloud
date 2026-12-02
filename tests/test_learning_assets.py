@@ -20,8 +20,9 @@ class LearningAssetsTest(unittest.TestCase):
                 self.assertIn(nid, nodes)
                 self.assertEqual(nid % 64, bucket)
                 self.assertIsInstance(payload, list)
-                self.assertEqual(len(payload), 2)
+                self.assertEqual(len(payload), 3)
                 self.assertIn(payload[1], {"", "m", "f", "e"})
+                self.assertIsInstance(payload[2], list)
             total += len(data)
         self.assertGreater(total, 9000)
 

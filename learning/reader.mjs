@@ -5,6 +5,24 @@ export function normalizeFrench(word) {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+const HISTORY_KEY = 'wordcloud.reader.history.v1';
+
+export const ELISION_PREFIXES = {
+  "l'": ['定冠词省音（le / la）', '用于元音或哑音 h 开头的单数名词前'],
+  "d'": ['介词省音（de）', '……的；从；关于（元音或哑音 h 前）'],
+  "qu'": ['连词/关系代词省音（que）', '引导从句或比较（元音或哑音 h 前）'],
+  "n'": ['否定副词省音（ne）', '与 pas / plus / jamais 等连用'],
+  "j'": ['主语代词省音（je）', '我（元音或哑音 h 开头动词前）'],
+  "s'": ['自反代词/连词省音（se / si）', '自己（自反动词）或若（s’il / s’ils）'],
+  "c'": ['指示代词省音（ce）', '这；常构成 c’est / c’était'],
+  "m'": ['代词省音（me）', '我（直接/间接宾语或自反代词）'],
+  "t'": ['代词省音（te）', '你（直接/间接宾语或自反代词）'],
+  "jusqu'": ['介词省音（jusque）', '直到……（常构成 jusqu’à / jusqu’ici）'],
+  "lorsqu'": ['连词省音（lorsque）', '当……的时候'],
+  "puisqu'": ['连词省音（puisque）', '既然；因为'],
+  "quoiqu'": ['连词省音（quoique）', '尽管；虽然'],
+};
+
 export const FUNCTION_WORDS = {
   le: ['定冠词（阳性单数）', '这个；那（用于阳性单数名词前）'],
   la: ['定冠词（阴性单数）', '这个；那（用于阴性单数名词前）'],
@@ -30,22 +48,41 @@ export const FUNCTION_WORDS = {
   entre: ['介词', '在……之间'],
   pendant: ['介词', '在……期间'],
   puis: ['副词 / 连词', '然后；接着'],
+  alors: ['副词 / 连词', '那时；那么；于是'],
+  ensuite: ['副词', '接着；随后'],
+  enfin: ['副词', '终于；总之'],
   mais: ['连词', '但是；可是'],
   ou: ['连词', '或者；还是'],
   et: ['连词', '和；并且'],
   donc: ['连词', '所以；因此'],
   car: ['连词', '因为（书面常用）'],
   ni: ['连词', '也不（常与 ne 连用：ne ... ni ... ni）'],
+  comme: ['连词 / 副词', '像；作为；因为；多么'],
+  si: ['连词 / 副词', '如果；是否；如此'],
   que: ['连词 / 关系代词', '引导从句；比……；所……的'],
   qui: ['关系代词 / 疑问代词', '作主语的“……的人/物”；谁'],
   dont: ['关系代词', '代替 de + 先行词（其……）'],
   où: ['关系副词 / 疑问副词', '在哪里；在……的时候/地方'],
+  quand: ['连词 / 疑问副词', '当……时候；什么时候'],
+  comment: ['疑问副词 / 方式副词', '怎样；如何'],
   parce: ['连词词组成分', 'parce que：因为'],
   lorsque: ['连词', '当……的时候'],
   puisque: ['连词', '既然；因为'],
   ne: ['否定副词', '与 pas / plus / jamais 等搭配构成否定'],
   pas: ['否定副词', '不（ne ... pas）'],
   plus: ['副词', '更；不再（ne ... plus）'],
+  jamais: ['副词', '从不（ne ... jamais）；曾经'],
+  toujours: ['副词', '总是；一直；仍然'],
+  souvent: ['副词', '经常；常常'],
+  encore: ['副词', '还；再；仍然'],
+  déjà: ['副词', '已经'],
+  hier: ['时间副词', '昨天'],
+  tard: ['时间副词', '晚；迟'],
+  très: ['程度副词', '非常；很'],
+  trop: ['程度副词', '太；过多'],
+  beaucoup: ['数量/程度副词', '很多；非常'],
+  peu: ['数量/程度副词', '少；几乎不（un peu：一点儿）'],
+  assez: ['程度副词', '相当；足够'],
   je: ['主语人称代词', '我'],
   tu: ['主语人称代词', '你'],
   il: ['主语人称代词', '他；它（或无人称主语）'],
@@ -65,6 +102,13 @@ export const FUNCTION_WORDS = {
   cet: ['指示形容词', '这个（阳性元音或哑音 h 前）'],
   cette: ['指示形容词', '这个（阴性单数）'],
   ces: ['指示形容词', '这些；那些'],
+  cela: ['指示代词', '那个；这事（书面常用）'],
+  ça: ['指示代词', '这个；那个（口语常用）'],
+  ceci: ['指示代词', '这个；此事'],
+  celui: ['指示代词（阳性单数）', '……的那个（常接 de / qui / que）'],
+  celle: ['指示代词（阴性单数）', '……的那个'],
+  ceux: ['指示代词（阳性复数）', '……的那些'],
+  celles: ['指示代词（阴性复数）', '……的那些'],
   mon: ['主有形容词', '我的（阳性单数或元音前）'],
   ma: ['主有形容词', '我的（阴性单数）'],
   mes: ['主有形容词', '我的（复数）'],
@@ -78,6 +122,17 @@ export const FUNCTION_WORDS = {
   nos: ['主有形容词', '我们的（复数）'],
   votre: ['主有形容词', '您/你们的（单数）'],
   vos: ['主有形容词', '您/你们的（复数）'],
+  chaque: ['泛指形容词', '每一个'],
+  quelque: ['泛指形容词', '某个；少量'],
+  quelques: ['泛指形容词', '几个；一些'],
+  plusieurs: ['泛指代词 / 形容词', '好几个；若干'],
+  aucun: ['否定泛指代词 / 形容词', '没有任何（常与 ne 连用，阳性）'],
+  aucune: ['否定泛指代词 / 形容词', '没有任何（常与 ne 连用，阴性）'],
+  tous: ['泛指代词 / 形容词（复数）', '所有的；大家'],
+  toute: ['泛指形容词（阴性单数）', '整个的；所有的'],
+  toutes: ['泛指形容词（阴性复数）', '所有的'],
+  autres: ['泛指代词 / 形容词（复数）', '其他的；另外的'],
+  mêmes: ['形容词 / 代词（复数）', '相同的；自己本身'],
   y: ['副代词', '那里；代替 à + 事物'],
 };
 
@@ -98,7 +153,7 @@ export function tokenizeFrench(text) {
     }
     const elision = raw.match(ELISION_RE);
     if (elision && !/^aujourd['’]hui$/iu.test(raw)) {
-      tokens.push({ raw: raw.slice(0, elision[1].length + 1), isWord: false, sentenceIndex });
+      tokens.push({ raw: raw.slice(0, elision[1].length + 1), isWord: false, isElision: true, sentenceIndex });
       const stem = elision[2];
       tokens.push({ raw: stem, isWord: true, sentenceIndex });
     } else {
@@ -196,21 +251,56 @@ export function setupReader({
   let activeTokenIndex = -1;
   let activeCandidateIndex = 0;
 
-  if (samplesEl) {
-    samplesEl.replaceChildren(
-      ...SAMPLES.map((sample) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'word-action';
-        btn.textContent = sample.label;
-        btn.onclick = () => {
-          input.value = sample.text;
-          analyze();
-        };
-        return btn;
-      })
-    );
+  function loadHistory() {
+    try {
+      const items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      return Array.isArray(items) ? items.filter((s) => typeof s === 'string' && s.trim()).slice(0, 5) : [];
+    } catch (_) {
+      return [];
+    }
   }
+
+  function saveHistory(text) {
+    const clean = text.trim();
+    if (!clean || SAMPLES.some((s) => s.text === clean)) return;
+    try {
+      const next = [clean, ...loadHistory().filter((item) => item !== clean)].slice(0, 5);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      renderSampleBar();
+    } catch (_) {
+      // Ignore storage failure
+    }
+  }
+
+  function renderSampleBar() {
+    if (!samplesEl) return;
+    const buttons = SAMPLES.map((sample) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'word-action';
+      btn.textContent = sample.label;
+      btn.onclick = () => {
+        input.value = sample.text;
+        analyze();
+      };
+      return btn;
+    });
+    const history = loadHistory();
+    history.slice(0, 2).forEach((snippet, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'word-action';
+      btn.textContent = `最近 ${idx + 1}`;
+      btn.title = snippet.slice(0, 60);
+      btn.onclick = () => {
+        input.value = snippet;
+        analyze();
+      };
+      buttons.push(btn);
+    });
+    samplesEl.replaceChildren(...buttons);
+  }
+  renderSampleBar();
 
   async function resolveWord(raw) {
     const lower = raw.toLocaleLowerCase('fr');
@@ -272,6 +362,19 @@ export function setupReader({
   function renderPassage() {
     const frag = document.createDocumentFragment();
     currentTokens.forEach((token, index) => {
+      if (token.isElision) {
+        const elKey = token.raw.toLocaleLowerCase('fr').replace('’', "'");
+        if (Object.hasOwn(ELISION_PREFIXES, elKey)) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.lang = 'fr';
+          btn.className = `reader-token is-fn${index === activeTokenIndex ? ' active' : ''}`;
+          btn.textContent = token.raw;
+          btn.onclick = () => selectElision(index, elKey);
+          frag.append(btn);
+          return;
+        }
+      }
       if (!token.isWord) {
         frag.append(document.createTextNode(token.raw));
         return;
@@ -298,6 +401,40 @@ export function setupReader({
     passageEl.replaceChildren(frag);
   }
 
+  function selectElision(tokenIndex, elKey) {
+    activeTokenIndex = tokenIndex;
+    renderPassage();
+    const token = currentTokens[tokenIndex];
+    const [role, explain] = ELISION_PREFIXES[elKey];
+    const sentence = sentences.get(token.sentenceIndex) || '';
+    const title = document.createElement('h3');
+    title.lang = 'fr';
+    title.textContent = token.raw;
+    const meta = document.createElement('span');
+    meta.className = 'reader-meta';
+    meta.textContent = `${role} · 省音标记`;
+    const header = document.createElement('div');
+    header.className = 'reader-card-head';
+    header.append(title, meta);
+    const feedback = document.createElement('p');
+    feedback.className = 'candidate-note speech-status';
+    feedback.setAttribute('role', 'status');
+    const actions = document.createElement('div');
+    actions.className = 'study-actions';
+    if (sentence) {
+      const speakSentence = document.createElement('button');
+      speakSentence.type = 'button';
+      speakSentence.className = 'word-action';
+      speakSentence.textContent = '▷ 读句';
+      speakSentence.onclick = () => speak(sentence, speakSentence, feedback);
+      actions.append(speakSentence);
+    }
+    const glossEl = document.createElement('p');
+    glossEl.className = 'study-gloss';
+    glossEl.textContent = explain;
+    cardEl.replaceChildren(header, actions, feedback, glossEl);
+  }
+
   function renderVocabSummary() {
     const seen = new Map();
     for (const token of currentTokens) {
@@ -318,8 +455,30 @@ export function setupReader({
       vocabEl.replaceChildren();
       return;
     }
+    const headRow = document.createElement('div');
+    headRow.className = 'study-actions';
     const heading = document.createElement('h3');
     heading.textContent = `本段实词 · ${items.length} 个词`;
+    headRow.append(heading);
+
+    const unmarked = items.filter(({ node }) => {
+      const rec = study?.getRecord(node);
+      return !rec || (!rec.favorite && rec.mastery === 'new');
+    });
+    if (study && unmarked.length) {
+      const favAll = document.createElement('button');
+      favAll.type = 'button';
+      favAll.className = 'word-action';
+      favAll.textContent = `☆ 收藏未标记词 (${unmarked.length})`;
+      favAll.onclick = () => {
+        for (const { node } of unmarked) study.setQuickFavorite(node, true);
+        renderPassage();
+        renderVocabSummary();
+        redraw?.();
+      };
+      headRow.append(favAll);
+    }
+
     const list = document.createElement('div');
     list.className = 'reader-vocab-grid';
     for (const { node } of items.slice(0, 24)) {
@@ -362,7 +521,7 @@ export function setupReader({
       row.append(jump, favBtn);
       list.append(row);
     }
-    vocabEl.replaceChildren(heading, list);
+    vocabEl.replaceChildren(headRow, list);
   }
 
   async function selectToken(tokenIndex, candidateIndex = 0) {
@@ -511,6 +670,7 @@ export function setupReader({
       const parts = [];
       if (info.ipa) parts.push(`/${info.ipa}/`);
       if (info.genderLabel) parts.push(info.genderLabel);
+      if (info.forms?.length) parts.push(`常见词形：${info.forms.slice(0, 3).map(([f, t]) => `${f}(${t})`).join(' · ')}`);
       metaSlot.textContent = parts.join(' · ');
     });
 
@@ -557,6 +717,7 @@ export function setupReader({
     if (activeTokenIndex < 0) {
       activeTokenIndex = currentTokens.findIndex((t) => t.isWord && resolutions.has(t.raw.toLocaleLowerCase('fr')));
     }
+    saveHistory(text);
     statusEl.textContent = `已解析 ${currentTokens.filter((t) => t.isWord).length} 个词次，点击任意高亮词即可查义、朗读与收藏。`;
     renderPassage();
     renderVocabSummary();

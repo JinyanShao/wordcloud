@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'bun:test';
 import {createStudyStore, studyKey} from '../learning/study-store.mjs';
-import {extractSentences, FUNCTION_WORDS, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
+import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
 import {createEmptyCard, fsrs, Rating} from '../learning/vendor/ts-fsrs.mjs';
 
 function makeStorage(initial = {}) {
@@ -74,6 +74,52 @@ describe('createStudyStore', () => {
     expect(() => restoredStore.prepareBackup('{"app":"other","version":1}')).toThrow();
     expect(() => restoredStore.prepareBackup('not-json')).toThrow();
   });
+
+  it('merges cross-device backups monotonically and tracks daily review count', () => {
+    const devAStorage = makeStorage({
+      'wordcloud.personal.v2': JSON.stringify({
+        nodes: [{id: 'mine-a', word: 'motA', pos: '我的词', gloss: 'A', note: '', x: 0, y: 0, size: 3.4}],
+        edges: [],
+        notes: {'jour|NOM': '笔记A'},
+      }),
+    });
+    const storeA = createStudyStore(devAStorage, {officialIds: new Set(['13871', '7199'])});
+    const t0 = new Date('2026-12-02T08:00:00.000Z');
+    const scheduler = fsrs({enable_fuzz: false});
+    const card1 = scheduler.next(createEmptyCard(t0), t0, Rating.Good).card;
+    storeA.update('écrire|VER', {favorite: true, mastery: 'learning', card: card1});
+    expect(storeA.recordReview(t0)).toBe(1);
+    expect(storeA.todayCount(t0)).toBe(1);
+
+    const devBStorage = makeStorage({
+      'wordcloud.personal.v2': JSON.stringify({
+        nodes: [{id: 'mine-b', word: 'motB', pos: '我的词', gloss: 'B', note: '', x: 5, y: 5, size: 3.4}],
+        edges: [{a: 'mine-b', b: '7199', label: '搭配'}],
+        notes: {'écrire|VER': '笔记B'},
+      }),
+    });
+    const storeB = createStudyStore(devBStorage, {officialIds: new Set(['13871', '7199'])});
+    const t1 = new Date('2026-12-02T09:00:00.000Z');
+    const card2 = scheduler.next(card1, t1, Rating.Easy).card;
+    storeB.update('écrire|VER', {favorite: true, mastery: 'known', card: card2});
+    storeB.update('jour|NOM', {favorite: true, mastery: 'learning', card: null});
+
+    const merged = storeA.mergeBackup(storeB.exportBackup());
+    expect(merged).toEqual({
+      addedStudy: 1,
+      updatedStudy: 1,
+      addedPersonalNodes: 1,
+      addedPersonalEdges: 1,
+      addedNotes: 1,
+    });
+    expect(storeA.get('écrire|VER')?.card?.reps).toBe(card2.reps);
+    expect(storeA.get('écrire|VER')?.mastery).toBe('known');
+    expect(storeA.get('jour|NOM')?.favorite).toBe(true);
+    const mergedPersonal = JSON.parse(devAStorage.getItem('wordcloud.personal.v2'));
+    expect(mergedPersonal.nodes.map((n) => n.word).sort()).toEqual(['motA', 'motB']);
+    expect(mergedPersonal.notes['jour|NOM']).toBe('笔记A');
+    expect(mergedPersonal.notes['écrire|VER']).toBe('笔记B');
+  });
 });
 
 describe('reader tokenization', () => {
@@ -82,6 +128,10 @@ describe('reader tokenization', () => {
     const tokens = tokenizeFrench("Aujourd'hui, l'école d’été est peut-être ouverte. J'aime lire!");
     const words = tokens.filter((t) => t.isWord).map((t) => t.raw);
     expect(words).toEqual(["Aujourd'hui", 'école', 'été', 'est', 'peut-être', 'ouverte', 'aime', 'lire']);
+    expect(tokens.some((t) => t.isElision && t.raw === "l'")).toBe(true);
+    expect(ELISION_PREFIXES["l'"][0]).toContain('定冠词');
+    expect(FUNCTION_WORDS.hier[0]).toContain('副词');
+    expect(Object.hasOwn(FUNCTION_WORDS, 'demain')).toBe(false);
 
     const sentences = extractSentences(tokens);
     expect(sentences.get(0)).toBe("Aujourd'hui, l'école d’été est peut-être ouverte.");

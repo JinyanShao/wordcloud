@@ -115,6 +115,13 @@ try {
   await page.locator('[data-context-jump]').click();
   assert.match(await page.locator('.context-example[open]').innerText(), /appris à écrire/);
   assert.match(await page.locator('.context-example[open]').innerText(), /BEL-RL-fr 522/);
+  // Verify Lexique attested forms row & sentence-to-reader jump
+  await page.locator('[data-forms-slot] button').first().waitFor({state: 'visible'});
+  assert.match(await page.locator('[data-forms-slot]').innerText(), /écrit/);
+  await page.locator('.learner-example [data-read-text]').first().click();
+  await page.locator('#reader-dialog').waitFor({state: 'visible'});
+  await page.locator('[data-reader-close]').click();
+  await page.locator('#reader-dialog').waitFor({state: 'hidden'});
   await shot(page, 'desktop-focus-ecrire.png');
   report.axe.panel = await runAxe(page);
 
@@ -127,7 +134,12 @@ try {
   // Fix 4 & Complete Reading -> Lookup -> Favorite -> Open in Map flow
   await page.locator('#reader-open').click();
   await page.locator('#reader-dialog').waitFor({state: 'visible'});
-  await page.locator('#reader-vocab .reader-vocab-item').first().waitFor();
+  await page.locator('#reader-samples button', {hasText: 'A1'}).click();
+  await page.locator('#reader-vocab .reader-vocab-item', {hasText: 'bus'}).waitFor();
+
+  // Verify clickable elision prefix (l')
+  await page.locator('#reader-passage .reader-token', {hasText: "l'"}).click();
+  assert.match(await page.locator('#reader-card').innerText(), /定冠词省音/);
 
   const vocabText = await page.locator('#reader-vocab').innerText();
   assert.match(vocabText, /\bbus\b/);
@@ -181,12 +193,15 @@ try {
   await page.locator('[data-link-form] [type="submit"]').click();
   assert.match(await page.locator('#panel').innerText(), /昼夜反义对比/);
 
-  // Study FSRS review on musique -> rate '3. 记得'
+  // Study FSRS review on musique -> test Cloze spelling toggle + rate '3. 记得'
   await page.locator('#study-open').click();
   await page.locator('#study-dialog').waitFor({state: 'visible'});
   await page.locator('#study-dialog button', {hasText: '开始到期复习'}).click();
-  await page.locator('#study-dialog button', {hasText: '显示答案'}).click();
+  await page.locator('#study-dialog button', {hasText: '切换：语境拼写'}).click();
+  await page.locator('#study-dialog input[lang="fr"]').fill('musique');
+  await page.locator('#study-dialog button', {hasText: '核对拼写并显示答案'}).click();
   await page.locator('.study-ratings button').first().waitFor();
+  assert.match(await page.locator('.study-answer').innerText(), /拼写完全正确/);
   const ratingLabels = await page.locator('.study-ratings button').allInnerTexts();
   assert.equal(ratingLabels.length, 4);
   assert(ratingLabels[0].includes('忘记') && ratingLabels[3].includes('轻松'), JSON.stringify(ratingLabels));
@@ -270,11 +285,22 @@ try {
   await cleanRestore.click();
   await cleanPage.locator('[data-study-status]').filter({hasText: /已恢复备份/}).waitFor();
 
+  // Re-select backup and verify mergeBackup preserves local progress alongside imported backup
+  await cleanInput.setInputFiles(backupPath);
+  await cleanPage.locator('[data-study-status]').filter({hasText: /备份校验通过/}).waitFor();
+  await cleanPage.locator('#study-dialog button', {hasText: '合并导入（保留双端进度）'}).click();
+  await cleanPage.locator('[data-study-status]').filter({hasText: /已合并/}).waitFor();
+
   await cleanPage.locator('#study-dialog button', {hasText: '返回我的学习'}).click();
   assert.match(await cleanPage.locator('[data-study-body]').innerText(), /musique/);
   assert.match(await cleanPage.locator('[data-study-body]').innerText(), /zzmotaccept/);
   await cleanPage.locator('#study-dialog button', {hasText: '在全图显示学习标记'}).click();
   await cleanPage.locator('#study-dialog').waitFor({state: 'hidden'});
+  await cleanPage.locator('#map-filter').waitFor({state: 'visible'});
+  await cleanPage.locator('#map-filter').click();
+  assert.equal(await cleanPage.locator('#map-filter').getAttribute('aria-pressed'), 'true');
+  await cleanPage.locator('#map-filter').click();
+  assert.equal(await cleanPage.locator('#map-filter').getAttribute('aria-pressed'), 'false');
   await cleanPage.locator('#search').fill('jour');
   await cleanPage.waitForFunction(() => document.querySelector('#search-results')?.getAttribute('aria-busy') === 'false');
   await cleanPage.locator('#search-results [data-node="7199"]').click();

@@ -1,54 +1,67 @@
-# 发布合规评估、长期访问与跨设备学习方案
+# 发布合规评估、数据源溯源、长期访问与跨设备同步
 
-## 1. 数据来源与发布合规审计
+## 1. 全范围发布合规审计（源码、构建输入、Git 历史与产物）
 
-### 1.1 本轮已直接解决的问题
+### 1.1 检查范围与实际结论
 
-1. **`data.js`（`local-only`）、`dict.js` 与 `graph-data.js` 已移出静态发布包**
-   - `index.html` 实际仅加载 `graph-core.js`、`learner-content.js`、`learner-sense-content.js`、`app.js`，并按需读取 `graph-senses/` 与 `learning/`。
-   - 新增 `scripts/build_dist.py`（`pnpm build:dist`）并同步更新 `.github/workflows/pages.yml`，`dist/` 仅打包真实运行的静态产物，不再随站分发 `data.js`、`dict.js` 与冗余的 `graph-data.js`。
-2. **ATILF（RL-fr / BEL-RL-fr v3.2）引文权利与完整署名已闭环**
-   - 对 `learning/contexts.json` 全部 99 词 / 100 条语境记录实测：最短摘录仅片段级引用，**最长 12 词、平均 3.81 词**，其中 84 条附带书目/URL 信息，100 条全部保留 `rl`、`bel` 编号及 `CC BY 4.0` DOI 链接。
-   - 网站界面“图的语言 → 完整数据来源与许可”及仓库根目录 [NOTICE.md](../NOTICE.md) 均已补齐全部 7 类数据源的作者、版本、链接及许可边界说明。
-3. **跨项目测试依赖已解除**
-   - `playwright` 与 `@axe-core/playwright` 已正式写入 `package.json` `devDependencies` 与 `pnpm-lock.yaml`，`pnpm test:e2e` 不再依赖外部仓库目录。
+合规核查覆盖了**公开 Git 仓库源码、构建输入、已存在 Git 历史、Pages/Release 静态构建产物（`dist/`）**，结论如下：
 
-### 1.2 仍需解决的公开发布障碍（未掩盖，不永久受限）
+| 范围 | 现存受限或需注意资产 | 实际状态与处理 |
+|---|---|---|
+| **Pages / Release 静态产物（`dist/`）** | `data.js`（`local-only`）、`dict.js`、`graph-data.js` | **已清除**：`scripts/build_dist.py` 与 `.github/workflows/pages.yml` 已不再将上述 3 个文件打入 `dist/`；`dist/` 仅含浏览器实际加载的静态文件、`LICENSE` 与 `NOTICE.md`。 |
+| **公开 Git 历史（`main` 与 `codex/original-map-learning`）** | `data.js`（自 `c3ed9b6` 起）、`dict.js`（`e62ace5`）、`graph-data.js`（`4e6e7b1` 起）、`data/sources.json`、AI/人工审校数据（`data/phase3/`、`data/phase4/`、`data/audit-review-v1.json`） | **已存在于既有历史中（不擅自重写历史）**：仅将 `data.js` 移出 `dist/` 只能防止 Pages 静态端点直接下发，不能消除公开仓库历史中的源码/数据可见性。若未来需做公开洁净发布，必须在获得明确授权后决定采用独立公开分支/仓库导出，而非静默改写历史。 |
+| **本地构建输入（未跟踪、已被 `.gitignore` 排除）** | `data/raw/FleLex_TT_Beacco.tsv`、`Lexique400.tsv`、`demonette-2.0/`、`dbnary/`、`data/processed/wordcloud.sqlite`、`data/reports/` | **未纳入 Git 与发布包**：仅用于本地离线重建与校验。 |
 
-| 阻塞项 | 具体冲突原因 | 影响的产物 | 具体解决路径 |
-|---|---|---|---|
-| **FLELex (`CC BY-NC-SA 4.0`) 与 ShareAlike (`CC BY-SA 4.0` / `3.0+`) 兼容性** | `graph-core.js` / `graph-data.js` 将 FLELex 的 CEFR 等级与径向坐标（`CC BY-NC-SA 4.0`）直接融合进衍生自 Lexique 4（`CC BY-SA 4.0`）、Démonette 2（`CC BY-SA 4.0`）、DBnary（`CC BY-SA 3.0+`）和 CFDICT（`CC BY-SA 3.0`）的同一衍生数据集。按 CC 4.0 规则，`CC BY-SA 4.0` 不允许对衍生作品附加 `NC`（非商业）限制，`CC BY-NC-SA 4.0` 亦不允许去掉 `NC` 转为 `BY-SA`。 | 公开再分发 `graph-core.js` / `graph-data.js`（及包含它们的 GitHub Pages 公开站点） | **路径 A（保留 CEFR 分级）**：向 CENTAL / UCLouvain（FLELex 作者团队：Thomas François 等）申请将本项目非商业/教育衍生分级数据用于公开在线展示或获得 `BY-SA` 兼容书面授权。<br>**路径 B（构建纯 BY-SA 公开版，推荐工程路径）**：在管线中增加 `--public-by-sa` 构建模式，用 `Lexique 4.00` 词频分带（`CC BY-SA 4.0`）或独立编写/开放许可 CEFR 映射替代 FLELex 坐标与 `level`，公开站点分发纯 `CC BY-SA 4.0` 数据包，本地继续保留完整的 FLELex 个人学习版。 |
-| **`editorial_seed`（98 条）公开授权标识** | `data.js` 在 `data/sources.json` 中标为 `local-only`，虽然 `data.js` 已不再打包进 `dist/`，但其中 98 条 `editorial_seed` 边已导出至 `graph-core.js`。 | `graph-core.js` 中的 98 条 `editorial_seed` | 由作者本人（`Jinyan Shao`）确认将这 98 条自编教学边随衍生词网以 `CC BY-SA 4.0` 一并发布（或改为在 `NOTICE.md` 中单独声明其由项目作者以 `CC BY-SA 4.0` 贡献），即可彻底消除残留标注矛盾。 |
+### 1.2 `98` 条 `editorial_seed` 边来源与权利归属追溯
+
+- **源码追溯**：全部 `editorial_seed` 边来自根目录 [data.js](../data.js)（第 15–345 行定义 `NODES` 与 `EDGES`，由 `scripts/extract_seed.mjs` 提取至 `data/processed/editorial-seed.json`，再由 `scripts/build_graph.py` 以 `relation_review_status='editorial_seed'` 导入 `official_edges`）。
+- **Git 提交记录**：
+  - `c3ed9b6095472d310bd2728619eb6c4dc33449c2`（2026-07-31，`Jinyan Shao <jinyanshao@proton.me>`）：首次提交 `data.js`（404 行）。
+  - `5a4f816e500fc1b8b371acbc5d54aefca5030fca`（2026-07-31，`Jinyan Shao <jinyanshao@proton.me>`）：更新项目标识注释。
+- **许可边界说明**：`data.js` 文件头未附带 `CC BY-SA 4.0` 声明；`data/sources.json` 将 `wordcloud_evidence_checks` 登记为 `license_id: "project-local"`、`commercial_use: "local-only"`、`redistribution: "local-only"`。因此在未获作者本人（`Jinyan Shao`）明确授权前，**不得将这 98 条 `editorial_seed` 边自行声明为 `CC BY-SA 4.0`**。
+
+### 1.3 FLELex CEFR 与 ShareAlike 兼容性研究及数据层解耦方案
+
+- **为何不能用 Lexique 词频简单替代 FLELex**：语料词频反映母语文本出现概率，而 FLELex（CENTAL / UCLouvain）基于法语教材与分级读物统计，反映学习者从 A1 到 C2 的教学进阶顺序（例如教室/日常交际高频词 vs 新闻高词频抽象名词），两者教学价值不可互相替代。
+- **同类开放替代资源核查**：
+  - **EFLLex**（CENTAL）：为**英语** CEFR 资源，且同样采用 `CC BY-NC-SA 4.0`。
+  - **Kelly Project**：公开九语种词表**不含法语**。
+  - **Leipzig Corpora / Lexique 4**：仅提供语料频率，不提供 CEFR 教学分级。
+  - **传统法语教学分级参考（如 *Référentiel A1–B2* / Didier 等）**：属于独立版权教材参考出版物，无法直接作为开放共享数据集并入公开衍生包。
+- **推荐工程架构（数据层解耦，保留完整个人学习版）**：
+  1. **个人学习版（当前保留）**：完整保留 FLELex CEFR 等级与径向坐标，供本人非商业学习使用。
+  2. **公开发行数据层独立架构（待立项开关）**：将 CEFR 分级从核心图拓扑中解耦为“核心词网层（Lexique 4 + Démonette 2 + DBnary + CFDICT，可统一兼容 `CC BY-SA 4.0`）+ 可选本地 CEFR 分级覆盖包（`cefr-pack`）”。未来公开站点仅分发 `BY-SA` 核心层与开放/自编教学标签，用户或本人在本地加载可选 `FLELex` 数据包即可恢复完整 CEFR 径向分带，不因公开合规而牺牲个人学习版的教学分级精度。
+
+### 1.4 第三方数据源版本与署名边界（已核实）
+
+- **FLELex / Beacco**：`CC BY-NC-SA 4.0`，`data/raw/FleLex_TT_Beacco.tsv`，SHA-256 锁定于 `data/sources.json`（仅限个人非商业使用）。
+- **Lexique 4.00**：`CC BY-SA 4.0`，覆盖 `learning/forms/`（48,417 个屈折键）、`learning/meta/`（9,058 节点 IPA/名词性别/8,269 词常见变位词形）。
+- **Démonette 2.0**：`CC BY-SA 4.0`，驱动 3,077 条来源确认词族边与 `learner-content.js`。
+- **DBnary / Wiktionnaire**：`CC BY-SA 3.0+`（快照 `official-snapshot-2026-09-01`），提供 45,095 条义项与 8,982 词的 63,695 条 Wiktionnaire 例句。
+- **CFDICT**：`CC BY-SA 3.0`，提供基础中文词义提示候选。
+- **RL-fr v3.2 & BEL-RL-fr v3.2（ATILF）**：`CC BY 4.0`，`learning/contexts.json` 含 99 词 / 100 条片段（最长 12 词，平均 3.81 词），附带 `rl`/`bel` 编号及 84 条书目元数据，已注明被引用文学作品保留各自独立版权。
+- **ts-fsrs**：`MIT License`，`learning/vendor/ts-fsrs.mjs`。
 
 ---
 
-## 2. 长期访问与托管方案比较
+## 2. 长期访问方案比较
 
-Wordcloud 是纯静态站点（无后端数据库、无外部必选 API）。
-
-| 方案 | 法律/许可合规性 | 可用性与维护成本 | 适用阶段 |
-|---|---|---|---|
-| **A. 本机长期常驻预览（`launchd` + `dist/` 或工作区）** | **立即可用、完全合法**。属于纯个人本地学习使用，不发生对外再分发，不受 `FLELex BY-NC-SA` 对外分发的 ShareAlike 冲突制约。 | 极低。配合仓库提供的 [launchd.wordcloud.plist.example](../scripts/launchd.wordcloud.plist.example) 开机自启 `http://127.0.0.1:8877/`，彻底摆脱临时终端进程。 | **当前最推荐（个人长期日用）** |
-| **B. 私有内网/零信任访问（Tailscale / Cloudflare Access 仅本人登录）** | **个人私有使用**（仅本人设备通过身份验证访问静态目录，不构成向公众再分发）。 | 中等。需一台长期在线的 Mac/NAS 或私有静态节点，手机、iPad 与桌面端均可打开同一书签。 | **当前适合多设备私有日用** |
-| **C. 公开静态托管（GitHub Pages / Cloudflare Pages）** | **需先解除第 1.2 节 FLELex 障碍**（获取授权或切换为 `--public-by-sa` 构建）并确认 98 条 `editorial_seed` 边以 `CC BY-SA 4.0` 发布。 | 最低（CI 自动构建 `dist/` 发布，零服务器维护）。 | **完成 FLELex 解耦后作为正式公开产品发布** |
-
-### 启用本机持久化服务（macOS `launchd`，需时按需安装）
-
-仓库提供模板 [launchd.wordcloud.plist.example](../scripts/launchd.wordcloud.plist.example)（未擅自写入系统目录），按需安装后即可开机自动在 `http://127.0.0.1:8877/` 稳定访问：
-
-```bash
-cp scripts/launchd.wordcloud.plist.example ~/Library/LaunchAgents/com.jinyanshao.wordcloud.plist
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jinyanshao.wordcloud.plist
-```
-
-停止或移除：`launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.jinyanshao.wordcloud.plist`
+| 方案 | 合规边界 | 操作与维护成本 | 隐私与可靠性 | 结论 |
+|---|---|---|---|---|
+| **本机持久化预览（`launchd` + `dist/`）** | 个人非商业自用，合法 | 低（模板已就绪，需时一行启用） | 极高（零外传、断网可用） | **当前推荐日用方案** |
+| **私有零信任远程访问（Tailscale / Cloudflare Access 限本人登录）** | 仅本人设备访问，不构成公众再分发 | 中（需在线主机或静态私有站点 + 身份策略） | 高（非公开） | **当前推荐多端私有访问** |
+| **公开 GitHub Pages / 公开静态托管** | 需先完成 FLELex 解耦或授权 + 确认 `editorial_seed` 授权 + 处理公开 Git 历史可见性 | 极低（CI 自动打包 `dist/`） | 公开只读 | **暂缓公开部署，等待许可决策** |
 
 ---
 
-## 3. 跨设备学习演进方案
+## 3. 跨设备同步方案比较（真实工程评估）
 
-- **当前已就绪方案（零服务端、隐私优先）**：
-  - 学习进度（`wordcloud.study.v1`）与个人词网/连接/笔记（`wordcloud.personal.v2`）通过 **我的学习 → 备份与恢复 → 导出备份** 一键导出为经校验的 `wordcloud-backup-YYYY-MM-DD.json`。
-  - 配合 iCloud Drive 文件夹、AirDrop 或 Syncthing，在手机/平板/另一台电脑打开站点后导入恢复即可同步（恢复前强制校验版本/结构并提示先导出当前数据，避免误覆盖）。
-- **后续平滑升级路径**：
-  - 因状态层已集中封装在 `learning/study-store.mjs` 并采用 `word|pos` 稳定主键与单文件 JSON 格式，后续可无痛接入 **BYO Sync（自带存储同步）**：例如基于用户自填凭据的私有 WebDAV / Nextcloud、私有 GitHub Gist 或局域网轻量同步端点，按时间戳/FSRS `reps` 做字段级合并，无需引入中心化账号服务器。
+当前 `learning/study-store.mjs` 已原生支持**无损合并导入（`mergeBackup`）**：对 FSRS 卡片按更高 `reps` / 更新时间单调合并，对个人词、连接与笔记取并集。在此基础上对比三条跨设备路径：
+
+| 方案 | 操作成本 | 隐私性 | 冲突处理 | 数据恢复 | 维护成本 |
+|---|---|---|---|---|---|
+| **1. 手动导出 + 合并导入（iCloud Drive / AirDrop / Syncthing 传递 JSON）** | 每次跨设备需点导出与导入 | **最高**（纯本地文件，不经第三方服务） | 已通过 `mergeBackup` 解决（保留双端新增词与较高 FSRS 次数；**注：单端删除的个人词若在另一端仍存在且未引入墓碑标记，合并后会按并集保留**） | 高（任意历史 JSON 可验证恢复） | **零**（已上线可用） |
+| **2. BYO 自有存储同步（私有 WebDAV / Nextcloud / 加密私有 Gist，前端输入 Token）** | 首次填凭据，之后可点击或定时自动同步 | 高（数据存于本人可控存储，可前端先行加密） | 需给 `wordcloud.personal.v2` 增加 `deletedAt` 墓碑（tombstone）+ FSRS review-log 幂等去重，否则无法同步删除操作 | 高（依赖远端版本历史） | 低（无自建后端，仅前端适配器与 CORS/鉴权调试） |
+| **3. 自建轻量同步后端（Tailscale 内网或 Cloudflare Worker + KV / SQLite）** | 首次需部署服务端并配置私有认证 | 高（取决于自控节点/加密） | 服务端按时间戳 + 墓碑做原子合并 | 需定期备份服务端存储 | 中高（需要维护服务可用性、密钥轮换与域名） |
+
+> 结论：日常以**“导出备份 + 合并导入”**立即可用；若高频在手机与桌面交替学习，下一步最划算的演进是在不增加账号中心的前提下，给 `study-store.mjs` 补齐 `tombstones`（删除标记）并接入 **BYO WebDAV / 加密私有远端适配器**。

@@ -236,6 +236,9 @@ button { color: inherit; }
 }
 .zoom-controls button + button { border-top: 1px solid var(--hairline); }
 .zoom-controls button:hover { background: var(--soft); }
+.zoom-controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper-solid); }
+.forms-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
+.relation-tag-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 
 .study-key {
   width: 14px; height: 14px; margin: 0 6px; flex: 0 0 auto; border-radius: 50%;

@@ -17,6 +17,26 @@ const paragraph = (text,className) => {
   return el;
 };
 
+function normalizeFold(text) {
+  return String(text || '')
+    .trim()
+    .toLocaleLowerCase('fr')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function escapeRegExp(text) {
+  return String(text || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function maskWordInSentence(sentence, word) {
+  if (!sentence || !word) return null;
+  const escaped = escapeRegExp(word);
+  const re = new RegExp(`(?<![A-Za-zÀ-ÖØ-öø-ÿŒœÆæ])${escaped}(?![A-Za-zÀ-ÖØ-öø-ÿŒœÆæ])`, 'i');
+  if (!re.test(sentence)) return null;
+  return sentence.replace(re, '_____');
+}
+
 function formatInterval(dueDate, now) {
   const mins = Math.max(1, Math.round((new Date(dueDate) - now) / 60000));
   if (mins < 60) return `${mins}分`;
@@ -83,11 +103,20 @@ export function setupStudy({
   function stats() {
     const list = available();
     const all = entries();
+    const cefr = { A1: { total: 0, touched: 0 }, A2: { total: 0, touched: 0 }, B1: { total: 0, touched: 0 }, B2: { total: 0, touched: 0 } };
+    for (const node of byKey.values()) {
+      if (node.personal || !Object.hasOwn(cefr, node.level)) continue;
+      cefr[node.level].total += 1;
+      const rec = store.get(studyKey(node));
+      if (rec && (rec.favorite || rec.mastery !== 'new' || rec.card)) cefr[node.level].touched += 1;
+    }
     return {
       due: list.filter(([,r])=>due(r)).length,
       learning: all.filter(([,r])=>r.mastery === 'learning' || (r.favorite && r.mastery !== 'known')).length,
       known: all.filter(([,r])=>r.mastery === 'known').length,
       saved: list.length,
+      today: store.todayCount(),
+      cefr,
       overlay,
     };
   }
@@ -190,10 +219,14 @@ export function setupStudy({
     tabs.append(start,map,button('备份与恢复',showBackup));
 
     const summary = paragraph(
-      `${s.due} 项待复习 · ${s.learning} 项学习中 · ${s.known} 项已掌握 · ${personalInfo.nodes.length} 个自建词`,
+      `${s.due} 项待复习 · ${s.learning} 项学习中 · ${s.known} 项已掌握 · 今日已复习 ${s.today} 词`,
       'study-summary'
     );
-    const children = [summary, tabs];
+    const cefrSummary = paragraph(
+      `CEFR 覆盖（主词表参考）：${Object.entries(s.cefr).map(([lv, v]) => `${lv} ${v.touched}/${v.total}`).join(' · ')}`,
+      'candidate-note'
+    );
+    const children = [summary, cefrSummary, tabs];
     if (overlay) children.push(paragraph('全图已开启学习标记：蓝色外圈为学习中/收藏，实心蓝点为已掌握。','candidate-note'));
 
     const savedHeading = document.createElement('h3');
@@ -263,38 +296,73 @@ export function setupStudy({
     return schedulerModule;
   }
 
-  function openReview(node) {
+  function openReview(node, practiceMode = 'recall') {
     status.textContent = '';
     if (!dialog.open) dialog.showModal();
     if (!node || !studyKey(node)) {
       showHome();
       return;
     }
-    const session = {key:studyKey(node),node,revealed:false,rateButtons:[]};
+    const session = {key:studyKey(node),node,revealed:false,rateButtons:[],practiceMode};
     active = session;
     mode = 'review';
     const topRow = document.createElement('div');
     topRow.className = 'study-actions';
     const backBtn = button('我的学习',showHome);
     const mapBtn = button('在词网中查看',()=>goWord(node));
-    topRow.append(backBtn, mapBtn);
+    const modeBtn = button(practiceMode === 'cloze' ? '切换：默想回忆' : '切换：语境拼写', () => {
+      openReview(node, practiceMode === 'cloze' ? 'recall' : 'cloze');
+    });
+    topRow.append(backBtn, mapBtn, modeBtn);
 
     const headerRow = document.createElement('div');
     headerRow.className = 'study-term-row';
     const title = document.createElement('h3');
     title.className = 'study-term';
     title.lang = 'fr';
-    title.textContent = node.word;
+    title.textContent = practiceMode === 'cloze' ? '语境拼写练习' : node.word;
     headerRow.append(title);
     const speakFeedback = paragraph('','candidate-note speech-status');
     speakFeedback.setAttribute('role','status');
-    if (speak) {
+    if (speak && practiceMode !== 'cloze') {
       const speakBtn = button('▷ 发音', ()=>speak(node.word, speakBtn, speakFeedback));
       headerRow.append(speakBtn);
     }
 
-    const prompt = paragraph(`${node.pos}${node.personal ? ' · 我的词' : ''} · 先回忆一个你学过的含义，再核对。（快捷键：空格显示答案，1-4 评分）`,'candidate-note');
-    const reveal = button('显示答案',async ()=>{
+    const promptSlot = document.createElement('div');
+    const prompt = paragraph(
+      practiceMode === 'cloze'
+        ? `${node.pos} · 根据中文与例句语境拼写出法语词。`
+        : `${node.pos}${node.personal ? ' · 我的词' : ''} · 先回忆一个你学过的含义，再核对。（快捷键：1-4 评分）`,
+      'candidate-note'
+    );
+    promptSlot.append(prompt);
+
+    let clozeInput = null;
+    if (practiceMode === 'cloze') {
+      const hintLine = paragraph(`提示：${gloss(node) || '请拼写对应法语词'}`, 'study-gloss');
+      const sentenceLine = paragraph('正在准备例句语境…', 'candidate-note');
+      clozeInput = document.createElement('input');
+      clozeInput.type = 'text';
+      clozeInput.lang = 'fr';
+      clozeInput.autocomplete = 'off';
+      clozeInput.spellcheck = false;
+      clozeInput.className = 'study-filter';
+      clozeInput.placeholder = '输入法语词（注意重音符号）…';
+      promptSlot.append(hintLine, sentenceLine, clozeInput);
+      answer(node).then((details) => {
+        if (active !== session || !sentenceLine.isConnected) return;
+        const masked = details.exampleFr ? maskWordInSentence(details.exampleFr, node.word) : null;
+        if (masked) {
+          sentenceLine.lang = 'fr';
+          sentenceLine.textContent = masked;
+        } else {
+          sentenceLine.textContent = details.definitions?.[0] ? `法语释义：${details.definitions[0]}` : '暂无可挖空例句，请直接根据中文提示拼写。';
+        }
+      }).catch(() => {});
+    }
+
+    const reveal = button(practiceMode === 'cloze' ? '核对拼写并显示答案' : '显示答案', async ()=>{
       reveal.disabled = true;
       status.textContent = '正在载入义项…';
       try {
@@ -307,6 +375,24 @@ export function setupStudy({
         status.textContent = '';
         const box = document.createElement('div');
         box.className = 'study-answer';
+
+        if (practiceMode === 'cloze' && clozeInput) {
+          const typed = clozeInput.value.trim();
+          const check = document.createElement('p');
+          if (!typed) {
+            check.textContent = `参考拼写：${node.word}`;
+          } else if (typed.toLocaleLowerCase('fr') === node.word.toLocaleLowerCase('fr')) {
+            check.textContent = `✓ 拼写完全正确：${node.word}`;
+          } else if (normalizeFold(typed) === normalizeFold(node.word)) {
+            check.textContent = `△ 字母正确，注意重音符号：${typed} → ${node.word}`;
+          } else {
+            check.textContent = `× 你的输入：${typed} · 正确拼写：${node.word}`;
+          }
+          check.className = 'study-gloss';
+          box.append(check);
+          clozeInput.disabled = true;
+        }
+
         const meaning = paragraph(details.gloss || '暂无中文提示', 'study-gloss');
         box.append(meaning);
 
@@ -326,7 +412,7 @@ export function setupStudy({
           const ex = document.createElement('p');
           ex.className = 'learner-example';
           const exLabel = document.createElement('span');
-          exLabel.textContent = '例句';
+          exLabel.textContent = details.exampleSource ? `例句 · ${details.exampleSource}` : '例句';
           const exFr = document.createElement('span');
           exFr.lang = 'fr';
           exFr.textContent = details.exampleFr;
@@ -380,8 +466,18 @@ export function setupStudy({
         reveal.disabled = false;
       }
     }, 'primary-button');
-    body.replaceChildren(topRow,headerRow,speakFeedback,prompt,reveal);
-    reveal.focus();
+
+    if (clozeInput) {
+      clozeInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !reveal.disabled) {
+          event.preventDefault();
+          reveal.click();
+        }
+      });
+    }
+
+    body.replaceChildren(topRow,headerRow,speakFeedback,promptSlot,reveal);
+    (clozeInput || reveal).focus();
   }
 
   async function grade(session,rating,actions) {
@@ -399,13 +495,14 @@ export function setupStudy({
           ? 'known'
           : (saved.mastery === 'new' ? 'learning' : saved.mastery);
       store.update(session.key,{card,mastery:nextMastery});
+      store.recordReview(now);
       sync();
       const next = chooseNext();
       status.textContent = `已保存 · 下次 ${dateFormat.format(card.due)}`;
       const doneActions = document.createElement('div');
       doneActions.className = 'study-actions';
       if (next) {
-        const nextBtn = button('下一个到期词',()=>openReview(next),'primary-button');
+        const nextBtn = button('下一个到期词',()=>openReview(next, session.practiceMode),'primary-button');
         doneActions.append(nextBtn);
       }
       doneActions.append(button('返回我的学习',()=>{status.textContent='';showHome();}));
@@ -428,10 +525,13 @@ export function setupStudy({
     const file = document.createElement('input');
     file.type='file'; file.accept='.json,application/json';
     file.setAttribute('aria-label','选择 Wordcloud 备份');
+    const mergeBtn = button('合并导入（保留双端进度）',()=>{});
     const restore = button('恢复此备份',()=>{});
+    mergeBtn.disabled = true;
     restore.disabled = true;
     let pendingJson = '';
     file.onchange = async ()=>{
+      mergeBtn.disabled = true;
       restore.disabled = true;
       const selectedFile = file.files[0];
       if (!selectedFile) return;
@@ -441,9 +541,22 @@ export function setupStudy({
         if (file.files[0] !== selectedFile || mode !== 'backup') return;
         const preview = store.prepareBackup(json);
         pendingJson = json;
-        status.textContent = `备份校验通过：${preview.records.size} 条学习记录、${preview.personal.nodes.length} 个自建词、${preview.personal.edges.length} 条个人连接。恢复会替换当前个人词及学习记录，请先导出当前数据。`;
+        status.textContent = `备份校验通过：${preview.records.size} 条学习记录、${preview.personal.nodes.length} 个自建词、${preview.personal.edges.length} 条个人连接。可“合并导入”或先导出当前数据再“覆盖恢复”。`;
+        mergeBtn.disabled = false;
         restore.disabled = false;
       } catch (_) { status.textContent = '备份无法读取或版本不兼容。'; }
+    };
+    mergeBtn.onclick = ()=>{
+      if (!pendingJson) return;
+      try {
+        const res = store.mergeBackup(pendingJson);
+        restorePersonal();
+        sync();
+        mergeBtn.disabled = true;
+        restore.disabled = true;
+        file.value = '';
+        status.textContent = `已合并：新增 ${res.addedStudy} / 更新 ${res.updatedStudy} 条复习记录，新增 ${res.addedPersonalNodes} 个自建词、${res.addedPersonalEdges} 条连接、${res.addedNotes} 条笔记。`;
+      } catch (_) { status.textContent = '合并失败，原有数据已保留。'; }
     };
     restore.onclick = ()=>{
       if (!pendingJson) return;
@@ -455,7 +568,9 @@ export function setupStudy({
         store.restoreBackup(pendingJson);
         restorePersonal();
         sync();
+        mergeBtn.disabled = true;
         restore.disabled = true;
+        file.value = '';
         archived = false;
         status.textContent = '已恢复备份。';
       } catch (_) { status.textContent = '恢复失败，原有数据已保留。'; }
@@ -473,10 +588,10 @@ export function setupStudy({
     }, 'primary-button');
     const actions = document.createElement('div');
     actions.className = 'study-actions';
-    actions.append(download, restore);
+    actions.append(download, mergeBtn, restore);
     body.replaceChildren(
       button('返回我的学习',showHome),
-      paragraph('所有收藏、FSRS 复习进度、个人词、连接与笔记均保存在当前浏览器本地存储，可随时导出为 JSON 备份。'),
+      paragraph('所有收藏、FSRS 复习进度、个人词、连接与笔记均保存在当前浏览器本地存储。跨设备建议使用“导出备份 + 合并导入”；“恢复此备份”则会完全替换当前数据。'),
       actions,
       file
     );
@@ -502,6 +617,12 @@ export function setupStudy({
     syncNodes,
     stats,
     getRecord(node) { const k = studyKey(node); return k ? record(k) : null; },
+    isTracked(node) {
+      const k = studyKey(node);
+      if (!k) return false;
+      const rec = store.get(k);
+      return Boolean(rec && (rec.favorite || rec.mastery !== 'new' || rec.card));
+    },
     setQuickFavorite(node, fav) {
       const k = studyKey(node);
       if (!k) return null;
