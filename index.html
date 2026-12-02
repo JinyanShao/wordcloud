@@ -6,7 +6,7 @@
   <title>wordcloud · 法语词网</title>
   <meta name="description" content="从疏密与连接中探索法语词汇。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23171816' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b96d22'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=learning-7">
+  <link rel="stylesheet" href="styles.css?v=learning-10">
 </head>
 <body>
   <header class="topbar">
@@ -67,7 +67,14 @@
       <small>细虚线＝自动候选 · 橙虚线＝我的关系</small>
     </aside>
 
-    <aside id="panel" class="panel hidden" aria-live="polite">
+    <aside id="panel" class="panel hidden" aria-live="polite" data-sheet="half">
+      <div class="panel-sheet-bar">
+        <button id="panel-sheet-toggle" class="sheet-toggle" type="button" aria-label="展开详情">
+          <span class="sheet-grip" aria-hidden="true"></span>
+          <span id="panel-sheet-label">展开详情</span>
+        </button>
+        <button id="panel-sheet-peek" class="sheet-peek-btn" type="button">收起看图</button>
+      </div>
       <button id="panel-close" class="panel-close" type="button" aria-label="关闭详情">×</button>
       <div id="panel-content"></div>
     </aside>
@@ -78,17 +85,22 @@
   <div id="add-dialog" class="dialog hidden" role="dialog" aria-modal="true" aria-labelledby="add-title">
     <button class="dialog-mask" id="add-mask" type="button" aria-label="关闭"></button>
     <form class="dialog-card" id="add-form">
-      <div class="eyebrow">我的词网</div>
-      <h2 id="add-title">添加一个词</h2>
-      <label>法语词<input id="add-word" required autocomplete="off" spellcheck="false" placeholder="例如 approfondir"></label>
-      <label>中文提示<input id="add-gloss" autocomplete="off" placeholder="用你自己的话"></label>
-      <label>连接到
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">我的词网</div>
+          <h2 id="add-title">添加一个词</h2>
+        </div>
+        <button class="panel-close modal-close" id="add-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <label><span data-add-label="word">法语词</span><input id="add-word" required autocomplete="off" spellcheck="false" placeholder="例如 approfondir"></label>
+      <label><span data-add-label="gloss">中文提示</span><input id="add-gloss" autocomplete="off" placeholder="用你自己的话"></label>
+      <label><span data-add-label="target">连接到</span>
         <div class="target-picker">
           <input id="add-target" autocomplete="off" spellcheck="false" placeholder="输入一个已有词（可选）">
           <div id="add-target-results" class="search-results hidden" role="listbox"></div>
         </div>
       </label>
-      <label>我为什么连接它们<input id="add-relation" autocomplete="off" placeholder="例如：总是一起想起"></label>
+      <label><span data-add-label="reason">我为什么连接它们</span><input id="add-relation" autocomplete="off" placeholder="例如：总是一起想起"></label>
       <p id="add-error" class="form-error"></p>
       <div class="dialog-actions">
         <button id="add-cancel" class="quiet-button" type="button">取消</button>
@@ -122,7 +134,7 @@
       </div>
       <div class="reader-toolbar">
         <div id="reader-samples" class="study-actions"></div>
-        <textarea id="reader-input" rows="3" lang="fr" spellcheck="false" placeholder="粘贴一段法语课文、新闻或句子，点击解析后即可逐词查义、听发音、加入词网复习…"></textarea>
+        <textarea id="reader-input" rows="4" lang="fr" spellcheck="false" placeholder="粘贴一段法语课文、新闻或句子，点击解析后即可逐词查义、听发音、加入词网复习…"></textarea>
         <div class="study-actions">
           <button id="reader-analyze" class="primary-button" type="button">解析文本</button>
           <button id="reader-speak-all" class="word-action" type="button">▷ 朗读全段</button>
@@ -165,6 +177,6 @@
   <script src="graph-core.js?v=split-senses-1"></script>
   <script src="learner-content.js?v=phase-1"></script>
   <script src="learner-sense-content.js?v=phase-2c"></script>
-  <script src="app.js?v=learning-8"></script>
+  <script src="app.js?v=learning-10"></script>
 </body>
 </html>

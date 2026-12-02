@@ -2,7 +2,7 @@ import {describe, expect, it} from 'bun:test';
 import {createStudyStore, studyKey} from '../learning/study-store.mjs';
 import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, inferContextPosHint, isAfterAuxiliary, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
 import {pickBestFrenchVoice, pickBestNativeAudio} from '../learning/speech.mjs';
-import {getMessages, nextLang, resolveInitialLang, SUPPORTED_LANGS} from '../learning/i18n.mjs';
+import {getMessages, hasCjk, nextLang, resolveInitialLang, SUPPORTED_LANGS, translateFormTag, translateMorphLabel} from '../learning/i18n.mjs';
 import {createEmptyCard, fsrs, Rating} from '../learning/vendor/ts-fsrs.mjs';
 
 function makeStorage(initial = {}) {
@@ -257,6 +257,30 @@ describe('trilingual UI i18n', () => {
       const msg = getMessages(lang);
       expect(msg.title.length).toBeGreaterThan(5);
       expect(msg.pos.VER.length).toBeGreaterThan(1);
+    }
+  });
+
+  it('enforces zero CJK characters across all fr (pure French) and en (English-French) dictionaries and helpers', () => {
+    const collectStrings = (obj, out = []) => {
+      if (typeof obj === 'string') {
+        out.push(obj);
+      } else if (Array.isArray(obj)) {
+        for (const item of obj) collectStrings(item, out);
+      } else if (obj && typeof obj === 'object') {
+        for (const val of Object.values(obj)) collectStrings(val, out);
+      }
+      return out;
+    };
+    for (const lang of ['fr', 'en']) {
+      const msg = getMessages(lang);
+      const allStrings = collectStrings(msg);
+      const leaks = allStrings.filter((s) => hasCjk(s));
+      expect(leaks).toEqual([]);
+      expect(hasCjk(translateFormTag('现在时', lang))).toBe(false);
+      expect(hasCjk(translateFormTag('过去分词', lang))).toBe(false);
+      expect(hasCjk(translateMorphLabel('词性转换', 'conversion', lang))).toBe(false);
+      expect(hasCjk(translateMorphLabel('前缀 · re-', 'prefixation', lang))).toBe(false);
+      expect(hasCjk(translateMorphLabel('异形词族 · -able', 'semantic_derivation', lang))).toBe(false);
     }
   });
 });

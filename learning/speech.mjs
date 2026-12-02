@@ -77,7 +77,19 @@ export function pickBestNativeAudio(entries, codecSupport = { ogg: true, wav: tr
   return scored[0] || null;
 }
 
-export function createFrenchSpeaker() {
+const DEFAULT_SPEECH_MSG = {
+  noVoice: '此设备暂无法语语音。可在系统语音设置中添加法语人声。',
+  startTimeout: '发音未能开始，请重试或检查系统音频。',
+  endTimeout: '发音未能完成，请重试。',
+  playingTts: (label) => `正在播放 · ${label}`,
+  errorRetry: '发音失败，请重试或检查系统语音设置。',
+  errorBrowser: '发音失败，请检查浏览器的语音设置。',
+  preparing: '正在准备法语发音…',
+  playingNative: (src) => `正在播放 · 真人母语录音（${src}）`,
+};
+
+export function createFrenchSpeaker({ getMessages } = {}) {
+  const msg = () => getMessages?.()?.speech || DEFAULT_SPEECH_MSG;
   const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
   if (synth) {
     synth.getVoices();
@@ -135,7 +147,7 @@ export function createFrenchSpeaker() {
     const voice = pickBestFrenchVoice(synth?.getVoices() || []);
     if (!voice || typeof SpeechSynthesisUtterance !== 'function') {
       button?.removeAttribute('aria-busy');
-      if (feedback) feedback.textContent = '此设备暂无法语语音。可在系统语音设置中添加法语人声。';
+      if (feedback) feedback.textContent = msg().noVoice;
       return;
     }
     const utterance = new SpeechSynthesisUtterance(text);
@@ -158,7 +170,7 @@ export function createFrenchSpeaker() {
       feedback,
       clearMessage: true,
       timer: setTimeout(() => {
-        finish('发音未能开始，请重试或检查系统音频。');
+        finish(msg().startTimeout);
         synth.cancel();
       }, 6000),
     };
@@ -167,18 +179,18 @@ export function createFrenchSpeaker() {
       if (runId !== seq) return;
       clearTimeout(active.timer);
       active.timer = setTimeout(() => {
-        finish('发音未能完成，请重试。');
+        finish(msg().endTimeout);
         synth.cancel();
       }, 18000);
-      if (feedback) feedback.textContent = `正在播放 · ${label}`;
+      if (feedback) feedback.textContent = msg().playingTts(label);
     };
     utterance.onend = () => finish('');
-    utterance.onerror = () => finish('发音失败，请重试或检查系统语音设置。');
+    utterance.onerror = () => finish(msg().errorRetry);
     try {
       synth.cancel();
       synth.speak(utterance);
     } catch (_) {
-      finish('发音失败，请检查浏览器的语音设置。');
+      finish(msg().errorBrowser);
     }
   }
 
@@ -188,7 +200,7 @@ export function createFrenchSpeaker() {
     stop();
     const runId = seq;
     button?.setAttribute('aria-busy', 'true');
-    if (feedback) feedback.textContent = '正在准备法语发音…';
+    if (feedback) feedback.textContent = msg().preparing;
 
     const canTryNative = typeof Audio === 'function'
       && typeof fetch === 'function'
@@ -213,7 +225,7 @@ export function createFrenchSpeaker() {
             active = { audio, button, feedback, timer: guard, clearMessage: true };
             audio.onplaying = () => {
               if (runId !== seq) return;
-              if (feedback) feedback.textContent = `正在播放 · 真人母语录音（${native.source}）`;
+              if (feedback) feedback.textContent = msg().playingNative(native.source);
             };
             audio.onended = () => {
               clearTimeout(guard);

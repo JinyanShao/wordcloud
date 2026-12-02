@@ -1,3 +1,5 @@
+import { getMessages, translateFormTag } from './i18n.mjs?v=learning-9';
+
 export function normalizeFrench(word) {
   return String(word || '')
     .toLocaleLowerCase('fr')
@@ -135,6 +137,90 @@ export const FUNCTION_WORDS = {
   mêmes: ['形容词 / 代词（复数）', '相同的；自己本身'],
   y: ['副代词', '那里；代替 à + 事物'],
 };
+
+const ELISION_I18N = {
+  "l'": { fr: ['Article défini élidé (le / la)', 'Devant un nom singulier commençant par une voyelle ou un h muet.'], en: ['Elided definite article (le / la)', '"the" before a singular noun starting with a vowel or mute h.'] },
+  "d'": { fr: ['Préposition élidée (de)', 'Introduit un complément, une origine ou un thème devant voyelle / h muet.'], en: ['Elided preposition (de)', '"of / from / about" before a vowel or mute h.'] },
+  "qu'": { fr: ['Conjonction ou pronom relatif élidé (que)', 'Introduit une subordonnée ou une comparaison devant voyelle / h muet.'], en: ['Elided conjunction / relative pronoun (que)', '"that / whom / than" before a vowel or mute h.'] },
+  "n'": { fr: ['Adverbe de négation élidé (ne)', 'Forme la négation avec pas, plus, jamais, rien…'], en: ['Elided negation particle (ne)', 'Pairs with pas / plus / jamais to form negation.'] },
+  "j'": { fr: ['Pronom sujet élidé (je)', '1re personne du singulier devant un verbe à voyelle / h muet.'], en: ['Elided subject pronoun (je)', '"I" before a verb starting with a vowel or mute h.'] },
+  "s'": { fr: ['Pronom réfléchi ou conjonction élidé (se / si)', 'Pronom réfléchi (verbe pronominal) ou conjonction (s’il / s’ils).'], en: ['Elided reflexive pronoun / conjunction (se / si)', '"oneself" (reflexive verb) or "if" (s’il / s’ils).'] },
+  "c'": { fr: ['Pronom démonstratif élidé (ce)', 'Sujet neutre fréquent dans c’est / c’était.'], en: ['Elided demonstrative pronoun (ce)', '"it / this / that" (commonly in c’est / c’était).'] },
+  "m'": { fr: ['Pronom élidé (me)', 'Complément d’objet ou pronom réfléchi (1re pers. sg.).'], en: ['Elided pronoun (me)', '"me / myself" (object or reflexive pronoun).'] },
+  "t'": { fr: ['Pronom élidé (te)', 'Complément d’objet ou pronom réfléchi (2e pers. sg.).'], en: ['Elided pronoun (te)', '"you / yourself" (object or reflexive pronoun).'] },
+  "jusqu'": { fr: ['Préposition élidée (jusque)', 'Marque une limite dans l’espace ou le temps (jusqu’à / jusqu’ici).'], en: ['Elided preposition (jusque)', '"until / up to" (e.g. jusqu’à / jusqu’ici).'] },
+  "lorsqu'": { fr: ['Conjonction élidée (lorsque)', 'Introduit une circonstance temporelle (« quand »).'], en: ['Elided conjunction (lorsque)', '"when" (before a vowel or mute h).'] },
+  "puisqu'": { fr: ['Conjonction élidée (puisque)', 'Introduit une cause déjà admise (« étant donné que »).'], en: ['Elided conjunction (puisque)', '"since / seeing that".'] },
+  "quoiqu'": { fr: ['Conjonction élidée (quoique)', 'Introduit une concession (« bien que »).'], en: ['Elided conjunction (quoique)', '"although / even though".'] },
+};
+
+const FN_ROLE_I18N = {
+  '定冠词（阳性单数）': { fr: ['Article défini (masc. sg.)', 'Détermine un nom masculin singulier identifié.'], en: ['Definite article (masc. sg.)', '"the" before a masculine singular noun.'] },
+  '定冠词（阴性单数）': { fr: ['Article défini (fém. sg.)', 'Détermine un nom féminin singulier identifié.'], en: ['Definite article (fem. sg.)', '"the" before a feminine singular noun.'] },
+  '定冠词（复数）': { fr: ['Article défini (pluriel)', 'Détermine un nom pluriel identifié.'], en: ['Definite article (plural)', '"the" before a plural noun.'] },
+  '不定冠词（阳性单数）': { fr: ['Article indéfini (masc. sg.)', 'Introduit un nom masculin singulier non encore précisé.'], en: ['Indefinite article (masc. sg.)', '"a / an" before a masculine singular noun.'] },
+  '不定冠词（阴性单数）': { fr: ['Article indéfini (fém. sg.)', 'Introduit un nom féminin singulier non encore précisé.'], en: ['Indefinite article (fem. sg.)', '"a / an" before a feminine singular noun.'] },
+  '不定冠词 / 缩合冠词（复数）': { fr: ['Article indéfini / contracté (pl.)', 'Pluriel indéfini ou contraction de + les.'], en: ['Indefinite / contracted article (pl.)', '"some" or contraction of de + les.'] },
+  '部分冠词 / 缩合冠词': { fr: ['Article partitif / contracté', 'Quantité indénombrable ou contraction de + le.'], en: ['Partitive / contracted article', '"some" (uncountable) or contraction of de + le.'] },
+  '缩合介词（à + le）': { fr: ['Article contracté (à + le)', 'Contraction obligatoire de la préposition à et de le.'], en: ['Contracted preposition (à + le)', '"to the / at the / in the" (masc. sg.).'] },
+  '缩合介词（à + les）': { fr: ['Article contracté (à + les)', 'Contraction obligatoire de la préposition à et de les.'], en: ['Contracted preposition (à + les)', '"to the / at the" (plural).'] },
+  '介词': { fr: ['Préposition', 'Mot invariable reliant deux éléments de la phrase.'], en: ['Preposition', 'Invariable grammatical link word.'] },
+  '介词 / 副代词': { fr: ['Préposition / pronom adverbial', 'Indique un lieu/moyen ou remplace « de + nom ».'], en: ['Preposition / adverbial pronoun', '"in / by" or replaces "de + noun".'] },
+  '副词 / 连词': { fr: ['Adverbe / conjonction', 'Relie les étapes du discours ou précise une circonstance.'], en: ['Adverb / conjunction', 'Links clauses or sequences events.'] },
+  '副词': { fr: ['Adverbe', 'Précise le temps, la manière, la négation ou l’intensité.'], en: ['Adverb', 'Modifies a verb, adjective, or clause.'] },
+  '连词': { fr: ['Conjonction', 'Relie deux propositions ou groupes de mots.'], en: ['Conjunction', 'Connects words or clauses.'] },
+  '连词 / 副词': { fr: ['Conjonction / adverbe', 'Introduit une comparaison, une condition ou une nuance.'], en: ['Conjunction / adverb', 'Introduces a condition, comparison, or nuance.'] },
+  '连词 / 关系代词': { fr: ['Conjonction / pronom relatif', 'Introduit une subordonnée ou reprend un antécédent.'], en: ['Conjunction / relative pronoun', 'Introduces a clause ("that / whom / than").'] },
+  '关系代词 / 疑问代词': { fr: ['Pronom relatif / interrogatif', 'Reprend un sujet ou pose une question sur une personne.'], en: ['Relative / interrogative pronoun', '"who / which / that".'] },
+  '关系代词': { fr: ['Pronom relatif', 'Remplace un complément introduit par « de ».'], en: ['Relative pronoun', '"whose / of which / of whom".'] },
+  '关系副词 / 疑问副词': { fr: ['Adverbe relatif / interrogatif', 'Situe un lieu ou un moment.'], en: ['Relative / interrogative adverb', '"where / when".'] },
+  '连词 / 疑问副词': { fr: ['Conjonction / adverbe interrogatif', 'Exprime le moment (« quand »).'], en: ['Conjunction / interrogative adverb', '"when".'] },
+  '疑问副词 / 方式副词': { fr: ['Adverbe interrogatif / de manière', 'Interroge ou précise la manière.'], en: ['Interrogative / manner adverb', '"how".'] },
+  '连词词组成分': { fr: ['Locution conjonctive', 'Employé dans « parce que » pour exprimer la cause.'], en: ['Conjunction element', 'Used in "parce que" ("because").'] },
+  '否定副词': { fr: ['Adverbe de négation', 'Participe à la construction négative (ne… pas).'], en: ['Negation adverb', 'Forms French negation (ne… pas).'] },
+  '时间副词': { fr: ['Adverbe de temps', 'Situe l’action dans le temps.'], en: ['Time adverb', 'Specifies when an action takes place.'] },
+  '程度副词': { fr: ['Adverbe de degré', 'Modifie l’intensité d’un adjectif ou d’un adverbe.'], en: ['Degree adverb', 'Modifies intensity or degree.'] },
+  '数量/程度副词': { fr: ['Adverbe de quantité', 'Exprime une quantité ou une intensité.'], en: ['Quantity / degree adverb', 'Expresses quantity or extent.'] },
+  '主语人称代词': { fr: ['Pronom personnel sujet', 'Désigne le sujet grammatical du verbe.'], en: ['Subject personal pronoun', 'Grammatical subject of the verb.'] },
+  '主语代词': { fr: ['Pronom indéfini sujet', 'Désigne les gens en général ou « nous » à l’oral.'], en: ['Subject pronoun', '"one / people / we" (informal).'] },
+  '人称代词': { fr: ['Pronom personnel', 'Pronom sujet ou complément selon la position.'], en: ['Personal pronoun', 'Subject or object personal pronoun.'] },
+  '宾语/自反代词': { fr: ['Pronom complément / réfléchi', 'Complément d’objet ou pronom réfléchi devant le verbe.'], en: ['Object / reflexive pronoun', 'Direct/indirect object or reflexive pronoun.'] },
+  '自反代词': { fr: ['Pronom réfléchi', 'Construit les verbes pronominaux (3e personne).'], en: ['Reflexive pronoun', '"oneself / each other" in pronominal verbs.'] },
+  '重读/间接宾语代词': { fr: ['Pronom tonique / COI', 'Forme tonique ou complément indirect (« à lui / à elle »).'], en: ['Stressed / indirect object pronoun', '"him / to him / to her".'] },
+  '代词 / 主有形容词': { fr: ['Pronom COI / déterminant possessif', '« À eux/elles » devant un verbe, ou possessif devant un nom singulier.'], en: ['Indirect pronoun / possessive', '"to them" or "their" (before a singular noun).'] },
+  '主有形容词': { fr: ['Déterminant possessif', 'Indique la possession et s’accorde avec le nom possédé.'], en: ['Possessive determiner', 'Indicates possession and agrees with the noun.'] },
+  '指示代词 / 指示形容词': { fr: ['Pronom ou déterminant démonstratif', 'Désigne un élément proche ou déjà mentionné.'], en: ['Demonstrative pronoun / determiner', '"this / that / it".'] },
+  '指示形容词': { fr: ['Déterminant démonstratif', 'Désigne précisément le nom qu’il accompagne.'], en: ['Demonstrative determiner', '"this / that / these / those".'] },
+  '指示代词': { fr: ['Pronom démonstratif', 'Désigne un fait, une idée ou un objet déjà évoqué.'], en: ['Demonstrative pronoun', '"this / that".'] },
+  '指示代词（阳性单数）': { fr: ['Pronom démonstratif (masc. sg.)', 'Reprend un nom masculin singulier (souvent suivi de de/qui/que).'], en: ['Demonstrative pronoun (masc. sg.)', '"the one" (masculine singular).'] },
+  '指示代词（阴性单数）': { fr: ['Pronom démonstratif (fém. sg.)', 'Reprend un nom féminin singulier.'], en: ['Demonstrative pronoun (fem. sg.)', '"the one" (feminine singular).'] },
+  '指示代词（阳性复数）': { fr: ['Pronom démonstratif (masc. pl.)', 'Reprend un nom masculin pluriel.'], en: ['Demonstrative pronoun (masc. pl.)', '"the ones / those" (masculine plural).'] },
+  '指示代词（阴性复数）': { fr: ['Pronom démonstratif (fém. pl.)', 'Reprend un nom féminin pluriel.'], en: ['Demonstrative pronoun (fem. pl.)', '"the ones / those" (feminine plural).'] },
+  '泛指形容词': { fr: ['Déterminant indéfini', 'Indique une quantité ou une identité imprécise.'], en: ['Indefinite determiner', 'Indicates an unspecified quantity or identity.'] },
+  '泛指代词 / 形容词': { fr: ['Déterminant ou pronom indéfini', 'Exprime une pluralité ou une quantité indéterminée.'], en: ['Indefinite pronoun / determiner', 'Expresses an unspecified quantity.'] },
+  '否定泛指代词 / 形容词': { fr: ['Déterminant / pronom indéfini négatif', 'Exprime l’absence totale avec « ne ».'], en: ['Negative indefinite determiner/pronoun', '"none / not any" (paired with ne).'] },
+  '泛指代词 / 形容词（复数）': { fr: ['Déterminant / pronom indéfini (pl.)', 'Exprime la totalité ou l’altérité au pluriel.'], en: ['Indefinite pronoun / determiner (pl.)', '"all / others" (plural).'] },
+  '泛指形容词（阴性单数）': { fr: ['Déterminant indéfini (fém. sg.)', 'Exprime la totalité au féminin singulier.'], en: ['Indefinite determiner (fem. sg.)', '"all / the whole" (feminine singular).'] },
+  '泛指形容词（阴性复数）': { fr: ['Déterminant indéfini (fém. pl.)', 'Exprime la totalité au féminin pluriel.'], en: ['Indefinite determiner (fem. pl.)', '"all / every" (feminine plural).'] },
+  '形容词 / 代词（复数）': { fr: ['Adjectif / pronom (pluriel)', 'Exprime l’identité ou l’insistance au pluriel.'], en: ['Adjective / pronoun (plural)', '"same / themselves" (plural).'] },
+  '副代词': { fr: ['Pronom adverbial', 'Remplace un lieu ou un complément introduit par « à ».'], en: ['Adverbial pronoun', '"there" or replaces "à + thing".'] },
+};
+
+function describeElision(elKey, lang) {
+  if (lang === 'zh') return ELISION_PREFIXES[elKey] || ['', ''];
+  const hit = ELISION_I18N[elKey]?.[lang];
+  if (hit) return hit;
+  return lang === 'fr' ? ['Élision', 'Forme élidée devant voyelle ou h muet.'] : ['Elision', 'Elided form before a vowel or mute h.'];
+}
+
+function describeFnWord(word, lang) {
+  const zh = FUNCTION_WORDS[word];
+  if (!zh) return ['', ''];
+  if (lang === 'zh') return zh;
+  const hit = FN_ROLE_I18N[zh[0]]?.[lang];
+  if (hit) return hit;
+  return lang === 'fr' ? ['Mot grammatical', 'Mot-outil du français.'] : ['Function word', 'French grammatical word.'];
+}
 
 const ELISION_RE = /^([cdjlmnst]|qu|jusqu|lorsqu|puisqu|quoiqu)['’](.+)$/iu;
 const TOKEN_RE = /([A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)*)|([^A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)/g;
@@ -344,7 +430,12 @@ export function setupReader({
   go,
   getStudy,
   redraw,
+  getUi,
 }) {
+  const ui = () => getUi?.() || getMessages('zh');
+  const rd = () => ui().reader;
+  const lang = () => ui().lang || 'zh';
+
   const dialog = document.querySelector('#reader-dialog');
   if (!dialog) return null;
   const input = dialog.querySelector('#reader-input');
@@ -386,11 +477,12 @@ export function setupReader({
 
   function renderSampleBar() {
     if (!samplesEl) return;
-    const buttons = SAMPLES.map((sample) => {
+    const t = rd();
+    const buttons = SAMPLES.map((sample, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'word-action';
-      btn.textContent = sample.label;
+      btn.textContent = t.samples[idx] || sample.label;
       btn.onclick = () => {
         input.value = sample.text;
         analyze();
@@ -402,7 +494,7 @@ export function setupReader({
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'word-action';
-      btn.textContent = `最近 ${idx + 1}`;
+      btn.textContent = t.recent(idx + 1);
       btn.title = snippet.slice(0, 60);
       btn.onclick = () => {
         input.value = snippet;
@@ -531,15 +623,16 @@ export function setupReader({
   function selectElision(tokenIndex, elKey) {
     activeTokenIndex = tokenIndex;
     renderPassage();
+    const t = rd();
     const token = currentTokens[tokenIndex];
-    const [role, explain] = ELISION_PREFIXES[elKey];
+    const [role, explain] = describeElision(elKey, lang());
     const sentence = sentences.get(token.sentenceIndex) || '';
     const title = document.createElement('h3');
     title.lang = 'fr';
     title.textContent = token.raw;
     const meta = document.createElement('span');
     meta.className = 'reader-meta';
-    meta.textContent = `${role} · 省音标记`;
+    meta.textContent = `${role} · ${t.elisionTag}`;
     const header = document.createElement('div');
     header.className = 'reader-card-head';
     header.append(title, meta);
@@ -552,7 +645,7 @@ export function setupReader({
       const speakSentence = document.createElement('button');
       speakSentence.type = 'button';
       speakSentence.className = 'word-action';
-      speakSentence.textContent = '▷ 读句';
+      speakSentence.textContent = t.speakSentence;
       speakSentence.onclick = () => speak(sentence, speakSentence, feedback);
       actions.append(speakSentence);
     }
@@ -563,6 +656,7 @@ export function setupReader({
   }
 
   function renderVocabSummary() {
+    const t = rd();
     const seen = new Map();
     currentTokens.forEach((token, index) => {
       if (!token.isWord) return;
@@ -585,7 +679,7 @@ export function setupReader({
     const headRow = document.createElement('div');
     headRow.className = 'study-actions';
     const heading = document.createElement('h3');
-    heading.textContent = `本段实词 · ${items.length} 个词`;
+    heading.textContent = t.vocabHeading(items.length);
     headRow.append(heading);
 
     const unmarked = items.filter(({ node }) => {
@@ -596,7 +690,7 @@ export function setupReader({
       const favAll = document.createElement('button');
       favAll.type = 'button';
       favAll.className = 'word-action';
-      favAll.textContent = `☆ 收藏未标记词 (${unmarked.length})`;
+      favAll.textContent = t.favUnmarked(unmarked.length);
       favAll.onclick = () => {
         for (const { node } of unmarked) study.setQuickFavorite(node, true);
         renderPassage();
@@ -619,9 +713,13 @@ export function setupReader({
       strong.textContent = node.word;
       const em = document.createElement('em');
       em.textContent = `${posLabel(node.pos)} · ${node.level}`;
-      const small = document.createElement('small');
-      small.textContent = gloss(node) || '暂无中文提示';
-      jump.append(strong, em, small);
+      jump.append(strong, em);
+      const g = gloss(node) || t.noGloss;
+      if (g) {
+        const small = document.createElement('small');
+        small.textContent = g;
+        jump.append(small);
+      }
       jump.onclick = () => {
         dialog.close();
         go(node.id);
@@ -634,7 +732,7 @@ export function setupReader({
         const rec = study?.getRecord(node);
         const on = Boolean(rec?.favorite);
         favBtn.textContent = on ? '★' : '☆';
-        favBtn.title = on ? '取消收藏' : '加入学习';
+        favBtn.title = on ? t.favRemoveTitle : t.favAddTitle;
         favBtn.setAttribute('aria-pressed', String(on));
       };
       syncFav();
@@ -655,6 +753,8 @@ export function setupReader({
     activeTokenIndex = tokenIndex;
     activeCandidateIndex = candidateIndex;
     renderPassage();
+    const t = rd();
+    const u = ui();
     const token = currentTokens[tokenIndex];
     if (!token) return;
     const resolved = resolutions.get(token.raw.toLocaleLowerCase('fr'));
@@ -662,12 +762,13 @@ export function setupReader({
     const sentence = sentences.get(token.sentenceIndex) || '';
 
     if (resolved.fn) {
+      const [fnRole, fnExplain] = describeFnWord(resolved.fn.word, lang());
       const title = document.createElement('h3');
       title.lang = 'fr';
       title.textContent = token.raw;
       const meta = document.createElement('span');
       meta.className = 'reader-meta';
-      meta.textContent = `${resolved.fn.role} · 语法功能词（不占主词图节点）`;
+      meta.textContent = `${fnRole} · ${t.fnWordTag}`;
       const header = document.createElement('div');
       header.className = 'reader-card-head';
       header.append(title, meta);
@@ -680,20 +781,20 @@ export function setupReader({
       const speakWord = document.createElement('button');
       speakWord.type = 'button';
       speakWord.className = 'word-action';
-      speakWord.textContent = '▷ 读词';
+      speakWord.textContent = t.speakWord;
       speakWord.onclick = () => speak(token.raw, speakWord, feedback);
       actions.append(speakWord);
       if (sentence) {
         const speakSentence = document.createElement('button');
         speakSentence.type = 'button';
         speakSentence.className = 'word-action';
-        speakSentence.textContent = '▷ 读句';
+        speakSentence.textContent = t.speakSentence;
         speakSentence.onclick = () => speak(sentence, speakSentence, feedback);
         actions.append(speakSentence);
       }
       const glossEl = document.createElement('p');
       glossEl.className = 'study-gloss';
-      glossEl.textContent = resolved.fn.gloss;
+      glossEl.textContent = fnExplain;
       cardEl.replaceChildren(header, actions, feedback, glossEl);
       return;
     }
@@ -714,7 +815,7 @@ export function setupReader({
     meta.textContent = [
       posLabel(node.pos),
       node.level,
-      form && form !== node.word ? `词形：${token.raw}${detail ? `（${describeForm(node, detail)}）` : ''}` : '',
+      form && form !== node.word ? t.formLabel(token.raw, detail ? describeForm(node, detail) : '') : '',
     ].filter(Boolean).join(' · ');
     header.append(title, meta);
 
@@ -727,7 +828,7 @@ export function setupReader({
     const speakWord = document.createElement('button');
     speakWord.type = 'button';
     speakWord.className = 'word-action';
-    speakWord.textContent = '▷ 读词';
+    speakWord.textContent = t.speakWord;
     speakWord.onclick = () => speak(node.word, speakWord, feedback);
     actions.append(speakWord);
 
@@ -735,7 +836,7 @@ export function setupReader({
       const speakSentence = document.createElement('button');
       speakSentence.type = 'button';
       speakSentence.className = 'word-action';
-      speakSentence.textContent = '▷ 读句';
+      speakSentence.textContent = t.speakSentence;
       speakSentence.onclick = () => speak(sentence, speakSentence, feedback);
       actions.append(speakSentence);
     }
@@ -745,11 +846,11 @@ export function setupReader({
       const fav = document.createElement('button');
       fav.type = 'button';
       fav.className = 'word-action';
-      fav.textContent = rec?.favorite ? '★ 已收藏' : '☆ 收藏学习';
+      fav.textContent = rec?.favorite ? t.favSaved : t.favLearn;
       fav.onclick = () => {
         const cur = study.getRecord(node);
         const next = study.setQuickFavorite(node, !cur?.favorite);
-        fav.textContent = next?.favorite ? '★ 已收藏' : '☆ 收藏学习';
+        fav.textContent = next?.favorite ? t.favSaved : t.favLearn;
         renderPassage();
         renderVocabSummary();
         redraw?.();
@@ -760,7 +861,7 @@ export function setupReader({
     const openMap = document.createElement('button');
     openMap.type = 'button';
     openMap.className = 'primary-button';
-    openMap.textContent = '在词网中打开';
+    openMap.textContent = t.openInMap;
     openMap.onclick = () => {
       dialog.close();
       go(node.id, { form, detail });
@@ -784,20 +885,31 @@ export function setupReader({
 
     const metaSlot = document.createElement('p');
     metaSlot.className = 'candidate-note';
-    const glossEl = document.createElement('p');
-    glossEl.className = 'study-gloss';
-    glossEl.textContent = gloss(node) || '暂无中文提示';
+    const gText = gloss(node) || t.noGloss;
+    const glossEl = gText ? document.createElement('p') : null;
+    if (glossEl) {
+      glossEl.className = 'study-gloss';
+      glossEl.textContent = gText;
+    }
     const defsSlot = document.createElement('div');
-    defsSlot.innerHTML = '<p class="candidate-note">正在载入法语义项…</p>';
-    children.push(actions, feedback, metaSlot, glossEl, defsSlot);
+    defsSlot.innerHTML = `<p class="candidate-note">${t.loadingDefs}</p>`;
+    children.push(actions, feedback, metaSlot);
+    if (glossEl) children.push(glossEl);
+    children.push(defsSlot);
     cardEl.replaceChildren(...children);
 
     loadMeta?.(node).then((info) => {
       if (!metaSlot.isConnected || !info) return;
+      const curLang = lang();
       const parts = [];
       if (info.ipa) parts.push(`/${info.ipa}/`);
       if (info.genderLabel) parts.push(info.genderLabel);
-      if (info.forms?.length) parts.push(`常见词形：${info.forms.slice(0, 3).map(([f, t]) => `${f}(${t})`).join(' · ')}`);
+      if (info.forms?.length) {
+        parts.push(`${u.panelFormsPrefix}${info.forms.slice(0, 3).map(([f, tag]) => {
+          const localizedTag = translateFormTag(tag, curLang);
+          return localizedTag ? `${f} (${localizedTag})` : f;
+        }).join(' · ')}`);
+      }
       metaSlot.textContent = parts.join(' · ');
     });
 
@@ -823,33 +935,34 @@ export function setupReader({
   }
 
   async function analyze() {
+    const t = rd();
     const text = input.value.trim();
     if (!text) {
-      statusEl.textContent = '请先输入或粘贴法语文本，或点击上方示例。';
+      statusEl.textContent = t.emptyInput;
       return;
     }
-    statusEl.textContent = '正在对照 Lexique 4 词形与词网…';
+    statusEl.textContent = t.analyzing;
     currentTokens = tokenizeFrench(text);
     sentences = extractSentences(currentTokens);
-    const uniqueRaw = [...new Set(currentTokens.filter((t) => t.isWord).map((t) => t.raw))];
+    const uniqueRaw = [...new Set(currentTokens.filter((tk) => tk.isWord).map((tk) => tk.raw))];
     const resolvedEntries = await Promise.all(
       uniqueRaw.map(async (raw) => [raw.toLocaleLowerCase('fr'), await resolveWord(raw)])
     );
     resolutions = new Map(resolvedEntries);
-    activeTokenIndex = currentTokens.findIndex((t) => {
-      if (!t.isWord) return false;
-      const r = resolutions.get(t.raw.toLocaleLowerCase('fr'));
+    activeTokenIndex = currentTokens.findIndex((tk) => {
+      if (!tk.isWord) return false;
+      const r = resolutions.get(tk.raw.toLocaleLowerCase('fr'));
       return r && !r.fn && r.candidates.length > 0;
     });
     if (activeTokenIndex < 0) {
-      activeTokenIndex = currentTokens.findIndex((t) => t.isWord && resolutions.has(t.raw.toLocaleLowerCase('fr')));
+      activeTokenIndex = currentTokens.findIndex((tk) => tk.isWord && resolutions.has(tk.raw.toLocaleLowerCase('fr')));
     }
     saveHistory(text);
-    statusEl.textContent = `已解析 ${currentTokens.filter((t) => t.isWord).length} 个词次，点击任意高亮词即可查义、朗读与收藏。`;
+    statusEl.textContent = t.analyzed(currentTokens.filter((tk) => tk.isWord).length);
     renderPassage();
     renderVocabSummary();
     if (activeTokenIndex >= 0) selectToken(activeTokenIndex, 0);
-    else cardEl.innerHTML = '<p class="candidate-note">这段文本中暂未匹配到词网主词条；你仍可点击上方朗读全段。</p>';
+    else cardEl.innerHTML = `<p class="candidate-note">${t.noMatches}</p>`;
   }
 
   analyzeBtn?.addEventListener('click', analyze);
@@ -863,7 +976,18 @@ export function setupReader({
   });
 
   return {
+    refreshLanguage() {
+      renderSampleBar();
+      if (!dialog.open) return;
+      renderVocabSummary();
+      if (activeTokenIndex >= 0) {
+        const tk = currentTokens[activeTokenIndex];
+        if (tk?.isElision) selectElision(activeTokenIndex, tk.raw.toLocaleLowerCase('fr').replace('’', "'"));
+        else selectToken(activeTokenIndex, activeCandidateIndex);
+      }
+    },
     open(initialText = '') {
+      renderSampleBar();
       if (initialText) input.value = initialText;
       else if (!input.value.trim()) input.value = SAMPLES[0].text;
       dialog.showModal();
