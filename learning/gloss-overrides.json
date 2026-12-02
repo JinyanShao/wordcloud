@@ -2,6 +2,7 @@
   "version": 1,
   "description": "Curated modern Chinese core glosses filling missing A1/A2 entries and replacing corrupted, profane, or archaic CFDICT hints without altering hash-locked upstream graph artifacts.",
   "overrides": {
+    "405": {"word": "aller", "zh": "去程；单程票（aller simple）", "suppressRaw": true},
     "4590": {"word": "emprunter", "zh": "借；借用；走（某条路）", "suppressRaw": true},
     "5437": {"word": "fou", "zh": "疯子；狂人；象（国际象棋）", "suppressRaw": true},
     "5438": {"word": "fou", "zh": "疯狂的；痴迷的；极多的", "suppressRaw": true},

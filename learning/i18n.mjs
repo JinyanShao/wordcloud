@@ -1,0 +1,261 @@
+/**
+ * Minimalist trilingual UI dictionary (中文 / Français / English).
+ * Defaults to 'zh'; supports ?lang=fr|en|zh URL parameter and localStorage persistence.
+ */
+
+const STORAGE_KEY = 'wordcloud.ui.lang';
+export const SUPPORTED_LANGS = ['zh', 'fr', 'en'];
+
+const STRINGS = {
+  zh: {
+    htmlLang: 'zh-CN',
+    title: 'wordcloud · 法语词网',
+    langPill: '中文',
+    langTitle: '切换界面语言：中文 / Français / English',
+    brandSub: '法语词网',
+    searchPlaceholder: '搜索一个法语词或词形 (/)',
+    searchAria: '搜索法语词',
+    navReader: '阅读',
+    navStudy: '学习',
+    navResetHome: '全图',
+    navResetBack: '返回全图',
+    mapIntro: '搜索一个词，认识它的词族。',
+    familyStart: '试试 lent 词族',
+    legendToggle: '图的语言',
+    legendRadial: '中心常用 · 外围进阶',
+    legendRadialSub: '半径由等级与频率决定',
+    legendLayout: '词群线索',
+    legendLayoutSub: '只影响角度，不等于正式关系',
+    legendOfficial: '来源确认 / 证据检查',
+    legendPersonal: '我的词与关系',
+    legendStudy: '学习中（蓝圈）· 已掌握（蓝点）',
+    legendStudySub: '可在“我的学习”切换显示',
+    legendNoticeBtn: '完整来源与许可',
+    focusLegendNote: '细虚线＝自动候选 · 橙虚线＝我的关系',
+    relShort: { syn: '近义', fam: '派生', compare: '对比', drift: '漂移', trap: '易混', ant: '反义', cause: '因果' },
+    pos: { NOM: '名词', VER: '动词', ADJ: '形容词', ADV: '副词', PRE: '介词', CON: '连词', PRO: '代词', ART: '冠词', AUX: '助动词', ONO: '感叹词', '': '词' },
+    statsGlobal: (e, s, l) => `${e.toLocaleString()} 主词 · ${s.toLocaleString()} 支撑词 · ${l.toLocaleString()} 词群线索`,
+    statsMine: (c) => `我的学习网 · ${c} 个词`,
+    statsFocused: (word, count) => `${word} · ${count} 条当前可见关系`,
+    addEyebrow: '我的词网',
+    addTitle: '添加一个词',
+    addWordLabel: '法语词',
+    addGlossLabel: '中文提示',
+    addTargetLabel: '连接到',
+    addReasonLabel: '我为什么连接它们',
+    addCancel: '取消',
+    addSubmit: '加入我的词网',
+    studyEyebrow: '记忆与复习 · FSRS',
+    studyTitle: '我的学习',
+    readerEyebrow: '真实文本联动 · Lexique 4',
+    readerTitle: '阅读辅助',
+    readerPlaceholder: '粘贴一段法语课文、新闻或句子，点击解析后即可逐词查义、听发音、加入词网复习…',
+    readerAnalyze: '解析文本',
+    readerSpeakAll: '▷ 朗读全段',
+    noticeEyebrow: '归属声明与许可边界',
+    noticeTitle: '数据来源与许可',
+    noticeIntro: '本软件自有代码采用 MIT 许可证；第三方语言学数据与语料摘录仍受各自上游许可约束，不转授为 MIT。',
+    noticeFooter: '个人学习记录、自建词与笔记均保存在当前浏览器本地存储；跨设备迁移请通过“我的学习 → 备份与恢复”导出 JSON 文件。',
+    speakBtn: '▷ 发音',
+    panelCoreGloss: '核心学习释义',
+    panelCuratedGloss: '常用核心释义 · 已校对',
+    panelRawGloss: '中文提示 · 可能不完整',
+    panelSecondaryGloss: '词典扩展提示（CFDICT）：',
+    panelNotesTitle: '我的笔记',
+    panelNotesPlaceholder: '记录记忆法、易混提醒或课堂语境…',
+    panelSaveNote: '保存笔记',
+    panelSensesTitle: '法语义项',
+    panelReviewedRel: '项目审校关系',
+    panelSourcedRel: '来源确认关系',
+    panelMyRel: '我的关系',
+    panelMyRelEmpty: '暂无个人连接，可以把这个词连到另一个你学过的词。',
+    panelLinkBtn: '+ 连接其他词',
+    panelFormClues: '形音线索 · 自动候选',
+    panelStructClues: '构词线索 · 待核准',
+    panelFormsPrefix: '常见词形：',
+    panelFromForm: '来自词形检索：',
+    badgePersonal: '我的词',
+    badgeEligible: (lvl) => `${lvl} 主词表`,
+    badgeSupport: '官方关系支撑词',
+  },
+  fr: {
+    htmlLang: 'fr',
+    title: 'wordcloud · Graphe lexical du français',
+    langPill: 'FR',
+    langTitle: 'Changer de langue : 中文 / Français / English',
+    brandSub: 'Graphe lexical',
+    searchPlaceholder: 'Chercher un mot ou une forme (/)',
+    searchAria: 'Rechercher un mot français',
+    navReader: 'Lecteur',
+    navStudy: 'Étude',
+    navResetHome: 'Vue globale',
+    navResetBack: 'Vue globale',
+    mapIntro: 'Explorez un mot et sa famille lexicale.',
+    familyStart: 'Essayer la famille « lent »',
+    legendToggle: 'Légende',
+    legendRadial: 'Centre fréquent · Périphérie avancée',
+    legendRadialSub: 'Rayon basé sur le niveau CEFR et la fréquence',
+    legendLayout: 'Indices de regroupement',
+    legendLayoutSub: 'Orientent l’angle uniquement, hors relations formelles',
+    legendOfficial: 'Relations sourcées / vérifiées',
+    legendPersonal: 'Mes mots et liens',
+    legendStudy: 'En cours (cercle bleu) · Maîtrisé (point bleu)',
+    legendStudySub: 'Activable dans « Mon apprentissage »',
+    legendNoticeBtn: 'Sources & Licences',
+    focusLegendNote: 'Tiret fin = candidat auto · Orange = lien perso',
+    relShort: { syn: 'Syn.', fam: 'Dériv.', compare: 'Nuance', drift: 'Gliss.', trap: 'Faux ami', ant: 'Ant.', cause: 'Cause' },
+    pos: { NOM: 'Nom', VER: 'Verbe', ADJ: 'Adjectif', ADV: 'Adverbe', PRE: 'Préposition', CON: 'Conjonction', PRO: 'Pronom', ART: 'Article', AUX: 'Auxiliaire', ONO: 'Interjection', '': 'Mot' },
+    statsGlobal: (e, s, l) => `${e.toLocaleString('fr-CH')} mots · ${s.toLocaleString('fr-CH')} pivots · ${l.toLocaleString('fr-CH')} liens de carte`,
+    statsMine: (c) => `Ma carte personnelle · ${c} mots`,
+    statsFocused: (word, count) => `${word} · ${count} relations affichées`,
+    addEyebrow: 'Ma carte',
+    addTitle: 'Ajouter un mot',
+    addWordLabel: 'Mot français',
+    addGlossLabel: 'Définition / note courte',
+    addTargetLabel: 'Relier à',
+    addReasonLabel: 'Raison du lien',
+    addCancel: 'Annuler',
+    addSubmit: 'Ajouter à ma carte',
+    studyEyebrow: 'Répétition espacée · FSRS',
+    studyTitle: 'Mon apprentissage',
+    readerEyebrow: 'Lecture interactive · Lexique 4',
+    readerTitle: 'Lecteur de texte',
+    readerPlaceholder: 'Collez un texte français (article, cours, phrase) puis cliquez sur Analyser pour explorer chaque mot…',
+    readerAnalyze: 'Analyser',
+    readerSpeakAll: '▷ Tout lire',
+    noticeEyebrow: 'Attribution & Licences',
+    noticeTitle: 'Sources & Licences',
+    noticeIntro: 'Le code applicatif est sous licence MIT. Les ressources linguistiques tierces conservent leurs licences d’origine (notamment FLELex CC BY-NC-SA 4.0, usage non commercial).',
+    noticeFooter: 'Toute votre progression (FSRS, mots personnels, notes) reste stockée localement dans votre navigateur ; exportez un fichier JSON pour synchroniser vos appareils.',
+    speakBtn: '▷ Écouter',
+    panelCoreGloss: 'Sens clé (chinois)',
+    panelCuratedGloss: 'Sens vérifié (chinois)',
+    panelRawGloss: 'Indice chinois · CFDICT',
+    panelSecondaryGloss: 'Indice étendu (CFDICT) : ',
+    panelNotesTitle: 'Mes notes',
+    panelNotesPlaceholder: 'Ajouter un moyen mnémotechnique ou un exemple de cours…',
+    panelSaveNote: 'Enregistrer',
+    panelSensesTitle: 'Définitions Wiktionnaire',
+    panelReviewedRel: 'Relations annotées',
+    panelSourcedRel: 'Relations sourcées',
+    panelMyRel: 'Mes liens',
+    panelMyRelEmpty: 'Aucun lien personnel pour ce mot. Reliez-le à un mot que vous connaissez déjà.',
+    panelLinkBtn: '+ Relier un mot',
+    panelFormClues: 'Pistes formelles · Candidats auto',
+    panelStructClues: 'Pistes morphologiques · À vérifier',
+    panelFormsPrefix: 'Formes courantes : ',
+    panelFromForm: 'Depuis la forme fléchie : ',
+    badgePersonal: 'Mot personnel',
+    badgeEligible: (lvl) => `Niveau ${lvl}`,
+    badgeSupport: 'Mot pivot',
+  },
+  en: {
+    htmlLang: 'en',
+    title: 'wordcloud · French Lexical Graph',
+    langPill: 'EN',
+    langTitle: 'Switch UI language: 中文 / Français / English',
+    brandSub: 'French Lexical Map',
+    searchPlaceholder: 'Search a French word or form (/)',
+    searchAria: 'Search French vocabulary',
+    navReader: 'Reader',
+    navStudy: 'Study',
+    navResetHome: 'Full Map',
+    navResetBack: 'Full Map',
+    mapIntro: 'Explore a French word and its lexical neighborhood.',
+    familyStart: 'Try the "lent" family',
+    legendToggle: 'Legend',
+    legendRadial: 'Frequent center · Advanced outer ring',
+    legendRadialSub: 'Radius encodes CEFR level & corpus frequency',
+    legendLayout: 'Cluster layout signals',
+    legendLayoutSub: 'Shape angular position only; distinct from formal relations',
+    legendOfficial: 'Source-grounded / reviewed relations',
+    legendPersonal: 'My words & links',
+    legendStudy: 'Learning (blue ring) · Known (blue dot)',
+    legendStudySub: 'Toggle visibility in "My Study"',
+    legendNoticeBtn: 'Sources & Licenses',
+    focusLegendNote: 'Dashed = auto candidate · Orange = personal link',
+    relShort: { syn: 'Syn.', fam: 'Deriv.', compare: 'Nuance', drift: 'Drift', trap: 'Confus.', ant: 'Ant.', cause: 'Cause' },
+    pos: { NOM: 'Noun', VER: 'Verb', ADJ: 'Adjective', ADV: 'Adverb', PRE: 'Preposition', CON: 'Conjunction', PRO: 'Pronoun', ART: 'Article', AUX: 'Auxiliary', ONO: 'Interjection', '': 'Word' },
+    statsGlobal: (e, s, l) => `${e.toLocaleString('en-US')} words · ${s.toLocaleString('en-US')} pivots · ${l.toLocaleString('en-US')} layout links`,
+    statsMine: (c) => `My Study Map · ${c} words`,
+    statsFocused: (word, count) => `${word} · ${count} visible relations`,
+    addEyebrow: 'Personal Map',
+    addTitle: 'Add a Word',
+    addWordLabel: 'French word',
+    addGlossLabel: 'Short meaning / hint',
+    addTargetLabel: 'Link to',
+    addReasonLabel: 'Why link them',
+    addCancel: 'Cancel',
+    addSubmit: 'Add to My Map',
+    studyEyebrow: 'Spaced Repetition · FSRS',
+    studyTitle: 'My Study',
+    readerEyebrow: 'Interactive Text Reader · Lexique 4',
+    readerTitle: 'French Text Reader',
+    readerPlaceholder: 'Paste a French article, sentence, or textbook paragraph, then click Analyze to inspect every word…',
+    readerAnalyze: 'Analyze',
+    readerSpeakAll: '▷ Read All',
+    noticeEyebrow: 'Attribution & License Scope',
+    noticeTitle: 'Data Sources & Licenses',
+    noticeIntro: 'Application source code is MIT-licensed. Upstream linguistic datasets retain their original licenses (notably FLELex CC BY-NC-SA 4.0, non-commercial use only).',
+    noticeFooter: 'All study progress, FSRS cards, custom words, and notes stay locally in your browser; export JSON backups to sync across devices.',
+    speakBtn: '▷ Listen',
+    panelCoreGloss: 'Core Gloss (ZH)',
+    panelCuratedGloss: 'Verified Gloss (ZH)',
+    panelRawGloss: 'Chinese Hint · CFDICT',
+    panelSecondaryGloss: 'Extended hint (CFDICT): ',
+    panelNotesTitle: 'My Notes',
+    panelNotesPlaceholder: 'Add a mnemonic, nuance, or class note…',
+    panelSaveNote: 'Save Note',
+    panelSensesTitle: 'French Definitions (Wiktionnaire)',
+    panelReviewedRel: 'Project-Reviewed Relations',
+    panelSourcedRel: 'Source-Grounded Relations',
+    panelMyRel: 'My Links',
+    panelMyRelEmpty: 'No personal links yet. Connect this word to another word you know.',
+    panelLinkBtn: '+ Link Word',
+    panelFormClues: 'Form & Sound Clues · Auto',
+    panelStructClues: 'Morphology Clues · Unreviewed',
+    panelFormsPrefix: 'Common forms: ',
+    panelFromForm: 'Matched inflected form: ',
+    badgePersonal: 'Personal Word',
+    badgeEligible: (lvl) => `${lvl} Core`,
+    badgeSupport: 'Support Pivot',
+  },
+};
+
+export function resolveInitialLang(searchStr = '', stored = '') {
+  try {
+    const params = new URLSearchParams(searchStr);
+    const queryLang = (params.get('lang') || '').toLowerCase();
+    if (SUPPORTED_LANGS.includes(queryLang)) return queryLang;
+  } catch (_) {
+    // Ignore malformed query string
+  }
+  const saved = String(stored || '').toLowerCase();
+  if (SUPPORTED_LANGS.includes(saved)) return saved;
+  return 'zh';
+}
+
+export function nextLang(current) {
+  const idx = SUPPORTED_LANGS.indexOf(current);
+  return SUPPORTED_LANGS[(idx + 1) % SUPPORTED_LANGS.length];
+}
+
+export function getMessages(lang) {
+  return STRINGS[lang] || STRINGS.zh;
+}
+
+export function saveLang(lang) {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, lang);
+  } catch (_) {
+    // Ignore storage failure
+  }
+}
+
+export function loadSavedLang() {
+  try {
+    return typeof localStorage !== 'undefined' ? (localStorage.getItem(STORAGE_KEY) || '') : '';
+  } catch (_) {
+    return '';
+  }
+}

@@ -339,4 +339,9 @@ button { color: inherit; }
 .backup-file-picker:focus-within { border-color: var(--ink); box-shadow: 0 0 0 2px rgba(23,24,22,.12); }
 .backup-file-trigger { background: #fff; font-weight: 550; }
 .backup-file-name { margin: 0; flex: 1 1 200px; }
-@media (max-width: 720px) { .reader-split { grid-template-columns: 1fr; } }
+.lang-toggle { min-width: 34px; font-weight: 550; letter-spacing: .02em; }
+@media (max-width: 720px) {
+  .reader-split { grid-template-columns: 1fr; }
+  .topbar-actions .quiet-button { padding: 0 6px; font-size: 11px; }
+  .lang-toggle { min-width: 30px; }
+}

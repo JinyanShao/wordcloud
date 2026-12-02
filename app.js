@@ -70,6 +70,125 @@
   const learnerRelationsByPair = new Map();
   const learnerSenseByLexeme = new Map(LEARNER_SENSE_CONTENT.records.map((record) => [String(record.lexeme_id), record]));
   let glossOverrides = {};
+  let suppressedEdgePairs = new Set();
+  function mergeCoreRelations(payload) {
+    if (!payload || typeof payload !== "object") return;
+    if (Array.isArray(payload.suppressEdges)) {
+      suppressedEdgePairs = new Set(payload.suppressEdges.map(([a, b]) => pairKey(String(a), String(b))));
+      for (const [id, list] of officialAdj) {
+        const filtered = list.filter((edge) => !suppressedEdgePairs.has(pairKey(id, edge.other)));
+        if (filtered.length !== list.length) officialAdj.set(id, filtered);
+      }
+    }
+    if (Array.isArray(payload.relations)) {
+      for (const rel of payload.relations) {
+        const a = String(rel.a), b = String(rel.b);
+        if (!nodeById.has(a) || !nodeById.has(b) || a === b) continue;
+        const already = (officialAdj.get(a) || []).some((e) => e.other === b && e.relation === rel.relation);
+        if (already) continue;
+        const base = {
+          a, b, relation: rel.relation, dimension: "pedagogical_core", subtype: "core_curated",
+          direction: "", label: rel.label || "", explanation: rel.explanation || "",
+          confidence: 0.99, review: "editorial_reviewed", kind: "official",
+        };
+        if (!officialAdj.has(a)) officialAdj.set(a, []);
+        if (!officialAdj.has(b)) officialAdj.set(b, []);
+        officialAdj.get(a).push({ ...base, other: b });
+        officialAdj.get(b).push({ ...base, other: a });
+      }
+    }
+    if (selected && !selected.startsWith("family-")) {
+      enterFocus(selected, { addTrail: false, preserveCenter: true });
+    }
+  }
+  fetch("learning/core-relations.json?v=learning-8")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => mergeCoreRelations(data))
+    .catch(() => {});
+  let uiLang = "zh";
+  let i18nMod = null;
+  let uiMsg = null;
+  function tr(key, fallback) {
+    return (uiMsg && key in uiMsg) ? uiMsg[key] : fallback;
+  }
+  function applyUiLanguage(lang) {
+    if (!i18nMod) return;
+    uiLang = lang;
+    uiMsg = i18nMod.getMessages(lang);
+    document.documentElement.lang = uiMsg.htmlLang;
+    document.title = uiMsg.title;
+    const setText = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
+    setText(".brand small", uiMsg.brandSub);
+    if (search) {
+      search.placeholder = uiMsg.searchPlaceholder;
+      search.setAttribute("aria-label", uiMsg.searchAria);
+    }
+    setText("#reader-open", uiMsg.navReader);
+    setText("#study-open-label", uiMsg.navStudy);
+    setText("#reset", selected ? uiMsg.navResetBack : uiMsg.navResetHome);
+    const langBtn = $("#lang-toggle");
+    if (langBtn) {
+      langBtn.textContent = uiMsg.langPill;
+      langBtn.title = uiMsg.langTitle;
+    }
+    setText("#map-copy p", uiMsg.mapIntro);
+    setText("#family-start", uiMsg.familyStart);
+    setText("#legend-toggle", uiMsg.legendToggle);
+    setText("#notice-open", uiMsg.legendNoticeBtn);
+    const legendSpans = document.querySelectorAll("#legend-body > p > span");
+    if (legendSpans.length >= 5) {
+      legendSpans[0].innerHTML = `${escapeHtml(uiMsg.legendRadial)}<br><small>${escapeHtml(uiMsg.legendRadialSub)}</small>`;
+      legendSpans[1].innerHTML = `${escapeHtml(uiMsg.legendLayout)}<br><small>${escapeHtml(uiMsg.legendLayoutSub)}</small>`;
+      legendSpans[2].textContent = uiMsg.legendOfficial;
+      legendSpans[3].textContent = uiMsg.legendPersonal;
+      legendSpans[4].innerHTML = `${escapeHtml(uiMsg.legendStudy)}<br><small>${escapeHtml(uiMsg.legendStudySub)}</small>`;
+    }
+    const flKeys = ["syn", "fam", "compare", "drift", "trap", "ant", "cause"];
+    const flSpans = document.querySelectorAll("#focus-legend > span");
+    flSpans.forEach((span, i) => {
+      const k = flKeys[i];
+      const dot = span.querySelector("i");
+      if (k && uiMsg.relShort?.[k] && dot) {
+        span.replaceChildren(dot, document.createTextNode(uiMsg.relShort[k]));
+      }
+    });
+    setText("#focus-legend small", uiMsg.focusLegendNote);
+    setText("#add-dialog .eyebrow", uiMsg.addEyebrow);
+    setText("#add-title", uiMsg.addTitle);
+    setText("#add-cancel", uiMsg.addCancel);
+    setText("#add-form .primary-button", uiMsg.addSubmit);
+    setText("#study-dialog .eyebrow", uiMsg.studyEyebrow);
+    setText("#study-title", uiMsg.studyTitle);
+    setText("#reader-dialog .eyebrow", uiMsg.readerEyebrow);
+    setText("#reader-title", uiMsg.readerTitle);
+    const readerInput = $("#reader-input");
+    if (readerInput) readerInput.placeholder = uiMsg.readerPlaceholder;
+    setText("#reader-analyze", uiMsg.readerAnalyze);
+    setText("#reader-speak-all", uiMsg.readerSpeakAll);
+    setText("#notice-dialog .eyebrow", uiMsg.noticeEyebrow);
+    setText("#notice-title", uiMsg.noticeTitle);
+    setText("#notice-dialog .study-summary", uiMsg.noticeIntro);
+    setText("#notice-dialog .candidate-note", uiMsg.noticeFooter);
+    Object.assign(posNames, uiMsg.pos);
+    updateStats();
+    if (selected) {
+      const current = nodeById.get(selected);
+      if (current) renderPanel(current, { preserveScroll: true });
+    }
+  }
+  import("./learning/i18n.mjs?v=learning-7")
+    .then((mod) => {
+      i18nMod = mod;
+      const initial = mod.resolveInitialLang(window.location.search, mod.loadSavedLang());
+      applyUiLanguage(initial);
+      $("#lang-toggle")?.addEventListener("click", () => {
+        const next = mod.nextLang(uiLang);
+        mod.saveLang(next);
+        applyUiLanguage(next);
+      });
+    })
+    .catch(() => {});
+
   fetch("learning/gloss-overrides.json?v=learning-6")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
@@ -349,7 +468,7 @@
     focusLegend.classList.add("hidden");
     $("#legend").classList.remove("focus-hidden");
     $("#map-copy").classList.remove("quiet");
-    $("#reset").textContent = "全图";
+    $("#reset").textContent = tr("navResetHome", "全图");
     if (animate) {
       search.value = "";
       searchResults.classList.add("hidden");
@@ -430,22 +549,15 @@
 
   function connectionsFor(id, limit = 16) {
     if (String(id).startsWith("family-")) return familyEdges.filter(([a,b]) => id === `family-${a}` || id === `family-${b}`).map(([a,b,label]) => ({ a:`family-${a}`, b:`family-${b}`, other:id === `family-${a}` ? `family-${b}` : `family-${a}`, kind:"lesson", relation:"fam", label, direction:"a_to_b" }));
-    const learningEdges = familyAdj.get(id);
-    if (learningEdges?.length) {
-      const merged = new Map();
-      for (const e of personalFor(id)) if (nodeById.has(e.other)) merged.set(e.other, e);
-      const sortedFamily = learningEdges.map(e=>({...e,kind:"official"})).sort((a,b)=>(nodeById.get(b.other).freq||0)-(nodeById.get(a.other).freq||0));
-      for (const e of sortedFamily) if (!merged.has(e.other)) merged.set(e.other, e);
-      return [...merged.values()].slice(0,limit);
-    }
     const byNeighbor = new Map();
     const officialByNeighbor = new Map();
     for (const edge of officialAdj.get(id) || []) {
+      if (suppressedEdgePairs.has(pairKey(id, edge.other))) continue;
       if (!officialByNeighbor.has(edge.other)) officialByNeighbor.set(edge.other, []);
       officialByNeighbor.get(edge.other).push({ ...edge, kind: "official" });
     }
     for (const [other, relations] of officialByNeighbor) {
-      relations.sort((a, b) => relationRank(a) - relationRank(b) || Number(isProjectReviewed(b)) - Number(isProjectReviewed(a)));
+      relations.sort((a, b) => Number(isProjectReviewed(b)) - Number(isProjectReviewed(a)) || relationRank(a) - relationRank(b));
       byNeighbor.set(other, { ...relations[0], relations });
     }
     const candidates = [...personalFor(id), ...strongFormFor(id), ...strongStructuralFor(id)];
@@ -459,8 +571,12 @@
       .sort((a, b) => {
         const pa = priority[a.kind], pb = priority[b.kind];
         if (pa !== pb) return pb - pa;
+        const revDiff = Number(isProjectReviewed(b)) - Number(isProjectReviewed(a));
+        if (revDiff) return revDiff;
         const ra = relationRank(a), rb = relationRank(b);
         if (ra !== rb) return ra - rb;
+        const freqDiff = (nodeById.get(b.other)?.freq || 0) - (nodeById.get(a.other)?.freq || 0);
+        if (Math.abs(freqDiff) > 0.01) return freqDiff;
         return (nodeById.get(a.other)?.word || "").localeCompare(nodeById.get(b.other)?.word || "", "fr");
       });
     const counts = new Map();
@@ -583,7 +699,7 @@
     focusBar.classList.remove("hidden");
     focusLegend.classList.remove("hidden");
     $("#legend").classList.add("focus-hidden");
-    $("#reset").textContent = "返回全图";
+    $("#reset").textContent = tr("navResetBack", "返回全图");
     searchResults.classList.add("hidden");
     search.blur();
     updateStats();
@@ -818,20 +934,53 @@
         ctx.lineWidth = 1.35;
         ctx.beginPath(); ctx.arc(p.x, p.y, radius + 2.4, 0, Math.PI * 2); ctx.stroke();
       }
-      const labelByZoom = filterMine ? (mineFlag && node.status !== "sample") : ((view.scale > 1.18 && node.size > 4.4) || (view.scale > 2.15 && node.size > 3.1) || view.scale > 4.5);
-      if (node.id === hovered || labelByZoom) labels.push({ node, p, priority: node.id === hovered ? 90 : mineFlag ? 70 : node.size });
+      const isDefaultLandmark = !filterMine && view.scale <= 1.18
+        && node.status === "eligible"
+        && (node.level === "A1" || node.level === "A2")
+        && node.freq >= 140;
+      const labelByZoom = filterMine
+        ? (mineFlag && node.status !== "sample")
+        : (isDefaultLandmark || (view.scale > 1.18 && node.size > 4.4) || (view.scale > 2.15 && node.size > 3.1) || view.scale > 4.5);
+      if (node.id === hovered || labelByZoom) {
+        const priority = node.id === hovered ? 90 : mineFlag ? 70 : isDefaultLandmark ? (20 + Math.log10(node.freq + 1) * 10) : node.size;
+        labels.push({ node, p, priority, isLandmark: isDefaultLandmark && node.id !== hovered && !mineFlag });
+      }
     }
     labels.sort((a, b) => b.priority - a.priority);
     const occupied = [];
-    for (const item of labels.slice(0, 150)) {
-      ctx.font = item.priority >= 80 ? `650 ${isMobileLayout() ? 13 : 12.5}px ${CANVAS_FONT}` : `550 ${isMobileLayout() ? 11 : 10.5}px ${CANVAS_FONT}`;
+    const landmarkCap = isMobileLayout() ? 10 : 18;
+    let landmarkCount = 0;
+    for (const item of labels.slice(0, 220)) {
+      if (item.isLandmark && landmarkCount >= landmarkCap) continue;
+      ctx.font = item.priority >= 80
+        ? `650 ${isMobileLayout() ? 13 : 12.5}px ${CANVAS_FONT}`
+        : item.isLandmark
+          ? `500 ${isMobileLayout() ? 11 : 11}px ${CANVAS_FONT}`
+          : `550 ${isMobileLayout() ? 11 : 10.5}px ${CANVAS_FONT}`;
       const textWidth = ctx.measureText(item.node.word).width;
       const x = item.p.x + nodeRadius(item.node) + 5, y = item.p.y - 3;
-      const box = { x, y: y - 11, w: textWidth + 4, h: 15 };
+      const padX = item.isLandmark ? (isMobileLayout() ? 34 : 58) : 4;
+      const padY = item.isLandmark ? (isMobileLayout() ? 22 : 30) : 0;
+      const box = { x: x - padX / 2, y: y - 11 - padY / 2, w: textWidth + padX, h: 15 + padY };
       const collides = item.priority < 80 && occupied.some((other) => box.x < other.x + other.w && box.x + box.w > other.x && box.y < other.y + other.h && box.y + box.h > other.y);
       if (collides) continue;
-      occupied.push(box); ctx.globalAlpha = .9; ctx.fillStyle = item.node.personal ? "#9a5619" : "#282925";
-      ctx.fillText(item.node.word, x, y);
+      occupied.push(box);
+      if (item.isLandmark) {
+        landmarkCount += 1;
+        ctx.save();
+        ctx.globalAlpha = .88;
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = "#f4f2ec";
+        ctx.strokeText(item.node.word, x, y);
+        ctx.globalAlpha = .74;
+        ctx.fillStyle = "#343530";
+        ctx.fillText(item.node.word, x, y);
+        ctx.restore();
+      } else {
+        ctx.globalAlpha = .9;
+        ctx.fillStyle = item.node.personal ? "#9a5619" : "#282925";
+        ctx.fillText(item.node.word, x, y);
+      }
     }
   }
 
@@ -1102,7 +1251,7 @@
     const hidden = flattened.slice(5);
     const sourceUrl = groups[0]?.sourceUrl;
     return `<section class="panel-section sense-section">
-      <h2>法语义项 · ${flattened.length}</h2>
+      <h2>${escapeHtml(tr("panelSensesTitle", "法语义项"))} · ${flattened.length}</h2>
       <ol class="sense-list">${renderItems(visible)}</ol>
       ${hidden.length ? `<details class="sense-more"><summary>查看其余 ${hidden.length} 个义项</summary><ol class="sense-list continued">${renderItems(hidden)}</ol></details>` : ""}
       ${sourceUrl ? `<a class="sense-source" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Wiktionnaire 来源 ↗</a>` : ""}
@@ -1233,27 +1382,35 @@
     const structural = strongStructuralFor(node.id).filter((edge) => !officialIds.has(edge.other)).map((edge) => ({ edge, node: nodeById.get(edge.other) })).filter((item) => item.node).slice(0, 16);
     const nearby = (layoutAdj.get(node.id) || []).filter((edge) => !officialIds.has(edge.other) && !formIds.has(edge.other) && !(edge.mask & 2))
       .sort((a, b) => b.weight - a.weight).slice(0, 5).map((edge) => ({ edge, node: nodeById.get(edge.other) })).filter((item) => item.node);
-    const badge = node.personal ? "我的词" : node.status === "eligible" ? `${node.level} 主词表` : "官方关系支撑词";
+    const badge = node.personal
+      ? tr("badgePersonal", "我的词")
+      : node.status === "eligible"
+        ? (uiMsg?.badgeEligible ? uiMsg.badgeEligible(node.level) : `${node.level} 主词表`)
+        : tr("badgeSupport", "官方关系支撑词");
     const personalNote = getNote(node);
     const formMeta = activeFormContext && activeFormContext.id === node.id ? activeFormContext : null;
     const formNote = formMeta
-      ? `<p class="candidate-note">来自词形检索：<strong lang="fr">${escapeHtml(formMeta.form)}</strong>${formMeta.detail ? `（${escapeHtml(describeForm(node, formMeta.detail))}）` : ""}</p>`
+      ? `<p class="candidate-note">${escapeHtml(tr("panelFromForm", "来自词形检索："))}<strong lang="fr">${escapeHtml(formMeta.form)}</strong>${formMeta.detail ? `（${escapeHtml(describeForm(node, formMeta.detail))}）` : ""}</p>`
       : "";
     const learner = learnerSenseByLexeme.get(String(node.id));
     const curated = glossOverrides[String(node.id)];
+    const speakBtnHtml = `<button class="word-action" type="button" data-speak aria-label="${escapeHtml(tr("speakBtn", "▷ 发音"))}">${escapeHtml(tr("speakBtn", "▷ 发音"))}</button>`;
     let primaryGlossHtml;
     if (learner?.gloss_zh_short) {
       const showSecondary = node.gloss && node.gloss !== learner.gloss_zh_short && !curated?.suppressRaw;
-      primaryGlossHtml = `<p class="word-gloss"><span>核心学习释义${learner.content_status === "reviewed" ? " · 已审核" : ""}</span>${escapeHtml(learner.gloss_zh_short)}${showSecondary ? `<small class="word-gloss-secondary">词典扩展提示（CFDICT）：${escapeHtml(node.gloss)}</small>` : ""}</p>`;
+      const coreLabel = uiLang === "zh"
+        ? `核心学习释义${learner.content_status === "reviewed" ? " · 已审核" : ""}`
+        : tr("panelCoreGloss", "核心学习释义");
+      primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(coreLabel)}</span>${escapeHtml(learner.gloss_zh_short)}${showSecondary ? `<small class="word-gloss-secondary">${escapeHtml(tr("panelSecondaryGloss", "词典扩展提示（CFDICT）："))}${escapeHtml(node.gloss)}</small>` : ""}</p>`;
     } else if (curated?.zh) {
       const showSecondary = node.gloss && node.gloss !== curated.zh && !curated.suppressRaw;
-      primaryGlossHtml = `<p class="word-gloss"><span>常用核心释义 · 已校对</span>${escapeHtml(curated.zh)}${showSecondary ? `<small class="word-gloss-secondary">词典扩展提示（CFDICT）：${escapeHtml(node.gloss)}</small>` : ""}</p>`;
+      primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelCuratedGloss", "常用核心释义 · 已校对"))}</span>${escapeHtml(curated.zh)}${showSecondary ? `<small class="word-gloss-secondary">${escapeHtml(tr("panelSecondaryGloss", "词典扩展提示（CFDICT）："))}${escapeHtml(node.gloss)}</small>` : ""}</p>`;
     } else {
-      primaryGlossHtml = `<p class="word-gloss"><span>中文提示 · 可能不完整</span>${escapeHtml(node.gloss || "暂无")}</p>`;
+      primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelRawGloss", "中文提示 · 可能不完整"))}</span>${escapeHtml(node.gloss || "—")}</p>`;
     }
     panelContent.innerHTML = `
       <h1 class="word-title">${escapeHtml(node.word)}</h1>
-      <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakButton}<button class="word-action" type="button" data-context-jump hidden></button></div>
+      <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakBtnHtml}<button class="word-action" type="button" data-context-jump hidden></button></div>
       <div class="panel-study-actions" data-study-actions></div>
       <div class="forms-chip-row hidden" data-forms-slot></div>
       <p class="candidate-note speech-status" data-speech-status role="status"></p>
@@ -1261,11 +1418,11 @@
       ${primaryGlossHtml}
       ${node.note && !node.personal ? `<p class="word-note">${escapeHtml(node.note)}</p>` : ""}
       <section class="panel-section">
-        <h2>我的笔记</h2>
+        <h2>${escapeHtml(tr("panelNotesTitle", "我的笔记"))}</h2>
         <div class="personal-note-box">
-          <textarea id="panel-note-input" rows="2" placeholder="记录记忆法、易混提醒或课堂语境…">${escapeHtml(personalNote)}</textarea>
+          <textarea id="panel-note-input" rows="2" placeholder="${escapeHtml(tr("panelNotesPlaceholder", "记录记忆法、易混提醒或课堂语境…"))}">${escapeHtml(personalNote)}</textarea>
           <div class="study-actions">
-            <button class="word-action" type="button" data-save-note>保存笔记</button>
+            <button class="word-action" type="button" data-save-note>${escapeHtml(tr("panelSaveNote", "保存笔记"))}</button>
             ${node.personal ? `<button class="word-action" type="button" data-delete-personal>删除我的词</button>` : ""}
             <span class="candidate-note" data-note-status role="status"></span>
           </div>
@@ -1274,12 +1431,12 @@
       ${renderFamily(node)}
       <div data-sense-slot></div>
       ${renderLearnerSense(node)}
-      ${reviewed.length ? `<section class="panel-section"><h2>项目审校关系 · ${reviewed.length}</h2><div class="relation-list">${reviewed.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
-      ${sourced.length ? `<section class="panel-section"><h2>来源确认关系 · ${sourced.length}</h2><div class="relation-list">${sourced.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      ${reviewed.length ? `<section class="panel-section"><h2>${escapeHtml(tr("panelReviewedRel", "项目审校关系"))} · ${reviewed.length}</h2><div class="relation-list">${reviewed.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      ${sourced.length ? `<section class="panel-section"><h2>${escapeHtml(tr("panelSourcedRel", "来源确认关系"))} · ${sourced.length}</h2><div class="relation-list">${sourced.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
       <section class="panel-section">
-        <h2>我的关系 · ${mine.length}</h2>
-        ${mine.length ? `<div class="relation-list">${mine.map(({ edge, node: other }) => `<div class="relation-row">${relationButton(other, edge)}<button class="relation-remove" type="button" data-remove-personal-edge="${escapeHtml(other.id)}" aria-label="移除连接 ${escapeHtml(other.word)}">×</button></div>`).join("")}</div>` : `<p class="candidate-note">暂无个人连接，可以把这个词连到另一个你学过的词。</p>`}
-        <button class="word-action" type="button" data-toggle-link>+ 连接其他词</button>
+        <h2>${escapeHtml(tr("panelMyRel", "我的关系"))} · ${mine.length}</h2>
+        ${mine.length ? `<div class="relation-list">${mine.map(({ edge, node: other }) => `<div class="relation-row">${relationButton(other, edge)}<button class="relation-remove" type="button" data-remove-personal-edge="${escapeHtml(other.id)}" aria-label="移除连接 ${escapeHtml(other.word)}">×</button></div>`).join("")}</div>` : `<p class="candidate-note">${escapeHtml(tr("panelMyRelEmpty", "暂无个人连接，可以把这个词连到另一个你学过的词。"))}</p>`}
+        <button class="word-action" type="button" data-toggle-link>${escapeHtml(tr("panelLinkBtn", "+ 连接其他词"))}</button>
         <form class="personal-link-form hidden" data-link-form>
           <div class="target-picker">
             <input type="text" data-link-target autocomplete="off" spellcheck="false" placeholder="输入要连接的词，例如 jour">
@@ -1299,8 +1456,8 @@
           </div>
         </form>
       </section>
-      ${form.length ? `<section class="panel-section"><h2>形音线索 · 自动候选</h2><p class="candidate-note">只显示同时形似且音近的少量词，虚线不代表已确认的易混关系。</p><div class="relation-list">${form.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
-      ${structural.length ? `<section class="panel-section"><h2>构词线索 · 待核准</h2><p class="candidate-note">来自 Lexique 形态结构，只在图中以蓝色虚线显示，不等同于审校后的教学关系。</p><div class="relation-list">${structural.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      ${form.length ? `<section class="panel-section"><h2>${escapeHtml(tr("panelFormClues", "形音线索 · 自动候选"))}</h2><p class="candidate-note">只显示同时形似且音近的少量词，虚线不代表已确认的易混关系。</p><div class="relation-list">${form.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      ${structural.length ? `<section class="panel-section"><h2>${escapeHtml(tr("panelStructClues", "构词线索 · 待核准"))}</h2><p class="candidate-note">来自 Lexique 形态结构，只在图中以蓝色虚线显示，不等同于审校后的教学关系。</p><div class="relation-list">${structural.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
       ${nearby.length ? `<details class="panel-section candidate-details"><summary>查看自动候选</summary><p class="candidate-note">这些词只保留为自动候选，不进入中心发散图，也不影响大词网位置。</p><div class="relation-list">${nearby.map(({ edge, node: other }) => relationButton(other, { ...edge, kind: "structural", relation: "syn", label: signals(edge.mask) })).join("")}</div></details>` : ""}
     `;
     panel.classList.remove("hidden");
@@ -1402,16 +1559,23 @@
 
   function updateStats() {
     if (!selected) {
-      $("#stats").textContent = `${GRAPH_META.eligible_count.toLocaleString()} 主词 · ${GRAPH_META.support_node_count} 支撑词 · ${GRAPH_META.edge_count.toLocaleString()} 词群线索`;
+      $("#stats").textContent = uiMsg
+        ? uiMsg.statsGlobal(GRAPH_META.eligible_count, GRAPH_META.support_node_count, GRAPH_META.edge_count)
+        : `${GRAPH_META.eligible_count.toLocaleString()} 主词 · ${GRAPH_META.support_node_count} 支撑词 · ${GRAPH_META.edge_count.toLocaleString()} 词群线索`;
       return;
     }
-    if (selected.startsWith("family-")) { $("#stats").textContent = "lent 词族 · 点击词语，沿着变化探索"; return; }
+    if (selected.startsWith("family-")) { $("#stats").textContent = uiLang === "zh" ? "lent 词族 · 点击词语，沿着变化探索" : "lent · famille lexicale"; return; }
     const officialCount = focusConnections
       .filter((edge) => edge.kind === "official")
       .reduce((total, edge) => total + (edge.relations?.length || 1), 0);
     const structuralCount = focusConnections.filter((edge) => edge.kind === "structural").length;
     const formCount = focusConnections.filter((edge) => edge.kind === "form").length;
-    $("#stats").textContent = `${focusConnections.length} 个相关词 · ${officialCount} 条正式关系 · ${formCount + structuralCount} 自动线索`;
+    if (uiMsg && uiLang !== "zh") {
+      const cur = nodeById.get(selected);
+      $("#stats").textContent = uiMsg.statsFocused(cur?.word || "", focusConnections.length);
+    } else {
+      $("#stats").textContent = `${focusConnections.length} 个相关词 · ${officialCount} 条正式关系 · ${formCount + structuralCount} 自动线索`;
+    }
   }
 
   function showTooltip(node, event) {

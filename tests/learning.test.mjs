@@ -2,6 +2,7 @@ import {describe, expect, it} from 'bun:test';
 import {createStudyStore, studyKey} from '../learning/study-store.mjs';
 import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, inferContextPosHint, isAfterAuxiliary, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
 import {pickBestFrenchVoice, pickBestNativeAudio} from '../learning/speech.mjs';
+import {getMessages, nextLang, resolveInitialLang, SUPPORTED_LANGS} from '../learning/i18n.mjs';
 import {createEmptyCard, fsrs, Rating} from '../learning/vendor/ts-fsrs.mjs';
 
 function makeStorage(initial = {}) {
@@ -240,5 +241,22 @@ describe('speech voice and native audio selection', () => {
 
     const safariOnly = pickBestNativeAudio(entries.slice(0, 2), {ogg: false, wav: true, mp3: true});
     expect(safariOnly).toBeNull();
+  });
+});
+
+describe('trilingual UI i18n', () => {
+  it('resolves URL query ?lang=fr|en ahead of stored preference and defaults to zh', () => {
+    expect(resolveInitialLang('?lang=fr', 'en')).toBe('fr');
+    expect(resolveInitialLang('?lang=en', 'zh')).toBe('en');
+    expect(resolveInitialLang('', 'fr')).toBe('fr');
+    expect(resolveInitialLang('', '')).toBe('zh');
+    expect(nextLang('zh')).toBe('fr');
+    expect(nextLang('fr')).toBe('en');
+    expect(nextLang('en')).toBe('zh');
+    for (const lang of SUPPORTED_LANGS) {
+      const msg = getMessages(lang);
+      expect(msg.title.length).toBeGreaterThan(5);
+      expect(msg.pos.VER.length).toBeGreaterThan(1);
+    }
   });
 });

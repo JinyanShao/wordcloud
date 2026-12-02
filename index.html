@@ -6,7 +6,7 @@
   <title>wordcloud · 法语词网</title>
   <meta name="description" content="从疏密与连接中探索法语词汇。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23171816' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b96d22'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=learning-4">
+  <link rel="stylesheet" href="styles.css?v=learning-7">
 </head>
 <body>
   <header class="topbar">
@@ -20,8 +20,9 @@
     </div>
     <div class="topbar-actions">
       <button id="reader-open" class="quiet-button" type="button">阅读</button>
-      <button id="study-open" class="quiet-button" type="button">学习<span id="study-badge" class="study-badge hidden"></span></button>
+      <button id="study-open" class="quiet-button" type="button"><span id="study-open-label">学习</span><span id="study-badge" class="study-badge hidden"></span></button>
       <button id="reset" class="quiet-button" type="button">全图</button>
+      <button id="lang-toggle" class="quiet-button lang-toggle" type="button" title="切换界面语言：中文 / Français / English">中文</button>
     </div>
   </header>
 
@@ -164,6 +165,6 @@
   <script src="graph-core.js?v=split-senses-1"></script>
   <script src="learner-content.js?v=phase-1"></script>
   <script src="learner-sense-content.js?v=phase-2c"></script>
-  <script src="app.js?v=learning-6"></script>
+  <script src="app.js?v=learning-8"></script>
 </body>
 </html>

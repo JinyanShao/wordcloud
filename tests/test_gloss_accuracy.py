@@ -85,6 +85,29 @@ class GlossAccuracyTests(unittest.TestCase):
             gloss = self.effective_gloss(self.nodes_by_id[nid])
             self.assertIn(token, gloss, f"{nid} expected '{token}' in '{gloss}'")
 
+    def test_core_relations_integrity_and_aller_richness(self) -> None:
+        core_path = ROOT / "learning" / "core-relations.json"
+        payload = json.loads(core_path.read_text(encoding="utf-8"))
+        valid_rel = {"syn", "ant", "compare", "drift", "trap", "cause", "fam"}
+        seen_pairs = set()
+        aller_edges = 0
+        for rel in payload["relations"]:
+            a, b = str(rel["a"]), str(rel["b"])
+            self.assertIn(a, self.nodes_by_id, f"Missing core relation endpoint {a}")
+            self.assertIn(b, self.nodes_by_id, f"Missing core relation endpoint {b}")
+            self.assertNotEqual(a, b)
+            self.assertIn(rel["relation"], valid_rel)
+            self.assertTrue(rel["explanation"].strip())
+            key = (min(a, b), max(a, b), rel["relation"])
+            self.assertNotIn(key, seen_pairs, f"Duplicate core relation {key}")
+            seen_pairs.add(key)
+            if "406" in (a, b):
+                aller_edges += 1
+        self.assertGreaterEqual(aller_edges, 5, "aller (406) must have rich core relations")
+        for a, b in payload["suppressEdges"]:
+            self.assertIn(str(a), self.nodes_by_id)
+            self.assertIn(str(b), self.nodes_by_id)
+
 
 if __name__ == "__main__":
     unittest.main()
