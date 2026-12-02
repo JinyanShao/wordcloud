@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'bun:test';
 import {createStudyStore, studyKey} from '../learning/study-store.mjs';
-import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, isAfterAuxiliary, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
+import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, inferContextPosHint, isAfterAuxiliary, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
 import {pickBestFrenchVoice, pickBestNativeAudio} from '../learning/speech.mjs';
 import {createEmptyCard, fsrs, Rating} from '../learning/vendor/ts-fsrs.mjs';
 
@@ -188,8 +188,20 @@ describe('reader tokenization', () => {
     const rankedPris = rankResolvedCandidates([
       {node: {id: '100', word: 'pris', pos: 'ADJ', freq: 50}, form: '', detail: ''},
       {node: {id: '101', word: 'prendre', pos: 'VER', freq: 2000}, form: 'pris', detail: 'verbe'},
-    ], 'pris', {afterAuxiliary: true});
+    ], 'pris', {posHint: inferContextPosHint(pcTokens, prisIdx)});
     expect(rankedPris[0].node.word).toBe('prendre');
+
+    const detTokens = tokenizeFrench('Il ferme la porte et lit un livre.');
+    const fermeIdx = detTokens.findIndex((t) => t.raw === 'ferme');
+    const porteIdx = detTokens.findIndex((t) => t.raw === 'porte');
+    const livreIdx = detTokens.findIndex((t) => t.raw === 'livre');
+    expect(inferContextPosHint(detTokens, fermeIdx)).toBe('VER');
+    expect(inferContextPosHint(detTokens, porteIdx)).toBe('NOM');
+    expect(inferContextPosHint(detTokens, livreIdx)).toBe('NOM');
+
+    const cliticTokens = tokenizeFrench('Il le porte chaque matin.');
+    const cliticPorteIdx = cliticTokens.findIndex((t) => t.raw === 'porte');
+    expect(inferContextPosHint(cliticTokens, cliticPorteIdx)).toBe('VER');
 
     expect(FUNCTION_WORDS.mais[0]).toContain('连词');
     expect(FUNCTION_WORDS.pendant[0]).toContain('介词');

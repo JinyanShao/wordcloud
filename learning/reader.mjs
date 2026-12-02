@@ -186,41 +186,120 @@ const AUX_INTERVENING_ADVERBS = new Set([
   'toujours', 'souvent', 'encore', 'vraiment', 'aussi', 'même', 'tout', 'trop', 'peu', 'vite',
 ]);
 
-export function isAfterAuxiliary(tokens, tokenIndex) {
+const DETERMINER_WORDS = new Set([
+  'le', 'la', 'les', 'un', 'une', 'des', 'du', 'au', 'aux',
+  'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses',
+  'notre', 'nos', 'votre', 'vos', 'leur', 'leurs',
+  'ce', 'cet', 'cette', 'ces', 'chaque', 'quelque', 'quelques',
+  'plusieurs', 'aucun', 'aucune', 'tout', 'toute', 'tous', 'toutes',
+]);
+
+const SUBJECT_PRONOUNS = new Set([
+  'je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles',
+]);
+
+const PREVERBAL_CLITICS = new Set([
+  'ne', 'me', 'te', 'se', 'le', 'la', 'les', 'lui', 'leur', 'y', 'en',
+]);
+
+export function inferContextPosHint(tokens, tokenIndex) {
   const current = tokens[tokenIndex];
-  if (!current || !current.isWord) return false;
+  if (!current || !current.isWord) return null;
+
+  // Check immediate elision prefix attached directly before this word (e.g. l'habitude, j'écris, d'école)
+  const immediatePrev = tokens[tokenIndex - 1];
+  if (immediatePrev && immediatePrev.isElision && immediatePrev.sentenceIndex === current.sentenceIndex) {
+    const elKey = immediatePrev.raw.toLocaleLowerCase('fr').replace('’', "'");
+    if (elKey === "j'") return 'VER';
+    if (elKey === "l'") {
+      // Distinguish article l' + NOM vs object pronoun l' after subject pronoun (e.g. "il l'aime")
+      for (let k = tokenIndex - 2; k >= 0; k -= 1) {
+        const p = tokens[k];
+        if (p.sentenceIndex !== current.sentenceIndex) break;
+        if (!p.isWord) {
+          if (/[,;:()«»"“”]/.test(p.raw)) break;
+          continue;
+        }
+        const lw = p.raw.toLocaleLowerCase('fr');
+        if (SUBJECT_PRONOUNS.has(lw) || lw === 'ne') return 'VER';
+        break;
+      }
+      return 'NOM';
+    }
+    if (elKey === "m'" || elKey === "t'" || elKey === "s'" || elKey === "n'") return 'VER';
+  }
+
   let skippedAdverb = 0;
+  let skippedClitic = 0;
+  let wordSteps = 0;
   for (let i = tokenIndex - 1; i >= 0; i -= 1) {
     const prev = tokens[i];
-    if (prev.sentenceIndex !== current.sentenceIndex) return false;
+    if (prev.sentenceIndex !== current.sentenceIndex) return null;
+    if (prev.isElision) {
+      const elKey = prev.raw.toLocaleLowerCase('fr').replace('’', "'");
+      if (elKey === "j'") return 'VER';
+      if (elKey === "n'" || elKey === "m'" || elKey === "t'" || elKey === "s'") {
+        skippedClitic += 1;
+        continue;
+      }
+      return null;
+    }
     if (!prev.isWord) {
-      if (/[,;:()«»"“”]/.test(prev.raw)) return false;
+      if (/[,;:()«»"“”]/.test(prev.raw)) return null;
       continue;
     }
     const lower = prev.raw.toLocaleLowerCase('fr');
-    if (CORE_AUX_FORMS.has(lower)) return true;
+    wordSteps += 1;
+    if (CORE_AUX_FORMS.has(lower)) return 'VER';
+    if (wordSteps === 1 && DETERMINER_WORDS.has(lower)) {
+      // Check if "le/la/les/leur" is actually an object clitic after a subject pronoun (e.g. "il le porte")
+      if (PREVERBAL_CLITICS.has(lower)) {
+        for (let k = i - 1; k >= 0; k -= 1) {
+          const p = tokens[k];
+          if (p.sentenceIndex !== current.sentenceIndex) break;
+          if (p.isElision && p.raw.toLocaleLowerCase('fr').replace('’', "'") === "j'") return 'VER';
+          if (!p.isWord) {
+            if (/[,;:()«»"“”]/.test(p.raw)) break;
+            continue;
+          }
+          const lw = p.raw.toLocaleLowerCase('fr');
+          if (SUBJECT_PRONOUNS.has(lw) || lw === 'ne') return 'VER';
+          break;
+        }
+      }
+      return 'NOM';
+    }
+    if (SUBJECT_PRONOUNS.has(lower)) return 'VER';
+    if (skippedClitic < 2 && PREVERBAL_CLITICS.has(lower)) {
+      skippedClitic += 1;
+      continue;
+    }
     if (skippedAdverb < 2 && AUX_INTERVENING_ADVERBS.has(lower)) {
       skippedAdverb += 1;
       continue;
     }
-    return false;
+    return null;
   }
-  return false;
+  return null;
+}
+
+export function isAfterAuxiliary(tokens, tokenIndex) {
+  return inferContextPosHint(tokens, tokenIndex) === 'VER';
 }
 
 export function rankResolvedCandidates(candidates, lowerToken, options = {}) {
   const preferCoreAux = CORE_AUX_FORMS.has(lowerToken);
-  const afterAuxiliary = Boolean(options.afterAuxiliary);
+  const posHint = options.posHint || (options.afterAuxiliary ? 'VER' : null);
   return [...candidates].sort((a, b) => {
     if (preferCoreAux) {
       const auxA = a.node.pos === 'VER' && (a.node.word === 'être' || a.node.word === 'avoir') ? 1 : 0;
       const auxB = b.node.pos === 'VER' && (b.node.word === 'être' || b.node.word === 'avoir') ? 1 : 0;
       if (auxA !== auxB) return auxB - auxA;
     }
-    if (afterAuxiliary) {
-      const verA = a.node.pos === 'VER' ? 1 : 0;
-      const verB = b.node.pos === 'VER' ? 1 : 0;
-      if (verA !== verB) return verB - verA;
+    if (posHint) {
+      const matchA = a.node.pos === posHint ? 1 : 0;
+      const matchB = b.node.pos === posHint ? 1 : 0;
+      if (matchA !== matchB) return matchB - matchA;
     }
 
     const exactLemmaA = a.node.word.toLocaleLowerCase('fr') === lowerToken && !a.form ? 1 : 0;
@@ -399,8 +478,9 @@ export function setupReader({
     const resolved = resolutions.get(lower);
     if (!resolved || resolved.fn || !resolved.candidates.length) return [];
     if (resolved.candidates.length <= 1) return resolved.candidates;
-    if (isAfterAuxiliary(currentTokens, tokenIndex)) {
-      return rankResolvedCandidates(resolved.candidates, lower, { afterAuxiliary: true });
+    const posHint = inferContextPosHint(currentTokens, tokenIndex);
+    if (posHint) {
+      return rankResolvedCandidates(resolved.candidates, lower, { posHint });
     }
     return resolved.candidates;
   }

@@ -69,6 +69,18 @@
   }));
   const learnerRelationsByPair = new Map();
   const learnerSenseByLexeme = new Map(LEARNER_SENSE_CONTENT.records.map((record) => [String(record.lexeme_id), record]));
+  let glossOverrides = {};
+  fetch("learning/gloss-overrides.json?v=learning-6")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || typeof data.overrides !== "object") return;
+      glossOverrides = data.overrides;
+      if (selected) {
+        const current = nodeById.get(selected);
+        if (current) renderPanel(current, { preserveScroll: true });
+      }
+    })
+    .catch(() => {});
   const learnerPatterns = LEARNER_CONTENT.observed_patterns;
   for (const relation of Object.values(LEARNER_CONTENT.relations)) {
     const key = [relation.a_id, relation.b_id].sort((a, b) => a - b).join("|");
@@ -901,7 +913,8 @@
   }
 
   function previewGloss(node) {
-    return learnerSenseByLexeme.get(node.id)?.gloss_zh_short || node.gloss;
+    const id = String(node.id);
+    return learnerSenseByLexeme.get(id)?.gloss_zh_short || glossOverrides[id]?.zh || node.gloss;
   }
 
   function glossPreview(node) {
@@ -1202,7 +1215,7 @@
       bindPronunciation(node);
       panelContent.querySelectorAll("[data-family]").forEach(b=>b.addEventListener("click",()=>enterFocus(`family-${b.dataset.family}`)));
       panel.classList.remove("hidden");
-      if (!isSameNode) panel.scrollTop = 0;
+      if (!isSameNode && !options.preserveScroll) panel.scrollTop = 0;
       return;
     }
     const official = (officialAdj.get(node.id) || [])
@@ -1227,9 +1240,17 @@
       ? `<p class="candidate-note">来自词形检索：<strong lang="fr">${escapeHtml(formMeta.form)}</strong>${formMeta.detail ? `（${escapeHtml(describeForm(node, formMeta.detail))}）` : ""}</p>`
       : "";
     const learner = learnerSenseByLexeme.get(String(node.id));
-    const primaryGlossHtml = learner?.gloss_zh_short
-      ? `<p class="word-gloss"><span>核心学习释义${learner.content_status === "reviewed" ? " · 已审核" : ""}</span>${escapeHtml(learner.gloss_zh_short)}${node.gloss && node.gloss !== learner.gloss_zh_short ? `<small class="word-gloss-secondary">词典扩展提示（CFDICT）：${escapeHtml(node.gloss)}</small>` : ""}</p>`
-      : `<p class="word-gloss"><span>中文提示 · 可能不完整</span>${escapeHtml(node.gloss || "暂无")}</p>`;
+    const curated = glossOverrides[String(node.id)];
+    let primaryGlossHtml;
+    if (learner?.gloss_zh_short) {
+      const showSecondary = node.gloss && node.gloss !== learner.gloss_zh_short && !curated?.suppressRaw;
+      primaryGlossHtml = `<p class="word-gloss"><span>核心学习释义${learner.content_status === "reviewed" ? " · 已审核" : ""}</span>${escapeHtml(learner.gloss_zh_short)}${showSecondary ? `<small class="word-gloss-secondary">词典扩展提示（CFDICT）：${escapeHtml(node.gloss)}</small>` : ""}</p>`;
+    } else if (curated?.zh) {
+      const showSecondary = node.gloss && node.gloss !== curated.zh && !curated.suppressRaw;
+      primaryGlossHtml = `<p class="word-gloss"><span>常用核心释义 · 已校对</span>${escapeHtml(curated.zh)}${showSecondary ? `<small class="word-gloss-secondary">词典扩展提示（CFDICT）：${escapeHtml(node.gloss)}</small>` : ""}</p>`;
+    } else {
+      primaryGlossHtml = `<p class="word-gloss"><span>中文提示 · 可能不完整</span>${escapeHtml(node.gloss || "暂无")}</p>`;
+    }
     panelContent.innerHTML = `
       <h1 class="word-title">${escapeHtml(node.word)}</h1>
       <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakButton}<button class="word-action" type="button" data-context-jump hidden></button></div>
@@ -1397,7 +1418,7 @@
     if (!node || (selected && node.focusRole === "center")) { tooltip.classList.add("hidden"); return; }
     const connection = selected && focusConnections.find(edge => edge.other === node.id);
     const label = connection ? visualFor(connection).label : "";
-    const gloss = selected ? previewGloss(node) : node.gloss;
+    const gloss = previewGloss(node);
     const description = selected ? [posNames[node.pos] || node.pos, gloss].filter(Boolean).join(" · ") : gloss || node.pos;
     tooltip.innerHTML = `<strong>${escapeHtml(node.word)}</strong><span>${escapeHtml(description)}</span>${label ? `<span>${escapeHtml(label)}</span>` : ""}`;
     tooltip.style.left = `${Math.min(window.innerWidth - 230, event.clientX + 13)}px`;
@@ -1734,7 +1755,7 @@
   function getReader() {
     if (readerApi) return Promise.resolve(readerApi);
     if (!readerPromise) {
-      readerPromise = import("./learning/reader.mjs?v=learning-4").then(({ setupReader }) => {
+      readerPromise = import("./learning/reader.mjs?v=learning-6").then(({ setupReader }) => {
         readerApi = setupReader({
           lookupExact: (key, id) => (id ? nodeById.get(id) : searchIndex.filter((item) => item.key === key).map((item) => item.node)),
           lookupForms,
