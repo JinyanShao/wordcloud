@@ -2,92 +2,1155 @@
   "version": 1,
   "description": "Project-reviewed core A1/A2 pedagogical relations enriching high-frequency French constellations and suppressing blatantly noisy Wiktionary slang edges without altering hash-locked upstream graph artifacts.",
   "suppressEdges": [
-    [1157, 13197],
-    [1157, 1967],
-    [1157, 821],
-    [5171, 3199],
-    [524, 10038],
-    [7199, 5373],
-    [14232, 3308]
+    [
+      1157,
+      13197
+    ],
+    [
+      1157,
+      1967
+    ],
+    [
+      1157,
+      821
+    ],
+    [
+      5171,
+      3199
+    ],
+    [
+      524,
+      10038
+    ],
+    [
+      7199,
+      5373
+    ],
+    [
+      14232,
+      3308
+    ]
   ],
   "relations": [
-    {"a": 406, "b": 13435, "relation": "ant", "label": "去 vs 来", "explanation": "aller（去，远离说话者）与 venir（来，朝向说话者）是最核心的位移反义对。"},
-    {"a": 406, "b": 9287, "relation": "compare", "label": "去向 vs 出发", "explanation": "aller 强调目的地（aller à Paris），partir 强调离开起点（partir de Lyon / partir pour Paris）。"},
-    {"a": 406, "b": 802, "relation": "compare", "label": "前往 vs 到达", "explanation": "aller 表示前往的过程，arriver 表示抵达终点。"},
-    {"a": 406, "b": 11108, "relation": "compare", "label": "去 vs 回去", "explanation": "retourner 表示回到之前去过的地方（远离当前说话点），与 revenir（回到当前说话点）对应。"},
-    {"a": 406, "b": 13690, "relation": "syn", "label": "出行扩展", "explanation": "voyager 表示长途旅行、出差，与日常位移 aller 形成频率梯度。"},
-    {"a": 13435, "b": 9287, "relation": "ant", "label": "来 vs 离开", "explanation": "venir（到来）与 partir（出发离开）构成基本来去反义。"},
-    {"a": 13435, "b": 802, "relation": "compare", "label": "来 vs 到达", "explanation": "venir 强调朝向说话者移动，arriver 强调抵达结果。"},
-    {"a": 13435, "b": 11130, "relation": "compare", "label": "来 vs 回来", "explanation": "revenir（回到说话者所在处）与 retourner（回到另一处）是法语最易混对比。"},
-    {"a": 9287, "b": 802, "relation": "ant", "label": "出发 vs 到达", "explanation": "partir（出发）与 arriver（到达）是出行场景的核心反义词。"},
-    {"a": 9287, "b": 11085, "relation": "ant", "label": "离开 vs 留下", "explanation": "partir（离开）与 rester（留下、待在原地）互为反义。"},
-    {"a": 11130, "b": 11108, "relation": "compare", "label": "回来 vs 回去", "explanation": "revenir 朝向说话人当前位置，retourner 远离说话人当前位置。"},
-    {"a": 11130, "b": 10995, "relation": "compare", "label": "回来 vs 回家", "explanation": "rentrer 特指回到家里、国内或室内，日常口语极高频。"},
-
-    {"a": 9976, "b": 3672, "relation": "compare", "label": "能够 vs 必须", "explanation": "pouvoir（能够/可以）与 devoir（应该/必须）是法语最常用的情态动词对。"},
-    {"a": 9976, "b": 13685, "relation": "compare", "label": "能够 vs 想要", "explanation": "pouvoir（客观能力或允许）与 vouloir（主观意愿）常成对使用（vouloir, c'est pouvoir）。"},
-    {"a": 9976, "b": 11753, "relation": "compare", "label": "能够 vs 会做", "explanation": "pouvoir 表示条件允许（Je peux nager aujourd'hui），savoir 表示掌握技能（Je sais nager）。"},
-    {"a": 3672, "b": 5089, "relation": "compare", "label": "主语 devoir vs 无人称 il faut", "explanation": "devoir 接具体人称主语（je dois），falloir 只用无人称（il faut + 不定式 / que 虚拟式）。"},
-    {"a": 5089, "b": 13685, "relation": "compare", "label": "必要 vs 意愿", "explanation": "il faut（客观必要）与 vouloir（个人想要）常用于表达理由与选择。"},
-
-    {"a": 14232, "b": 1157, "relation": "compare", "label": "法语两大助动词", "explanation": "être 与 avoir 既是最核心实义动词，也是构成复合过去时的两大助动词。"},
-    {"a": 14232, "b": 3665, "relation": "compare", "label": "状态 vs 变成", "explanation": "être 表示静态状态，devenir 表示状态的变化过程。"},
-    {"a": 14232, "b": 11841, "relation": "compare", "label": "是 vs 似乎是", "explanation": "sembler（似乎、看起来）比 être 更委婉、带主观判断。"},
-    {"a": 14232, "b": 9199, "relation": "compare", "label": "是 vs 显得", "explanation": "paraître 侧重外在表现出的印象，与 sembler 同属系动词族。"},
-    {"a": 14232, "b": 4952, "relation": "syn", "label": "存在", "explanation": "exister 强调客观存在，对应 être 的哲学与存在义项。"},
-
-    {"a": 11753, "b": 2928, "relation": "compare", "label": "知道事实 vs 认识熟悉", "explanation": "savoir 接从句或动词（知道某事/会某技能），connaître 接名词（认识某人/熟悉某地）。"},
-    {"a": 11753, "b": 6383, "relation": "ant", "label": "知道 vs 不知道", "explanation": "ignorer（不知道、忽视）是 savoir 的正式反义词。"},
-    {"a": 11753, "b": 2769, "relation": "compare", "label": "知道 vs 理解", "explanation": "savoir 是知晓信息，comprendre 是真正理解含义。"},
-    {"a": 692, "b": 2769, "relation": "cause", "label": "学习 → 理解", "explanation": "apprendre（学习/学会）与 comprendre（理解）构成学习闭环。"},
-    {"a": 692, "b": 4712, "relation": "ant", "label": "学 vs 教", "explanation": "apprendre（学，也可表“教给某人”）与 enseigner（教授、教学）互为视角反义。"},
-
-    {"a": 4762, "b": 12108, "relation": "ant", "label": "进入 vs 出去", "explanation": "entrer（进入）与 sortir（离开/出门）是最基础的空间反义动词。"},
-    {"a": 8268, "b": 3631, "relation": "ant", "label": "上去 vs 下去", "explanation": "monter（上升/上车）与 descendre（下降/下车）互为反义。"},
-    {"a": 9074, "b": 5185, "relation": "ant", "label": "打开 vs 关闭", "explanation": "ouvrir（打开/营业）与 fermer（关闭/打烊）互为反义。"},
-    {"a": 2664, "b": 5280, "relation": "ant", "label": "开始 vs 结束", "explanation": "commencer（开始）与 finir（结束/完成）互为反义。"},
-    {"a": 2283, "b": 13173, "relation": "cause", "label": "寻找 → 找到", "explanation": "chercher（寻找过程）与 trouver（找到结果）构成典型动作—结果对。"},
-    {"a": 9426, "b": 5666, "relation": "ant", "label": "失去/输 vs 赢得/赚", "explanation": "perdre（丢失/输掉）与 gagner（赢得/赚取）互为反义。"},
-
-    {"a": 3902, "b": 9997, "relation": "ant", "label": "给 vs 拿", "explanation": "donner（给出）与 prendre（拿取）是最基本的双向动作反义。"},
-    {"a": 3902, "b": 10781, "relation": "ant", "label": "给 vs 收", "explanation": "donner（给予）与 recevoir（收到/接待）构成施受反义对。"},
-    {"a": 3902, "b": 8901, "relation": "compare", "label": "普通给 vs 赠送", "explanation": "offrir 强调作为礼物赠送或主动提供，比 donner 更正式温暖。"},
-    {"a": 10370, "b": 4590, "relation": "ant", "label": "借出 vs 借入", "explanation": "prêter（借给别人）与 emprunter（向别人借来）是法语最高频易混反义对。"},
-    {"a": 132, "b": 13429, "relation": "ant", "label": "买 vs 卖", "explanation": "acheter（购买）与 vendre（出售）构成交易反义对。"},
-    {"a": 132, "b": 9372, "relation": "cause", "label": "购买 → 付款", "explanation": "acheter（买下商品）与 payer（支付款项）紧密配合。"},
-    {"a": 9372, "b": 3308, "relation": "compare", "label": "人付款 vs 物花费", "explanation": "payer 主语是人（Je paie 10 CHF），coûter 主语是物（Ça coûte 10 CHF）。"},
-
-    {"a": 3587, "b": 11499, "relation": "ant", "label": "问/请求 vs 回答", "explanation": "demander（提问/请求）与 répondre（回答/回复）构成问答核心对。"},
-    {"a": 13862, "b": 4724, "relation": "compare", "label": "主动听 vs 听到", "explanation": "écouter 强调主动倾听，entendre 强调自然听见声音。"},
-    {"a": 13641, "b": 10873, "relation": "compare", "label": "看见 vs 主动看", "explanation": "voir 强调视觉结果（看见），regarder 强调主动注视/观看。"},
-    {"a": 13641, "b": 8273, "relation": "cause", "label": "展示 → 看见", "explanation": "montrer（给别人看/展示）对应 voir（看见）。"},
-    {"a": 7463, "b": 13871, "relation": "compare", "label": "读 vs 写", "explanation": "lire（阅读）与 écrire（书写）是语言输入输出核心对。"},
-    {"a": 7849, "b": 3265, "relation": "compare", "label": "走 vs 跑", "explanation": "marcher（步行/运转）与 courir（奔跑）构成速度梯度对比。"},
-
-    {"a": 351, "b": 4448, "relation": "ant", "label": "喜欢 vs 讨厌", "explanation": "aimer（喜欢/爱）与 détester（讨厌/憎恨）互为反义。"},
-    {"a": 351, "b": 10302, "relation": "compare", "label": "喜欢 vs 更喜欢", "explanation": "préférer 用于两者比较中表达更偏好哪一个。"},
-    {"a": 7791, "b": 1499, "relation": "compare", "label": "吃 vs 喝", "explanation": "manger（吃）与 boire（喝）是餐饮最基本动词对。"},
-    {"a": 3913, "b": 11576, "relation": "ant", "label": "睡觉 vs 醒来", "explanation": "dormir（睡觉）与 réveiller（唤醒/se réveiller 醒来）互为反义。"},
-    {"a": 13068, "b": 11027, "relation": "ant", "label": "工作 vs 休息", "explanation": "travailler（工作/学习）与 se reposer（休息）互为反义。"},
-    {"a": 13068, "b": 7193, "relation": "compare", "label": "工作 vs 玩耍", "explanation": "travailler（工作）与 jouer（玩/演奏/扮演）构成日常对照。"},
-
-    {"a": 6145, "b": 8133, "relation": "compare", "label": "小时 vs 分钟", "explanation": "heure（小时/点钟）与 minute（分钟）构成基础时间刻度。"},
-    {"a": 6145, "b": 12739, "relation": "compare", "label": "时刻 vs 时间", "explanation": "heure 指具体几点或小时数，temps 指抽象时间（或天气）。"},
-    {"a": 6145, "b": 8216, "relation": "compare", "label": "小时 vs 片刻", "explanation": "moment 表示一段或某一瞬间，常与 heure 对比时间长短。"},
-    {"a": 7935, "b": 12037, "relation": "ant", "label": "早晨 vs 傍晚", "explanation": "matin（上午/早晨）与 soir（晚上/傍晚）互为一天两端的反义。"},
-    {"a": 7199, "b": 7935, "relation": "compare", "label": "一天中的早晨", "explanation": "jour（白天/天）包含 matin（早晨）与 soir（晚上）。"},
-    {"a": 7199, "b": 12037, "relation": "compare", "label": "一天中的夜晚", "explanation": "jour 与 soir / nuit 共同构成日常时间表达。"},
-
-    {"a": 5859, "b": 9495, "relation": "ant", "label": "大/高 vs 小/矮", "explanation": "grand 与 petit 是法语最核心的形容词反义对。"},
-    {"a": 1515, "b": 7957, "relation": "ant", "label": "好 vs 坏", "explanation": "bon（好的/美味的）与 mauvais（坏的/糟糕的）互为反义。"},
-    {"a": 2249, "b": 5542, "relation": "ant", "label": "热 vs 冷", "explanation": "chaud（热的/暖的）与 froid（冷的）互为反义。"},
-    {"a": 5057, "b": 3700, "relation": "ant", "label": "容易 vs 困难", "explanation": "facile（简单容易）与 difficile（困难）互为反义。"},
-    {"a": 10701, "b": 7388, "relation": "ant", "label": "快 vs 慢", "explanation": "rapide（快的）与 lent（慢的）互为反义。"},
-    {"a": 13702, "b": 5151, "relation": "ant", "label": "真 vs 假", "explanation": "vrai（真实的/对的）与 faux（假的/错的）互为反义。"},
-    {"a": 8740, "b": 13541, "relation": "ant", "label": "新 vs 旧/老", "explanation": "nouveau（新的）与 vieux（老的/旧的）互为反义。"},
-    {"a": 7168, "b": 13541, "relation": "ant", "label": "年轻 vs 年老", "explanation": "jeune（年轻的）与 vieux（年老的）用于形容年龄反义。"},
-    {"a": 6194, "b": 5171, "relation": "ant", "label": "男人 vs 女人", "explanation": "homme 与 femme 构成基础人物性别对称。"},
-    {"a": 10461, "b": 8440, "relation": "ant", "label": "父亲 vs 母亲", "explanation": "père 与 mère 构成核心家庭称谓对称。"},
-    {"a": 5569, "b": 12565, "relation": "ant", "label": "兄弟 vs 姐妹", "explanation": "frère 与 soeur 构成同辈亲属称谓对称。"}
+    {
+      "a": 406,
+      "b": 13435,
+      "relation": "ant",
+      "label": "去 vs 来",
+      "explanation": "aller（去，远离说话者）与 venir（来，朝向说话者）是最核心的位移反义对。"
+    },
+    {
+      "a": 406,
+      "b": 9287,
+      "relation": "compare",
+      "label": "去向 vs 出发",
+      "explanation": "aller 强调目的地（aller à Paris），partir 强调离开起点（partir de Lyon / partir pour Paris）。"
+    },
+    {
+      "a": 406,
+      "b": 802,
+      "relation": "compare",
+      "label": "前往 vs 到达",
+      "explanation": "aller 表示前往的过程，arriver 表示抵达终点。"
+    },
+    {
+      "a": 406,
+      "b": 11108,
+      "relation": "compare",
+      "label": "去 vs 回去",
+      "explanation": "retourner 表示回到之前去过的地方（远离当前说话点），与 revenir（回到当前说话点）对应。"
+    },
+    {
+      "a": 406,
+      "b": 13690,
+      "relation": "syn",
+      "label": "出行扩展",
+      "explanation": "voyager 表示长途旅行、出差，与日常位移 aller 形成频率梯度。"
+    },
+    {
+      "a": 13435,
+      "b": 9287,
+      "relation": "ant",
+      "label": "来 vs 离开",
+      "explanation": "venir（到来）与 partir（出发离开）构成基本来去反义。"
+    },
+    {
+      "a": 13435,
+      "b": 802,
+      "relation": "compare",
+      "label": "来 vs 到达",
+      "explanation": "venir 强调朝向说话者移动，arriver 强调抵达结果。"
+    },
+    {
+      "a": 13435,
+      "b": 11130,
+      "relation": "compare",
+      "label": "来 vs 回来",
+      "explanation": "revenir（回到说话者所在处）与 retourner（回到另一处）是法语最易混对比。"
+    },
+    {
+      "a": 9287,
+      "b": 802,
+      "relation": "ant",
+      "label": "出发 vs 到达",
+      "explanation": "partir（出发）与 arriver（到达）是出行场景的核心反义词。"
+    },
+    {
+      "a": 9287,
+      "b": 11085,
+      "relation": "ant",
+      "label": "离开 vs 留下",
+      "explanation": "partir（离开）与 rester（留下、待在原地）互为反义。"
+    },
+    {
+      "a": 11130,
+      "b": 11108,
+      "relation": "compare",
+      "label": "回来 vs 回去",
+      "explanation": "revenir 朝向说话人当前位置，retourner 远离说话人当前位置。"
+    },
+    {
+      "a": 11130,
+      "b": 10995,
+      "relation": "compare",
+      "label": "回来 vs 回家",
+      "explanation": "rentrer 特指回到家里、国内或室内，日常口语极高频。"
+    },
+    {
+      "a": 9976,
+      "b": 3672,
+      "relation": "compare",
+      "label": "能够 vs 必须",
+      "explanation": "pouvoir（能够/可以）与 devoir（应该/必须）是法语最常用的情态动词对。"
+    },
+    {
+      "a": 9976,
+      "b": 13685,
+      "relation": "compare",
+      "label": "能够 vs 想要",
+      "explanation": "pouvoir（客观能力或允许）与 vouloir（主观意愿）常成对使用（vouloir, c'est pouvoir）。"
+    },
+    {
+      "a": 9976,
+      "b": 11753,
+      "relation": "compare",
+      "label": "能够 vs 会做",
+      "explanation": "pouvoir 表示条件允许（Je peux nager aujourd'hui），savoir 表示掌握技能（Je sais nager）。"
+    },
+    {
+      "a": 3672,
+      "b": 5089,
+      "relation": "compare",
+      "label": "主语 devoir vs 无人称 il faut",
+      "explanation": "devoir 接具体人称主语（je dois），falloir 只用无人称（il faut + 不定式 / que 虚拟式）。"
+    },
+    {
+      "a": 5089,
+      "b": 13685,
+      "relation": "compare",
+      "label": "必要 vs 意愿",
+      "explanation": "il faut（客观必要）与 vouloir（个人想要）常用于表达理由与选择。"
+    },
+    {
+      "a": 14232,
+      "b": 1157,
+      "relation": "compare",
+      "label": "法语两大助动词",
+      "explanation": "être 与 avoir 既是最核心实义动词，也是构成复合过去时的两大助动词。"
+    },
+    {
+      "a": 14232,
+      "b": 3665,
+      "relation": "compare",
+      "label": "状态 vs 变成",
+      "explanation": "être 表示静态状态，devenir 表示状态的变化过程。"
+    },
+    {
+      "a": 14232,
+      "b": 11841,
+      "relation": "compare",
+      "label": "是 vs 似乎是",
+      "explanation": "sembler（似乎、看起来）比 être 更委婉、带主观判断。"
+    },
+    {
+      "a": 14232,
+      "b": 9199,
+      "relation": "compare",
+      "label": "是 vs 显得",
+      "explanation": "paraître 侧重外在表现出的印象，与 sembler 同属系动词族。"
+    },
+    {
+      "a": 14232,
+      "b": 4952,
+      "relation": "syn",
+      "label": "存在",
+      "explanation": "exister 强调客观存在，对应 être 的哲学与存在义项。"
+    },
+    {
+      "a": 11753,
+      "b": 2928,
+      "relation": "compare",
+      "label": "知道事实 vs 认识熟悉",
+      "explanation": "savoir 接从句或动词（知道某事/会某技能），connaître 接名词（认识某人/熟悉某地）。"
+    },
+    {
+      "a": 11753,
+      "b": 6383,
+      "relation": "ant",
+      "label": "知道 vs 不知道",
+      "explanation": "ignorer（不知道、忽视）是 savoir 的正式反义词。"
+    },
+    {
+      "a": 11753,
+      "b": 2769,
+      "relation": "compare",
+      "label": "知道 vs 理解",
+      "explanation": "savoir 是知晓信息，comprendre 是真正理解含义。"
+    },
+    {
+      "a": 692,
+      "b": 2769,
+      "relation": "cause",
+      "label": "学习 → 理解",
+      "explanation": "apprendre（学习/学会）与 comprendre（理解）构成学习闭环。"
+    },
+    {
+      "a": 692,
+      "b": 4712,
+      "relation": "ant",
+      "label": "学 vs 教",
+      "explanation": "apprendre（学，也可表“教给某人”）与 enseigner（教授、教学）互为视角反义。"
+    },
+    {
+      "a": 4762,
+      "b": 12108,
+      "relation": "ant",
+      "label": "进入 vs 出去",
+      "explanation": "entrer（进入）与 sortir（离开/出门）是最基础的空间反义动词。"
+    },
+    {
+      "a": 8268,
+      "b": 3631,
+      "relation": "ant",
+      "label": "上去 vs 下去",
+      "explanation": "monter（上升/上车）与 descendre（下降/下车）互为反义。"
+    },
+    {
+      "a": 9074,
+      "b": 5185,
+      "relation": "ant",
+      "label": "打开 vs 关闭",
+      "explanation": "ouvrir（打开/营业）与 fermer（关闭/打烊）互为反义。"
+    },
+    {
+      "a": 2664,
+      "b": 5280,
+      "relation": "ant",
+      "label": "开始 vs 结束",
+      "explanation": "commencer（开始）与 finir（结束/完成）互为反义。"
+    },
+    {
+      "a": 2283,
+      "b": 13173,
+      "relation": "cause",
+      "label": "寻找 → 找到",
+      "explanation": "chercher（寻找过程）与 trouver（找到结果）构成典型动作—结果对。"
+    },
+    {
+      "a": 9426,
+      "b": 5666,
+      "relation": "ant",
+      "label": "失去/输 vs 赢得/赚",
+      "explanation": "perdre（丢失/输掉）与 gagner（赢得/赚取）互为反义。"
+    },
+    {
+      "a": 3902,
+      "b": 9997,
+      "relation": "ant",
+      "label": "给 vs 拿",
+      "explanation": "donner（给出）与 prendre（拿取）是最基本的双向动作反义。"
+    },
+    {
+      "a": 3902,
+      "b": 10781,
+      "relation": "ant",
+      "label": "给 vs 收",
+      "explanation": "donner（给予）与 recevoir（收到/接待）构成施受反义对。"
+    },
+    {
+      "a": 3902,
+      "b": 8901,
+      "relation": "compare",
+      "label": "普通给 vs 赠送",
+      "explanation": "offrir 强调作为礼物赠送或主动提供，比 donner 更正式温暖。"
+    },
+    {
+      "a": 10370,
+      "b": 4590,
+      "relation": "ant",
+      "label": "借出 vs 借入",
+      "explanation": "prêter（借给别人）与 emprunter（向别人借来）是法语最高频易混反义对。"
+    },
+    {
+      "a": 132,
+      "b": 13429,
+      "relation": "ant",
+      "label": "买 vs 卖",
+      "explanation": "acheter（购买）与 vendre（出售）构成交易反义对。"
+    },
+    {
+      "a": 132,
+      "b": 9372,
+      "relation": "cause",
+      "label": "购买 → 付款",
+      "explanation": "acheter（买下商品）与 payer（支付款项）紧密配合。"
+    },
+    {
+      "a": 9372,
+      "b": 3308,
+      "relation": "compare",
+      "label": "人付款 vs 物花费",
+      "explanation": "payer 主语是人（Je paie 10 CHF），coûter 主语是物（Ça coûte 10 CHF）。"
+    },
+    {
+      "a": 3587,
+      "b": 11499,
+      "relation": "ant",
+      "label": "问/请求 vs 回答",
+      "explanation": "demander（提问/请求）与 répondre（回答/回复）构成问答核心对。"
+    },
+    {
+      "a": 13862,
+      "b": 4724,
+      "relation": "compare",
+      "label": "主动听 vs 听到",
+      "explanation": "écouter 强调主动倾听，entendre 强调自然听见声音。"
+    },
+    {
+      "a": 13641,
+      "b": 10873,
+      "relation": "compare",
+      "label": "看见 vs 主动看",
+      "explanation": "voir 强调视觉结果（看见），regarder 强调主动注视/观看。"
+    },
+    {
+      "a": 13641,
+      "b": 8273,
+      "relation": "cause",
+      "label": "展示 → 看见",
+      "explanation": "montrer（给别人看/展示）对应 voir（看见）。"
+    },
+    {
+      "a": 7463,
+      "b": 13871,
+      "relation": "compare",
+      "label": "读 vs 写",
+      "explanation": "lire（阅读）与 écrire（书写）是语言输入输出核心对。"
+    },
+    {
+      "a": 7849,
+      "b": 3265,
+      "relation": "compare",
+      "label": "走 vs 跑",
+      "explanation": "marcher（步行/运转）与 courir（奔跑）构成速度梯度对比。"
+    },
+    {
+      "a": 351,
+      "b": 4448,
+      "relation": "ant",
+      "label": "喜欢 vs 讨厌",
+      "explanation": "aimer（喜欢/爱）与 détester（讨厌/憎恨）互为反义。"
+    },
+    {
+      "a": 351,
+      "b": 10302,
+      "relation": "compare",
+      "label": "喜欢 vs 更喜欢",
+      "explanation": "préférer 用于两者比较中表达更偏好哪一个。"
+    },
+    {
+      "a": 7791,
+      "b": 1499,
+      "relation": "compare",
+      "label": "吃 vs 喝",
+      "explanation": "manger（吃）与 boire（喝）是餐饮最基本动词对。"
+    },
+    {
+      "a": 3913,
+      "b": 11576,
+      "relation": "ant",
+      "label": "睡觉 vs 醒来",
+      "explanation": "dormir（睡觉）与 réveiller（唤醒/se réveiller 醒来）互为反义。"
+    },
+    {
+      "a": 13068,
+      "b": 11027,
+      "relation": "ant",
+      "label": "工作 vs 休息",
+      "explanation": "travailler（工作/学习）与 se reposer（休息）互为反义。"
+    },
+    {
+      "a": 13068,
+      "b": 7193,
+      "relation": "compare",
+      "label": "工作 vs 玩耍",
+      "explanation": "travailler（工作）与 jouer（玩/演奏/扮演）构成日常对照。"
+    },
+    {
+      "a": 6145,
+      "b": 8133,
+      "relation": "compare",
+      "label": "小时 vs 分钟",
+      "explanation": "heure（小时/点钟）与 minute（分钟）构成基础时间刻度。"
+    },
+    {
+      "a": 6145,
+      "b": 12739,
+      "relation": "compare",
+      "label": "时刻 vs 时间",
+      "explanation": "heure 指具体几点或小时数，temps 指抽象时间（或天气）。"
+    },
+    {
+      "a": 6145,
+      "b": 8216,
+      "relation": "compare",
+      "label": "小时 vs 片刻",
+      "explanation": "moment 表示一段或某一瞬间，常与 heure 对比时间长短。"
+    },
+    {
+      "a": 7935,
+      "b": 12037,
+      "relation": "ant",
+      "label": "早晨 vs 傍晚",
+      "explanation": "matin（上午/早晨）与 soir（晚上/傍晚）互为一天两端的反义。"
+    },
+    {
+      "a": 7199,
+      "b": 7935,
+      "relation": "compare",
+      "label": "一天中的早晨",
+      "explanation": "jour（白天/天）包含 matin（早晨）与 soir（晚上）。"
+    },
+    {
+      "a": 7199,
+      "b": 12037,
+      "relation": "compare",
+      "label": "一天中的夜晚",
+      "explanation": "jour 与 soir / nuit 共同构成日常时间表达。"
+    },
+    {
+      "a": 5859,
+      "b": 9495,
+      "relation": "ant",
+      "label": "大/高 vs 小/矮",
+      "explanation": "grand 与 petit 是法语最核心的形容词反义对。"
+    },
+    {
+      "a": 1515,
+      "b": 7957,
+      "relation": "ant",
+      "label": "好 vs 坏",
+      "explanation": "bon（好的/美味的）与 mauvais（坏的/糟糕的）互为反义。"
+    },
+    {
+      "a": 2249,
+      "b": 5542,
+      "relation": "ant",
+      "label": "热 vs 冷",
+      "explanation": "chaud（热的/暖的）与 froid（冷的）互为反义。"
+    },
+    {
+      "a": 5057,
+      "b": 3700,
+      "relation": "ant",
+      "label": "容易 vs 困难",
+      "explanation": "facile（简单容易）与 difficile（困难）互为反义。"
+    },
+    {
+      "a": 10701,
+      "b": 7388,
+      "relation": "ant",
+      "label": "快 vs 慢",
+      "explanation": "rapide（快的）与 lent（慢的）互为反义。"
+    },
+    {
+      "a": 13702,
+      "b": 5151,
+      "relation": "ant",
+      "label": "真 vs 假",
+      "explanation": "vrai（真实的/对的）与 faux（假的/错的）互为反义。"
+    },
+    {
+      "a": 8740,
+      "b": 13541,
+      "relation": "ant",
+      "label": "新 vs 旧/老",
+      "explanation": "nouveau（新的）与 vieux（老的/旧的）互为反义。"
+    },
+    {
+      "a": 7168,
+      "b": 13541,
+      "relation": "ant",
+      "label": "年轻 vs 年老",
+      "explanation": "jeune（年轻的）与 vieux（年老的）用于形容年龄反义。"
+    },
+    {
+      "a": 6194,
+      "b": 5171,
+      "relation": "ant",
+      "label": "男人 vs 女人",
+      "explanation": "homme 与 femme 构成基础人物性别对称。"
+    },
+    {
+      "a": 10461,
+      "b": 8440,
+      "relation": "ant",
+      "label": "父亲 vs 母亲",
+      "explanation": "père 与 mère 构成核心家庭称谓对称。"
+    },
+    {
+      "a": 5569,
+      "b": 12565,
+      "relation": "ant",
+      "label": "兄弟 vs 姐妹",
+      "explanation": "frère 与 soeur 构成同辈亲属称谓对称。"
+    },
+    {
+      "a": "1157",
+      "b": "9906",
+      "relation": "syn",
+      "label": "拥有",
+      "explanation": "拥有"
+    },
+    {
+      "a": "1157",
+      "b": "7816",
+      "relation": "ant",
+      "label": "拥有 vs 缺少",
+      "explanation": "拥有 vs 缺少"
+    },
+    {
+      "a": "1157",
+      "b": "12752",
+      "relation": "compare",
+      "label": "持有 vs 握住",
+      "explanation": "持有 vs 握住"
+    },
+    {
+      "a": "9976",
+      "b": "5089",
+      "relation": "compare",
+      "label": "能够 vs 必须",
+      "explanation": "能够 vs 必须"
+    },
+    {
+      "a": "9976",
+      "b": "9442",
+      "relation": "cause",
+      "label": "允许 → 能够",
+      "explanation": "允许 → 能够"
+    },
+    {
+      "a": "9442",
+      "b": "6933",
+      "relation": "ant",
+      "label": "允许 vs 禁止",
+      "explanation": "允许 vs 禁止"
+    },
+    {
+      "a": "3672",
+      "b": "9442",
+      "relation": "compare",
+      "label": "必须 vs 允许",
+      "explanation": "必须 vs 允许"
+    },
+    {
+      "a": "5089",
+      "b": "1366",
+      "relation": "syn",
+      "label": "需要",
+      "explanation": "需要"
+    },
+    {
+      "a": "9408",
+      "b": "3371",
+      "relation": "compare",
+      "label": "认为 vs 相信",
+      "explanation": "认为 vs 相信"
+    },
+    {
+      "a": "9408",
+      "b": "11419",
+      "relation": "syn",
+      "label": "思考",
+      "explanation": "思考"
+    },
+    {
+      "a": "9408",
+      "b": "6377",
+      "relation": "compare",
+      "label": "思考 vs 想法",
+      "explanation": "思考 vs 想法"
+    },
+    {
+      "a": "2769",
+      "b": "4971",
+      "relation": "compare",
+      "label": "理解 vs 解释",
+      "explanation": "理解 vs 解释"
+    },
+    {
+      "a": "4971",
+      "b": "3749",
+      "relation": "compare",
+      "label": "解释 vs 说",
+      "explanation": "解释 vs 说"
+    },
+    {
+      "a": "4971",
+      "b": "8273",
+      "relation": "compare",
+      "label": "解释 vs 展示",
+      "explanation": "解释 vs 展示"
+    },
+    {
+      "a": "9050",
+      "b": "10706",
+      "relation": "ant",
+      "label": "忘记 vs 想起",
+      "explanation": "忘记 vs 想起"
+    },
+    {
+      "a": "1093",
+      "b": "8554",
+      "relation": "ant",
+      "label": "另一个 vs 同一个",
+      "explanation": "另一个 vs 同一个"
+    },
+    {
+      "a": "1093",
+      "b": "3713",
+      "relation": "syn",
+      "label": "不同",
+      "explanation": "不同"
+    },
+    {
+      "a": "8554",
+      "b": "3713",
+      "relation": "ant",
+      "label": "相同 vs 不同",
+      "explanation": "相同 vs 不同"
+    },
+    {
+      "a": "11900",
+      "b": "13300",
+      "relation": "syn",
+      "label": "唯一；独自",
+      "explanation": "唯一；独自"
+    },
+    {
+      "a": "11900",
+      "b": "8678",
+      "relation": "ant",
+      "label": "单个 vs 众多",
+      "explanation": "单个 vs 众多"
+    },
+    {
+      "a": "3623",
+      "b": "540",
+      "relation": "compare",
+      "label": "最近/最后 vs 从前",
+      "explanation": "最近/最后 vs 从前"
+    },
+    {
+      "a": "8252",
+      "b": "7670",
+      "relation": "compare",
+      "label": "先生 vs 女士",
+      "explanation": "先生 vs 女士"
+    },
+    {
+      "a": "8252",
+      "b": "7672",
+      "relation": "compare",
+      "label": "先生 vs 小姐",
+      "explanation": "先生 vs 小姐"
+    },
+    {
+      "a": "7670",
+      "b": "7672",
+      "relation": "compare",
+      "label": "女士 vs 小姐",
+      "explanation": "女士 vs 小姐"
+    },
+    {
+      "a": "8252",
+      "b": "6194",
+      "relation": "compare",
+      "label": "尊称 vs 男人",
+      "explanation": "尊称 vs 男人"
+    },
+    {
+      "a": "7670",
+      "b": "5171",
+      "relation": "compare",
+      "label": "尊称 vs 女人",
+      "explanation": "尊称 vs 女人"
+    },
+    {
+      "a": "5755",
+      "b": "9466",
+      "relation": "compare",
+      "label": "人们（复数）vs 个人",
+      "explanation": "人们（复数）vs 个人"
+    },
+    {
+      "a": "5755",
+      "b": "8230",
+      "relation": "syn",
+      "label": "大家；人们",
+      "explanation": "大家；人们"
+    },
+    {
+      "a": "5755",
+      "b": "5098",
+      "relation": "compare",
+      "label": "人们 vs 家人",
+      "explanation": "人们 vs 家人"
+    },
+    {
+      "a": "9466",
+      "b": "2339",
+      "relation": "compare",
+      "label": "人 vs 物",
+      "explanation": "人 vs 物"
+    },
+    {
+      "a": "2339",
+      "b": "8820",
+      "relation": "syn",
+      "label": "东西；物品",
+      "explanation": "东西；物品"
+    },
+    {
+      "a": "2339",
+      "b": "228",
+      "relation": "compare",
+      "label": "事情 vs 事务",
+      "explanation": "事情 vs 事务"
+    },
+    {
+      "a": "8674",
+      "b": "10315",
+      "relation": "compare",
+      "label": "姓/名字 vs 名",
+      "explanation": "姓/名字 vs 名"
+    },
+    {
+      "a": "8674",
+      "b": "680",
+      "relation": "compare",
+      "label": "名字 vs 叫作",
+      "explanation": "名字 vs 叫作"
+    },
+    {
+      "a": "8440",
+      "b": "4649",
+      "relation": "compare",
+      "label": "母亲 vs 孩子",
+      "explanation": "母亲 vs 孩子"
+    },
+    {
+      "a": "10461",
+      "b": "4649",
+      "relation": "compare",
+      "label": "父亲 vs 孩子",
+      "explanation": "父亲 vs 孩子"
+    },
+    {
+      "a": "524",
+      "b": "593",
+      "relation": "compare",
+      "label": "计年单位 vs 一整年",
+      "explanation": "计年单位 vs 一整年"
+    },
+    {
+      "a": "524",
+      "b": "11998",
+      "relation": "compare",
+      "label": "年 vs 世纪",
+      "explanation": "年 vs 世纪"
+    },
+    {
+      "a": "593",
+      "b": "11838",
+      "relation": "compare",
+      "label": "年 vs 周",
+      "explanation": "年 vs 周"
+    },
+    {
+      "a": "8765",
+      "b": "7935",
+      "relation": "compare",
+      "label": "夜晚 vs 早晨",
+      "explanation": "夜晚 vs 早晨"
+    },
+    {
+      "a": "8765",
+      "b": "12037",
+      "relation": "compare",
+      "label": "深夜 vs 傍晚",
+      "explanation": "深夜 vs 傍晚"
+    },
+    {
+      "a": "8216",
+      "b": "12739",
+      "relation": "compare",
+      "label": "时刻 vs 时间",
+      "explanation": "时刻 vs 时间"
+    },
+    {
+      "a": "8216",
+      "b": "8133",
+      "relation": "compare",
+      "label": "片刻 vs 分钟",
+      "explanation": "片刻 vs 分钟"
+    },
+    {
+      "a": "9871",
+      "b": "5175",
+      "relation": "compare",
+      "label": "门 vs 窗",
+      "explanation": "门 vs 窗"
+    },
+    {
+      "a": "9871",
+      "b": "9074",
+      "relation": "compare",
+      "label": "门 → 打开",
+      "explanation": "门 → 打开"
+    },
+    {
+      "a": "9871",
+      "b": "5185",
+      "relation": "compare",
+      "label": "门 → 关闭",
+      "explanation": "门 → 关闭"
+    },
+    {
+      "a": "9871",
+      "b": "2533",
+      "relation": "compare",
+      "label": "门 vs 钥匙",
+      "explanation": "门 vs 钥匙"
+    },
+    {
+      "a": "9871",
+      "b": "4762",
+      "relation": "compare",
+      "label": "门 → 进入",
+      "explanation": "门 → 进入"
+    },
+    {
+      "a": "2173",
+      "b": "11671",
+      "relation": "compare",
+      "label": "卧室 vs 厅/室",
+      "explanation": "卧室 vs 厅/室"
+    },
+    {
+      "a": "2173",
+      "b": "7474",
+      "relation": "compare",
+      "label": "卧室 vs 床",
+      "explanation": "卧室 vs 床"
+    },
+    {
+      "a": "2173",
+      "b": "7716",
+      "relation": "compare",
+      "label": "房间 vs 房子",
+      "explanation": "房间 vs 房子"
+    },
+    {
+      "a": "7716",
+      "b": "672",
+      "relation": "compare",
+      "label": "独栋房 vs 公寓",
+      "explanation": "独栋房 vs 公寓"
+    },
+    {
+      "a": "11309",
+      "b": "11287",
+      "relation": "compare",
+      "label": "街道 vs 公路",
+      "explanation": "街道 vs 公路"
+    },
+    {
+      "a": "11309",
+      "b": "2275",
+      "relation": "compare",
+      "label": "街道 vs 小路",
+      "explanation": "街道 vs 小路"
+    },
+    {
+      "a": "11309",
+      "b": "13558",
+      "relation": "compare",
+      "label": "街道 vs 城市",
+      "explanation": "街道 vs 城市"
+    },
+    {
+      "a": "10252",
+      "b": "7520",
+      "relation": "ant",
+      "label": "近 vs 远",
+      "explanation": "近 vs 远"
+    },
+    {
+      "a": "10252",
+      "b": "1092",
+      "relation": "compare",
+      "label": "附近 vs 周围",
+      "explanation": "附近 vs 周围"
+    },
+    {
+      "a": "10252",
+      "b": "3535",
+      "relation": "syn",
+      "label": "旁边；附近",
+      "explanation": "旁边；附近"
+    },
+    {
+      "a": "13771",
+      "b": "13641",
+      "relation": "cause",
+      "label": "眼睛 → 看见",
+      "explanation": "眼睛 → 看见"
+    },
+    {
+      "a": "13771",
+      "b": "10873",
+      "relation": "cause",
+      "label": "眼睛 → 注视",
+      "explanation": "眼睛 → 注视"
+    },
+    {
+      "a": "13771",
+      "b": "13588",
+      "relation": "compare",
+      "label": "眼睛 vs 脸",
+      "explanation": "眼睛 vs 脸"
+    },
+    {
+      "a": "13771",
+      "b": "13270",
+      "relation": "compare",
+      "label": "眼睛 vs 头",
+      "explanation": "眼睛 vs 头"
+    },
+    {
+      "a": "7704",
+      "b": "1662",
+      "relation": "compare",
+      "label": "手 vs 手臂",
+      "explanation": "手 vs 手臂"
+    },
+    {
+      "a": "7704",
+      "b": "9579",
+      "relation": "compare",
+      "label": "手 vs 脚",
+      "explanation": "手 vs 脚"
+    },
+    {
+      "a": "4724",
+      "b": "13651",
+      "relation": "compare",
+      "label": "听见 vs 声音",
+      "explanation": "听见 vs 声音"
+    },
+    {
+      "a": "4724",
+      "b": "1726",
+      "relation": "compare",
+      "label": "听见 vs 噪音",
+      "explanation": "听见 vs 噪音"
+    },
+    {
+      "a": "3048",
+      "b": "821",
+      "relation": "ant",
+      "label": "继续 vs 停止",
+      "explanation": "继续 vs 停止"
+    },
+    {
+      "a": "3048",
+      "b": "2664",
+      "relation": "compare",
+      "label": "继续 vs 开始",
+      "explanation": "继续 vs 开始"
+    },
+    {
+      "a": "3048",
+      "b": "5280",
+      "relation": "ant",
+      "label": "继续 vs 结束",
+      "explanation": "继续 vs 结束"
+    },
+    {
+      "a": "3048",
+      "b": "12407",
+      "relation": "compare",
+      "label": "继续 vs 跟随",
+      "explanation": "继续 vs 跟随"
+    },
+    {
+      "a": "11123",
+      "b": "13173",
+      "relation": "compare",
+      "label": "重逢/找回 vs 找到",
+      "explanation": "重逢/找回 vs 找到"
+    },
+    {
+      "a": "11123",
+      "b": "9426",
+      "relation": "ant",
+      "label": "找回 vs 丢失",
+      "explanation": "找回 vs 丢失"
+    },
+    {
+      "a": "11123",
+      "b": "2283",
+      "relation": "compare",
+      "label": "找回 vs 寻找",
+      "explanation": "找回 vs 寻找"
+    },
+    {
+      "a": "10969",
+      "b": "3902",
+      "relation": "compare",
+      "label": "归还 vs 给予",
+      "explanation": "归还 vs 给予"
+    },
+    {
+      "a": "10969",
+      "b": "9997",
+      "relation": "ant",
+      "label": "归还 vs 拿走",
+      "explanation": "归还 vs 拿走"
+    },
+    {
+      "a": "10969",
+      "b": "10370",
+      "relation": "compare",
+      "label": "归还 vs 借出",
+      "explanation": "归还 vs 借出"
+    },
+    {
+      "a": "8077",
+      "b": "7731",
+      "relation": "ant",
+      "label": "更好 vs 糟糕",
+      "explanation": "更好 vs 糟糕"
+    },
+    {
+      "a": "8077",
+      "b": "7983",
+      "relation": "compare",
+      "label": "更好（副词）vs 更好（形容词）",
+      "explanation": "更好（副词）vs 更好（形容词）"
+    },
+    {
+      "a": "9514",
+      "b": "12623",
+      "relation": "ant",
+      "label": "也许 vs 确定",
+      "explanation": "也许 vs 确定"
+    },
+    {
+      "a": "9514",
+      "b": "9230",
+      "relation": "compare",
+      "label": "也许 vs 有时",
+      "explanation": "也许 vs 有时"
+    },
+    {
+      "a": "9514",
+      "b": "9905",
+      "relation": "syn",
+      "label": "可能",
+      "explanation": "可能"
+    },
+    {
+      "a": "4485",
+      "b": "1499",
+      "relation": "compare",
+      "label": "水 → 喝",
+      "explanation": "水 → 喝"
+    },
+    {
+      "a": "4485",
+      "b": "1848",
+      "relation": "compare",
+      "label": "水 vs 咖啡",
+      "explanation": "水 vs 咖啡"
+    },
+    {
+      "a": "4485",
+      "b": "13559",
+      "relation": "compare",
+      "label": "水 vs 葡萄酒",
+      "explanation": "水 vs 葡萄酒"
+    },
+    {
+      "a": "4485",
+      "b": "8013",
+      "relation": "compare",
+      "label": "水 vs 大海",
+      "explanation": "水 vs 大海"
+    },
+    {
+      "a": "7791",
+      "b": "9101",
+      "relation": "compare",
+      "label": "吃 → 面包",
+      "explanation": "吃 → 面包"
+    },
+    {
+      "a": "5501",
+      "b": "560",
+      "relation": "compare",
+      "label": "法语/法国的 vs 英语/英国的",
+      "explanation": "法语/法国的 vs 英语/英国的"
+    },
+    {
+      "a": "5501",
+      "b": "7335",
+      "relation": "compare",
+      "label": "法语 vs 语言",
+      "explanation": "法语 vs 语言"
+    },
+    {
+      "a": "5501",
+      "b": "9373",
+      "relation": "compare",
+      "label": "法国的 vs 国家",
+      "explanation": "法国的 vs 国家"
+    },
+    {
+      "a": "4932",
+      "b": "10563",
+      "relation": "compare",
+      "label": "例子 vs 问题",
+      "explanation": "例子 vs 问题"
+    },
+    {
+      "a": "10563",
+      "b": "11500",
+      "relation": "ant",
+      "label": "问题 vs 回答",
+      "explanation": "问题 vs 回答"
+    }
   ]
 }

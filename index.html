@@ -6,7 +6,20 @@
   <title>wordcloud · 法语词网</title>
   <meta name="description" content="从疏密与连接中探索法语词汇。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23171816' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b96d22'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=learning-10">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var l = (q || localStorage.getItem('wordcloud.ui.lang') || 'zh').toLowerCase();
+        if (l === 'fr' || l === 'en') {
+          document.documentElement.lang = l;
+          document.documentElement.dataset.i18nPending = '1';
+          setTimeout(function () { delete document.documentElement.dataset.i18nPending; }, 700);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=learning-11">
 </head>
 <body>
   <header class="topbar">
@@ -177,6 +190,6 @@
   <script src="graph-core.js?v=split-senses-1"></script>
   <script src="learner-content.js?v=phase-1"></script>
   <script src="learner-sense-content.js?v=phase-2c"></script>
-  <script src="app.js?v=learning-10"></script>
+  <script src="app.js?v=learning-11"></script>
 </body>
 </html>

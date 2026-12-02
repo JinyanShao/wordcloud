@@ -194,6 +194,50 @@ export function createFrenchSpeaker({ getMessages } = {}) {
     }
   }
 
+  function playNativeUrl(url, source, button, feedback, runId) {
+    return new Promise((resolve) => {
+      const audio = new Audio(url);
+      audio.preload = 'auto';
+      const guard = setTimeout(() => {
+        audio.pause();
+        resolve(false);
+      }, 6000);
+      active = { audio, button, feedback, timer: guard, clearMessage: true };
+      audio.onplaying = () => {
+        if (runId !== seq) return;
+        if (feedback) feedback.textContent = msg().playingNative(source);
+      };
+      audio.onended = () => {
+        clearTimeout(guard);
+        if (runId === seq) {
+          active = null;
+          button?.removeAttribute('aria-busy');
+          if (feedback) feedback.textContent = '';
+        }
+        resolve(true);
+      };
+      audio.onerror = () => {
+        clearTimeout(guard);
+        resolve(false);
+      };
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          clearTimeout(guard);
+          resolve(false);
+        });
+      }
+    });
+  }
+
+  function prefetch(rawText) {
+    const text = String(rawText || '').trim();
+    if (!text || typeof Audio !== 'function' || typeof fetch !== 'function' || !SINGLE_WORD_RE.test(text)) return;
+    const key = text.toLocaleLowerCase('fr');
+    if (nativeCache.has(key)) return;
+    fetchNativeAudio(text, undefined).catch(() => {});
+  }
+
   async function speak(rawText, button, feedback) {
     const text = String(rawText || '').trim();
     if (!text) return;
@@ -207,57 +251,36 @@ export function createFrenchSpeaker({ getMessages } = {}) {
       && SINGLE_WORD_RE.test(text);
 
     if (canTryNative) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 1800);
-      active = { abort: controller, button, feedback, timer: timeout, clearMessage: true };
-      try {
-        const native = await fetchNativeAudio(text, controller.signal);
-        clearTimeout(timeout);
-        if (runId !== seq) return;
-        if (native?.url) {
-          const played = await new Promise((resolve) => {
-            const audio = new Audio(native.url);
-            audio.preload = 'auto';
-            const guard = setTimeout(() => {
-              audio.pause();
-              resolve(false);
-            }, 6000);
-            active = { audio, button, feedback, timer: guard, clearMessage: true };
-            audio.onplaying = () => {
-              if (runId !== seq) return;
-              if (feedback) feedback.textContent = msg().playingNative(native.source);
-            };
-            audio.onended = () => {
-              clearTimeout(guard);
-              if (runId === seq) {
-                active = null;
-                button?.removeAttribute('aria-busy');
-                if (feedback) feedback.textContent = '';
-              }
-              resolve(true);
-            };
-            audio.onerror = () => {
-              clearTimeout(guard);
-              resolve(false);
-            };
-            const p = audio.play();
-            if (p && typeof p.catch === 'function') {
-              p.catch(() => {
-                clearTimeout(guard);
-                resolve(false);
-              });
-            }
-          });
+      const key = text.toLocaleLowerCase('fr');
+      // Fast synchronous path: if prefetched, invoke audio.play() inside the
+      // user gesture tick so iOS Safari never drops activation.
+      if (nativeCache.has(key)) {
+        const cached = nativeCache.get(key);
+        if (cached?.url) {
+          const played = await playNativeUrl(cached.url, cached.source, button, feedback, runId);
           if (played || runId !== seq) return;
         }
-      } catch (_) {
-        clearTimeout(timeout);
-        if (runId !== seq) return;
+      } else {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 1800);
+        active = { abort: controller, button, feedback, timer: timeout, clearMessage: true };
+        try {
+          const native = await fetchNativeAudio(text, controller.signal);
+          clearTimeout(timeout);
+          if (runId !== seq) return;
+          if (native?.url) {
+            const played = await playNativeUrl(native.url, native.source, button, feedback, runId);
+            if (played || runId !== seq) return;
+          }
+        } catch (_) {
+          clearTimeout(timeout);
+          if (runId !== seq) return;
+        }
       }
     }
 
     speakWithTTS(text, button, feedback, runId);
   }
 
-  return { speak, stop };
+  return { speak, stop, prefetch };
 }

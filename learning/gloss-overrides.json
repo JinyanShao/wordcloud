@@ -2,229 +2,901 @@
   "version": 1,
   "description": "Curated modern Chinese core glosses filling missing A1/A2 entries and replacing corrupted, profane, or archaic CFDICT hints without altering hash-locked upstream graph artifacts.",
   "overrides": {
-    "405": {"word": "aller", "zh": "去程；单程票（aller simple）", "suppressRaw": true},
-    "4590": {"word": "emprunter", "zh": "借；借用；走（某条路）", "suppressRaw": true},
-    "5437": {"word": "fou", "zh": "疯子；狂人；象（国际象棋）", "suppressRaw": true},
-    "5438": {"word": "fou", "zh": "疯狂的；痴迷的；极多的", "suppressRaw": true},
-    "6410": {"word": "imbécile", "zh": "愚蠢的；糊涂的", "suppressRaw": true},
-    "6411": {"word": "imbécile", "zh": "蠢人；糊涂虫", "suppressRaw": true},
-
-    "12565": {"word": "soeur", "zh": "姐妹；姐姐；妹妹"},
-    "13598": {"word": "visite", "zh": "拜访；参观；探视"},
-    "11996": {"word": "situer", "zh": "位于；定位；放置"},
-    "10147": {"word": "promener", "zh": "散步；遛；带……逛"},
-    "5845": {"word": "goût", "zh": "味道；味觉；品味；爱好"},
-    "14233": {"word": "île", "zh": "岛；岛屿"},
-    "11027": {"word": "reposer", "zh": "休息；放回；基于"},
-    "1644": {"word": "boîte", "zh": "盒子；罐头；夜店；公司（口语）"},
-    "4119": {"word": "découverte", "zh": "发现；探索；新知"},
-    "4482": {"word": "dîner", "zh": "吃晚饭；共进晚餐"},
-    "3308": {"word": "coûter", "zh": "花费；值（多少钱）；付出代价"},
-    "4483": {"word": "dîner", "zh": "晚餐；晚宴"},
-    "7714": {"word": "mairie", "zh": "市政厅；市政府"},
-    "9319": {"word": "passionner", "zh": "使着迷；激起热情"},
-    "647": {"word": "août", "zh": "八月"},
-    "3284": {"word": "cousin", "zh": "堂/表兄弟"},
-    "111": {"word": "accueil", "zh": "接待；欢迎；前台；首页"},
-    "4417": {"word": "désoler", "zh": "使遗憾；使抱歉；使难过"},
-    "10146": {"word": "promenade", "zh": "散步；漫步；林荫道"},
-    "10097": {"word": "prof", "zh": "老师（口语缩写）"},
-    "7931": {"word": "maths", "zh": "数学（口语缩写）"},
-    "2742": {"word": "compliquer", "zh": "使复杂化；弄复杂"},
-    "5870": {"word": "grands-parents", "zh": "祖父母；外祖父母"},
-    "9240": {"word": "parisien", "zh": "巴黎人"},
-    "815": {"word": "arrondissement", "zh": "区（巴黎等城市的行政区）"},
-    "1345": {"word": "belge", "zh": "比利时的；比利时人的"},
-    "12317": {"word": "studio", "zh": "单间公寓；工作室；演播室"},
-    "9622": {"word": "pire", "zh": "更糟的；最坏的"},
-    "12877": {"word": "toilette", "zh": "梳洗；打扮；洗手间（常用复数）"},
-    "1204": {"word": "baigner", "zh": "洗澡；游泳；浸泡"},
-    "5847": {"word": "goûter", "zh": "品尝；尝；吃下午茶点"},
-    "2884": {"word": "confiture", "zh": "果酱"},
-    "1215": {"word": "balade", "zh": "散步；郊游；兜风"},
-    "10458": {"word": "pâté", "zh": "肉酱；肉派；街区"},
-    "13766": {"word": "zoé", "zh": "佐伊（法语常见女性人名）"},
-    "6749": {"word": "informaticien", "zh": "计算机工程师；IT 人员"},
-    "5388": {"word": "foot", "zh": "足球（口语缩写）"},
-    "1436": {"word": "bis", "zh": "再来一次；附号（如门牌 12 bis）"},
-    "3857": {"word": "divorcer", "zh": "离婚"},
-    "6554": {"word": "inauguration", "zh": "开幕式；落成典礼；就职典礼"},
-    "9455": {"word": "pers", "zh": "蓝绿色的（书面语）"},
-    "12695": {"word": "tartine", "zh": "抹酱面包片"},
-    "12896": {"word": "tommy", "zh": "汤米（常见人名）"},
-
-    "7298": {"word": "laboratoire", "zh": "实验室；化验室"},
-    "10242": {"word": "proximité", "zh": "邻近；附近；亲近"},
-    "2680": {"word": "commissariat", "zh": "警察局；派出所"},
-    "13252": {"word": "téléviser", "zh": "电视转播；播映"},
-    "5053": {"word": "fac", "zh": "大学；学院（faculté 口语缩写）"},
-    "7928": {"word": "maternel", "zh": "母亲的；母语的；幼儿园的"},
-    "11226": {"word": "romain", "zh": "古罗马的；罗马的"},
-    "10689": {"word": "randonnée", "zh": "徒步旅行；远足"},
-    "7934": {"word": "mathématique", "zh": "数学（常用复数）"},
-    "9818": {"word": "polonais", "zh": "波兰的；波兰语的"},
-    "10990": {"word": "renseigner", "zh": "告知；打听（se renseigner）"},
-    "3461": {"word": "culinaire", "zh": "烹饪的；美食的"},
-    "1619": {"word": "bourgeois", "zh": "中产阶级的；资产阶级的"},
-    "10794": {"word": "recomposer", "zh": "重组；重新组合；重拨"},
-    "7883": {"word": "marocain", "zh": "摩洛哥的"},
-    "1905": {"word": "canadien", "zh": "加拿大的"},
-    "11088": {"word": "resto", "zh": "餐馆；餐厅（口语缩写）"},
-    "8486": {"word": "médiéval", "zh": "中世纪的"},
-    "3642": {"word": "dessinateur", "zh": "绘图员；插画师；漫画家"},
-    "12693": {"word": "tarte", "zh": "果馅饼；挞"},
-    "5918": {"word": "grillé", "zh": "烤焦的；烧烤的；暴露的"},
-    "2579": {"word": "coiffer", "zh": "梳头；做发型"},
-    "10590": {"word": "québécois", "zh": "魁北克的"},
-    "3428": {"word": "créole", "zh": "克里奥尔语；克里奥尔人"},
-    "5750": {"word": "gendarmerie", "zh": "宪兵队；宪兵局"},
-    "2221": {"word": "charcuterie", "zh": "熟肉制品；火腿香肠店"},
-    "1746": {"word": "brésilien", "zh": "巴西的"},
-    "2967": {"word": "console", "zh": "游戏机；控制台；壁桌"},
-    "2422": {"word": "ciné", "zh": "电影；电影院（口语缩写）"},
-    "12681": {"word": "tapisserie", "zh": "挂毯；壁纸"},
-    "11261": {"word": "rosier", "zh": "玫瑰丛；月季树"},
-    "10331": {"word": "présentateur", "zh": "主持人；播音员"},
-    "11731": {"word": "saumon", "zh": "三文鱼；鲑鱼"},
-    "363": {"word": "ajoute", "zh": "补充内容；添加项"},
-    "14048": {"word": "épicer", "zh": "加香料调味"},
-    "7861": {"word": "margot", "zh": "玛戈（女性人名）；喜鹊（方言）"},
-    "8403": {"word": "muser", "zh": "闲逛；消磨时间（书面语）"},
-    "5647": {"word": "férié", "zh": "法定假日的（jour férié）"},
-    "11498": {"word": "répondeur", "zh": "电话语音信箱；自动答录机"},
-    "8278": {"word": "monumental", "zh": "宏伟的；纪念碑式的；巨大的"},
-    "8390": {"word": "mural", "zh": "墙上的；壁画的"},
-    "3427": {"word": "créole", "zh": "克里奥尔的"},
-    "11152": {"word": "rhum", "zh": "朗姆酒"},
-    "11340": {"word": "ré", "zh": "D 音（音乐唱名 Re）"},
-    "8052": {"word": "mi", "zh": "E 音（音乐唱名 Mi）；一半"},
-    "2401": {"word": "cidre", "zh": "苹果酒；西打酒"},
-    "13877": {"word": "écu", "zh": "盾徽；法国古银币"},
-    "4717": {"word": "ensoleiller", "zh": "洒满阳光；照耀"},
-    "7314": {"word": "laitier", "zh": "乳制品的；奶业的"},
-    "3283": {"word": "couscous", "zh": "北非小米饭（库斯库斯）"},
-    "11078": {"word": "restau", "zh": "餐馆；餐厅（口语缩写）"},
-    "2373": {"word": "châtain", "zh": "栗色的（常形容头发）"},
-    "14039": {"word": "épeler", "zh": "拼读；逐字母拼写"},
-    "13764": {"word": "zoo", "zh": "动物园"},
-
-    "692": {"word": "apprendre", "zh": "学习；学会；得知"},
-    "10045": {"word": "prise", "zh": "拿取；插座；服用；拍摄镜头"},
-    "11032": {"word": "reprise", "zh": "恢复；重新开始；翻唱；次数"},
-    "13771": {"word": "oeil", "zh": "眼睛；目光"},
-    "11173": {"word": "rien", "zh": "什么也没有；没什么；小事"},
-    "5956": {"word": "grâce", "zh": "多亏（grâce à）；优雅；恩典"},
-    "1726": {"word": "bruit", "zh": "声音；噪音；传闻"},
-    "1526": {"word": "bonjour", "zh": "你好；您好"},
-    "4781": {"word": "envie", "zh": "想要（avoir envie de）；渴望；羡慕"},
-    "7395": {"word": "lettre", "zh": "信；书信；字母"},
-    "11437": {"word": "région", "zh": "地区；区域；大区"},
-    "10057": {"word": "prix", "zh": "价格；代价；奖项"},
-    "3231": {"word": "couleur", "zh": "颜色；色彩"},
-    "5952": {"word": "groupe", "zh": "小组；群体；集团；乐队"},
-    "7474": {"word": "lit", "zh": "床；河床"},
-    "5054": {"word": "face", "zh": "正面；脸；对面（en face）"},
-    "2028": {"word": "carte", "zh": "卡片；地图；菜单；银行卡"},
-    "3506": {"word": "coeur", "zh": "心脏；内心；中心"},
-    "3586": {"word": "demande", "zh": "请求；申请；需求"},
-    "973": {"word": "attention", "zh": "注意；小心；关注"},
-    "6751": {"word": "information", "zh": "信息；消息；新闻"},
-    "2089": {"word": "cause", "zh": "原因（à cause de）；事业；案件"},
-    "5407": {"word": "forme", "zh": "形状；形式；状态（en forme）"},
-    "2785": {"word": "compter", "zh": "数数；计算；打算；依靠"},
-    "1635": {"word": "bout", "zh": "末端；尽头；一小块"},
-    "3265": {"word": "courir", "zh": "跑；奔跑；赶忙"},
-    "1662": {"word": "bras", "zh": "手臂；胳膊"},
-    "9020": {"word": "origine", "zh": "起源；来源；出身"},
-    "6350": {"word": "hôtel", "zh": "酒店；旅馆"},
-    "4038": {"word": "début", "zh": "开始；开端；初期"},
-    "3782": {"word": "disparaître", "zh": "消失；不见"},
-    "4644": {"word": "endroit", "zh": "地方；地点；正面"},
-    "7866": {"word": "marier", "zh": "结婚（se marier）；嫁娶；搭配"},
-    "2275": {"word": "chemin", "zh": "道路；小路；途径"},
-    "11287": {"word": "route", "zh": "公路；路线；路途"},
-    "1324": {"word": "battre", "zh": "打；击败；跳动；打架（se battre）"},
-    "12374": {"word": "succès", "zh": "成功；成就"},
-    "898": {"word": "association", "zh": "协会；社团；联想"},
-    "11894": {"word": "service", "zh": "服务；部门；帮忙（rendre service）"},
-    "5203": {"word": "feu", "zh": "火；火灾；红绿灯"},
-    "8991": {"word": "ordre", "zh": "顺序；秩序；命令"},
-    "12049": {"word": "soleil", "zh": "太阳；阳光"},
-    "9668": {"word": "plaisir", "zh": "快乐；乐趣；高兴"},
-    "6862": {"word": "installer", "zh": "安装；安置；定居（s'installer）"},
-    "7143": {"word": "jardin", "zh": "花园；院子"},
-    "11571": {"word": "réussir", "zh": "成功；做到；考试及格"},
-    "5185": {"word": "fermer", "zh": "关闭；关上；打烊"},
-    "9384": {"word": "peine", "zh": "痛苦；困难；几乎不（à peine）；刑罚"},
-    "10101": {"word": "professeur", "zh": "老师；教授"},
-    "13429": {"word": "vendre", "zh": "卖；出售"},
-    "13254": {"word": "télévision", "zh": "电视；电视机"},
-    "5569": {"word": "frère", "zh": "兄弟；哥哥；弟弟"},
-    "5702": {"word": "garder", "zh": "保存；保留；看管；保持"},
-    "12163": {"word": "sourire", "zh": "微笑"},
-    "698": {"word": "approcher", "zh": "接近；靠近"},
-    "11995": {"word": "situation", "zh": "情况；处境；地理位置"},
-    "2491": {"word": "client", "zh": "客户；顾客"},
-    "2424": {"word": "cinéma", "zh": "电影；电影院"},
-    "11106": {"word": "retour", "zh": "返回；回来；反馈"},
-    "14071": {"word": "époque", "zh": "时代；时期"},
-    "10869": {"word": "refuser", "zh": "拒绝；谢绝"},
-    "663": {"word": "apparaître", "zh": "出现；显现；显得"},
-    "8677": {"word": "nombre", "zh": "数量；数字"},
-    "8359": {"word": "moyen", "zh": "方法；手段；方式；中等的"},
-    "11079": {"word": "restaurant", "zh": "餐厅；饭店"},
-    "13739": {"word": "vêtement", "zh": "衣服；服装"},
-    "2183": {"word": "chance", "zh": "运气；机会；可能性"},
-    "7204": {"word": "journaliste", "zh": "记者"},
-    "10096": {"word": "produit", "zh": "产品；产物；乘积"},
-    "825": {"word": "art", "zh": "艺术；美术；技艺"},
-    "5314": {"word": "fleur", "zh": "花；花朵"},
-    "6400": {"word": "image", "zh": "图像；图片；形象"},
-    "3224": {"word": "coucher", "zh": "睡觉（se coucher）；躺下；日落"},
-    "11356": {"word": "réaliser", "zh": "实现；完成；意识到；执导"},
-    "5504": {"word": "frapper", "zh": "敲（门）；击打；给……深刻印象"},
-    "8013": {"word": "mer", "zh": "海；大海"},
-    "76": {"word": "accepter", "zh": "接受；同意；认可"},
-    "2474": {"word": "classe", "zh": "班级；课堂；年级；阶层"},
-    "12966": {"word": "tout", "zh": "全部；一切；整体"},
-    "2860": {"word": "conduire", "zh": "驾驶；开车；带领；导致"},
-    "10885": {"word": "reine", "zh": "女王；王后"},
-    "11041": {"word": "représenter", "zh": "代表；表现；象征；演出"},
-    "209": {"word": "adorer", "zh": "非常喜欢；热爱；崇拜"},
-    "13559": {"word": "vin", "zh": "葡萄酒；红酒"},
-    "7053": {"word": "inviter", "zh": "邀请；请客"},
-    "7809": {"word": "manière", "zh": "方式；方法；举止"},
-    "7816": {"word": "manquer", "zh": "缺少；错过；想念（manquer à）"},
-    "11746": {"word": "sauver", "zh": "拯救；挽救；保存"},
-    "8388": {"word": "mur", "zh": "墙；墙壁"},
-    "13775": {"word": "oeuvre", "zh": "作品；著作；工程"},
-    "13074": {"word": "traverser", "zh": "穿过；横渡；经历"},
-    "11994": {"word": "site", "zh": "网站；地点；遗址"},
-    "11703": {"word": "santé", "zh": "健康；干杯（à votre santé）"},
-    "1106": {"word": "avancer", "zh": "前进；推进；提前；提出"},
-    "13599": {"word": "visiter", "zh": "参观；游览；探访"},
-    "2305": {"word": "chien", "zh": "狗；小狗"},
-    "1538": {"word": "bord", "zh": "边缘；岸边；船上（à bord）"},
-    "5965": {"word": "guerre", "zh": "战争；冲突"},
-    "1500": {"word": "bois", "zh": "木头；木材；小树林"},
-    "8441": {"word": "mètre", "zh": "米（长度单位）"},
-    "2961": {"word": "considérer", "zh": "认为；把……看作；考虑"},
-    "12135": {"word": "souhaiter", "zh": "希望；祝愿"},
-    "6053": {"word": "habiller", "zh": "穿衣服（s'habiller）；打扮"},
-    "12829": {"word": "théâtre", "zh": "剧院；戏剧"},
-    "9462": {"word": "personnage", "zh": "人物；角色"},
-    "10534": {"word": "qualité", "zh": "质量；品质；优点"},
-    "3271": {"word": "course", "zh": "购物（faire les courses）；跑步；比赛"},
-    "10123": {"word": "programme", "zh": "程序；计划；课程表；节目"},
-    "3339": {"word": "cri", "zh": "喊叫；哭喊；叫声"},
-    "11602": {"word": "rêver", "zh": "做梦；梦想"},
-    "9301": {"word": "passage", "zh": "经过；通道；段落"},
-    "11500": {"word": "réponse", "zh": "回答；回复；答案"},
-    "13970": {"word": "élève", "zh": "学生（中小学生）"},
-    "9856": {"word": "population", "zh": "人口；居民；群体"},
-    "4832": {"word": "espérer", "zh": "希望；期盼"},
-    "4819": {"word": "espace", "zh": "空间；太空；空格"},
-    "5431": {"word": "forêt", "zh": "森林"},
-    "8554": {"word": "même", "zh": "相同的；同一个；甚至"}
+    "405": {
+      "word": "aller",
+      "zh": "去程；单程票（aller simple）",
+      "suppressRaw": true
+    },
+    "4590": {
+      "word": "emprunter",
+      "zh": "借；借用；走（某条路）",
+      "suppressRaw": true
+    },
+    "5437": {
+      "word": "fou",
+      "zh": "疯子；狂人；象（国际象棋）",
+      "suppressRaw": true
+    },
+    "5438": {
+      "word": "fou",
+      "zh": "疯狂的；痴迷的；极多的",
+      "suppressRaw": true
+    },
+    "6410": {
+      "word": "imbécile",
+      "zh": "愚蠢的；糊涂的",
+      "suppressRaw": true
+    },
+    "6411": {
+      "word": "imbécile",
+      "zh": "蠢人；糊涂虫",
+      "suppressRaw": true
+    },
+    "12565": {
+      "word": "soeur",
+      "zh": "姐妹；姐姐；妹妹"
+    },
+    "13598": {
+      "word": "visite",
+      "zh": "拜访；参观；探视"
+    },
+    "11996": {
+      "word": "situer",
+      "zh": "位于；定位；放置"
+    },
+    "10147": {
+      "word": "promener",
+      "zh": "散步；遛；带……逛"
+    },
+    "5845": {
+      "word": "goût",
+      "zh": "味道；味觉；品味；爱好"
+    },
+    "14233": {
+      "word": "île",
+      "zh": "岛；岛屿"
+    },
+    "11027": {
+      "word": "reposer",
+      "zh": "休息；放回；基于"
+    },
+    "1644": {
+      "word": "boîte",
+      "zh": "盒子；罐头；夜店；公司（口语）"
+    },
+    "4119": {
+      "word": "découverte",
+      "zh": "发现；探索；新知"
+    },
+    "4482": {
+      "word": "dîner",
+      "zh": "吃晚饭；共进晚餐"
+    },
+    "3308": {
+      "word": "coûter",
+      "zh": "花费；值（多少钱）；付出代价"
+    },
+    "4483": {
+      "word": "dîner",
+      "zh": "晚餐；晚宴"
+    },
+    "7714": {
+      "word": "mairie",
+      "zh": "市政厅；市政府"
+    },
+    "9319": {
+      "word": "passionner",
+      "zh": "使着迷；激起热情"
+    },
+    "647": {
+      "word": "août",
+      "zh": "八月"
+    },
+    "3284": {
+      "word": "cousin",
+      "zh": "堂/表兄弟"
+    },
+    "111": {
+      "word": "accueil",
+      "zh": "接待；欢迎；前台；首页"
+    },
+    "4417": {
+      "word": "désoler",
+      "zh": "使遗憾；使抱歉；使难过"
+    },
+    "10146": {
+      "word": "promenade",
+      "zh": "散步；漫步；林荫道"
+    },
+    "10097": {
+      "word": "prof",
+      "zh": "老师（口语缩写）"
+    },
+    "7931": {
+      "word": "maths",
+      "zh": "数学（口语缩写）"
+    },
+    "2742": {
+      "word": "compliquer",
+      "zh": "使复杂化；弄复杂"
+    },
+    "5870": {
+      "word": "grands-parents",
+      "zh": "祖父母；外祖父母"
+    },
+    "9240": {
+      "word": "parisien",
+      "zh": "巴黎人"
+    },
+    "815": {
+      "word": "arrondissement",
+      "zh": "区（巴黎等城市的行政区）"
+    },
+    "1345": {
+      "word": "belge",
+      "zh": "比利时的；比利时人的"
+    },
+    "12317": {
+      "word": "studio",
+      "zh": "单间公寓；工作室；演播室"
+    },
+    "9622": {
+      "word": "pire",
+      "zh": "更糟的；最坏的"
+    },
+    "12877": {
+      "word": "toilette",
+      "zh": "梳洗；打扮；洗手间（常用复数）"
+    },
+    "1204": {
+      "word": "baigner",
+      "zh": "洗澡；游泳；浸泡"
+    },
+    "5847": {
+      "word": "goûter",
+      "zh": "品尝；尝；吃下午茶点"
+    },
+    "2884": {
+      "word": "confiture",
+      "zh": "果酱"
+    },
+    "1215": {
+      "word": "balade",
+      "zh": "散步；郊游；兜风"
+    },
+    "10458": {
+      "word": "pâté",
+      "zh": "肉酱；肉派；街区"
+    },
+    "13766": {
+      "word": "zoé",
+      "zh": "佐伊（法语常见女性人名）"
+    },
+    "6749": {
+      "word": "informaticien",
+      "zh": "计算机工程师；IT 人员"
+    },
+    "5388": {
+      "word": "foot",
+      "zh": "足球（口语缩写）"
+    },
+    "1436": {
+      "word": "bis",
+      "zh": "再来一次；附号（如门牌 12 bis）"
+    },
+    "3857": {
+      "word": "divorcer",
+      "zh": "离婚"
+    },
+    "6554": {
+      "word": "inauguration",
+      "zh": "开幕式；落成典礼；就职典礼"
+    },
+    "9455": {
+      "word": "pers",
+      "zh": "蓝绿色的（书面语）"
+    },
+    "12695": {
+      "word": "tartine",
+      "zh": "抹酱面包片"
+    },
+    "12896": {
+      "word": "tommy",
+      "zh": "汤米（常见人名）"
+    },
+    "7298": {
+      "word": "laboratoire",
+      "zh": "实验室；化验室"
+    },
+    "10242": {
+      "word": "proximité",
+      "zh": "邻近；附近；亲近"
+    },
+    "2680": {
+      "word": "commissariat",
+      "zh": "警察局；派出所"
+    },
+    "13252": {
+      "word": "téléviser",
+      "zh": "电视转播；播映"
+    },
+    "5053": {
+      "word": "fac",
+      "zh": "大学；学院（faculté 口语缩写）"
+    },
+    "7928": {
+      "word": "maternel",
+      "zh": "母亲的；母语的；幼儿园的"
+    },
+    "11226": {
+      "word": "romain",
+      "zh": "古罗马的；罗马的"
+    },
+    "10689": {
+      "word": "randonnée",
+      "zh": "徒步旅行；远足"
+    },
+    "7934": {
+      "word": "mathématique",
+      "zh": "数学（常用复数）"
+    },
+    "9818": {
+      "word": "polonais",
+      "zh": "波兰的；波兰语的"
+    },
+    "10990": {
+      "word": "renseigner",
+      "zh": "告知；打听（se renseigner）"
+    },
+    "3461": {
+      "word": "culinaire",
+      "zh": "烹饪的；美食的"
+    },
+    "1619": {
+      "word": "bourgeois",
+      "zh": "中产阶级的；资产阶级的"
+    },
+    "10794": {
+      "word": "recomposer",
+      "zh": "重组；重新组合；重拨"
+    },
+    "7883": {
+      "word": "marocain",
+      "zh": "摩洛哥的"
+    },
+    "1905": {
+      "word": "canadien",
+      "zh": "加拿大的"
+    },
+    "11088": {
+      "word": "resto",
+      "zh": "餐馆；餐厅（口语缩写）"
+    },
+    "8486": {
+      "word": "médiéval",
+      "zh": "中世纪的"
+    },
+    "3642": {
+      "word": "dessinateur",
+      "zh": "绘图员；插画师；漫画家"
+    },
+    "12693": {
+      "word": "tarte",
+      "zh": "果馅饼；挞"
+    },
+    "5918": {
+      "word": "grillé",
+      "zh": "烤焦的；烧烤的；暴露的"
+    },
+    "2579": {
+      "word": "coiffer",
+      "zh": "梳头；做发型"
+    },
+    "10590": {
+      "word": "québécois",
+      "zh": "魁北克的"
+    },
+    "3428": {
+      "word": "créole",
+      "zh": "克里奥尔语；克里奥尔人"
+    },
+    "5750": {
+      "word": "gendarmerie",
+      "zh": "宪兵队；宪兵局"
+    },
+    "2221": {
+      "word": "charcuterie",
+      "zh": "熟肉制品；火腿香肠店"
+    },
+    "1746": {
+      "word": "brésilien",
+      "zh": "巴西的"
+    },
+    "2967": {
+      "word": "console",
+      "zh": "游戏机；控制台；壁桌"
+    },
+    "2422": {
+      "word": "ciné",
+      "zh": "电影；电影院（口语缩写）"
+    },
+    "12681": {
+      "word": "tapisserie",
+      "zh": "挂毯；壁纸"
+    },
+    "11261": {
+      "word": "rosier",
+      "zh": "玫瑰丛；月季树"
+    },
+    "10331": {
+      "word": "présentateur",
+      "zh": "主持人；播音员"
+    },
+    "11731": {
+      "word": "saumon",
+      "zh": "三文鱼；鲑鱼"
+    },
+    "363": {
+      "word": "ajoute",
+      "zh": "补充内容；添加项"
+    },
+    "14048": {
+      "word": "épicer",
+      "zh": "加香料调味"
+    },
+    "7861": {
+      "word": "margot",
+      "zh": "玛戈（女性人名）；喜鹊（方言）"
+    },
+    "8403": {
+      "word": "muser",
+      "zh": "闲逛；消磨时间（书面语）"
+    },
+    "5647": {
+      "word": "férié",
+      "zh": "法定假日的（jour férié）"
+    },
+    "11498": {
+      "word": "répondeur",
+      "zh": "电话语音信箱；自动答录机"
+    },
+    "8278": {
+      "word": "monumental",
+      "zh": "宏伟的；纪念碑式的；巨大的"
+    },
+    "8390": {
+      "word": "mural",
+      "zh": "墙上的；壁画的"
+    },
+    "3427": {
+      "word": "créole",
+      "zh": "克里奥尔的"
+    },
+    "11152": {
+      "word": "rhum",
+      "zh": "朗姆酒"
+    },
+    "11340": {
+      "word": "ré",
+      "zh": "D 音（音乐唱名 Re）"
+    },
+    "8052": {
+      "word": "mi",
+      "zh": "E 音（音乐唱名 Mi）；一半"
+    },
+    "2401": {
+      "word": "cidre",
+      "zh": "苹果酒；西打酒"
+    },
+    "13877": {
+      "word": "écu",
+      "zh": "盾徽；法国古银币"
+    },
+    "4717": {
+      "word": "ensoleiller",
+      "zh": "洒满阳光；照耀"
+    },
+    "7314": {
+      "word": "laitier",
+      "zh": "乳制品的；奶业的"
+    },
+    "3283": {
+      "word": "couscous",
+      "zh": "北非小米饭（库斯库斯）"
+    },
+    "11078": {
+      "word": "restau",
+      "zh": "餐馆；餐厅（口语缩写）"
+    },
+    "2373": {
+      "word": "châtain",
+      "zh": "栗色的（常形容头发）"
+    },
+    "14039": {
+      "word": "épeler",
+      "zh": "拼读；逐字母拼写"
+    },
+    "13764": {
+      "word": "zoo",
+      "zh": "动物园"
+    },
+    "692": {
+      "word": "apprendre",
+      "zh": "学习；学会；得知"
+    },
+    "10045": {
+      "word": "prise",
+      "zh": "拿取；插座；服用；拍摄镜头"
+    },
+    "11032": {
+      "word": "reprise",
+      "zh": "恢复；重新开始；翻唱；次数"
+    },
+    "13771": {
+      "word": "oeil",
+      "zh": "眼睛；目光"
+    },
+    "11173": {
+      "word": "rien",
+      "zh": "什么也没有；没什么；小事"
+    },
+    "5956": {
+      "word": "grâce",
+      "zh": "多亏（grâce à）；优雅；恩典"
+    },
+    "1726": {
+      "word": "bruit",
+      "zh": "声音；噪音；传闻"
+    },
+    "1526": {
+      "word": "bonjour",
+      "zh": "你好；您好"
+    },
+    "4781": {
+      "word": "envie",
+      "zh": "想要（avoir envie de）；渴望；羡慕"
+    },
+    "7395": {
+      "word": "lettre",
+      "zh": "信；书信；字母"
+    },
+    "11437": {
+      "word": "région",
+      "zh": "地区；区域；大区"
+    },
+    "10057": {
+      "word": "prix",
+      "zh": "价格；代价；奖项"
+    },
+    "3231": {
+      "word": "couleur",
+      "zh": "颜色；色彩"
+    },
+    "5952": {
+      "word": "groupe",
+      "zh": "小组；群体；集团；乐队"
+    },
+    "7474": {
+      "word": "lit",
+      "zh": "床；河床"
+    },
+    "5054": {
+      "word": "face",
+      "zh": "正面；脸；对面（en face）"
+    },
+    "2028": {
+      "word": "carte",
+      "zh": "卡片；地图；菜单；银行卡"
+    },
+    "3506": {
+      "word": "coeur",
+      "zh": "心脏；内心；中心"
+    },
+    "3586": {
+      "word": "demande",
+      "zh": "请求；申请；需求"
+    },
+    "973": {
+      "word": "attention",
+      "zh": "注意；小心；关注"
+    },
+    "6751": {
+      "word": "information",
+      "zh": "信息；消息；新闻"
+    },
+    "2089": {
+      "word": "cause",
+      "zh": "原因（à cause de）；事业；案件"
+    },
+    "5407": {
+      "word": "forme",
+      "zh": "形状；形式；状态（en forme）"
+    },
+    "2785": {
+      "word": "compter",
+      "zh": "数数；计算；打算；依靠"
+    },
+    "1635": {
+      "word": "bout",
+      "zh": "末端；尽头；一小块"
+    },
+    "3265": {
+      "word": "courir",
+      "zh": "跑；奔跑；赶忙"
+    },
+    "1662": {
+      "word": "bras",
+      "zh": "手臂；胳膊"
+    },
+    "9020": {
+      "word": "origine",
+      "zh": "起源；来源；出身"
+    },
+    "6350": {
+      "word": "hôtel",
+      "zh": "酒店；旅馆"
+    },
+    "4038": {
+      "word": "début",
+      "zh": "开始；开端；初期"
+    },
+    "3782": {
+      "word": "disparaître",
+      "zh": "消失；不见"
+    },
+    "4644": {
+      "word": "endroit",
+      "zh": "地方；地点；正面"
+    },
+    "7866": {
+      "word": "marier",
+      "zh": "结婚（se marier）；嫁娶；搭配"
+    },
+    "2275": {
+      "word": "chemin",
+      "zh": "道路；小路；途径"
+    },
+    "11287": {
+      "word": "route",
+      "zh": "公路；路线；路途"
+    },
+    "1324": {
+      "word": "battre",
+      "zh": "打；击败；跳动；打架（se battre）"
+    },
+    "12374": {
+      "word": "succès",
+      "zh": "成功；成就"
+    },
+    "898": {
+      "word": "association",
+      "zh": "协会；社团；联想"
+    },
+    "11894": {
+      "word": "service",
+      "zh": "服务；部门；帮忙（rendre service）"
+    },
+    "5203": {
+      "word": "feu",
+      "zh": "火；火灾；红绿灯"
+    },
+    "8991": {
+      "word": "ordre",
+      "zh": "顺序；秩序；命令"
+    },
+    "12049": {
+      "word": "soleil",
+      "zh": "太阳；阳光"
+    },
+    "9668": {
+      "word": "plaisir",
+      "zh": "快乐；乐趣；高兴"
+    },
+    "6862": {
+      "word": "installer",
+      "zh": "安装；安置；定居（s'installer）"
+    },
+    "7143": {
+      "word": "jardin",
+      "zh": "花园；院子"
+    },
+    "11571": {
+      "word": "réussir",
+      "zh": "成功；做到；考试及格"
+    },
+    "5185": {
+      "word": "fermer",
+      "zh": "关闭；关上；打烊"
+    },
+    "9384": {
+      "word": "peine",
+      "zh": "痛苦；困难；几乎不（à peine）；刑罚"
+    },
+    "10101": {
+      "word": "professeur",
+      "zh": "老师；教授"
+    },
+    "13429": {
+      "word": "vendre",
+      "zh": "卖；出售"
+    },
+    "13254": {
+      "word": "télévision",
+      "zh": "电视；电视机"
+    },
+    "5569": {
+      "word": "frère",
+      "zh": "兄弟；哥哥；弟弟"
+    },
+    "5702": {
+      "word": "garder",
+      "zh": "保存；保留；看管；保持"
+    },
+    "12163": {
+      "word": "sourire",
+      "zh": "微笑"
+    },
+    "698": {
+      "word": "approcher",
+      "zh": "接近；靠近"
+    },
+    "11995": {
+      "word": "situation",
+      "zh": "情况；处境；地理位置"
+    },
+    "2491": {
+      "word": "client",
+      "zh": "客户；顾客"
+    },
+    "2424": {
+      "word": "cinéma",
+      "zh": "电影；电影院"
+    },
+    "11106": {
+      "word": "retour",
+      "zh": "返回；回来；反馈"
+    },
+    "14071": {
+      "word": "époque",
+      "zh": "时代；时期"
+    },
+    "10869": {
+      "word": "refuser",
+      "zh": "拒绝；谢绝"
+    },
+    "663": {
+      "word": "apparaître",
+      "zh": "出现；显现；显得"
+    },
+    "8677": {
+      "word": "nombre",
+      "zh": "数量；数字"
+    },
+    "8359": {
+      "word": "moyen",
+      "zh": "方法；手段；方式；中等的"
+    },
+    "11079": {
+      "word": "restaurant",
+      "zh": "餐厅；饭店"
+    },
+    "13739": {
+      "word": "vêtement",
+      "zh": "衣服；服装"
+    },
+    "2183": {
+      "word": "chance",
+      "zh": "运气；机会；可能性"
+    },
+    "7204": {
+      "word": "journaliste",
+      "zh": "记者"
+    },
+    "10096": {
+      "word": "produit",
+      "zh": "产品；产物；乘积"
+    },
+    "825": {
+      "word": "art",
+      "zh": "艺术；美术；技艺"
+    },
+    "5314": {
+      "word": "fleur",
+      "zh": "花；花朵"
+    },
+    "6400": {
+      "word": "image",
+      "zh": "图像；图片；形象"
+    },
+    "3224": {
+      "word": "coucher",
+      "zh": "睡觉（se coucher）；躺下；日落"
+    },
+    "11356": {
+      "word": "réaliser",
+      "zh": "实现；完成；意识到；执导"
+    },
+    "5504": {
+      "word": "frapper",
+      "zh": "敲（门）；击打；给……深刻印象"
+    },
+    "8013": {
+      "word": "mer",
+      "zh": "海；大海"
+    },
+    "76": {
+      "word": "accepter",
+      "zh": "接受；同意；认可"
+    },
+    "2474": {
+      "word": "classe",
+      "zh": "班级；课堂；年级；阶层"
+    },
+    "12966": {
+      "word": "tout",
+      "zh": "全部；一切；整体"
+    },
+    "2860": {
+      "word": "conduire",
+      "zh": "驾驶；开车；带领；导致"
+    },
+    "10885": {
+      "word": "reine",
+      "zh": "女王；王后"
+    },
+    "11041": {
+      "word": "représenter",
+      "zh": "代表；表现；象征；演出"
+    },
+    "209": {
+      "word": "adorer",
+      "zh": "非常喜欢；热爱；崇拜"
+    },
+    "13559": {
+      "word": "vin",
+      "zh": "葡萄酒；红酒"
+    },
+    "7053": {
+      "word": "inviter",
+      "zh": "邀请；请客"
+    },
+    "7809": {
+      "word": "manière",
+      "zh": "方式；方法；举止"
+    },
+    "7816": {
+      "word": "manquer",
+      "zh": "缺少；错过；想念（manquer à）"
+    },
+    "11746": {
+      "word": "sauver",
+      "zh": "拯救；挽救；保存"
+    },
+    "8388": {
+      "word": "mur",
+      "zh": "墙；墙壁"
+    },
+    "13775": {
+      "word": "oeuvre",
+      "zh": "作品；著作；工程"
+    },
+    "13074": {
+      "word": "traverser",
+      "zh": "穿过；横渡；经历"
+    },
+    "11994": {
+      "word": "site",
+      "zh": "网站；地点；遗址"
+    },
+    "11703": {
+      "word": "santé",
+      "zh": "健康；干杯（à votre santé）"
+    },
+    "1106": {
+      "word": "avancer",
+      "zh": "前进；推进；提前；提出"
+    },
+    "13599": {
+      "word": "visiter",
+      "zh": "参观；游览；探访"
+    },
+    "2305": {
+      "word": "chien",
+      "zh": "狗；小狗"
+    },
+    "1538": {
+      "word": "bord",
+      "zh": "边缘；岸边；船上（à bord）"
+    },
+    "5965": {
+      "word": "guerre",
+      "zh": "战争；冲突"
+    },
+    "1500": {
+      "word": "bois",
+      "zh": "木头；木材；小树林"
+    },
+    "8441": {
+      "word": "mètre",
+      "zh": "米（长度单位）"
+    },
+    "2961": {
+      "word": "considérer",
+      "zh": "认为；把……看作；考虑"
+    },
+    "12135": {
+      "word": "souhaiter",
+      "zh": "希望；祝愿"
+    },
+    "6053": {
+      "word": "habiller",
+      "zh": "穿衣服（s'habiller）；打扮"
+    },
+    "12829": {
+      "word": "théâtre",
+      "zh": "剧院；戏剧"
+    },
+    "9462": {
+      "word": "personnage",
+      "zh": "人物；角色"
+    },
+    "10534": {
+      "word": "qualité",
+      "zh": "质量；品质；优点"
+    },
+    "3271": {
+      "word": "course",
+      "zh": "购物（faire les courses）；跑步；比赛"
+    },
+    "10123": {
+      "word": "programme",
+      "zh": "程序；计划；课程表；节目"
+    },
+    "3339": {
+      "word": "cri",
+      "zh": "喊叫；哭喊；叫声"
+    },
+    "11602": {
+      "word": "rêver",
+      "zh": "做梦；梦想"
+    },
+    "9301": {
+      "word": "passage",
+      "zh": "经过；通道；段落"
+    },
+    "11500": {
+      "word": "réponse",
+      "zh": "回答；回复；答案"
+    },
+    "13970": {
+      "word": "élève",
+      "zh": "学生（中小学生）"
+    },
+    "9856": {
+      "word": "population",
+      "zh": "人口；居民；群体"
+    },
+    "4832": {
+      "word": "espérer",
+      "zh": "希望；期盼"
+    },
+    "4819": {
+      "word": "espace",
+      "zh": "空间；太空；空格"
+    },
+    "5431": {
+      "word": "forêt",
+      "zh": "森林"
+    },
+    "8554": {
+      "word": "même",
+      "zh": "相同的；同一个；甚至"
+    },
+    "3535": {
+      "word": "côté",
+      "pos": "NOM",
+      "zh": "边；侧面；一旁（à côté de：在……旁边）",
+      "suppressRaw": true
+    }
   }
 }

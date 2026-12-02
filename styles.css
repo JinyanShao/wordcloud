@@ -16,6 +16,8 @@ body { color: var(--ink); background: var(--paper); font-family: var(--font); -w
 button, input { font: inherit; }
 button { color: inherit; }
 .hidden { display: none !important; }
+html[data-i18n-pending="1"] .topbar, html[data-i18n-pending="1"] #viewport { opacity: 0; }
+.mobile-focus-legend { display: none; }
 
 .topbar {
   position: fixed; inset: 0 0 auto 0; z-index: 20; height: 58px;
@@ -374,6 +376,14 @@ button { color: inherit; }
   #focus-back { width: 36px; height: 36px; flex: 0 0 auto; }
   .trail-chip { min-height: 36px; max-width: 104px; font-size: 11.5px; }
   .focus-legend { display: none; }
+  .mobile-focus-legend {
+    display: flex; align-items: center; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 12px 0 0; padding: 7px 10px; border: 1px solid var(--hairline); border-radius: 9px;
+    background: rgba(255,255,255,.55); scrollbar-width: none;
+  }
+  .mobile-focus-legend::-webkit-scrollbar { display: none; }
+  .mobile-focus-legend span { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .mobile-focus-legend i { width: 12px; height: 2.5px; border-radius: 2px; background: var(--c); }
   .stats { left: 14px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100vw - 140px); }
   .zoom-controls { left: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 28px); }
   .zoom-controls button { width: 40px; height: 38px; font-size: 16px; }

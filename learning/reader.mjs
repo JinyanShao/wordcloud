@@ -1,4 +1,4 @@
-import { getMessages, translateFormTag } from './i18n.mjs?v=learning-9';
+import { getMessages, translateFormTag } from './i18n.mjs?v=learning-11';
 
 export function normalizeFrench(word) {
   return String(word || '')
@@ -588,7 +588,7 @@ export function setupReader({
           btn.lang = 'fr';
           btn.className = `reader-token is-fn${index === activeTokenIndex ? ' active' : ''}`;
           btn.textContent = token.raw;
-          btn.onclick = () => selectElision(index, elKey);
+          btn.onclick = () => selectElision(index, elKey, { scroll: true });
           frag.append(btn);
           return;
         }
@@ -614,13 +614,13 @@ export function setupReader({
       btn.className = `reader-token${resolved.fn ? ' is-fn' : ''}${index === activeTokenIndex ? ' active' : ''}${masteryClass(primary)}`;
       btn.textContent = token.raw;
       btn.dataset.tokenIndex = String(index);
-      btn.onclick = () => selectToken(index, 0);
+      btn.onclick = () => selectToken(index, 0, { scroll: true });
       frag.append(btn);
     });
     passageEl.replaceChildren(frag);
   }
 
-  function selectElision(tokenIndex, elKey) {
+  function selectElision(tokenIndex, elKey, opts = {}) {
     activeTokenIndex = tokenIndex;
     renderPassage();
     const t = rd();
@@ -653,6 +653,7 @@ export function setupReader({
     glossEl.className = 'study-gloss';
     glossEl.textContent = explain;
     cardEl.replaceChildren(header, actions, feedback, glossEl);
+    if (opts.scroll && window.innerWidth <= 720) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function renderVocabSummary() {
@@ -749,7 +750,7 @@ export function setupReader({
     vocabEl.replaceChildren(headRow, list);
   }
 
-  async function selectToken(tokenIndex, candidateIndex = 0) {
+  async function selectToken(tokenIndex, candidateIndex = 0, opts = {}) {
     activeTokenIndex = tokenIndex;
     activeCandidateIndex = candidateIndex;
     renderPassage();
@@ -796,6 +797,7 @@ export function setupReader({
       glossEl.className = 'study-gloss';
       glossEl.textContent = fnExplain;
       cardEl.replaceChildren(header, actions, feedback, glossEl);
+      if (opts.scroll && window.innerWidth <= 720) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       return;
     }
 
@@ -897,6 +899,7 @@ export function setupReader({
     if (glossEl) children.push(glossEl);
     children.push(defsSlot);
     cardEl.replaceChildren(...children);
+    if (opts.scroll && window.innerWidth <= 720) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     loadMeta?.(node).then((info) => {
       if (!metaSlot.isConnected || !info) return;

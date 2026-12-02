@@ -71,6 +71,7 @@
   const learnerRelationsByPair = new Map();
   const learnerSenseByLexeme = new Map(LEARNER_SENSE_CONTENT.records.map((record) => [String(record.lexeme_id), record]));
   let glossOverrides = {};
+  let glossEn = {};
   let suppressedEdgePairs = new Set();
   function mergeCoreRelations(payload) {
     if (!payload || typeof payload !== "object") return;
@@ -102,9 +103,20 @@
       enterFocus(selected, { addTrail: false, preserveCenter: true });
     }
   }
-  fetch("learning/core-relations.json?v=learning-8")
+  fetch("learning/core-relations.json?v=learning-11")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => mergeCoreRelations(data))
+    .catch(() => {});
+  fetch("learning/gloss-en.json?v=learning-11")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || typeof data.glosses !== "object") return;
+      glossEn = data.glosses;
+      if (uiLang === "en" && selected) {
+        const current = nodeById.get(selected);
+        if (current) renderPanel(current, { preserveScroll: true });
+      }
+    })
     .catch(() => {});
   let uiLang = "zh";
   let i18nMod = null;
@@ -146,6 +158,34 @@
   function resetLabel() {
     if (isMobileLayout()) return tr("navResetMobile", "全图");
     return selected ? tr("navResetBack", "返回全图") : tr("navResetHome", "全图");
+  }
+  function syncUrlState({ lang, word } = {}) {
+    try {
+      const url = new URL(window.location.href);
+      if (lang !== undefined) {
+        if (lang && lang !== "zh") url.searchParams.set("lang", lang);
+        else url.searchParams.delete("lang");
+      }
+      if (word !== undefined) {
+        if (word) url.searchParams.set("word", word);
+        else url.searchParams.delete("word");
+      }
+      history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + url.hash);
+    } catch (_) {
+      // Ignore history restrictions
+    }
+  }
+  function openInitialWordFromUrl() {
+    try {
+      const targetWord = (new URLSearchParams(window.location.search).get("word") || "").trim().toLocaleLowerCase("fr");
+      if (!targetWord) return;
+      const matches = officialNodes.filter((n) => n.word.toLocaleLowerCase("fr") === targetWord);
+      if (!matches.length) return;
+      matches.sort((a, b) => (b.freq || 0) - (a.freq || 0));
+      enterFocus(matches[0].id, { resetTrail: true });
+    } catch (_) {
+      // Ignore invalid query
+    }
   }
   function applyUiLanguage(lang) {
     if (!i18nMod) return;
@@ -256,22 +296,27 @@
       const current = nodeById.get(selected);
       if (current) renderPanel(current, { preserveScroll: true });
     }
+    delete document.documentElement.dataset.i18nPending;
     requestDraw();
   }
-  import("./learning/i18n.mjs?v=learning-9")
+  import("./learning/i18n.mjs?v=learning-11")
     .then((mod) => {
       i18nMod = mod;
       const initial = mod.resolveInitialLang(window.location.search, mod.loadSavedLang());
       applyUiLanguage(initial);
+      openInitialWordFromUrl();
       $("#lang-toggle")?.addEventListener("click", () => {
         const next = mod.nextLang(uiLang);
         mod.saveLang(next);
+        syncUrlState({ lang: next });
         applyUiLanguage(next);
       });
     })
-    .catch(() => {});
+    .catch(() => {
+      delete document.documentElement.dataset.i18nPending;
+    });
 
-  fetch("learning/gloss-overrides.json?v=learning-6")
+  fetch("learning/gloss-overrides.json?v=learning-11")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (!data || typeof data.overrides !== "object") return;
@@ -498,6 +543,31 @@
   const xs = officialNodes.map((node) => node.x);
   const ys = officialNodes.map((node) => node.y);
   const bounds = { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+  const mapCenterX = (bounds.minX + bounds.maxX) / 2;
+  const mapCenterY = (bounds.minY + bounds.maxY) / 2;
+  const maxMapRadius = Math.max(1, ...officialNodes.map((n) => Math.hypot(n.x - mapCenterX, n.y - mapCenterY)));
+  // Preselect balanced landmarks distributed across concentric rings & angular sectors
+  // so default zoom displays an inviting radial map instead of clustering at the center.
+  const globalLandmarkIds = (() => {
+    const picked = new Set();
+    const sectors = new Map();
+    for (const node of officialNodes) {
+      if (node.status !== "eligible" || node.word.length > 12 || node.word.includes(" ")) continue;
+      const dx = node.x - mapCenterX;
+      const dy = node.y - mapCenterY;
+      const rNorm = Math.hypot(dx, dy) / maxMapRadius;
+      const ring = rNorm < 0.16 ? 0 : rNorm < 0.42 ? 1 : rNorm < 0.68 ? 2 : rNorm < 0.90 ? 3 : -1;
+      if (ring < 0) continue;
+      const sectorCount = ring === 0 ? 1 : ring === 1 ? 6 : 8;
+      const ang = (Math.atan2(dy, dx) + Math.PI * 2) % (Math.PI * 2);
+      const sector = Math.floor((ang / (Math.PI * 2)) * sectorCount);
+      const key = `${ring}:${sector}`;
+      const best = sectors.get(key);
+      if (!best || (node.freq || 0) > (best.freq || 0)) sectors.set(key, node);
+    }
+    for (const node of sectors.values()) picked.add(node.id);
+    return picked;
+  })();
 
   function isMobileLayout() {
     return width <= MOBILE_BREAKPOINT;
@@ -568,6 +638,7 @@
     if (animate) {
       search.value = "";
       searchResults.classList.add("hidden");
+      syncUrlState({ word: "" });
     }
     updateStats();
     if (animate) animateView(homeView, 520); else view = { ...homeView };
@@ -833,6 +904,7 @@
     searchResults.classList.add("hidden");
     search.blur();
     updateStats();
+    if (!node.personal && node.status !== "sample") syncUrlState({ word: node.word });
     animateView(focusViewTarget(center, focusScale, true), 560);
     requestDraw();
   }
@@ -1077,33 +1149,30 @@
         ctx.lineWidth = 1.35;
         ctx.beginPath(); ctx.arc(p.x, p.y, radius + 2.4, 0, Math.PI * 2); ctx.stroke();
       }
-      const isDefaultLandmark = !filterMine && view.scale <= 1.18
-        && node.status === "eligible"
-        && (node.level === "A1" || node.level === "A2")
-        && node.freq >= 140;
+      const isDefaultLandmark = !filterMine && view.scale <= 1.18 && globalLandmarkIds.has(node.id);
       const labelByZoom = filterMine
         ? (mineFlag && node.status !== "sample")
         : (isDefaultLandmark || (view.scale > 1.18 && node.size > 4.4) || (view.scale > 2.15 && node.size > 3.1) || view.scale > 4.5);
       if (node.id === hovered || labelByZoom) {
-        const priority = node.id === hovered ? 90 : mineFlag ? 70 : isDefaultLandmark ? (20 + Math.log10(node.freq + 1) * 10) : node.size;
+        const priority = node.id === hovered ? 90 : mineFlag ? 70 : isDefaultLandmark ? (20 + Math.log10((node.freq || 0) + 1) * 10) : node.size;
         labels.push({ node, p, priority, isLandmark: isDefaultLandmark && node.id !== hovered && !mineFlag });
       }
     }
     labels.sort((a, b) => b.priority - a.priority);
     const occupied = [];
-    const landmarkCap = isMobileLayout() ? 10 : 18;
+    const landmarkCap = isMobileLayout() ? 11 : 18;
     let landmarkCount = 0;
     for (const item of labels.slice(0, 220)) {
       if (item.isLandmark && landmarkCount >= landmarkCap) continue;
       ctx.font = item.priority >= 80
         ? `650 ${isMobileLayout() ? 13 : 12.5}px ${CANVAS_FONT}`
         : item.isLandmark
-          ? `500 ${isMobileLayout() ? 11 : 11}px ${CANVAS_FONT}`
+          ? `550 ${isMobileLayout() ? 11 : 11.5}px ${CANVAS_FONT}`
           : `550 ${isMobileLayout() ? 11 : 10.5}px ${CANVAS_FONT}`;
       const textWidth = ctx.measureText(item.node.word).width;
       const x = item.p.x + nodeRadius(item.node) + 5, y = item.p.y - 3;
-      const padX = item.isLandmark ? (isMobileLayout() ? 34 : 58) : 4;
-      const padY = item.isLandmark ? (isMobileLayout() ? 22 : 30) : 0;
+      const padX = item.isLandmark ? (isMobileLayout() ? 22 : 34) : 4;
+      const padY = item.isLandmark ? (isMobileLayout() ? 14 : 18) : 0;
       const box = { x: x - padX / 2, y: y - 11 - padY / 2, w: textWidth + padX, h: 15 + padY };
       const collides = item.priority < 80 && occupied.some((other) => box.x < other.x + other.w && box.x + box.w > other.x && box.y < other.y + other.h && box.y + box.h > other.y);
       if (collides) continue;
@@ -1207,7 +1276,12 @@
 
   function previewGloss(node) {
     const id = String(node.id);
-    if (uiLang !== "zh") {
+    if (uiLang === "fr") {
+      if (node.personal && node.gloss && !hasCjkText(node.gloss)) return node.gloss;
+      return "";
+    }
+    if (uiLang === "en") {
+      if (glossEn[id]) return glossEn[id];
       if (node.personal && node.gloss && !hasCjkText(node.gloss)) return node.gloss;
       return "";
     }
@@ -1451,7 +1525,7 @@
   function getSpeaker() {
     if (speechApi) return Promise.resolve(speechApi);
     if (!speechPromise) {
-      speechPromise = import("./learning/speech.mjs?v=learning-9").then(({ createFrenchSpeaker }) => {
+      speechPromise = import("./learning/speech.mjs?v=learning-11").then(({ createFrenchSpeaker }) => {
         speechApi = createFrenchSpeaker({ getMessages: () => uiMsg });
         return speechApi;
       });
@@ -1586,15 +1660,25 @@
       } else {
         primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelRawGloss", "中文提示 · 可能不完整"))}</span>${escapeHtml(node.gloss || "—")}</p>`;
       }
+    } else if (uiLang === "en" && glossEn[String(node.id)]) {
+      primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelCoreGloss", "English Gloss"))}</span>${escapeHtml(glossEn[String(node.id)])}</p>`;
     } else if (node.personal && node.gloss && !hasCjkText(node.gloss)) {
-      primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelCoreGloss", "Note"))}</span>${escapeHtml(node.gloss)}</p>`;
+      primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelRawGloss", "Note"))}</span>${escapeHtml(node.gloss)}</p>`;
     }
+    const mobileLegendTypes = [...new Set(focusConnections.map((e) => (e.kind === "personal" ? "personal" : e.relation)).filter((r) => RELATION_STYLE[r] && (r === "personal" || uiMsg?.relShort?.[r] || RELATION_NAMES[r])))];
+    const mobileLegendHtml = mobileLegendTypes.length
+      ? `<div class="mobile-focus-legend" aria-label="${escapeHtml(tr("focusLegendAria", "关系颜色图例"))}">${mobileLegendTypes.map((r) => {
+        const label = r === "personal" ? tr("edgePersonalDefault", "我的关系") : (uiMsg?.relShort?.[r] || RELATION_NAMES[r] || r);
+        return `<span><i style="--c:${RELATION_STYLE[r].color}"></i>${escapeHtml(label)}</span>`;
+      }).join("")}</div>`
+      : "";
     const linkTags = uiMsg?.panelLinkTags || [["近义联想", "近义"], ["反义对比", "反义"], ["易混提醒", "易混"], ["常见搭配", "搭配"]];
     const safeNodeNote = node.note && !node.personal && (uiLang === "zh" || !hasCjkText(node.note)) ? `<p class="word-note">${escapeHtml(node.note)}</p>` : "";
     panelContent.innerHTML = `
       <h1 class="word-title" lang="fr">${escapeHtml(node.word)}</h1>
       <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakBtnHtml}<button class="word-action" type="button" data-context-jump hidden></button></div>
       <div class="panel-study-actions" data-study-actions></div>
+      ${mobileLegendHtml}
       <div class="forms-chip-row hidden" data-forms-slot></div>
       <p class="candidate-note speech-status" data-speech-status role="status"></p>
       ${formNote}
@@ -1643,6 +1727,7 @@
     panel.classList.remove("hidden");
     if (!isSameNode && !options.preserveScroll) panel.scrollTop = 0;
     bindPronunciation(node);
+    getSpeaker().then((speaker) => speaker.prefetch?.(node.word)).catch(() => {});
     loadSenses(node, panelContent.querySelector("[data-sense-slot]"));
     loadMeta(node).then((meta) => {
       const slot = panelContent.querySelector("[data-meta-slot]");
@@ -1849,7 +1934,7 @@
     dragging = false; canvas.classList.remove("dragging");
     if (!moved) {
       const hit = hitTest(event.clientX, event.clientY);
-      if (!hit && selected) fitHome();
+      if (!hit && selected && !isMobileLayout()) fitHome();
       else if (hit?.focusRole === "background") enterFocus(hit.id, { resetTrail: true });
       else if (hit) enterFocus(hit.id);
     }
@@ -2030,7 +2115,7 @@
   function getStudy() {
     if (studyApi) return Promise.resolve(studyApi);
     if (!studyPromise) {
-      studyPromise = import("./learning/study.mjs?v=learning-9").then(({ setupStudy }) => {
+      studyPromise = import("./learning/study.mjs?v=learning-11").then(({ setupStudy }) => {
         studyApi = setupStudy({
           nodes: allNodes,
           neighbors: (id) => connectionsFor(String(id), 16).map((edge) => edge.other),
@@ -2111,7 +2196,7 @@
   function getReader() {
     if (readerApi) return Promise.resolve(readerApi);
     if (!readerPromise) {
-      readerPromise = import("./learning/reader.mjs?v=learning-9").then(({ setupReader }) => {
+      readerPromise = import("./learning/reader.mjs?v=learning-11").then(({ setupReader }) => {
         readerApi = setupReader({
           lookupExact: (key, id) => (id ? nodeById.get(id) : searchIndex.filter((item) => item.key === key).map((item) => item.node)),
           lookupForms,

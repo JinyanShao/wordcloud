@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -107,6 +108,19 @@ class GlossAccuracyTests(unittest.TestCase):
         for a, b in payload["suppressEdges"]:
             self.assertIn(str(a), self.nodes_by_id)
             self.assertIn(str(b), self.nodes_by_id)
+
+    def test_english_glosses_integrity_and_zero_cjk(self) -> None:
+        en_path = ROOT / "learning" / "gloss-en.json"
+        payload = json.loads(en_path.read_text(encoding="utf-8"))
+        glosses = payload["glosses"]
+        self.assertGreaterEqual(len(glosses), 300)
+        cjk_re = re.compile(r"[\u4e00-\u9fff]")
+        for nid, text in glosses.items():
+            self.assertIn(str(nid), self.nodes_by_id, f"Unknown EN gloss id {nid}")
+            self.assertTrue(text.strip())
+            self.assertIsNone(cjk_re.search(text), f"CJK leaked into EN gloss {nid}: {text}")
+        for key in ("406", "1157", "9976", "7716", "14232"):
+            self.assertIn(key, glosses)
 
 
 if __name__ == "__main__":
