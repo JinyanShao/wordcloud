@@ -316,4 +316,6 @@ button { color: inherit; }
 .reader-vocab { margin-top: 16px; }
 .reader-vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 7px; }
 .reader-vocab-item { display: grid; grid-template-columns: 1fr auto; gap: 4px; align-items: stretch; }
+.legend-body #notice-open { margin-top: 8px; width: 100%; }
+.notice-body .study-defs { display: grid; gap: 6px; margin-bottom: 12px; }
 @media (max-width: 720px) { .reader-split { grid-template-columns: 1fr; } }

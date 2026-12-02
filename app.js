@@ -1725,6 +1725,14 @@
   $("#legend-toggle").addEventListener("click", (event) => {
     const body = $("#legend-body"); body.classList.toggle("hidden"); event.currentTarget.setAttribute("aria-expanded", String(!body.classList.contains("hidden")));
   });
+  const noticeDialog = $("#notice-dialog");
+  $("#notice-open")?.addEventListener("click", () => {
+    $("#legend-body").classList.add("hidden");
+    $("#legend-toggle").setAttribute("aria-expanded", "false");
+    noticeDialog?.showModal();
+  });
+  $("[data-notice-close]")?.addEventListener("click", () => noticeDialog?.close());
+  noticeDialog?.addEventListener("click", (event) => { if (event.target === noticeDialog) noticeDialog.close(); });
 
   let pickedAddTarget = null;
   bindTargetAutocomplete($("#add-target"), $("#add-target-results"), (picked) => { pickedAddTarget = picked; });

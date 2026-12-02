@@ -23,11 +23,17 @@
     "learner:check": "python3 scripts/validate_learner_content.py",
     "learner:sense:build": "python3 scripts/build_learner_sense_runtime.py",
     "learner:sense:check": "python3 scripts/validate_learner_sense_reviewed_source.py && python3 scripts/validate_phase3_final_content.py && python3 scripts/validate_phase4_final_content.py && python3 scripts/validate_learner_sense_runtime.py",
-    "learning:meta:build": "python3 scripts/build_lexicon_meta.py"
+    "learning:meta:build": "python3 scripts/build_lexicon_meta.py",
+    "build:dist": "python3 scripts/build_dist.py",
+    "start": "bun scripts/preview.mjs . 8877",
+    "test:unit": "bun test && python3 -m unittest discover -s tests -p \"test_*.py\"",
+    "test:e2e": "bun scripts/final_acceptance.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "graphology": "^0.25.4",
     "graphology-communities-louvain": "^2.0.2",
-    "graphology-layout-forceatlas2": "^0.10.1"
+    "graphology-layout-forceatlas2": "^0.10.1",
+    "playwright": "^1.65.1"
   }
 }

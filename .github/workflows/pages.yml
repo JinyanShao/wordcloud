@@ -52,14 +52,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Prepare static site
-        run: |
-          mkdir dist
-          mkdir -p dist/data
-          cp index.html app.js styles.css graph-data.js learner-content.js learner-sense-content.js data.js dict.js dist/
-          cp graph-core.js dist/
-          cp -R graph-senses learning dist/
-          cp data/build-summary.json dist/data/
-          touch dist/.nojekyll
+        run: python3 scripts/build_dist.py
 
       - uses: actions/configure-pages@v5
 

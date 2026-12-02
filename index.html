@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>wordcloud · 法语词网</title>
   <meta name="description" content="从疏密与连接中探索法语词汇。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23171816' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b96d22'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=learning-2">
 </head>
 <body>
@@ -49,6 +50,7 @@
         <p><i class="line personal"></i><span>我的词与关系</span></p>
         <p><i class="study-key"></i><span>学习中（蓝圈）· 已掌握（蓝点）<br><small>可在“我的学习”切换显示</small></span></p>
         <p class="source">FLELex · Lexique 4 · Démonette 2<br>Wiktionnaire / DBnary · CFDICT<br>RL-fr / BEL-RL-fr · ts-fsrs</p>
+        <button id="notice-open" class="word-action" type="button">完整来源与许可</button>
       </div>
     </aside>
 
@@ -130,6 +132,31 @@
         <div id="reader-card" class="reader-inspector"></div>
       </div>
       <div id="reader-vocab" class="reader-vocab"></div>
+    </div>
+  </dialog>
+
+  <dialog id="notice-dialog" class="modal-dialog" aria-labelledby="notice-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">归属声明与许可边界</div>
+          <h2 id="notice-title">数据来源与许可</h2>
+        </div>
+        <button class="panel-close modal-close" type="button" data-notice-close aria-label="关闭来源说明">×</button>
+      </div>
+      <div class="notice-body">
+        <p class="study-summary">本软件自有代码采用 <strong>MIT 许可证</strong>；第三方语言学数据与语料摘录仍受各自上游许可约束，不转授为 MIT。</p>
+        <ul class="study-defs">
+          <li><strong>FLELex / Beacco（CC BY-NC-SA 4.0）</strong>：François, Gala, Watrin &amp; Fairon (2014)；Pintard &amp; François (2020)，CENTAL / UCLouvain。提供 CEFR 分级与径向位置，<strong>限非商业用途</strong>。</li>
+          <li><strong>Lexique 4.00（CC BY-SA 4.0）</strong>：New, Pallier, Schalchli, Bourgin &amp; Gimenes (2026)。提供词形检索索引、IPA 音标、名词性别与语料词频。</li>
+          <li><strong>Démonette 2.0（CC BY-SA 4.0）</strong>：Namer et al. (2023), Lexique 33, DOI: 10.54563/lexique.1242。提供来源确认派生词族。</li>
+          <li><strong>DBnary / Wiktionnaire（CC BY-SA 3.0+）</strong>：Wiktionnaire 贡献者；GETALP / DBnary 2026-09-01 提取快照。提供法语义项、例句与明示同反义边。</li>
+          <li><strong>CFDICT（CC BY-SA 3.0）</strong>：CFDICT 贡献者（chine.in）。提供基础中文词义提示。</li>
+          <li><strong>RL-fr &amp; BEL-RL-fr v3.2（CC BY 4.0）</strong>：ATILF / CNRS（DOI: 10.82270/lexical-system-fr/v3.2 与 10.82270/examples-ls-fr/v3.2）。短语料摘录（最长 12 词），原引文作品保留各自独立版权。</li>
+          <li><strong>ts-fsrs（MIT）</strong>：open-spaced-repetition，本地 FSRS 间隔重复算法库。</li>
+        </ul>
+        <p class="candidate-note">个人学习记录、自建词与笔记均保存在当前浏览器本地存储；跨设备迁移请通过“我的学习 → 备份与恢复”导出 JSON 文件。</p>
+      </div>
     </div>
   </dialog>
 

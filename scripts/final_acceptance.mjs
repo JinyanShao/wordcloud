@@ -66,6 +66,18 @@ try {
   await shot(page, 'desktop-home.png');
   report.axe.home = await runAxe(page);
 
+  // Verify in-app full sources & licenses dialog
+  await page.locator('#legend-toggle').click();
+  await page.locator('#notice-open').click();
+  await page.locator('#notice-dialog').waitFor({state: 'visible'});
+  const noticeText = await page.locator('#notice-dialog').innerText();
+  for (const needle of ['FLELex', 'Lexique 4.00', 'Démonette 2.0', 'DBnary', 'CFDICT', 'RL-fr', 'ts-fsrs']) {
+    assert(noticeText.includes(needle), `Missing attribution in notice-dialog: ${needle}`);
+  }
+  await page.locator('[data-notice-close]').click();
+  await page.locator('#notice-dialog').waitFor({state: 'hidden'});
+  report.checks.inAppNotice = true;
+
   // Keyboard shortcut '/' -> focus #search, search chevaux -> enterFocus, Esc -> fitHome
   await page.locator('body').click({position: {x: 10, y: 100}});
   await page.keyboard.press('/');
