@@ -121,6 +121,22 @@ describe('createStudyStore', () => {
     expect(mergedPersonal.notes['écrire|VER']).toBe('笔记B');
   });
 
+  it('merges a personal review record into the surviving node across devices', () => {
+    const backup = (id, review) => ({
+      app: 'wordcloud', version: 1, study: review ? {[`mine:${id}`]: review} : {},
+      personal: {nodes: [{id, word: 'écouter', pos: 'VER'}], edges: [], notes: {}},
+    });
+    const target = createStudyStore(makeStorage());
+    target.restoreBackup(JSON.stringify(backup('device-a')));
+    const t0 = new Date('2026-12-02T08:00:00.000Z');
+    const card = fsrs({enable_fuzz: false}).next(createEmptyCard(t0), t0, Rating.Good).card;
+    const payload = JSON.stringify(backup('device-b', {favorite: true, mastery: 'learning', card}));
+    expect(target.mergeBackup(payload).addedStudy).toBe(1);
+    expect(target.get('mine:device-a')?.card?.reps).toBe(card.reps);
+    expect(target.get('mine:device-b')).toBeUndefined();
+    expect(target.mergeBackup(payload).updatedStudy).toBe(0);
+  });
+
   it('keeps source timestamps when applying the same backup repeatedly', () => {
     const original = {mastery: 'learning', favorite: false, card: null,
       updatedAt: '2026-11-28T08:00:00.000Z'};

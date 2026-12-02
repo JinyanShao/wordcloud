@@ -256,10 +256,30 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
         notes: rawCurrentPersonal?.notes && typeof rawCurrentPersonal.notes === 'object' ? rawCurrentPersonal.notes : {},
       }, null);
 
+      const nodeById = new Map(currentPersonal.nodes.map((n) => [n.id, n]));
+      const nodeByWordPos = new Map(currentPersonal.nodes.map((n) => [`${n.word.toLocaleLowerCase('fr')}|${n.pos}`, n.id]));
+      const idRemap = new Map();
+      let addedPersonalNodes = 0;
+      for (const node of prepared.personal.nodes) {
+        const wp = `${node.word.toLocaleLowerCase('fr')}|${node.pos}`;
+        if (nodeById.has(node.id)) {
+          idRemap.set(node.id, node.id);
+        } else if (nodeByWordPos.has(wp)) {
+          idRemap.set(node.id, nodeByWordPos.get(wp));
+        } else {
+          nodeById.set(node.id, node);
+          nodeByWordPos.set(wp, node.id);
+          idRemap.set(node.id, node.id);
+          addedPersonalNodes += 1;
+        }
+      }
+
       let addedStudy = 0;
       let updatedStudy = 0;
       const mergedMap = new Map(records);
-      for (const [key, inc] of prepared.records) {
+      for (const [incomingKey, inc] of prepared.records) {
+        const mappedId = incomingKey.startsWith('mine:') && idRemap.get(incomingKey.slice(5));
+        const key = mappedId ? `mine:${mappedId}` : incomingKey;
         const cur = mergedMap.get(key);
         if (!cur) {
           mergedMap.set(key, inc);
@@ -278,24 +298,6 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
         if (JSON.stringify(merged) !== JSON.stringify(cur)) {
           mergedMap.set(key, merged);
           updatedStudy += 1;
-        }
-      }
-
-      const nodeById = new Map(currentPersonal.nodes.map((n) => [n.id, n]));
-      const nodeByWordPos = new Map(currentPersonal.nodes.map((n) => [`${n.word.toLocaleLowerCase('fr')}|${n.pos}`, n.id]));
-      const idRemap = new Map();
-      let addedPersonalNodes = 0;
-      for (const node of prepared.personal.nodes) {
-        const wp = `${node.word.toLocaleLowerCase('fr')}|${node.pos}`;
-        if (nodeById.has(node.id)) {
-          idRemap.set(node.id, node.id);
-        } else if (nodeByWordPos.has(wp)) {
-          idRemap.set(node.id, nodeByWordPos.get(wp));
-        } else {
-          nodeById.set(node.id, node);
-          nodeByWordPos.set(wp, node.id);
-          idRemap.set(node.id, node.id);
-          addedPersonalNodes += 1;
         }
       }
 
