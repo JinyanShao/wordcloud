@@ -29,25 +29,166 @@ export function translateFormTag(tag, lang = 'zh') {
   return dict[tag] || (lang === 'zh' ? tag : '');
 }
 
-export function translateMorphLabel(label, subtype, lang = 'zh') {
-  if (lang === 'zh') return label || '';
+const MORPH_HINTS = {
+  zh: {
+    '-ion': '-tion/-ion · 变名词', '-tion': '-tion · 变名词', '-ation': '-ation · 变名词',
+    '-ment': { NOM: '-ment · 变名词', ADV: '-ment · 变副词', default: '-ment · 变词' },
+    '-eur': { NOM: '-eur · 做事的人/工具', ADJ: '-eur · ……特征', default: '-eur · 人/工具' },
+    '-ité': '-ité · 性质变名词', '-té': '-té · 性质变名词', '-esse': '-esse · 性质变名词',
+    '-age': '-age · 过程/结果名词', '-ance': '-ance · 状态名词', '-ence': '-ence · 状态名词',
+    '-ure': '-ure · 动作/结果名词', '-erie': '-erie · 场所/行业',
+    '-able': '-able · 可被……的', '-ible': '-ible · 可被……的',
+    '-eux': '-eux · 充满……的', '-if': '-if · 倾向/相关',
+    '-ique': '-ique · ……相关的', '-al': '-al · ……相关的', '-el': '-el · ……相关的', '-aire': '-aire · ……相关的',
+    '-iser': '-iser · 变成动作', '-ifier': '-ifier · 使成为……',
+    '-ier': '-ier · 从业者/容器', '-iste': '-iste · 从业者/派别', '-ien': '-ien · 专家/居民', '-ain': '-ain · ……人/形容词',
+    '-et': '-et · 小……', '-ette': '-ette · 小……',
+    're-': 're- · 再一次', 'dé1-': 'dé- · 反向/撤销', 'dé2-': 'dé- · 去除/加强', 'dé-': 'dé- · 反向/撤销',
+    'in-': 'in- · 否定相反', 'im-': 'im- · 否定相反', 'en-': 'en- · 使其进入', 'a-': 'a- · 朝向/变为',
+    'é-': 'é- · 使……出来', 'pré-': 'pré- · 预先', 'sur-': 'sur- · 超出/过度', 'trans-': 'trans- · 跨过/转变',
+  },
+  fr: {
+    '-ion': '-ion · action → nom', '-tion': '-tion · action → nom', '-ation': '-ation · action → nom',
+    '-ment': { NOM: '-ment · action → nom', ADV: '-ment · manière (adv.)', default: '-ment · dérivé' },
+    '-eur': { NOM: '-eur · agent / outil', ADJ: '-eur · qualité', default: '-eur · agent / outil' },
+    '-ité': '-ité · qualité → nom', '-té': '-té · qualité → nom', '-esse': '-esse · qualité → nom',
+    '-age': '-age · action / résultat', '-ance': '-ance · nom d’état', '-ence': '-ence · nom d’état',
+    '-ure': '-ure · nom d’action / résultat', '-erie': '-erie · lieu / domaine',
+    '-able': '-able · faisable', '-ible': '-ible · faisable',
+    '-eux': '-eux · plein de', '-if': '-if · qui tend à',
+    '-ique': '-ique · relatif à', '-al': '-al · relatif à', '-el': '-el · relatif à', '-aire': '-aire · relatif à',
+    '-iser': '-iser · rendre / agir', '-ifier': '-ifier · rendre …',
+    '-ier': '-ier · métier / objet', '-iste': '-iste · spécialiste', '-ien': '-ien · spécialiste', '-ain': '-ain · origine / adj.',
+    '-et': '-et · diminutif', '-ette': '-ette · diminutif',
+    're-': 're- · répéter', 'dé1-': 'dé- · inverser', 'dé2-': 'dé- · enlever / intensifier', 'dé-': 'dé- · inverser',
+    'in-': 'in- · contraire', 'im-': 'im- · contraire', 'en-': 'en- · mettre dans', 'a-': 'a- · devenir / vers',
+    'é-': 'é- · faire sortir', 'pré-': 'pré- · avant', 'sur-': 'sur- · au-dessus', 'trans-': 'trans- · à travers',
+  },
+};
+
+function resolveMorphHint(token, lang, toPos) {
+  const table = MORPH_HINTS[lang] || MORPH_HINTS.zh;
+  const entry = table[token];
+  if (!entry) return '';
+  if (typeof entry === 'string') return entry;
+  return entry[toPos] || entry.default || '';
+}
+
+export function translateMorphLabel(label, subtype, lang = 'zh', toPos = '') {
   const raw = String(label || '').trim();
   if (subtype === 'conversion' || raw === '词性转换' || raw === '分词') {
-    return raw === '分词' ? 'Participe' : 'Conversion';
+    if (lang === 'zh') return raw === '分词' ? '分词形容词化' : '直接词性转换';
+    return raw === '分词' ? 'Participe' : 'Conversion directe';
   }
   const prefMatch = raw.match(/^前缀\s*·\s*(.+)$/) || raw.match(/^(.+?)\s*前缀$/);
-  if (prefMatch) return `Préfixe · ${prefMatch[1].trim()}`;
+  if (prefMatch) {
+    const tok = prefMatch[1].trim();
+    const norm = tok.endsWith('-') ? tok : `${tok}-`;
+    const hint = resolveMorphHint(norm, lang, toPos);
+    if (hint) return hint;
+    return lang === 'zh' ? `${norm} · 前缀构词` : `Préfixe · ${norm.replace(/1-|2-/, '-')}`;
+  }
   const sufMatch = raw.match(/^后缀\s*·\s*(.+)$/) || raw.match(/^(.+?)\s*后缀$/);
-  if (sufMatch) return `Suffixe · ${sufMatch[1].trim()}`;
+  if (sufMatch) {
+    const tok = sufMatch[1].trim();
+    const norm = tok.startsWith('-') ? tok : `-${tok}`;
+    const hint = resolveMorphHint(norm, lang, toPos);
+    if (hint) return hint;
+    return lang === 'zh' ? `${norm} · 后缀派生` : `Suffixe · ${norm}`;
+  }
   const famMatch = raw.match(/^异形词族(?:\s*·\s*(.+))?$/);
   if (famMatch) {
-    return famMatch[1] ? `Famille · ${famMatch[1].trim()}` : 'Famille morphologique';
+    const tail = famMatch[1] ? famMatch[1].trim() : '';
+    if (lang === 'zh') return tail ? `同根音变 · ${tail}` : '同根音变 · 留意词形';
+    return tail ? `Racine commune · ${tail}` : 'Racine commune';
   }
+  if (lang === 'zh') return raw || '同族构词';
   if (subtype === 'prefixation') return 'Préfixation';
   if (subtype === 'suffixation') return 'Suffixation';
-  if (subtype === 'semantic_derivation') return 'Famille morphologique';
+  if (subtype === 'semantic_derivation') return 'Racine commune';
   if (!/[\u4e00-\u9fff]/.test(raw) && raw) return raw;
   return 'Dérivation';
+}
+
+const MORPH_CHIP_HINTS = {
+  zh: {
+    '-ion': '-ion 名', '-tion': '-tion 名', '-ation': '-tion 名',
+    '-ment': { NOM: '-ment 名', ADV: '-ment 副', default: '-ment' },
+    '-eur': { NOM: '-eur 人', ADJ: '-eur 形', default: '-eur' },
+    '-ité': '-ité 质', '-té': '-té 质', '-esse': '-esse 质',
+    '-age': '-age 名', '-ance': '-ance 名', '-ence': '-ence 名',
+    '-ure': '-ure 名', '-erie': '-erie 地',
+    '-able': '-able 形', '-ible': '-ible 形',
+    '-eux': '-eux 形', '-if': '-if 形',
+    '-ique': '-ique 形', '-al': '-al 形', '-el': '-el 形', '-aire': '-aire 形',
+    '-iser': '-iser 动', '-ifier': '-ifier 动',
+    '-ier': '-ier 人', '-iste': '-iste 人', '-ien': '-ien 人', '-ain': '-ain 人',
+    '-et': '-et 小', '-ette': '-ette 小',
+    're-': 're- 再', 'dé1-': 'dé- 反', 'dé2-': 'dé- 去', 'dé-': 'dé- 反',
+    'in-': 'in- 否', 'im-': 'im- 否', 'en-': 'en- 入', 'a-': 'a- 动',
+    'é-': 'é- 出', 'pré-': 'pré- 预', 'sur-': 'sur- 超', 'trans-': 'trans- 转',
+  },
+  fr: {
+    '-ion': '-ion', '-tion': '-tion', '-ation': '-ation',
+    '-ment': { NOM: '-ment (n.)', ADV: '-ment (adv.)', default: '-ment' },
+    '-eur': { NOM: '-eur (n.)', ADJ: '-eur (adj.)', default: '-eur' },
+    '-ité': '-ité', '-té': '-té', '-esse': '-esse',
+    '-age': '-age', '-ance': '-ance', '-ence': '-ence',
+    '-ure': '-ure', '-erie': '-erie',
+    '-able': '-able', '-ible': '-ible',
+    '-eux': '-eux', '-if': '-if',
+    '-ique': '-ique', '-al': '-al', '-el': '-el', '-aire': '-aire',
+    '-iser': '-iser', '-ifier': '-ifier',
+    '-ier': '-ier', '-iste': '-iste', '-ien': '-ien', '-ain': '-ain',
+    '-et': '-et', '-ette': '-ette',
+    're-': 're-', 'dé1-': 'dé-', 'dé2-': 'dé-', 'dé-': 'dé-',
+    'in-': 'in-', 'im-': 'im-', 'en-': 'en-', 'a-': 'a-',
+    'é-': 'é-', 'pré-': 'pré-', 'sur-': 'sur-', 'trans-': 'trans-',
+  },
+};
+
+function resolveMorphChip(token, lang, toPos) {
+  const table = MORPH_CHIP_HINTS[lang] || MORPH_CHIP_HINTS.zh;
+  const entry = table[token];
+  if (!entry) return '';
+  if (typeof entry === 'string') return entry;
+  return entry[toPos] || entry.default || '';
+}
+
+export function translateMorphChip(label, subtype, lang = 'zh', toPos = '') {
+  const raw = String(label || '').trim();
+  if (subtype === 'conversion' || raw === '词性转换' || raw === '分词') {
+    if (lang === 'zh') return raw === '分词' ? '分词' : '转类';
+    return raw === '分词' ? 'Part.' : 'Conv.';
+  }
+  const prefMatch = raw.match(/^前缀\s*·\s*(.+)$/) || raw.match(/^(.+?)\s*前缀$/);
+  if (prefMatch) {
+    const tok = prefMatch[1].trim();
+    const norm = tok.endsWith('-') ? tok : `${tok}-`;
+    const chip = resolveMorphChip(norm, lang, toPos);
+    if (chip) return chip;
+    return norm.replace(/1-|2-/, '-');
+  }
+  const sufMatch = raw.match(/^后缀\s*·\s*(.+)$/) || raw.match(/^(.+?)\s*后缀$/);
+  if (sufMatch) {
+    const tok = sufMatch[1].trim();
+    const norm = tok.startsWith('-') ? tok : `-${tok}`;
+    const chip = resolveMorphChip(norm, lang, toPos);
+    if (chip) return chip;
+    return norm;
+  }
+  const famMatch = raw.match(/^异形词族(?:\s*·\s*(.+))?$/);
+  if (famMatch) {
+    const tail = famMatch[1] ? famMatch[1].trim() : '';
+    if (tail) return tail;
+    return lang === 'zh' ? '同根' : 'Racine';
+  }
+  if (lang === 'zh') return raw || '派生';
+  if (subtype === 'prefixation') return 'Préf.';
+  if (subtype === 'suffixation') return 'Suff.';
+  if (subtype === 'semantic_derivation') return 'Racine';
+  if (!/[\u4e00-\u9fff]/.test(raw) && raw) return raw;
+  return 'Dériv.';
 }
 
 export function hasCjk(text) {
@@ -64,10 +205,18 @@ const STRINGS = {
     langTitle: '切换界面语言：中文 / Français',
     brandSub: '法语词网',
     brandAria: 'wordcloud 法语词网，返回全图',
-    searchPlaceholder: '搜索法语词或词形 (/)',
+    searchPlaceholder: '搜索法语词或中文 (/)',
     searchAria: '搜索法语词',
     navReader: '阅读',
+    navPatterns: '规律',
     navStudy: '学习',
+    patternsCloseAria: '关闭构词规律',
+    panelFormsToggle: (n) => `查看常见词形变化（${n}）`,
+    alignmentLabels: {
+      transparent: '可按规律直推',
+      shifted: '⚠ 词义偏移 · 留意区别',
+      opaque: '⚠ 不可直猜 · 独立记',
+    },
     navResetHome: '全图',
     navResetBack: '返回全图',
     navResetMobile: '全图',
@@ -81,6 +230,21 @@ const STRINGS = {
     zoomOutTitle: '缩小',
     mapFilterAria: '仅看我的学习网',
     mapFilterLabel: '网',
+    mapFilterGroupAria: '按等级或内容筛选词网',
+    mapFilters: {
+      all: '全部',
+      'level:A1': 'A1',
+      'level:A2': 'A2',
+      'level:B1': 'B1',
+      curated: '精选辨析',
+    },
+    filterLabels: {
+      'level:A1': 'A1 核心',
+      'level:A2': 'A2 进阶',
+      'level:B1': 'B1 拓展',
+      curated: '精选辨析与精编词',
+    },
+    statsFiltered: (label, c) => `${label} · ${c.toLocaleString()} 词`,
     addOpenAria: '添加自己的词',
     panelCloseAria: '关闭详情',
     panelExpandLabel: '展开详情',
@@ -90,13 +254,13 @@ const STRINGS = {
     readerCloseAria: '关闭阅读辅助',
     noticeCloseAria: '关闭来源说明',
     addMaskAria: '关闭',
-    mapIntro: '搜索一个词，认识它的词族。',
-    familyStart: '试试 lent 词族',
+    mapIntro: '示例词族',
+    familyStart: 'lent',
     curatedEntries: {
-      406: '动词网 · aller',
-      11753: '辨析 · savoir / connaître',
-      7199: '语境 · jour',
-      13871: '词族 · écrire',
+      406: 'aller',
+      11753: 'savoir / connaître',
+      7199: 'jour',
+      13871: 'écrire',
     },
     legendToggle: '图的语言',
     legendRadial: '中心常用 · 外围进阶',
@@ -124,9 +288,9 @@ const STRINGS = {
     emptyCanvasSub: '自动近邻仍在清理，不作为正式关系显示',
     edgePersonalDefault: '我的联想',
     edgeStructural: '构词线索',
-    edgeStructuralChip: '构词线索 · 待核准',
+    edgeStructuralChip: '构词线索',
     edgeForm: '形音相近',
-    edgeFormChip: '形音相近 · 候选',
+    edgeFormChip: '形近',
     edgeReviewedFallback: '项目审校',
     addEyebrow: '我的词网',
     addTitle: '添加一个词',
@@ -217,6 +381,15 @@ const STRINGS = {
     panelFormsPrefix: '常见词形：',
     panelFromForm: '来自词形检索：',
     familyHeading: (n) => `一起认识 · ${n} 个词`,
+    familyStudyAll: (n) => `☆ 整串收进学习 (${n})`,
+    familyStudyAllDone: '★ 本族已收',
+    familyStudyBatchDone: (n) => `已将本族 ${n} 个词加入学习`,
+    panelMoreToolsFold: (notesCount, cluesCount) => {
+      const bits = [];
+      if (notesCount) bits.push(`我的记录 ${notesCount}`);
+      if (cluesCount) bits.push(`自动线索 ${cluesCount}`);
+      return bits.length ? `笔记、个人连接与线索（${bits.join(' · ')}）` : '记笔记、建连接与自动线索';
+    },
     familyIndirect: '经其他成员相连 · 同词族',
     familyUndirected: '关联形式 · 来源未指定方向',
     familyNote: '当前收录的部分词族；间接成员不表示彼此直接派生。',
@@ -366,6 +539,21 @@ const STRINGS = {
       analyzed: (n) => `已解析 ${n} 个词次，点击任意高亮词即可查义、朗读与收藏。`,
       noMatches: '这段文本中暂未匹配到词网主词条；你仍可点击上方朗读全段。',
     },
+    patterns: {
+      eyebrow: '构词规律与一词带一串 · Démonette 2',
+      title: '法语构词规律',
+      highlightBtn: (label) => `在全图高亮「${label}」`,
+      pairsCount: (shown, total) => shown < total ? `高频代表词 · ${shown} / ${total} 对` : `高频词对 · ${total} 对`,
+      pitfallsCount: (shown, total) => shown < total ? `常见语义偏移 · ${shown} / ${total} 组` : `常见语义偏移 · ${total} 组`,
+      showAllBtn: (total) => `展开全部 (${total})`,
+      showCompactBtn: '收起只看精选',
+      cautionLabel: '留意',
+      openWordHint: '进入词族图',
+      transparentBadge: '可直推',
+      shiftedBadge: '词义偏移',
+      opaqueBadge: '不可猜',
+      statsFiltered: (label, n) => `规律 · ${label} · ${n.toLocaleString()} 词`,
+    },
   },
 
   fr: {
@@ -380,7 +568,15 @@ const STRINGS = {
     searchPlaceholder: 'Chercher un mot ou une forme (/)',
     searchAria: 'Rechercher un mot français',
     navReader: 'Lecteur',
+    navPatterns: 'Règles',
     navStudy: 'Étude',
+    patternsCloseAria: 'Fermer les règles de dérivation',
+    panelFormsToggle: (n) => `Formes fléchies (${n})`,
+    alignmentLabels: {
+      transparent: 'Sens transparent',
+      shifted: '⚠ Sens glissé',
+      opaque: '⚠ Sens opaque',
+    },
     navResetHome: 'Vue globale',
     navResetBack: 'Vue globale',
     navResetMobile: 'Carte',
@@ -394,6 +590,21 @@ const STRINGS = {
     zoomOutTitle: 'Dézoomer',
     mapFilterAria: 'Afficher uniquement ma carte d’étude',
     mapFilterLabel: 'Ma',
+    mapFilterGroupAria: 'Filtrer la carte par niveau ou contenu',
+    mapFilters: {
+      all: 'Tout',
+      'level:A1': 'A1',
+      'level:A2': 'A2',
+      'level:B1': 'B1',
+      curated: 'Nuances',
+    },
+    filterLabels: {
+      'level:A1': 'Niveau A1',
+      'level:A2': 'Niveau A2',
+      'level:B1': 'Niveau B1',
+      curated: 'Nuances & notes d’usage',
+    },
+    statsFiltered: (label, c) => `${label} · ${c.toLocaleString('fr-CH')} mots`,
     addOpenAria: 'Ajouter un mot personnel',
     panelCloseAria: 'Fermer la fiche',
     panelExpandLabel: 'Agrandir',
@@ -403,13 +614,13 @@ const STRINGS = {
     readerCloseAria: 'Fermer le lecteur',
     noticeCloseAria: 'Fermer Sources et licences',
     addMaskAria: 'Fermer',
-    mapIntro: 'Explorez un mot et sa famille lexicale.',
-    familyStart: 'Famille « lent »',
+    mapIntro: 'Exemples',
+    familyStart: 'lent',
     curatedEntries: {
-      406: 'Verbes clés · aller',
-      11753: 'Savoir vs connaître',
-      7199: 'Corpus · jour',
-      13871: 'Dérivation · écrire',
+      406: 'aller',
+      11753: 'savoir / connaître',
+      7199: 'jour',
+      13871: 'écrire',
     },
     legendToggle: 'Légende',
     legendRadial: 'Centre fréquent · Périphérie avancée',
@@ -437,9 +648,9 @@ const STRINGS = {
     emptyCanvasSub: 'Les voisins automatiques restent exclus des relations attestées',
     edgePersonalDefault: 'Mon lien',
     edgeStructural: 'Piste morphologique',
-    edgeStructuralChip: 'Morpho · à vérifier',
+    edgeStructuralChip: 'Morpho ?',
     edgeForm: 'Forme proche',
-    edgeFormChip: 'Forme proche · piste',
+    edgeFormChip: 'Forme ?',
     edgeReviewedFallback: 'Relation annotée',
     addEyebrow: 'Ma carte',
     addTitle: 'Ajouter un mot',
@@ -530,6 +741,15 @@ const STRINGS = {
     panelFormsPrefix: 'Formes courantes : ',
     panelFromForm: 'Depuis la forme fléchie : ',
     familyHeading: (n) => `Famille lexicale · ${n} mots`,
+    familyStudyAll: (n) => `☆ Tout ajouter (${n})`,
+    familyStudyAllDone: '★ Famille enregistrée',
+    familyStudyBatchDone: (n) => `${n} mots de la famille ajoutés à l’étude`,
+    panelMoreToolsFold: (notesCount, cluesCount) => {
+      const bits = [];
+      if (notesCount) bits.push(`${notesCount} notes/liens`);
+      if (cluesCount) bits.push(`${cluesCount} pistes`);
+      return bits.length ? `Notes, liens et pistes (${bits.join(' · ')})` : 'Notes, liens personnels et pistes auto';
+    },
     familyIndirect: 'Lien indirect · même famille',
     familyUndirected: 'Formes liées · sens non orienté',
     familyNote: 'Famille partielle issue des données sourcées ; un lien indirect n’implique pas de dérivation directe.',
@@ -678,6 +898,21 @@ const STRINGS = {
       analyzing: 'Analyse morphologique via Lexique 4…',
       analyzed: (n) => `${n} mots analysés. Touchez un mot surligné pour consulter sa définition et l’écouter.`,
       noMatches: 'Aucun mot lexical reconnu dans ce passage ; vous pouvez tout de même l’écouter.',
+    },
+    patterns: {
+      eyebrow: 'Règles de dérivation · Démonette 2',
+      title: 'Familles & affixes clés',
+      highlightBtn: (label) => `Surligner « ${label} » sur la carte`,
+      pairsCount: (shown, total) => shown < total ? `Exemples clés · ${shown} / ${total}` : `Exemples fréquents · ${total}`,
+      pitfallsCount: (shown, total) => shown < total ? `Mises en garde · ${shown} / ${total}` : `Mises en garde · ${total}`,
+      showAllBtn: (total) => `Tout voir (${total})`,
+      showCompactBtn: 'Réduire',
+      cautionLabel: 'Attention',
+      openWordHint: 'Voir la famille',
+      transparentBadge: 'Transparent',
+      shiftedBadge: 'Glissé',
+      opaqueBadge: 'Opaque',
+      statsFiltered: (label, n) => `Règle · ${label} · ${n.toLocaleString('fr-CH')} mots`,
     },
   },
 };

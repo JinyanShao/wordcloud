@@ -1471,6 +1471,726 @@
       "explanation": "question（问题）与 réponse（回答）互为对应反义，分别对应动词 demander 与 répondre。",
       "label_fr": "Question vs réponse",
       "explanation_fr": "« Question » et « réponse » constituent le couple nominal correspondant aux verbes « demander » et « répondre »."
+    },
+    {
+      "a": 13771,
+      "b": 13641,
+      "relation": "compare",
+      "label": "器官与视觉动词",
+      "explanation": "l’œil（复数 les yeux）是视觉器官，voir 是“看见”，注意复数不规则变化 yeux。",
+      "label_fr": "Organe et perception",
+      "explanation_fr": "« L’œil » (pluriel irrégulier : « les yeux ») est l’organe de la vue, associé au verbe « voir »."
+    },
+    {
+      "a": 13771,
+      "b": 10873,
+      "relation": "compare",
+      "label": "目光方向",
+      "explanation": "jeter un coup d’œil / regarder 都强调有意识地把目光投向某处。",
+      "label_fr": "Diriger le regard",
+      "explanation_fr": "L’expression « jeter un coup d’œil » rejoint « regarder » pour désigner une attention visuelle rapide et volontaire."
+    },
+    {
+      "a": 7731,
+      "b": 9622,
+      "relation": "compare",
+      "label": "程度递进",
+      "explanation": "mal 是副词“糟糕地”或名词“痛/坏事”，pire 是 mauvais 的比较级“更糟的”。",
+      "label_fr": "Degré comparatif",
+      "explanation_fr": "« Mal » qualifie une action ou un état négatif ; « pire » sert de comparatif à « mauvais » (« c’est pire que prévu »)."
+    },
+    {
+      "a": 11998,
+      "b": 593,
+      "relation": "compare",
+      "label": "时间尺度",
+      "explanation": "un siècle 等于一百年（100 ans），常与 année / an 一起构成从年到世纪的时间概念。",
+      "label_fr": "Échelles de temps",
+      "explanation_fr": "Un siècle correspond à cent années ; attention à l’accord romain habituel (« au XXIe siècle »)."
+    },
+    {
+      "a": 3536,
+      "b": 1047,
+      "relation": "compare",
+      "label": "时间衔接副词",
+      "explanation": "d’abord 引导步骤顺序“首先”，aussitôt 强调时间紧接“立刻、一……就”。",
+      "label_fr": "Enchaînement temporel",
+      "explanation_fr": "« D’abord » ouvre une séquence d’étapes (« d’abord…, ensuite… ») ; « aussitôt » marque l’immédiateté d’une réaction."
+    },
+    {
+      "a": 4879,
+      "b": 766,
+      "relation": "compare",
+      "label": "货币单位 vs 钱财",
+      "explanation": "l’euro 是欧元区具体货币单位（可数），l’argent 作“钱”讲时是不可数抽象名词。",
+      "label_fr": "Monnaie vs argent",
+      "explanation_fr": "« L’euro » désigne la devise comptable (dix euros) ; « l’argent » au sens financier reste un nom massif singulier."
+    },
+    {
+      "a": 4879,
+      "b": 10057,
+      "relation": "compare",
+      "label": "计价与价格",
+      "explanation": "quel est le prix ? 常以 combien d’euros 回答，构成购物核心表达。",
+      "label_fr": "Prix et montant",
+      "explanation_fr": "On exprime souvent un « prix » en « euros » : « Le prix est de vingt euros » / « Ça coûte combien d’euros ? »."
+    },
+    {
+      "a": 1763,
+      "b": 13068,
+      "relation": "compare",
+      "label": "职场场所与动词",
+      "explanation": "le bureau 既指“办公桌”，也指“办公室”，是 travailler（工作）最常搭配的场景词。",
+      "label_fr": "Lieu de travail",
+      "explanation_fr": "« Le bureau » désigne aussi bien la table de travail que la pièce ou le lieu où l’on va « travailler »."
+    },
+    {
+      "a": 9230,
+      "b": 802,
+      "relation": "compare",
+      "label": "频率表达",
+      "explanation": "parfois 表示“有时、偶尔”，与 il arrive que + 虚拟式同义，用来描述非必然发生的事件。",
+      "label_fr": "Fréquence occasionnelle",
+      "explanation_fr": "« Parfois » exprime une répétition intermittente, proche de la tournure impersonnelle « il arrive que + subjonctif »."
+    },
+    {
+      "a": 1526,
+      "b": 11676,
+      "relation": "compare",
+      "label": "正式问候 vs 随意问候",
+      "explanation": "bonjour 全天通用且礼貌得体，salut 仅限熟人朋友间，也可用于告别。",
+      "label_fr": "Registres de salutation",
+      "explanation_fr": "« Bonjour » est la norme polie en toute situation ; « salut » relève du registre familier entre proches."
+    },
+    {
+      "a": 1526,
+      "b": 8016,
+      "relation": "compare",
+      "label": "礼貌高频词",
+      "explanation": "bonjour 与 merci 是法语日常交际最核心的两个礼貌招呼词（加请愿 s’il vous plaît）。",
+      "label_fr": "Politesse de base",
+      "explanation_fr": "« Bonjour » ouvre l’échange et « merci » le remercie : ce sont les deux formules indispensables du quotidien."
+    },
+    {
+      "a": 13901,
+      "b": 3713,
+      "relation": "compare",
+      "label": "同义衔接 vs 差异",
+      "explanation": "également 常表示“也、同样”（较 aussi 略正式），提示两项情况相同而非不同。",
+      "label_fr": "Ajout vs différence",
+      "explanation_fr": "« Également » (un peu plus soutenu que « aussi ») ajoute un élément similaire plutôt qu’opposé."
+    },
+    {
+      "a": 3506,
+      "b": 496,
+      "relation": "compare",
+      "label": "情感象征",
+      "explanation": "le cœur（心脏/内心）在法语里常作情感与爱意（amour）的象征，如 avoir mal au cœur / parler à cœur ouvert。",
+      "label_fr": "Organe et sentiment",
+      "explanation_fr": "« Le cœur » désigne l’organe vital mais porte aussi le sens affectif lié à « l’amour » et aux émotions."
+    },
+    {
+      "a": 2374,
+      "b": 11224,
+      "relation": "compare",
+      "label": "历史建筑与君主",
+      "explanation": "le château（城堡/宫殿）与 le roi（国王）在法国历史和旅游语境中高频共现。",
+      "label_fr": "Patrimoine historique",
+      "explanation_fr": "« Le château » désigne la demeure seigneuriale ou royale associée à « le roi » dans l’histoire de France."
+    },
+    {
+      "a": 746,
+      "b": 5431,
+      "relation": "compare",
+      "label": "个体与群落",
+      "explanation": "un arbre 是一棵树，une forêt 是由大片树木构成的森林。",
+      "label_fr": "Élément et ensemble",
+      "explanation_fr": "Un « arbre » désigne l’individu végétal ; la « forêt » rassemble un grand nombre d’arbres."
+    },
+    {
+      "a": 746,
+      "b": 5314,
+      "relation": "compare",
+      "label": "自然植物",
+      "explanation": "arbre（树）与 fleur（花）是描述自然、公园与花园时的核心基础词。",
+      "label_fr": "Monde végétal",
+      "explanation_fr": "« Arbre » et « fleur » forment le vocabulaire élémentaire pour décrire un jardin ou un paysage."
+    },
+    {
+      "a": 4880,
+      "b": 5501,
+      "relation": "compare",
+      "label": "地理文化属性",
+      "explanation": "européen（欧洲的）与 français（法国的）同为地理与国籍/文化属性形容词，注意均不大写，作名词指代人时才大写。",
+      "label_fr": "Adjectifs d’origine",
+      "explanation_fr": "« Européen » et « français » prennent une minuscule en tant qu’adjectifs (la culture européenne, un film français)."
+    },
+    {
+      "a": 724,
+      "b": 7935,
+      "relation": "compare",
+      "label": "一日时段",
+      "explanation": "le matin（上午）接 l’après-midi（下午）再到 le soir（傍晚），注意 après-midi 阴阳性均可，现代常用阳性。",
+      "label_fr": "Moments de la journée",
+      "explanation_fr": "« Le matin » précède « l’après-midi » (souvent masculin aujourd’hui, bien que les deux genres soient admis)."
+    },
+    {
+      "a": 724,
+      "b": 12037,
+      "relation": "compare",
+      "label": "日间衔接",
+      "explanation": "l’après-midi 结束后进入 le soir（傍晚/晚上），问候语也从 Bonjour 转为 Bonsoir。",
+      "label_fr": "Suite de la journée",
+      "explanation_fr": "À la fin de « l’après-midi », on passe au « soir » (salutation : « bonsoir »)."
+    },
+    {
+      "a": 6955,
+      "b": 8986,
+      "relation": "compare",
+      "label": "数字工具",
+      "explanation": "通过 ordinateur（电脑）访问 internet（互联网）或具体某个 site（网站）。",
+      "label_fr": "Outils numériques",
+      "explanation_fr": "On utilise un « ordinateur » (ou téléphone) pour naviguer sur « Internet » et consulter un « site »."
+    },
+    {
+      "a": 13559,
+      "b": 1499,
+      "relation": "compare",
+      "label": "动作与饮品",
+      "explanation": "boire du vin（喝葡萄酒）与 boire de l’eau（喝水）是最基础的动词-宾语搭配。",
+      "label_fr": "Action et boisson",
+      "explanation_fr": "Le verbe « boire » s’associe directement aux boissons avec le partitif : « boire du vin »."
+    },
+    {
+      "a": 8441,
+      "b": 7277,
+      "relation": "fam",
+      "label": "十进制长度单位",
+      "explanation": "kilomètre（千米/公里）是在基本长度单位 mètre（米）前加词头 kilo-（千）构成。",
+      "label_fr": "Préfixe métrique",
+      "explanation_fr": "« Kilomètre » ajoute le préfixe « kilo- » (mille) à l’unité de base « mètre » (1 km = 1 000 m)."
+    },
+    {
+      "a": 3728,
+      "b": 11838,
+      "relation": "compare",
+      "label": "星期与周",
+      "explanation": "le dimanche 是一周（la semaine）的周末与第七天，法语星期名词通常为阳性。",
+      "label_fr": "Jours de la semaine",
+      "explanation_fr": "Les sept jours de « la semaine » — dont « dimanche » — sont des noms masculins et s’écrivent sans majuscule."
+    },
+    {
+      "a": 7589,
+      "b": 11681,
+      "relation": "compare",
+      "label": "工作日 vs 周末",
+      "explanation": "lundi（周一）开启每周工作日，samedi（周六）进入周末，日常表示“每周几”用 le + 星期（le lundi）。",
+      "label_fr": "Début et fin de semaine",
+      "explanation_fr": "« Lundi » ouvre la semaine de travail et « samedi » marque le week-end ; « le lundi » exprime l’habitude hebdomadaire."
+    },
+    {
+      "a": 7140,
+      "b": 5651,
+      "relation": "compare",
+      "label": "年初月份",
+      "explanation": "janvier（一月）与 février（二月）均为阳性且不大写，表示“在某月”用 en janvier / au mois de janvier。",
+      "label_fr": "Début d’année",
+      "explanation_fr": "Les mois (« janvier », « février ») sont masculins, sans majuscule, et s’introduisent par « en » ou « au mois de »."
+    },
+    {
+      "a": 7228,
+      "b": 7227,
+      "relation": "compare",
+      "label": "夏季月份",
+      "explanation": "juin（六月）紧接 juillet（七月），注意 juillet 发音中不读末尾的 t。",
+      "label_fr": "Mois d’été",
+      "explanation_fr": "« Juin » précède « juillet » (prononciation courante : [ʒɥijɛ], sans faire entendre le t final)."
+    },
+    {
+      "a": 11872,
+      "b": 8874,
+      "relation": "compare",
+      "label": "秋季月份",
+      "explanation": "septembre（九月）常与法国开学季（la rentrée）关联，紧接 octobre（十月）。",
+      "label_fr": "Mois d’automne",
+      "explanation_fr": "« Septembre » et « octobre » ouvrent l’automne ; septembre marque aussi la période de la rentrée scolaire."
+    },
+    {
+      "a": 8874,
+      "b": 4050,
+      "relation": "compare",
+      "label": "年末月份",
+      "explanation": "从 octobre（十月）推进到 décembre（十二月），完成全年的收尾。",
+      "label_fr": "Fin d’année",
+      "explanation_fr": "De « octobre » à « décembre » s’écoule le dernier trimestre de l’année."
+    },
+    {
+      "a": 13480,
+      "b": 1475,
+      "relation": "compare",
+      "label": "基础颜色形容词",
+      "explanation": "vert / verte（绿色）与 bleu / bleue（蓝色）均随名词性数变化，作颜色词置于名词之后。",
+      "label_fr": "Adjectifs de couleur",
+      "explanation_fr": "« Vert » et « bleu » s’accordent en genre et en nombre avec le nom qu’ils qualifient (une robe verte, des yeux bleus)."
+    },
+    {
+      "a": 13480,
+      "b": 11270,
+      "relation": "compare",
+      "label": "信号对比色",
+      "explanation": "日常交通与提示中最经典的对立颜色：vert（通行/允许）vs rouge（停止/警示），注意 rouge 阴阳性同形。",
+      "label_fr": "Couleurs de signalisation",
+      "explanation_fr": "« Vert » et « rouge » s’opposent dans les feux et consignes ; « rouge » est épicène (même forme au masculin et au féminin)."
+    },
+    {
+      "a": 11068,
+      "b": 11841,
+      "relation": "trap",
+      "label": "相似 vs 似乎",
+      "explanation": "ressembler à 表示“长得像/相似”，sembler 表示“看起来似乎/好像”，词形相近但句型与意义不同。",
+      "label_fr": "Ressembler vs sembler",
+      "explanation_fr": "« Ressembler à quelqu’un » marque la similitude ; « sembler + adjectif/infinitif » exprime une impression (« il semble fatigué »)."
+    },
+    {
+      "a": 2281,
+      "b": 3308,
+      "relation": "compare",
+      "label": "价格高搭配",
+      "explanation": "在 coûter cher 中 cher 作副词“昂贵地”，必须保持不变，不能写成 chère。",
+      "label_fr": "Adverbe invariable",
+      "explanation_fr": "Dans « coûter cher », « cher » fonctionne comme un adverbe et reste donc invariable (ces places coûtent cher)."
+    },
+    {
+      "a": 10033,
+      "b": 6482,
+      "relation": "compare",
+      "label": "核心 vs 重要",
+      "explanation": "principal 强调“在同类中最主要的那一个”，important 强调“分量重、值得注意”，注意 principal 阳性复数为 principaux。",
+      "label_fr": "Principal vs important",
+      "explanation_fr": "« Principal » désigne l’élément majeur parmi d’autres (pluriel masculin : principaux) ; « important » souligne la valeur ou la taille."
+    },
+    {
+      "a": 2246,
+      "b": 2305,
+      "relation": "compare",
+      "label": "常见宠物",
+      "explanation": "le chat（猫）与 le chien（狗）是法语中最常见的一对宠物名词（s’entendre comme chien et chat 意为水火不容）。",
+      "label_fr": "Animaux familiers",
+      "explanation_fr": "« Le chat » et « le chien » forment le duo d’animaux domestiques le plus courant (expression : « s’entendre comme chien et chat »)."
+    },
+    {
+      "a": 2195,
+      "b": 2199,
+      "relation": "fam",
+      "label": "同源名词与动词",
+      "explanation": "chanson（歌曲，阴性）与动词 chanter（唱歌）同源于拉丁词根，构成最直接的动名搭配 chanter une chanson。",
+      "label_fr": "Nom et verbe associés",
+      "explanation_fr": "« Une chanson » (nom féminin) et « chanter » (verbe) partagent la même racine : « chanter une chanson »."
+    },
+    {
+      "a": 2195,
+      "b": 8408,
+      "relation": "compare",
+      "label": "艺术类别",
+      "explanation": "chanson 是有歌词的歌曲，musique 是广义的音乐（écouter de la musique / une chanson）。",
+      "label_fr": "Chanson vs musique",
+      "explanation_fr": "« Une chanson » comporte des paroles chantées, tandis que « la musique » désigne l’art musical dans son ensemble."
+    },
+    {
+      "a": 9787,
+      "b": 13505,
+      "relation": "compare",
+      "label": "饮食大类",
+      "explanation": "法语菜单中最基本的荤素蛋白分类：le poisson（鱼类）与 la viande（肉类），常搭配部分冠词 du poisson / de la viande。",
+      "label_fr": "Catégories alimentaires",
+      "explanation_fr": "Au restaurant, « le poisson » s’oppose à « la viande » comme plat principal ; les deux prennent le partitif (du poisson, de la viande)."
+    },
+    {
+      "a": 9093,
+      "b": 7488,
+      "relation": "compare",
+      "label": "部分与整体",
+      "explanation": "une page 是书本（un livre）或网页的一页，常用搭配 tourner la page（翻页/翻篇）。",
+      "label_fr": "Partie du livre",
+      "explanation_fr": "Une « page » compose un « livre » (ou un site web) ; expression figurée : « tourner la page »."
+    },
+    {
+      "a": 7697,
+      "b": 7228,
+      "relation": "compare",
+      "label": "春夏过渡月份",
+      "explanation": "mai（五月）之后是 juin（六月），注意在法国五月有较多公共假日（les ponts de mai）。",
+      "label_fr": "Fin du printemps",
+      "explanation_fr": "« Mai » précède « juin » ; en contexte francophone, le mois de mai est connu pour ses jours fériés."
+    },
+    {
+      "a": 7614,
+      "b": 7520,
+      "relation": "compare",
+      "label": "远指方位",
+      "explanation": "là-bas 指“在那边（较远处）”，与 loin（远地）同属指示较远空间的常用词。",
+      "label_fr": "Repère éloigné",
+      "explanation_fr": "« Là-bas » désigne un endroit relativement éloigné du locuteur, en lien avec l’adverbe « loin »."
+    },
+    {
+      "a": 7527,
+      "b": 3274,
+      "relation": "ant",
+      "label": "长 vs 短",
+      "explanation": "long（长；作名词常见于 le long de 沿着）与 court（短的）构成长度与时间的核心反义对比。",
+      "label_fr": "Long vs court",
+      "explanation_fr": "« Long » (aussi employé dans « le long de ») s’oppose à « court » pour la longueur comme pour la durée."
+    },
+    {
+      "a": 7388,
+      "b": 7389,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "形容词阴性 lente 后加 -ment 构成副词 lentement（缓慢地）；对比名词 la lenteur（缓慢）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Adjectif au féminin « lente » + « -ment » → adverbe « lentement »."
+    },
+    {
+      "a": 6148,
+      "b": 6146,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "形容词阴性 heureuse 加 -ment 构成 heureusement，既可指“幸福地”，在句首最常用作“幸好、幸亏”。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin « heureuse » + « -ment » → « heureusement » (par chance / avec bonheur)."
+    },
+    {
+      "a": 10701,
+      "b": 10703,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "以 -e 结尾的形容词 rapide 直接加 -ment 变为 rapidement（迅速地、很快地）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Adjectif épicène « rapide » + « -ment » → « rapidement »."
+    },
+    {
+      "a": 5057,
+      "b": 5058,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "形容词 facile 直接加 -ment 变为 facilement（容易地、轻松地），修饰动词。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "« Facile » + « -ment » → « facilement » (avec facilité)."
+    },
+    {
+      "a": 3700,
+      "b": 3701,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "形容词 difficile 直接加 -ment 变为 difficilement（困难地、好不容易才）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "« Difficile » + « -ment » → « difficilement » (avec peine)."
+    },
+    {
+      "a": 11965,
+      "b": 11966,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "simple 直接加 -ment 变为 simplement（简单地；仅仅、只不过）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "« Simple » + « -ment » → « simplement » (de façon simple / uniquement)."
+    },
+    {
+      "a": 8598,
+      "b": 8600,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "naturel 先变阴性 naturelle，再加 -ment 变为 naturellement（自然地；当然）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin « naturelle » + « -ment » → « naturellement » (bien entendu)."
+    },
+    {
+      "a": 8707,
+      "b": 8708,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "normal 先变阴性 normale，再加 -ment 变为 normalement（正常情况下、按理说）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin « normale » + « -ment » → « normalement » (en temps normal)."
+    },
+    {
+      "a": 1874,
+      "b": 1876,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "calme 直接加 -ment 变为 calmement（平静地、冷静地）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "« Calme » + « -ment » → « calmement » (avec calme)."
+    },
+    {
+      "a": 2461,
+      "b": 2463,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "clair 先变阴性 claire，再加 -ment 变为 clairement（清楚地、明确地）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin « claire » + « -ment » → « clairement » (de façon claire)."
+    },
+    {
+      "a": 3750,
+      "b": 3752,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "direct 先变阴性 directe，再加 -ment 变为 directement（直接地）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin « directe » + « -ment » → « directement »."
+    },
+    {
+      "a": 4885,
+      "b": 4886,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "exact 先变阴性 exacte，再加 -ment 变为 exactement（准确地；正是如此）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin « exacte » + « -ment » → « exactement »."
+    },
+    {
+      "a": 2146,
+      "b": 2148,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "certain 先变阴性 certaine，再加 -ment 变为 certainement（肯定地、一定）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin « certaine » + « -ment » → « certainement » (sans doute)."
+    },
+    {
+      "a": 3938,
+      "b": 3925,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "注意！doux 的阴性是 douce，所以副词是 doucement（轻轻地、慢慢地），词根随阴性一起变。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin irrégulier « douce » + « -ment » → « doucement » (avec douceur)."
+    },
+    {
+      "a": 7411,
+      "b": 7412,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "libre 直接加 -ment 变为 librement（自由地）；对比抽象名词 la liberté（自由）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "« Libre » + « -ment » → « librement » (sans contrainte)."
+    },
+    {
+      "a": 12623,
+      "b": 12624,
+      "relation": "fam",
+      "label": "-ment · 变“……地”副词",
+      "explanation": "sûr 先变阴性 sûre，再加 -ment 变为 sûrement（多半、很可能；安全妥当地）。",
+      "label_fr": "-ment · manière (adv.)",
+      "explanation_fr": "Féminin « sûre » + « -ment » → « sûrement » (probablement / avec sûreté)."
+    },
+    {
+      "a": 9543,
+      "b": 9547,
+      "relation": "fam",
+      "label": "-ier / 变动词",
+      "explanation": "photo（摄影/照片）是 photographie 的日常简写，对应动词 photographier（拍照、摄影）。",
+      "label_fr": "Dérivation · verbe",
+      "explanation_fr": "« Photo » (apocope de photographie) correspond au verbe « photographier » (prendre une photo)."
+    }
+  ],
+  "familyInsights": [
+    {
+      "a": 9997,
+      "b": 11031,
+      "alignment": "transparent",
+      "note_zh": "re- 在这里保留了“再次”的意思，所以 reprendre 在这个义项下可直接理解为“再次拿起”，和 prendre（拿）直通。",
+      "note_fr": "Le préfixe « re- » garde son sens plein : reprendre signifie littéralement « prendre de nouveau »."
+    },
+    {
+      "a": 5081,
+      "b": 5087,
+      "alignment": "shifted",
+      "note_zh": "faire 和 fait 确实同源，但 fait 的常用义已固定为“事实”，不能简单当成“做的事”。",
+      "note_fr": "Dérivé de « faire », mais « fait » s’est spécialisé au sens de réalité attestée (« un fait »)."
+    },
+    {
+      "a": 5081,
+      "b": 5163,
+      "alignment": "shifted",
+      "note_zh": "façon 与 faire 同源，但现代常用义转移为“做事的方式、方法”，看到 façon 不要直接理解成“做”。",
+      "note_fr": "Même famille que « faire », mais « façon » désigne la manière d’agir plutôt que l’action."
+    },
+    {
+      "a": 4573,
+      "b": 4574,
+      "alignment": "opaque",
+      "note_zh": "emploi（工作）和 employer 词形直接相关，但当前核心学习义下 employer 常指“使用、采用（方法/工具）”，不一定指“雇用人”。",
+      "note_fr": "Proches par la forme, mais « employer » veut souvent dire « utiliser », pas seulement « embaucher »."
+    },
+    {
+      "a": 10398,
+      "b": 10403,
+      "alignment": "shifted",
+      "note_zh": "public 和 publicité 同源，但 publicité 现代最常用义已窄化为“广告”，不只是“公开性”。",
+      "note_fr": "« Publicité » vient de « public », mais désigne aujourd’hui avant tout la réclame commerciale."
+    },
+    {
+      "a": 12752,
+      "b": 11097,
+      "alignment": "shifted",
+      "note_zh": "retenir 由 re- + tenir 构成，现代常用义已从“再拿住”引申为“留在脑子里 / 记住”或“留住”。",
+      "note_fr": "« Retenir » dépasse « tenir de nouveau » : il signifie surtout « garder en mémoire » ou « maintenir »."
+    },
+    {
+      "a": 14169,
+      "b": 14172,
+      "alignment": "opaque",
+      "note_zh": "étrange（奇怪的）和 étranger（外国的/陌生人）虽然同源，现代法语已完全分工，不能用“奇怪”去猜“外国”。",
+      "note_fr": "Historiquement liés, mais séparés en français moderne : « étrange » (bizarre) vs « étranger » (d’un autre pays)."
+    },
+    {
+      "a": 9905,
+      "b": 6493,
+      "alignment": "transparent",
+      "note_zh": "in-/im- 表示否定，impossible 就是 possible 的直接反面“不可能的”，可放心直推。",
+      "note_fr": "Le préfixe négatif « im- » inverse directement le sens : « impossible » = non possible."
+    },
+    {
+      "a": 9905,
+      "b": 9903,
+      "alignment": "transparent",
+      "note_zh": "-ité 把形容词变成抽象名词，possibilité 就是 possible 对应的性质“可能性”。",
+      "note_fr": "Le suffixe « -ité » transforme l’adjectif « possible » en nom abstrait : la « possibilité »."
+    },
+    {
+      "a": 9882,
+      "b": 689,
+      "alignment": "transparent",
+      "note_zh": "a- 带“朝向”意味，porter（拿/带）加 a- 就是把东西带到说话人这边来，即“带来”。",
+      "note_fr": "« Ap- » indique la direction vers un point : « apporter » = porter quelque chose jusqu’ici."
+    },
+    {
+      "a": 9882,
+      "b": 4581,
+      "alignment": "shifted",
+      "note_zh": "注意！这里的 em-（来自 en-）不是“进入”，而是表示“从原地带走”，不要用“en- = 进入”去死套。",
+      "note_fr": "Attention : dans « emporter », « em- » indique l’éloignement (emporter avec soi), et non l’entrée."
+    },
+    {
+      "a": 7520,
+      "b": 7522,
+      "alignment": "transparent",
+      "note_zh": "-ain 把 loin（远）变成形容词 lointain（遥远的），意思完全延续原词。",
+      "note_fr": "« Lointain » est l’adjectif directement issu de l’adverbe « loin », sans glissement de sens."
+    },
+    {
+      "a": 3700,
+      "b": 3702,
+      "alignment": "transparent",
+      "note_zh": "-té 把形容词 difficile（困难的）变成抽象名词 difficulté（困难这件事）。",
+      "note_fr": "Le suffixe « -té » forme le nom de qualité « difficulté » directement à partir de « difficile »."
+    },
+    {
+      "a": 2928,
+      "b": 10802,
+      "alignment": "transparent",
+      "note_zh": "re- 带“重新/再次”意味，reconnaître 可理解为“再次认识出来”，即“认出、辨认”。",
+      "note_fr": "Avec « re- », « reconnaître » prolonge « connaître » au sens d’identifier ce que l’on connaît déjà."
+    },
+    {
+      "a": 14225,
+      "b": 14226,
+      "alignment": "transparent",
+      "note_zh": "-ion 把动词 évoluer（演变）变成名词 évolution（演变、发展本身），意思完全一致。",
+      "note_fr": "« Évolution » nomme directement l’action du verbe « évoluer » grâce au suffixe « -ion »."
+    },
+    {
+      "a": 8035,
+      "b": 8036,
+      "alignment": "transparent",
+      "note_zh": "mesure（测量/尺度）与 mesurer（测量）是直接的词性转换对，动词就是执行该名词的动作。",
+      "note_fr": "Conversion directe : « mesurer » exprime simplement l’action de prendre une « mesure »."
+    },
+    {
+      "a": 10102,
+      "b": 10105,
+      "alignment": "transparent",
+      "note_zh": "-el 把名词 profession（职业）变成形容词 professionnel（职业的、专业的）。",
+      "note_fr": "Le suffixe « -el » forme l’adjectif relationnel « professionnel » directement sur « profession »."
+    },
+    {
+      "a": 12739,
+      "b": 3023,
+      "alignment": "opaque",
+      "note_zh": "contemporain（当代的）虽在词源上连着 temps（时间），但跨度太大，无法从 temps 直接猜出含义。",
+      "note_fr": "Issu historiquement de la racine du temps, mais le sens moderne « contemporain » ne se devine pas depuis « temps »."
+    },
+    {
+      "a": 12623,
+      "b": 913,
+      "alignment": "transparent",
+      "note_zh": "a- 表“使成为”，sûr（确定的）变出 assurer（使确定 → 确保、保证），语义连贯。",
+      "note_fr": "« Assurer » prolonge « sûr » : rendre sûr ou garantir quelque chose."
+    },
+    {
+      "a": 913,
+      "b": 10725,
+      "alignment": "shifted",
+      "note_zh": "rassurer 表面是 re- + assurer，但现代词义收窄为情绪上的“使安心、安慰”，不只是“再保证一次”。",
+      "note_fr": "« Rassurer » ne veut pas simplement dire « assurer de nouveau », mais « apaiser l’inquiétude »."
+    },
+    {
+      "a": 12623,
+      "b": 12577,
+      "alignment": "shifted",
+      "note_zh": "sécurité 与 sûr 同族，但 sûr 多指“确定”，sécurité 多指“安全”，需要搭一座“安全让人踏实”的桥。",
+      "note_fr": "Même famille, mais « sûr » signifie surtout « certain », tandis que « sécurité » désigne la protection contre le danger."
+    },
+    {
+      "a": 11870,
+      "b": 11867,
+      "alignment": "transparent",
+      "note_zh": "-ment 把动词 sentir（感到）变成阳性名词 sentiment（感觉到的情绪/情感）。",
+      "note_fr": "Le suffixe nominal « -ment » transforme le verbe « sentir » en nom masculin : « un sentiment »."
+    },
+    {
+      "a": 292,
+      "b": 151,
+      "alignment": "transparent",
+      "note_zh": "-if 把动词 agir（行动）变成形容词 actif（爱行动的 → 积极的、活跃的）。",
+      "note_fr": "« Actif » dérive régulièrement de « agir » avec le suffixe « -if » (qui agit)."
+    },
+    {
+      "a": 151,
+      "b": 158,
+      "alignment": "transparent",
+      "note_zh": "-ité 把形容词 actif（活跃的）变成抽象名词 activité（活跃这件事 → 活动）。",
+      "note_fr": "« Activité » nomme la qualité de « actif » grâce au suffixe « -ité »."
+    },
+    {
+      "a": 152,
+      "b": 151,
+      "alignment": "shifted",
+      "note_zh": "actif 与 action 同族，但 action 在特定学习义中常指“作用/效力”（如药物起效），和“活跃的”稍有语义偏移。",
+      "note_fr": "Proches dans la famille, mais « action » prend souvent le sens d’effet concret (l’action d’un produit)."
+    },
+    {
+      "a": 292,
+      "b": 152,
+      "alignment": "shifted",
+      "note_zh": "action 由 agir + -ion 构成，除“动作”外也常指行动产生的“作用、影响”。",
+      "note_fr": "« Action » dérive de « agir », mais glisse souvent de l’acte lui-même vers l’effet produit."
+    },
+    {
+      "a": 11499,
+      "b": 11065,
+      "alignment": "opaque",
+      "note_zh": "responsable（负责任的）虽源于 répondre，但现代用法无法从“回答”推出“有责任”，建议独立记忆，只记同源线索。",
+      "note_fr": "Bien que lié historiquement à « répondre » (répondre de), « responsable » s’apprend aujourd’hui comme un sens autonome."
+    },
+    {
+      "a": 11408,
+      "b": 11407,
+      "alignment": "transparent",
+      "note_zh": "-ion 把动词 réduire（减少）变成名词 réduction（减少、折扣），语义直接相通。",
+      "note_fr": "« Réduction » correspond directement au nom d’action du verbe « réduire »."
     }
   ]
 }

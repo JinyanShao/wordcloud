@@ -78,7 +78,7 @@ try {
   await shot(page, 'desktop-home.png');
   report.axe.home = await runAxe(page);
 
-  // Curated theme entry -> aller + bilingual core-relation explanation
+  // Curated theme entry -> aller + bilingual core-relation explanation + French context note parity
   await page.locator('[data-curated-id="406"]').click();
   await page.locator('.word-title').filter({hasText: 'aller'}).waitFor();
   assert.match(await page.locator('#panel').innerText(), /aller（去，远离说话者）/);
@@ -87,10 +87,38 @@ try {
   const frAllerText = await page.locator('#panel').innerText();
   assert.match(frAllerText, /mouvement vers un lieu éloigné/);
   assert.equal(/[\u4e00-\u9fff]/.test(frAllerText), false, `CJK leaked in FR panel: ${frAllerText}`);
+  await page.locator('[data-context-jump]').waitFor({state: 'visible'});
+  await page.locator('[data-context-jump]').click();
+  assert.match(await page.locator('.context-example[open]').innerText(), /met la personne en valeur/);
+  await page.locator('[data-curated-id="11753"]').waitFor({state: 'hidden'}).catch(() => {});
+  await page.locator('#reset').click();
+  // Verify usage_note_fr on gens (5755) in FR mode and map filters
+  await page.locator('[data-map-filter="level:A1"]').click();
+  await page.locator('#stats').filter({hasText: /Niveau A1 · 1[\s.,]?093 mots/}).waitFor();
+  await shot(page, 'desktop-filter-a1.png');
+  await page.locator('[data-map-filter="curated"]').click();
+  await page.locator('#stats').filter({hasText: /Nuances & notes d’usage/}).waitFor();
   await page.locator('#lang-toggle').click();
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
+  await page.locator('#stats').filter({hasText: /精选辨析与精编词/}).waitFor();
   await page.locator('#reset').click();
+  await page.locator('#stats').filter({hasText: '9,046'}).waitFor();
   report.checks.curatedEntriesAndExplanations = true;
+
+  // Check usage_note_fr explicitly on gens in FR mode
+  await page.locator('#search').fill('gens');
+  await page.waitForFunction(() => document.querySelector('#search-results')?.getAttribute('aria-busy') === 'false');
+  await page.locator('#search-results [data-node="5755"]').click();
+  await page.locator('.word-title').filter({hasText: 'gens'}).waitFor();
+  assert.match(await page.locator('#panel').innerText(), /gens 只用于复数/);
+  await page.locator('#lang-toggle').click();
+  const frGensText = await page.locator('#panel').innerText();
+  assert.match(frGensText, /Note d’usage/i);
+  assert.match(frGensText, /ne s’emploie qu’au pluriel/);
+  assert.equal(/[\u4e00-\u9fff]/.test(frGensText), false, `CJK leaked in FR gens panel: ${frGensText}`);
+  await page.locator('#lang-toggle').click();
+  await page.locator('#reset').click();
+  report.checks.frenchUsageNotesParity = true;
 
   // Verify in-app full sources & licenses dialog
   await page.locator('#legend-toggle').click();
@@ -104,6 +132,9 @@ try {
   await page.locator('#notice-dialog').waitFor({state: 'hidden'});
   report.checks.inAppNotice = true;
 
+  // Verify two-way Chinese keyword search -> écrire
+  await page.locator('#search').fill('写');
+  await page.locator('#search-results [data-node="13871"]').waitFor({state: 'visible'});
   // Keyboard shortcut '/' -> focus #search, search chevaux -> enterFocus, Esc -> fitHome
   await page.locator('body').click({position: {x: 10, y: 100}});
   await page.keyboard.press('/');
@@ -128,6 +159,8 @@ try {
   await page.locator('#search-results [data-node="13871"]').click();
   await page.locator('.word-title').filter({hasText: 'écrire'}).waitFor();
   await page.locator('[data-context-jump]').waitFor({state: 'visible'});
+  assert.equal(await page.locator('[data-panel-more][open]').count(), 0, 'Expected secondary tools fold collapsed on fresh word');
+  await shot(page, 'desktop-focus-ecrire.png');
 
   const mapCopyStyle = await page.evaluate(() => {
     const cs = getComputedStyle(document.querySelector('#map-copy'));
@@ -141,14 +174,15 @@ try {
   await page.locator('[data-context-jump]').click();
   assert.match(await page.locator('.context-example[open]').innerText(), /appris à écrire/);
   assert.match(await page.locator('.context-example[open]').innerText(), /BEL-RL-fr 522/);
-  // Verify Lexique attested forms row & sentence-to-reader jump
+  // Verify Lexique attested forms fold (collapsed by default) & sentence-to-reader jump
+  await page.locator('[data-forms-summary]').waitFor({state: 'visible'});
+  await page.locator('[data-forms-summary]').click();
   await page.locator('[data-forms-slot] button').first().waitFor({state: 'visible'});
   assert.match(await page.locator('[data-forms-slot]').innerText(), /écrit/);
   await page.locator('.learner-example [data-read-text]').first().click();
   await page.locator('#reader-dialog').waitFor({state: 'visible'});
   await page.locator('[data-reader-close]').click();
   await page.locator('#reader-dialog').waitFor({state: 'hidden'});
-  await shot(page, 'desktop-focus-ecrire.png');
   report.axe.panel = await runAxe(page);
 
   // Fix 3: #reset clears #search
@@ -156,6 +190,38 @@ try {
   assert.equal(await page.locator('#search').inputValue(), '');
   assert.equal(await page.locator('#search-results').isVisible(), false);
   report.checks.fourFixes = {mapCopyHidden: true, contextJumpExact: contextJumpText.trim(), searchClearedOnReset: true};
+
+  // Wave 4: Reader-style Patterns Explorer (zh + fr 0-CJK), rule highlighting on global map, and family batch-study
+  await page.locator('#patterns-open').click();
+  await page.locator('#patterns-dialog').waitFor({state: 'visible'});
+  assert.match(await page.locator('#patterns-dialog').innerText(), /-tion/);
+  await shot(page, 'desktop-patterns.png');
+  report.axe.patterns = await runAxe(page);
+  await page.locator('#patterns-dialog .pattern-cats button', {hasText: '动与副词'}).click();
+  await page.locator('#patterns-dialog .pattern-pills button', {hasText: '形容词 + -ment'}).click();
+  assert.match(await page.locator('#patterns-dialog .pattern-vocab-grid').innerText(), /lent → lentement|rapide → rapidement/);
+  await page.locator('#patterns-dialog .pattern-cats button', {hasText: '前缀与避坑'}).click();
+  await page.locator('#patterns-dialog .pattern-pills button', {hasText: '⚠ 防猜错'}).click();
+  assert.match(await page.locator('#patterns-dialog').innerText(), /employer/);
+  await page.locator('#patterns-dialog .pattern-pills button', {hasText: 're-'}).click();
+  await page.locator('#patterns-dialog .pattern-card .primary-button').click();
+  await page.locator('#patterns-dialog').waitFor({state: 'hidden'});
+  await page.locator('#stats').filter({hasText: /规律 · re-/}).waitFor();
+  await page.locator('#lang-toggle').click();
+  await page.locator('#patterns-open').click();
+  await page.locator('#patterns-dialog').waitFor({state: 'visible'});
+  const frPatternsText = await page.locator('#patterns-dialog').innerText();
+  assert.equal(/[\u4e00-\u9fff]/.test(frPatternsText), false, `CJK leaked in FR patterns dialog: ${frPatternsText}`);
+  await page.locator('[data-patterns-close]').click();
+  await page.locator('#lang-toggle').click();
+  await page.locator('#reset').click();
+  await page.locator('#search').fill('prendre');
+  await page.waitForFunction(() => document.querySelector('#search-results')?.getAttribute('aria-busy') === 'false');
+  await page.locator('#search-results [data-node="9997"]').click();
+  await page.locator('.word-title').filter({hasText: 'prendre'}).waitFor();
+  assert.match(await page.locator('.family-section').innerText(), /可按规律直推/);
+  await page.locator('#reset').click();
+  report.checks.patternsExplorerAndInsights = true;
 
   // Fix 4 & Complete Reading -> Lookup -> Favorite -> Open in Map flow
   await page.locator('#reader-open').click();
@@ -210,6 +276,9 @@ try {
 
   await page.locator('#panel [data-node="7199"]').click();
   await page.locator('.word-title').filter({hasText: 'jour'}).waitFor();
+  if (await page.locator('[data-panel-more]:not([open])').count()) {
+    await page.locator('[data-panel-more-summary]').click();
+  }
   await page.locator('#panel-note-input').fill('记住搭配 au jour le jour');
   await page.locator('[data-save-note]').click();
   assert.match(await page.locator('[data-note-status]').innerText(), /笔记已保存/);
@@ -333,6 +402,13 @@ try {
   await cleanPage.waitForFunction(() => document.querySelector('#search-results')?.getAttribute('aria-busy') === 'false');
   await cleanPage.locator('#search-results [data-node="7199"]').click();
   assert.equal(await cleanPage.locator('#panel-note-input').inputValue(), '记住搭配 au jour le jour');
+  await cleanPage.locator('#search').fill('prendre');
+  await cleanPage.waitForFunction(() => document.querySelector('#search-results')?.getAttribute('aria-busy') === 'false');
+  await cleanPage.locator('#search-results [data-node="9997"]').click();
+  await cleanPage.locator('.word-title').filter({hasText: 'prendre'}).waitFor();
+  await cleanPage.locator('[data-study-family]').click();
+  await cleanPage.locator('[data-study-family].is-active').waitFor();
+  await cleanPage.locator('.speech-status').filter({hasText: /已将本族/}).waitFor();
   report.checks.backupExportRejectRestore = true;
 
   await cleanContext.close();
@@ -365,10 +441,12 @@ try {
       const r = el.getBoundingClientRect();
       return {x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom)};
     };
-    const buttons = [...document.querySelectorAll('.topbar-actions button')].map((b) => {
-      const r = b.getBoundingClientRect();
-      return {id: b.id, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), scrollW: Math.round(b.scrollWidth), clientW: Math.round(b.clientWidth)};
-    });
+    const buttons = [...document.querySelectorAll('.topbar-actions button')]
+      .filter((b) => getComputedStyle(b).display !== 'none' && !b.classList.contains('hidden'))
+      .map((b) => {
+        const r = b.getBoundingClientRect();
+        return {id: b.id, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), scrollW: Math.round(b.scrollWidth), clientW: Math.round(b.clientWidth)};
+      });
     return {
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,

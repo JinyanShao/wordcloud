@@ -2,7 +2,8 @@ import {describe, expect, it} from 'bun:test';
 import {createStudyStore, studyKey} from '../learning/study-store.mjs';
 import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, inferContextPosHint, isAfterAuxiliary, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
 import {pickBestFrenchVoice, pickBestNativeAudio} from '../learning/speech.mjs';
-import {getMessages, hasCjk, nextLang, resolveInitialLang, SUPPORTED_LANGS, translateFormTag, translateMorphLabel} from '../learning/i18n.mjs';
+import {getMessages, hasCjk, nextLang, resolveInitialLang, SUPPORTED_LANGS, translateFormTag, translateMorphChip, translateMorphLabel} from '../learning/i18n.mjs';
+import {PATTERN_CATEGORIES} from '../learning/patterns.mjs';
 import {createEmptyCard, fsrs, Rating} from '../learning/vendor/ts-fsrs.mjs';
 
 function makeStorage(initial = {}) {
@@ -279,5 +280,19 @@ describe('bilingual UI i18n (zh / fr)', () => {
     expect(hasCjk(translateMorphLabel('词性转换', 'conversion', 'fr'))).toBe(false);
     expect(hasCjk(translateMorphLabel('前缀 · re-', 'prefixation', 'fr'))).toBe(false);
     expect(hasCjk(translateMorphLabel('异形词族 · -able', 'semantic_derivation', 'fr'))).toBe(false);
+    expect(translateMorphLabel('后缀 · -ion', 'suffixation', 'zh', 'NOM')).toContain('变名词');
+    expect(translateMorphLabel('后缀 · -ment', 'suffixation', 'zh', 'ADV')).toContain('副词');
+    expect(translateMorphChip('后缀 · -ure', 'suffixation', 'zh', 'NOM')).toBe('-ure 名');
+    expect(translateMorphChip('后缀 · -ment', 'suffixation', 'zh', 'ADV')).toBe('-ment 副');
+    expect(hasCjk(translateMorphChip('前缀 · re-', 'prefixation', 'fr'))).toBe(false);
+    for (const cat of PATTERN_CATEGORIES) {
+      expect(hasCjk(cat.fr)).toBe(false);
+      for (const rule of cat.rules) {
+        expect(hasCjk(rule.badgeFr || rule.badge)).toBe(false);
+        expect(hasCjk(rule.fr)).toBe(false);
+        expect(hasCjk(rule.plainFr)).toBe(false);
+        expect(hasCjk(rule.cautionFr)).toBe(false);
+      }
+    }
   });
 });

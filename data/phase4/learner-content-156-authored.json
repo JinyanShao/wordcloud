@@ -23,7 +23,8 @@
       "example_fr": "La cuisine occupe une grande partie de l'appartement.",
       "example_zh": "厨房占了这套公寓的很大一部分。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "âge|NOM",
@@ -40,7 +41,8 @@
       "example_fr": "Quel âge as-tu ?",
       "example_zh": "你几岁了？",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "société|NOM",
@@ -57,7 +59,8 @@
       "example_fr": "Elle a créé sa société avec deux associés.",
       "example_zh": "她和两位合伙人一起创办了自己的公司。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "musique|NOM",
@@ -74,7 +77,8 @@
       "example_fr": "Elle adore la musique classique.",
       "example_zh": "她热爱古典音乐。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "suite|NOM",
@@ -91,7 +95,8 @@
       "example_fr": "J'ai hâte de lire la suite de cette histoire.",
       "example_zh": "我迫不及待想读这个故事的后续。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fenêtre|NOM",
@@ -108,7 +113,8 @@
       "example_fr": "Ouvre la fenêtre, il fait chaud.",
       "example_zh": "把窗户打开吧，好热。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "café|NOM",
@@ -125,7 +131,8 @@
       "example_fr": "Je bois un café tous les matins.",
       "example_zh": "我每天早上喝一杯咖啡。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "milieu|NOM",
@@ -142,7 +149,8 @@
       "example_fr": "La table est placée au milieu de la pièce.",
       "example_zh": "桌子放在房间的中央。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Locution courante : « au milieu de » + nom (au centre de)."
     },
     {
       "stable_lexeme_key": "minute|NOM",
@@ -159,7 +167,8 @@
       "example_fr": "Attends-moi, j'arrive dans cinq minutes.",
       "example_zh": "等我一下，我五分钟后到。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "visage|NOM",
@@ -176,7 +185,8 @@
       "example_fr": "Elle a un visage rond et souriant.",
       "example_zh": "她有一张圆圆的、总是带着笑容的脸。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "activité|NOM",
@@ -193,7 +203,8 @@
       "example_fr": "Le club propose plusieurs activités le week-end.",
       "example_zh": "这个俱乐部周末提供好几项活动。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "façon|NOM",
@@ -210,7 +221,8 @@
       "example_fr": "Il parle d'une façon très polie.",
       "example_zh": "他说话的方式非常有礼貌。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Tournures fréquentes : « de cette façon », « de quelle façon »."
     },
     {
       "stable_lexeme_key": "poser|VER",
@@ -227,7 +239,8 @@
       "example_fr": "Pose ton sac sur la chaise.",
       "example_zh": "把你的包放在椅子上。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "village|NOM",
@@ -244,7 +257,8 @@
       "example_fr": "Mes grands-parents habitent dans un petit village.",
       "example_zh": "我的祖父母住在一个小村庄里。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "voyage|NOM",
@@ -261,7 +275,8 @@
       "example_fr": "Nous avons fait un long voyage en train.",
       "example_zh": "我们坐火车进行了一次长途旅行。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "jeune|NOM",
@@ -278,7 +293,8 @@
       "example_fr": "Beaucoup de jeunes cherchent leur premier emploi.",
       "example_zh": "许多年轻人都在寻找自己的第一份工作。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "plaire|VER",
@@ -295,7 +311,8 @@
       "example_fr": "Ce cadeau va lui plaire, j'en suis sûr.",
       "example_zh": "我敢肯定，她会喜欢这份礼物。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Se construit avec la préposition « à » + personne (plaire à quelqu’un), jamais en objet direct."
     },
     {
       "stable_lexeme_key": "part|NOM",
@@ -312,7 +329,8 @@
       "example_fr": "Tu veux une part de gâteau ?",
       "example_zh": "你要来一块蛋糕吗？",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "amour|NOM",
@@ -329,7 +347,8 @@
       "example_fr": "Il a écrit une lettre d'amour à sa femme.",
       "example_zh": "他给妻子写了一封情书。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "quartier|NOM",
@@ -346,7 +365,8 @@
       "example_fr": "J'aime beaucoup mon quartier, il est calme et convivial.",
       "example_zh": "我很喜欢我住的这个街区，安静又友好。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "envoyer|VER",
@@ -363,7 +383,8 @@
       "example_fr": "Je vais t'envoyer les photos par e-mail.",
       "example_zh": "我会把照片用邮件发给你。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "entreprise|NOM",
@@ -380,7 +401,8 @@
       "example_fr": "Cette entreprise emploie plus de cent personnes.",
       "example_zh": "这家企业雇用了一百多名员工。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rire|VER",
@@ -397,7 +419,8 @@
       "example_fr": "Les enfants riaient aux éclats dans le jardin.",
       "example_zh": "孩子们在花园里笑得前仰后合。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "police|NOM",
@@ -414,7 +437,8 @@
       "example_fr": "Appelle la police, il y a un accident !",
       "example_zh": "快叫警察，出事故了！",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "préparer|VER",
@@ -431,7 +455,8 @@
       "example_fr": "Elle prépare le dîner pour toute la famille.",
       "example_zh": "她在为全家准备晚饭。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "table|NOM",
@@ -448,7 +473,8 @@
       "example_fr": "Les clés sont sur la table.",
       "example_zh": "钥匙在桌子上。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "bureau|NOM",
@@ -465,7 +491,8 @@
       "example_fr": "Mon ordinateur est posé sur le bureau, à côté de la lampe.",
       "example_zh": "我的电脑放在书桌上，就在台灯旁边。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "projet|NOM",
@@ -482,7 +509,8 @@
       "example_fr": "Nous avons un nouveau projet pour l'année prochaine.",
       "example_zh": "我们为明年制定了一个新计划。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "acheter|VER",
@@ -499,7 +527,8 @@
       "example_fr": "J'ai acheté du pain et du fromage.",
       "example_zh": "我买了面包和奶酪。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mari|NOM",
@@ -516,7 +545,8 @@
       "example_fr": "Son mari travaille dans une école.",
       "example_zh": "她丈夫在一所学校工作。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "gagner|VER",
@@ -533,7 +563,8 @@
       "example_fr": "Il gagne deux mille euros par mois.",
       "example_zh": "他每个月挣两千欧元。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "habitude|NOM",
@@ -550,7 +581,8 @@
       "example_fr": "Il a l'habitude de se lever tôt.",
       "example_zh": "他习惯早起。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Construction courante : avoir l’habitude de + infinitif."
     },
     {
       "stable_lexeme_key": "cheval|NOM",
@@ -567,7 +599,8 @@
       "example_fr": "Elle apprend à monter à cheval.",
       "example_zh": "她在学骑马。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "vacance|NOM",
@@ -584,7 +617,8 @@
       "example_fr": "Nous partons en vacances la semaine prochaine.",
       "example_zh": "我们下周要去度假了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Pour désigner les congés, s’emploie presque toujours au pluriel : « les vacances »."
     },
     {
       "stable_lexeme_key": "apporter|VER",
@@ -601,7 +635,8 @@
       "example_fr": "Peux-tu m'apporter un verre d'eau ?",
       "example_zh": "你能给我拿一杯水来吗？",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "train|NOM",
@@ -618,7 +653,8 @@
       "example_fr": "Nous avons pris le train pour aller à Lyon.",
       "example_zh": "我们坐火车去了里昂。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rappeler|VER",
@@ -635,7 +671,8 @@
       "example_fr": "Je suis occupé, je te rappelle dans une heure.",
       "example_zh": "我现在很忙，一小时后给你回电话。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "dormir|VER",
@@ -652,7 +689,8 @@
       "example_fr": "Le bébé dort déjà depuis deux heures.",
       "example_zh": "宝宝已经睡了两个小时了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "servir|VER",
@@ -669,7 +707,8 @@
       "example_fr": "Ce bouton sert à allumer la lumière.",
       "example_zh": "这个按钮是用来开灯的。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Construction courante : servir à + infinitif ou nom (être utile pour)."
     },
     {
       "stable_lexeme_key": "utiliser|VER",
@@ -686,7 +725,8 @@
       "example_fr": "Je n'ai jamais utilisé cet appareil.",
       "example_zh": "我从来没用过这个设备。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "intéresser|VER",
@@ -703,7 +743,8 @@
       "example_fr": "Ce livre m'intéresse beaucoup.",
       "example_zh": "这本书让我很感兴趣。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "« Intéresser quelqu’un » signifie susciter son intérêt ; « s’intéresser à » signifie éprouver de l’intérêt pour."
     },
     {
       "stable_lexeme_key": "cacher|VER",
@@ -720,7 +761,8 @@
       "example_fr": "Elle a caché les cadeaux dans le placard.",
       "example_zh": "她把礼物藏在了柜子里。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "offrir|VER",
@@ -737,7 +779,8 @@
       "example_fr": "Il lui a offert des fleurs pour son anniversaire.",
       "example_zh": "他送了她一束花作为生日礼物。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "préférer|VER",
@@ -754,7 +797,8 @@
       "example_fr": "Je préfère le thé au café.",
       "example_zh": "比起咖啡，我更喜欢茶。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Construction courante : préférer A à B (ne pas utiliser « que »)."
     },
     {
       "stable_lexeme_key": "retourner|VER",
@@ -771,7 +815,8 @@
       "example_fr": "Après les vacances, je dois retourner au travail.",
       "example_zh": "假期结束后，我得回去上班了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "jeter|VER",
@@ -788,7 +833,8 @@
       "example_fr": "Il a jeté la balle à son chien.",
       "example_zh": "他把球扔给了他的狗。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tirer|VER",
@@ -805,7 +851,8 @@
       "example_fr": "Tire la porte, elle ne s'ouvre pas en poussant.",
       "example_zh": "拉一下这扇门，推是打不开的。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "reprendre|VER",
@@ -822,7 +869,8 @@
       "example_fr": "Il a posé son verre, puis l'a repris quelques secondes plus tard.",
       "example_zh": "他放下杯子，几秒后又把它拿了起来。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "communauté|NOM",
@@ -839,7 +887,8 @@
       "example_fr": "Cette association aide la communauté locale.",
       "example_zh": "这个协会为当地社区提供帮助。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "décision|NOM",
@@ -856,7 +905,8 @@
       "example_fr": "Il a pris une décision importante pour son avenir.",
       "example_zh": "他为自己的未来做了一个重要的决定。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "galerie|NOM",
@@ -873,7 +923,8 @@
       "example_fr": "Nous avons visité une galerie d'art contemporain.",
       "example_zh": "我们参观了一家当代艺术画廊。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "liste|NOM",
@@ -890,7 +941,8 @@
       "example_fr": "N'oublie pas d'ajouter le lait à la liste de courses.",
       "example_zh": "别忘了把牛奶加到购物清单里。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ingénieur|NOM",
@@ -907,7 +959,8 @@
       "example_fr": "Son frère est ingénieur dans une entreprise automobile.",
       "example_zh": "她哥哥在一家汽车公司当工程师。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "conversation|NOM",
@@ -924,7 +977,8 @@
       "example_fr": "Nous avons eu une longue conversation au téléphone.",
       "example_zh": "我们在电话里聊了很久。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "carrière|NOM",
@@ -941,7 +995,8 @@
       "example_fr": "Elle a fait toute sa carrière dans l'enseignement.",
       "example_zh": "她的整个职业生涯都在从事教学工作。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "discours|NOM",
@@ -958,7 +1013,8 @@
       "example_fr": "Le président a prononcé un discours devant des milliers de personnes.",
       "example_zh": "总统在数千人面前发表了一场演讲。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "secteur|NOM",
@@ -975,7 +1031,8 @@
       "example_fr": "Elle travaille dans le secteur de la santé.",
       "example_zh": "她在医疗行业工作。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "profession|NOM",
@@ -992,7 +1049,8 @@
       "example_fr": "Quelle est votre profession ?",
       "example_zh": "您是做什么职业的？",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "progrès|NOM",
@@ -1009,7 +1067,8 @@
       "example_fr": "Tu as fait beaucoup de progrès en français cette année.",
       "example_zh": "你今年的法语进步很大。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "champ|NOM",
@@ -1026,7 +1085,8 @@
       "example_fr": "Les vaches broutent dans le champ.",
       "example_zh": "奶牛在田地里吃草。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "enseignement|NOM",
@@ -1043,7 +1103,8 @@
       "example_fr": "Il se consacre à l'enseignement depuis vingt ans.",
       "example_zh": "他从事教学工作已经二十年了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "évolution|NOM",
@@ -1060,7 +1121,8 @@
       "example_fr": "On observe une évolution rapide des technologies.",
       "example_zh": "我们看到科技正在快速演变。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "publicité|NOM",
@@ -1077,7 +1139,8 @@
       "example_fr": "Il y a trop de publicités à la télévision.",
       "example_zh": "电视上的广告太多了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "adolescent|NOM",
@@ -1094,7 +1157,8 @@
       "example_fr": "Cet adolescent a quinze ans.",
       "example_zh": "这个青少年十五岁。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "voyageur|NOM",
@@ -1111,7 +1175,8 @@
       "example_fr": "La gare était pleine de voyageurs ce matin.",
       "example_zh": "今天早上车站里挤满了旅客。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "voleur|NOM",
@@ -1128,7 +1193,8 @@
       "example_fr": "Le voleur a été arrêté par la police.",
       "example_zh": "小偷被警察抓住了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "épée|NOM",
@@ -1145,7 +1211,8 @@
       "example_fr": "Le chevalier portait une épée à la ceinture.",
       "example_zh": "骑士腰间佩着一把剑。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "outil|NOM",
@@ -1162,7 +1229,8 @@
       "example_fr": "Le marteau est un outil très utile.",
       "example_zh": "锤子是一种非常有用的工具。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "institut|NOM",
@@ -1179,7 +1247,8 @@
       "example_fr": "Elle fait des recherches dans un institut de physique.",
       "example_zh": "她在一家物理研究院从事研究工作。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "solaire|ADJ",
@@ -1196,7 +1265,8 @@
       "example_fr": "Cette maison fonctionne à l'énergie solaire.",
       "example_zh": "这栋房子用太阳能供电。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "jaloux|ADJ",
@@ -1213,7 +1283,8 @@
       "example_fr": "Il est jaloux de la réussite de son collègue.",
       "example_zh": "他嫉妒同事的成功。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "indien|ADJ",
@@ -1230,7 +1301,8 @@
       "example_fr": "Elle adore la cuisine indienne.",
       "example_zh": "她很喜欢印度菜。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "spectaculaire|ADJ",
@@ -1247,7 +1319,8 @@
       "example_fr": "Le feu d'artifice était vraiment spectaculaire.",
       "example_zh": "那场烟花表演真是壮观。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "contemporain|ADJ",
@@ -1264,7 +1337,8 @@
       "example_fr": "Ce musée expose de l'art contemporain.",
       "example_zh": "这家博物馆展出当代艺术作品。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fier|VER",
@@ -1281,7 +1355,8 @@
       "example_fr": "On peut se fier à lui, il est très honnête.",
       "example_zh": "可以信赖他，他非常诚实。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "En français moderne, s’emploie surtout à la forme pronominale : se fier à quelqu’un."
     },
     {
       "stable_lexeme_key": "fatigué|ADJ",
@@ -1298,7 +1373,8 @@
       "example_fr": "Je suis très fatigué après cette longue journée.",
       "example_zh": "经过漫长的一天，我非常累。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "intense|ADJ",
@@ -1315,7 +1391,8 @@
       "example_fr": "On a ressenti une chaleur intense cet été.",
       "example_zh": "今年夏天我们感受到了酷热。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mélanger|VER",
@@ -1332,7 +1409,8 @@
       "example_fr": "Mélangez la farine avec les œufs et le lait.",
       "example_zh": "把面粉和鸡蛋、牛奶混合在一起。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "russe|ADJ",
@@ -1349,7 +1427,8 @@
       "example_fr": "Son collègue est russe.",
       "example_zh": "她的同事是俄罗斯人。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "perdu|ADJ",
@@ -1366,7 +1445,8 @@
       "example_fr": "Je suis perdu, pouvez-vous m'indiquer le chemin ?",
       "example_zh": "我迷路了，您能告诉我怎么走吗？",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "confortable|ADJ",
@@ -1383,7 +1463,8 @@
       "example_fr": "Ce fauteuil est très confortable.",
       "example_zh": "这把扶手椅非常舒适。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "élire|VER",
@@ -1400,7 +1481,8 @@
       "example_fr": "Les citoyens vont élire un nouveau président.",
       "example_zh": "公民们将选举一位新总统。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "crime|NOM",
@@ -1417,7 +1499,8 @@
       "example_fr": "Voler de l'argent à une personne âgée, c'est un crime.",
       "example_zh": "偷老年人的钱是一种犯罪行为。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "maladie|NOM",
@@ -1434,7 +1517,8 @@
       "example_fr": "Cette maladie est causée par un virus.",
       "example_zh": "这种疾病是由一种病毒引起的。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "assassin|NOM",
@@ -1451,7 +1535,8 @@
       "example_fr": "La police recherche toujours l'assassin.",
       "example_zh": "警方仍在追捕凶手。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "victime|NOM",
@@ -1468,7 +1553,8 @@
       "example_fr": "Les victimes de l'accident ont été transportées à l'hôpital.",
       "example_zh": "事故的受害者被送往了医院。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "poche|NOM",
@@ -1485,7 +1571,8 @@
       "example_fr": "Il a mis ses clés dans la poche de son manteau.",
       "example_zh": "他把钥匙放进了外套口袋里。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "contraire|NOM",
@@ -1502,7 +1589,8 @@
       "example_fr": "Le contraire de « chaud » est « froid ».",
       "example_zh": "“热”的反义词是“冷”。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "phénomène|NOM",
@@ -1519,7 +1607,8 @@
       "example_fr": "Les scientifiques étudient ce phénomène depuis des années.",
       "example_zh": "科学家们多年来一直在研究这种现象。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mesure|NOM",
@@ -1536,7 +1625,8 @@
       "example_fr": "Le mètre est une mesure de longueur.",
       "example_zh": "米是一种长度测量单位。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "formation|NOM",
@@ -1553,7 +1643,8 @@
       "example_fr": "Elle suit une formation en informatique ce semestre.",
       "example_zh": "她这学期在参加一项计算机培训。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Collocation courante : « suivre une formation »."
     },
     {
       "stable_lexeme_key": "individu|NOM",
@@ -1570,7 +1661,8 @@
       "example_fr": "Chaque individu a le droit de s'exprimer librement.",
       "example_zh": "每个人都有自由表达的权利。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "édition|NOM",
@@ -1587,7 +1679,8 @@
       "example_fr": "Ce roman existe en plusieurs éditions.",
       "example_zh": "这部小说有好几个版本。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "risque|NOM",
@@ -1604,7 +1697,8 @@
       "example_fr": "Fumer augmente le risque de maladies graves.",
       "example_zh": "吸烟会增加患严重疾病的风险。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "danger|NOM",
@@ -1621,7 +1715,8 @@
       "example_fr": "Attention, ce chien peut être un danger pour les enfants.",
       "example_zh": "小心，这只狗可能对孩子们有危险。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "couteau|NOM",
@@ -1638,7 +1733,8 @@
       "example_fr": "Elle coupe le pain avec un couteau.",
       "example_zh": "她用刀切面包。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "employé|NOM",
@@ -1655,7 +1751,8 @@
       "example_fr": "Cette entreprise compte trois cents employés.",
       "example_zh": "这家公司有三百名员工。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tendance|NOM",
@@ -1672,7 +1769,8 @@
       "example_fr": "Il a tendance à tout critiquer.",
       "example_zh": "他总是倾向于批评一切。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Construction courante : avoir tendance à + infinitif."
     },
     {
       "stable_lexeme_key": "comportement|NOM",
@@ -1689,7 +1787,8 @@
       "example_fr": "Le comportement de cet élève a beaucoup changé cette année.",
       "example_zh": "这个学生今年的行为有了很大改变。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "consommation|NOM",
@@ -1706,7 +1805,8 @@
       "example_fr": "La consommation d'énergie a baissé cet hiver.",
       "example_zh": "今年冬天能源消耗有所下降。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "policier|NOM",
@@ -1723,7 +1823,8 @@
       "example_fr": "Un policier surveille le carrefour.",
       "example_zh": "一名警察正在路口值守。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "franc|NOM",
@@ -1740,7 +1841,8 @@
       "example_fr": "Avant l'euro, on payait en francs en France.",
       "example_zh": "在使用欧元之前，法国人用法郎付款。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "courant|NOM",
@@ -1757,7 +1859,8 @@
       "example_fr": "Il n'y a plus de courant dans cette pièce.",
       "example_zh": "这个房间没电了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "majorité|NOM",
@@ -1774,7 +1877,8 @@
       "example_fr": "La majorité des élèves ont réussi l'examen.",
       "example_zh": "大多数学生都通过了考试。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "planète|NOM",
@@ -1791,7 +1895,8 @@
       "example_fr": "Mars est la quatrième planète du système solaire.",
       "example_zh": "火星是太阳系的第四颗行星。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "création|NOM",
@@ -1808,7 +1913,8 @@
       "example_fr": "La création de cette entreprise a demandé beaucoup de travail.",
       "example_zh": "创建这家公司花费了很多心血。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "preuve|NOM",
@@ -1825,7 +1931,8 @@
       "example_fr": "La police n'a trouvé aucune preuve contre lui.",
       "example_zh": "警方没有找到任何对他不利的证据。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "révolution|NOM",
@@ -1842,7 +1949,8 @@
       "example_fr": "La Révolution française a commencé en 1789.",
       "example_zh": "法国大革命始于1789年。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "machine|NOM",
@@ -1859,7 +1967,8 @@
       "example_fr": "Cette usine utilise des machines modernes.",
       "example_zh": "这家工厂使用现代化的机器。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ministre|NOM",
@@ -1876,7 +1985,8 @@
       "example_fr": "Le ministre de l'Éducation a annoncé une réforme.",
       "example_zh": "教育部长宣布了一项改革。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "entourer|VER",
@@ -1893,7 +2003,8 @@
       "example_fr": "Un mur entoure le jardin.",
       "example_zh": "一堵墙围绕着这个花园。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "but|NOM",
@@ -1910,7 +2021,8 @@
       "example_fr": "Son but est de devenir médecin.",
       "example_zh": "她的目标是成为一名医生。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "oser|VER",
@@ -1927,7 +2039,8 @@
       "example_fr": "Il n'ose pas parler devant tout le monde.",
       "example_zh": "他不敢在大家面前发言。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "relever|VER",
@@ -1944,7 +2057,8 @@
       "example_fr": "Le professeur a relevé plusieurs erreurs dans ma copie.",
       "example_zh": "老师在我的作业中指出了好几个错误。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "poursuivre|VER",
@@ -1961,7 +2075,8 @@
       "example_fr": "Elle poursuit ses études à l'université.",
       "example_zh": "她在大学继续深造。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "serrer|VER",
@@ -1978,7 +2093,8 @@
       "example_fr": "Il lui a serré la main avant de partir.",
       "example_zh": "他离开前和她握了握手。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "emporter|VER",
@@ -1995,7 +2111,8 @@
       "example_fr": "Je voudrais une pizza à emporter, s'il vous plaît.",
       "example_zh": "我想要一份外带披萨，谢谢。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "opposer|VER",
@@ -2012,7 +2129,8 @@
       "example_fr": "Beaucoup d'habitants s'opposent à ce projet de construction.",
       "example_zh": "许多居民反对这个建筑项目。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Dans ce sens, s’emploie à la forme pronominale : s’opposer à + nom."
     },
     {
       "stable_lexeme_key": "condamner|VER",
@@ -2029,7 +2147,8 @@
       "example_fr": "Le tribunal l'a condamné à cinq ans de prison.",
       "example_zh": "法院判处他五年监禁。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Construction courante : condamner quelqu’un à quelque chose."
     },
     {
       "stable_lexeme_key": "juger|VER",
@@ -2046,7 +2165,8 @@
       "example_fr": "Il ne faut pas juger les gens sur leur apparence.",
       "example_zh": "不应该凭外表评判一个人。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "souffrir|VER",
@@ -2063,7 +2183,8 @@
       "example_fr": "Elle souffre beaucoup depuis son opération.",
       "example_zh": "手术后她一直很痛苦。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "employer|VER",
@@ -2080,7 +2201,8 @@
       "example_fr": "On emploie cette méthode dans plusieurs pays.",
       "example_zh": "多个国家都采用这种方法。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "cesser|VER",
@@ -2097,7 +2219,8 @@
       "example_fr": "La pluie a enfin cessé.",
       "example_zh": "雨终于停了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "éclairer|VER",
@@ -2114,7 +2237,8 @@
       "example_fr": "Cette lampe éclaire toute la pièce.",
       "example_zh": "这盏灯照亮了整个房间。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "révéler|VER",
@@ -2131,7 +2255,8 @@
       "example_fr": "Elle a révélé son secret à sa meilleure amie.",
       "example_zh": "她向自己最好的朋友透露了这个秘密。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "signifier|VER",
@@ -2148,7 +2273,8 @@
       "example_fr": "Ce panneau rouge signifie qu'il faut s'arrêter.",
       "example_zh": "这个红色标志表示必须停下。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "menacer|VER",
@@ -2165,7 +2291,8 @@
       "example_fr": "Il l'a menacée de la punir si elle recommençait.",
       "example_zh": "他威胁她说，如果她再这样做就要惩罚她。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "déplacer|VER",
@@ -2182,7 +2309,8 @@
       "example_fr": "Nous avons déplacé le canapé près de la fenêtre.",
       "example_zh": "我们把沙发搬到了窗户旁边。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "provoquer|VER",
@@ -2199,7 +2327,8 @@
       "example_fr": "Cet accident a provoqué de graves dégâts.",
       "example_zh": "这场事故造成了严重的损失。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "limiter|VER",
@@ -2216,7 +2345,8 @@
       "example_fr": "Le médecin lui a conseillé de limiter sa consommation de sucre.",
       "example_zh": "医生建议他限制糖分摄入。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "enfuir|VER",
@@ -2233,7 +2363,8 @@
       "example_fr": "Le chat s'est enfui dès qu'il a vu le chien.",
       "example_zh": "猫一看到狗就逃跑了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "En français moderne, s’emploie uniquement à la forme pronominale : s’enfuir."
     },
     {
       "stable_lexeme_key": "protection|NOM",
@@ -2250,7 +2381,8 @@
       "example_fr": "Ce casque assure la protection de la tête.",
       "example_zh": "这顶头盔能保护头部。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "criminel|NOM",
@@ -2267,7 +2399,8 @@
       "example_fr": "Le criminel a été jugé et condamné.",
       "example_zh": "这名罪犯已被审判并判刑。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "quantité|NOM",
@@ -2284,7 +2417,8 @@
       "example_fr": "On a récolté une grande quantité de fruits cette année.",
       "example_zh": "今年我们收获了大量水果。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sondage|NOM",
@@ -2301,7 +2435,8 @@
       "example_fr": "Un sondage récent montre que les Français sont inquiets pour l'environnement.",
       "example_zh": "最近的一项民意调查显示，法国人对环境问题感到担忧。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "univers|NOM",
@@ -2318,7 +2453,8 @@
       "example_fr": "Les scientifiques cherchent à comprendre l'origine de l'univers.",
       "example_zh": "科学家们试图理解宇宙的起源。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fonctionnement|NOM",
@@ -2335,7 +2471,8 @@
       "example_fr": "Le technicien a expliqué le fonctionnement de la machine.",
       "example_zh": "技术员解释了这台机器的运作方式。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "éprouver|VER",
@@ -2352,7 +2489,8 @@
       "example_fr": "Elle a éprouvé une grande joie en revoyant sa famille.",
       "example_zh": "再次见到家人时，她感到非常高兴。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "introduire|VER",
@@ -2369,7 +2507,8 @@
       "example_fr": "Le gouvernement a introduit une nouvelle loi sur l'environnement.",
       "example_zh": "政府推行了一项新的环境法律。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "égalité|NOM",
@@ -2386,7 +2525,8 @@
       "example_fr": "Ce pays défend l'égalité entre hommes et femmes.",
       "example_zh": "这个国家倡导男女平等。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "échelle|NOM",
@@ -2403,7 +2543,8 @@
       "example_fr": "Il a grimpé à l'échelle pour réparer le toit.",
       "example_zh": "他爬上梯子去修屋顶。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "favoriser|VER",
@@ -2420,7 +2561,8 @@
       "example_fr": "Une bonne alimentation favorise la santé.",
       "example_zh": "良好的饮食有利于健康。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sociologue|NOM",
@@ -2437,7 +2579,8 @@
       "example_fr": "Cette sociologue étudie les inégalités sociales.",
       "example_zh": "这位社会学家研究社会不平等问题。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "désigner|VER",
@@ -2454,7 +2597,8 @@
       "example_fr": "Ce mot désigne un type particulier d'oiseau.",
       "example_zh": "这个词指的是一种特定的鸟类。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "perte|NOM",
@@ -2471,7 +2615,8 @@
       "example_fr": "La perte de son emploi a été un choc pour lui.",
       "example_zh": "失去工作对他来说是一个打击。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "individuel|ADJ",
@@ -2488,7 +2633,8 @@
       "example_fr": "Chaque élève a un dossier individuel.",
       "example_zh": "每个学生都有一份个人档案。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "statut|NOM",
@@ -2505,7 +2651,8 @@
       "example_fr": "Son statut dans l'entreprise a changé après sa promotion.",
       "example_zh": "升职后，他在公司里的地位发生了变化。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ouvrage|NOM",
@@ -2522,7 +2669,8 @@
       "example_fr": "Cet ouvrage est une référence pour les étudiants en histoire.",
       "example_zh": "这部著作是历史系学生的重要参考书。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mobile|ADJ",
@@ -2539,7 +2687,8 @@
       "example_fr": "Cette cloison mobile permet de séparer la pièce en deux.",
       "example_zh": "这面可移动的隔板可以把房间隔成两部分。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "bal|NOM",
@@ -2556,7 +2705,8 @@
       "example_fr": "Les lycéens organisent un bal de fin d'année.",
       "example_zh": "高中生们在筹办一场毕业舞会。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "susciter|VER",
@@ -2573,7 +2723,8 @@
       "example_fr": "Ce film a suscité beaucoup de débats.",
       "example_zh": "这部电影引发了很多讨论。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "démocratie|NOM",
@@ -2590,7 +2741,8 @@
       "example_fr": "La démocratie repose sur le droit de vote de tous les citoyens.",
       "example_zh": "民主制度依靠全体公民的投票权。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "soumettre|VER",
@@ -2607,7 +2759,8 @@
       "example_fr": "Il a soumis son projet au directeur pour avis.",
       "example_zh": "他把自己的方案提交给主管征求意见。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": "Construction courante : soumettre quelque chose à quelqu’un."
     },
     {
       "stable_lexeme_key": "réduction|NOM",
@@ -2624,7 +2777,8 @@
       "example_fr": "On observe une réduction du nombre d'accidents cette année.",
       "example_zh": "今年事故数量有所减少。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "durable|ADJ",
@@ -2641,7 +2795,8 @@
       "example_fr": "Ces chaussures sont solides et durables.",
       "example_zh": "这双鞋结实又耐穿。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "récemment|ADV",
@@ -2658,7 +2813,8 @@
       "example_fr": "Nous avons déménagé récemment.",
       "example_zh": "我们最近搬家了。",
       "content_status": "external_semantic_authored",
-      "cohort": "phase4"
+      "cohort": "phase4",
+      "usage_note_fr": null
     }
   ],
   "semantic_blockers": []

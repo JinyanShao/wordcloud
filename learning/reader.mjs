@@ -1,4 +1,4 @@
-import { getMessages, translateFormTag } from './i18n.mjs?v=learning-13';
+import { getMessages, translateFormTag } from './i18n.mjs?v=learning-21';
 
 export function normalizeFrench(word) {
   return String(word || '')

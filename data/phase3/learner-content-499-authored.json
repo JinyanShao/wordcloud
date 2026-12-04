@@ -25,7 +25,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fort|ADJ",
@@ -49,7 +50,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "gros|ADJ",
@@ -73,7 +75,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "blanc|ADJ",
@@ -97,7 +100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "important|ADJ",
@@ -121,7 +125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "plein|ADJ",
@@ -145,7 +150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "différent|ADJ",
@@ -169,7 +175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "possible|ADJ",
@@ -193,7 +200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "heureux|ADJ",
@@ -217,7 +225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "meilleur|ADJ",
@@ -241,7 +250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "« Meilleur » est le comparatif de supériorité de « bon »."
     },
     {
       "stable_lexeme_key": "difficile|ADJ",
@@ -265,7 +275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "noir|ADJ",
@@ -289,7 +300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "général|ADJ",
@@ -313,7 +325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ancien|ADJ",
@@ -337,7 +350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "anglais|ADJ",
@@ -361,7 +375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "simple|ADJ",
@@ -385,7 +400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "étranger|ADJ",
@@ -409,7 +425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "juste|ADJ",
@@ -433,7 +450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "politique|ADJ",
@@ -457,7 +475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "triste|ADJ",
@@ -481,7 +500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rouge|ADJ",
@@ -505,7 +525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "national|ADJ",
@@ -529,7 +550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "long|ADJ",
@@ -553,7 +575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "européen|ADJ",
@@ -577,7 +600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "libre|ADJ",
@@ -601,7 +625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "riche|ADJ",
@@ -625,7 +650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "célèbre|ADJ",
@@ -649,7 +675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "propre|ADJ",
@@ -673,7 +700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "prêt|ADJ",
@@ -697,7 +725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : être prêt à + infinitif."
     },
     {
       "stable_lexeme_key": "content|ADJ",
@@ -721,7 +750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : être content de + nom ou infinitif."
     },
     {
       "stable_lexeme_key": "international|ADJ",
@@ -745,7 +775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "bleu|ADJ",
@@ -769,7 +800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "joli|ADJ",
@@ -793,7 +825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mauvais|ADJ",
@@ -817,7 +850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "froid|ADJ",
@@ -841,7 +875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "impossible|ADJ",
@@ -865,7 +900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "terrible|ADJ",
@@ -889,7 +925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mondial|ADJ",
@@ -913,7 +950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "culturel|ADJ",
@@ -937,7 +975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "magnifique|ADJ",
@@ -961,7 +1000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tranquille|ADJ",
@@ -985,7 +1025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "scientifique|ADJ",
@@ -1009,7 +1050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "humain|ADJ",
@@ -1033,7 +1075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "véritable|ADJ",
@@ -1057,7 +1100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "chaud|ADJ",
@@ -1081,7 +1125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "vert|ADJ",
@@ -1105,7 +1150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "clair|ADJ",
@@ -1129,7 +1175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "bas|ADJ",
@@ -1153,7 +1200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "particulier|ADJ",
@@ -1177,7 +1225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "responsable|ADJ",
@@ -1201,7 +1250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : être responsable de + nom."
     },
     {
       "stable_lexeme_key": "mal|ADV",
@@ -1225,7 +1275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "autour|ADV",
@@ -1249,7 +1300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "parfois|ADV",
@@ -1273,7 +1325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "également|ADV",
@@ -1297,7 +1350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "après|ADV",
@@ -1321,7 +1375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "S’emploie souvent pour poursuivre un récit ou relancer : « Et après ? »"
     },
     {
       "stable_lexeme_key": "là-bas|ADV",
@@ -1345,7 +1400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "combien|ADV",
@@ -1369,7 +1425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Sert à demander une quantité, un degré ou un prix."
     },
     {
       "stable_lexeme_key": "soudain|ADV",
@@ -1393,7 +1450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "cher|ADV",
@@ -1417,7 +1475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Très courant dans l’expression « coûter cher » (rester invariable)."
     },
     {
       "stable_lexeme_key": "aussitôt|ADV",
@@ -1441,7 +1500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tellement|ADV",
@@ -1465,7 +1525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Corrélation fréquente : tellement … que …"
     },
     {
       "stable_lexeme_key": "finalement|ADV",
@@ -1489,7 +1550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "immédiatement|ADV",
@@ -1513,7 +1575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rapidement|ADV",
@@ -1537,7 +1600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "lentement|ADV",
@@ -1561,7 +1625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "auprès|ADV",
@@ -1585,7 +1650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "En français moderne, s’emploie surtout dans la locution « auprès de » + personne ou chose."
     },
     {
       "stable_lexeme_key": "sûrement|ADV",
@@ -1609,7 +1675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "facilement|ADV",
@@ -1633,7 +1700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "justement|ADV",
@@ -1657,7 +1725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "évidemment|ADV",
@@ -1681,7 +1750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "certainement|ADV",
@@ -1705,7 +1775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "au-dessus|ADV",
@@ -1729,7 +1800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction fréquente : au-dessus de + nom."
     },
     {
       "stable_lexeme_key": "exactement|ADV",
@@ -1753,7 +1825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "directement|ADV",
@@ -1777,7 +1850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "bas|ADV",
@@ -1801,7 +1875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "doucement|ADV",
@@ -1825,7 +1900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "heureusement|ADV",
@@ -1849,7 +1925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ben|ADV",
@@ -1873,7 +1950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Registre familier, très courant à l’oral (ex. « Ben, je ne sais pas. »)."
     },
     {
       "stable_lexeme_key": "haut|ADV",
@@ -1897,7 +1975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "devant|ADV",
@@ -1921,7 +2000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "monsieur|NOM",
@@ -1945,7 +2025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "travail|NOM",
@@ -1969,7 +2050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ville|NOM",
@@ -1993,7 +2075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ami|NOM",
@@ -2017,7 +2100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fille|NOM",
@@ -2041,7 +2125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "père|NOM",
@@ -2065,7 +2150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "main|NOM",
@@ -2089,7 +2175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "porte|NOM",
@@ -2113,7 +2200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "place|NOM",
@@ -2137,7 +2225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "famille|NOM",
@@ -2161,7 +2250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "gens|NOM",
@@ -2185,7 +2275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "« Gens » ne s’emploie qu’au pluriel."
     },
     {
       "stable_lexeme_key": "soir|NOM",
@@ -2209,7 +2300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "nuit|NOM",
@@ -2233,7 +2325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rue|NOM",
@@ -2257,7 +2350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "histoire|NOM",
@@ -2281,7 +2375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Désigne ici un récit, une aventure ou ce que l’on raconte."
     },
     {
       "stable_lexeme_key": "moment|NOM",
@@ -2305,7 +2400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "chambre|NOM",
@@ -2329,7 +2425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "coup|NOM",
@@ -2353,7 +2450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tête|NOM",
@@ -2377,7 +2475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "côté|NOM",
@@ -2401,7 +2500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "nom|NOM",
@@ -2425,7 +2525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mère|NOM",
@@ -2449,7 +2550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "voiture|NOM",
@@ -2473,7 +2575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "matin|NOM",
@@ -2497,7 +2600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "question|NOM",
@@ -2521,7 +2625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "lieu|NOM",
@@ -2545,7 +2650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "idée|NOM",
@@ -2569,7 +2675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "exemple|NOM",
@@ -2593,7 +2700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Locution très fréquente : « par exemple »."
     },
     {
       "stable_lexeme_key": "madame|NOM",
@@ -2617,7 +2725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Titre de politesse utilisé pour s’adresser à une femme adulte."
     },
     {
       "stable_lexeme_key": "eau|NOM",
@@ -2641,7 +2750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "un|NOM",
@@ -2665,7 +2775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "peur|NOM",
@@ -2689,7 +2800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : avoir peur de + nom ou infinitif."
     },
     {
       "stable_lexeme_key": "école|NOM",
@@ -2713,7 +2825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "air|NOM",
@@ -2737,7 +2850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "effet|NOM",
@@ -2761,7 +2875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "siècle|NOM",
@@ -2785,7 +2900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "voix|NOM",
@@ -2809,7 +2925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mot|NOM",
@@ -2833,7 +2950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "terre|NOM",
@@ -2857,7 +2975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "langue|NOM",
@@ -2881,7 +3000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Désigne ici un système de communication propre à une communauté."
     },
     {
       "stable_lexeme_key": "salle|NOM",
@@ -2905,7 +3025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "argent|NOM",
@@ -2929,7 +3050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "semaine|NOM",
@@ -2953,7 +3075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fin|NOM",
@@ -2977,7 +3100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "raison|NOM",
@@ -3001,7 +3125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fête|NOM",
@@ -3025,7 +3150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "problème|NOM",
@@ -3049,7 +3175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "pièce|NOM",
@@ -3073,7 +3200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "recherche|NOM",
@@ -3097,7 +3225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "besoin|NOM",
@@ -3121,7 +3250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : avoir besoin de + nom ou infinitif."
     },
     {
       "stable_lexeme_key": "droit|NOM",
@@ -3145,7 +3275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : avoir le droit de + infinitif."
     },
     {
       "stable_lexeme_key": "tour|NOM",
@@ -3169,7 +3300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Expression courante : « à mon tour » / « à ton tour »."
     },
     {
       "stable_lexeme_key": "étude|NOM",
@@ -3193,7 +3325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "affaire|NOM",
@@ -3217,7 +3350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "jeu|NOM",
@@ -3241,7 +3375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mort|NOM",
@@ -3265,7 +3400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "pied|NOM",
@@ -3289,7 +3425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "euro|NOM",
@@ -3313,7 +3450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "roi|NOM",
@@ -3337,7 +3475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "livre|NOM",
@@ -3361,7 +3500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fait|NOM",
@@ -3385,7 +3525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "cas|NOM",
@@ -3409,7 +3550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "journée|NOM",
@@ -3433,7 +3575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "garçon|NOM",
@@ -3457,7 +3600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "film|NOM",
@@ -3481,7 +3625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "donner|VER",
@@ -3505,7 +3650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "aimer|VER",
@@ -3529,7 +3675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "demander|VER",
@@ -3553,7 +3700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction fréquente : demander quelque chose à quelqu’un."
     },
     {
       "stable_lexeme_key": "arriver|VER",
@@ -3577,7 +3725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "penser|VER",
@@ -3601,7 +3750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : penser que + proposition (à l’indicatif à l’affirmatif)."
     },
     {
       "stable_lexeme_key": "regarder|VER",
@@ -3625,7 +3775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rester|VER",
@@ -3649,7 +3800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "connaître|VER",
@@ -3673,7 +3825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "partir|VER",
@@ -3697,7 +3850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "devenir|VER",
@@ -3721,7 +3875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "répondre|VER",
@@ -3745,7 +3900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : répondre à + question ou personne."
     },
     {
       "stable_lexeme_key": "entendre|VER",
@@ -3769,7 +3925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "appeler|VER",
@@ -3793,7 +3950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Dans ce sens, s’emploie à la forme pronominale : s’appeler."
     },
     {
       "stable_lexeme_key": "attendre|VER",
@@ -3817,7 +3975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sortir|VER",
@@ -3841,7 +4000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "vivre|VER",
@@ -3865,7 +4025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "croire|VER",
@@ -3889,7 +4050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "comprendre|VER",
@@ -3913,7 +4075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "chercher|VER",
@@ -3937,7 +4100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "travailler|VER",
@@ -3961,7 +4125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "laisser|VER",
@@ -3985,7 +4150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "entrer|VER",
@@ -4009,7 +4175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "commencer|VER",
@@ -4033,7 +4200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "retrouver|VER",
@@ -4057,7 +4225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "revenir|VER",
@@ -4081,7 +4250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "écrire|VER",
@@ -4105,7 +4275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "permettre|VER",
@@ -4129,7 +4300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : permettre à quelqu’un de + infinitif."
     },
     {
       "stable_lexeme_key": "arrêter|VER",
@@ -4153,7 +4325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "porter|VER",
@@ -4177,7 +4350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rendre|VER",
@@ -4201,7 +4375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : rendre quelque chose à quelqu’un."
     },
     {
       "stable_lexeme_key": "suivre|VER",
@@ -4225,7 +4400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "expliquer|VER",
@@ -4249,7 +4425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tenir|VER",
@@ -4273,7 +4450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "lire|VER",
@@ -4297,7 +4475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "montrer|VER",
@@ -4321,7 +4500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : montrer quelque chose à quelqu’un."
     },
     {
       "stable_lexeme_key": "manger|VER",
@@ -4345,7 +4525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "continuer|VER",
@@ -4369,7 +4550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "jouer|VER",
@@ -4393,7 +4575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Pour un jeu ou un sport, on construit avec « à » : jouer à + jeu."
     },
     {
       "stable_lexeme_key": "sembler|VER",
@@ -4417,7 +4600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Constructions fréquentes : sembler + adjectif ou sembler + infinitif."
     },
     {
       "stable_lexeme_key": "rentrer|VER",
@@ -4441,7 +4625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "aider|VER",
@@ -4465,7 +4650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : aider quelqu’un à + infinitif."
     },
     {
       "stable_lexeme_key": "mourir|VER",
@@ -4489,7 +4675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ouvrir|VER",
@@ -4513,7 +4700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "perdre|VER",
@@ -4537,7 +4725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "habiter|VER",
@@ -4561,7 +4750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tomber|VER",
@@ -4585,7 +4775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sentir|VER",
@@ -4609,7 +4800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "décider|VER",
@@ -4633,7 +4825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "quitter|VER",
@@ -4657,7 +4850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "oublier|VER",
@@ -4681,7 +4875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "raconter|VER",
@@ -4705,7 +4900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "finir|VER",
@@ -4729,7 +4925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "changer|VER",
@@ -4753,7 +4950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Emploi intransitif : le sujet lui-même évolue ou devient différent."
     },
     {
       "stable_lexeme_key": "rencontrer|VER",
@@ -4777,7 +4975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "crier|VER",
@@ -4801,7 +5000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "découvrir|VER",
@@ -4825,7 +5025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "créer|VER",
@@ -4849,7 +5050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "proposer|VER",
@@ -4873,7 +5075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "lever|VER",
@@ -4897,7 +5100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "occuper|VER",
@@ -4921,7 +5125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "choisir|VER",
@@ -4945,7 +5150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "monter|VER",
@@ -4969,7 +5175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "reconnaître|VER",
@@ -4993,7 +5200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "naître|VER",
@@ -5017,7 +5225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "recevoir|VER",
@@ -5041,7 +5250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "écouter|VER",
@@ -5065,7 +5275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "boire|VER",
@@ -5089,7 +5300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "présenter|VER",
@@ -5113,7 +5325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : présenter quelqu’un à quelqu’un."
     },
     {
       "stable_lexeme_key": "tourner|VER",
@@ -5137,7 +5350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "asseoir|VER",
@@ -5161,7 +5375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Emploi transitif ici ; à l’oral, la forme pronominale « s’asseoir » est beaucoup plus fréquente."
     },
     {
       "stable_lexeme_key": "exister|VER",
@@ -5185,7 +5400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "apprendre|VER",
@@ -5209,7 +5425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "marcher|VER",
@@ -5233,7 +5450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "personnel|ADJ",
@@ -5257,7 +5475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "immense|ADJ",
@@ -5281,7 +5500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "lourd|ADJ",
@@ -5305,7 +5525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "suivant|ADJ",
@@ -5329,7 +5550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "quotidien|ADJ",
@@ -5353,7 +5575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "américain|ADJ",
@@ -5377,7 +5600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "proche|ADJ",
@@ -5401,7 +5625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "nécessaire|ADJ",
@@ -5425,7 +5650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rare|ADJ",
@@ -5449,7 +5675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "malheureux|ADJ",
@@ -5473,7 +5700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "précis|ADJ",
@@ -5497,7 +5725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "divers|ADJ",
@@ -5521,7 +5750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "traditionnel|ADJ",
@@ -5545,7 +5775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "actif|ADJ",
@@ -5569,7 +5800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "historique|ADJ",
@@ -5593,7 +5825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "populaire|ADJ",
@@ -5617,7 +5850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "capable|ADJ",
@@ -5641,7 +5875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : être capable de + infinitif."
     },
     {
       "stable_lexeme_key": "utile|ADJ",
@@ -5665,7 +5900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "vif|ADJ",
@@ -5689,7 +5925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mystérieux|ADJ",
@@ -5713,7 +5950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "précieux|ADJ",
@@ -5737,7 +5975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "industriel|ADJ",
@@ -5761,7 +6000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "féminin|ADJ",
@@ -5785,7 +6025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Désigne ici le genre grammatical féminin."
     },
     {
       "stable_lexeme_key": "universitaire|ADJ",
@@ -5809,7 +6050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "classique|ADJ",
@@ -5833,7 +6075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "étroit|ADJ",
@@ -5857,7 +6100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "double|ADJ",
@@ -5881,7 +6125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sauvage|ADJ",
@@ -5905,7 +6150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "musical|ADJ",
@@ -5929,7 +6175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "léger|ADJ",
@@ -5953,7 +6200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "animal|ADJ",
@@ -5977,7 +6225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "domestique|ADJ",
@@ -6001,7 +6250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "électrique|ADJ",
@@ -6025,7 +6275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rond|ADJ",
@@ -6049,7 +6300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fidèle|ADJ",
@@ -6073,7 +6325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "pratique|ADJ",
@@ -6097,7 +6350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "nerveux|ADJ",
@@ -6121,7 +6375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "administratif|ADJ",
@@ -6145,7 +6400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "inconnu|ADJ",
@@ -6169,7 +6425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "violent|ADJ",
@@ -6193,7 +6450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "linguistique|ADJ",
@@ -6217,7 +6475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "royal|ADJ",
@@ -6241,7 +6500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "élégant|ADJ",
@@ -6265,7 +6525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "lointain|ADJ",
@@ -6289,7 +6550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "touristique|ADJ",
@@ -6313,7 +6575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "notamment|ADV",
@@ -6337,7 +6600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "actuellement|ADV",
@@ -6361,7 +6625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "malheureusement|ADV",
@@ -6385,7 +6650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "avant|ADV",
@@ -6409,7 +6675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tranquillement|ADV",
@@ -6433,7 +6700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "dehors|ADV",
@@ -6457,7 +6725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "pis|ADV",
@@ -6481,7 +6750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Comparatif remplacé aujourd’hui par « pire » ou « plus mal », mais resté figé dans « tant pis »."
     },
     {
       "stable_lexeme_key": "traditionnellement|ADV",
@@ -6505,7 +6775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "spécialement|ADV",
@@ -6529,7 +6800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "marre|ADV",
@@ -6553,7 +6825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "S’emploie presque uniquement dans l’expression familière « en avoir marre de »."
     },
     {
       "stable_lexeme_key": "or|NOM",
@@ -6577,7 +6850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "auteur|NOM",
@@ -6601,7 +6875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "valeur|NOM",
@@ -6625,7 +6900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sujet|NOM",
@@ -6649,7 +6925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "enquête|NOM",
@@ -6673,7 +6950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sentiment|NOM",
@@ -6697,7 +6975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "moitié|NOM",
@@ -6721,7 +7000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : la moitié de + nom."
     },
     {
       "stable_lexeme_key": "président|NOM",
@@ -6745,7 +7025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "papier|NOM",
@@ -6769,7 +7050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "garde|NOM",
@@ -6793,7 +7075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "force|NOM",
@@ -6817,7 +7100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "condition|NOM",
@@ -6841,7 +7125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "scène|NOM",
@@ -6865,7 +7150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "gouvernement|NOM",
@@ -6889,7 +7175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "niveau|NOM",
@@ -6913,7 +7200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "parole|NOM",
@@ -6937,7 +7225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "patron|NOM",
@@ -6961,7 +7250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "presse|NOM",
@@ -6985,7 +7275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "énergie|NOM",
@@ -7009,7 +7300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "maire|NOM",
@@ -7033,7 +7325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "pratique|NOM",
@@ -7057,7 +7350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "S’oppose souvent à la « théorie »."
     },
     {
       "stable_lexeme_key": "juge|NOM",
@@ -7081,7 +7375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "impression|NOM",
@@ -7105,7 +7400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : avoir l’impression que + proposition."
     },
     {
       "stable_lexeme_key": "genre|NOM",
@@ -7129,7 +7425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "équipe|NOM",
@@ -7153,7 +7450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sang|NOM",
@@ -7177,7 +7475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mars|NOM",
@@ -7201,7 +7500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "soldat|NOM",
@@ -7225,7 +7525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "peau|NOM",
@@ -7249,7 +7550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "émission|NOM",
@@ -7273,7 +7575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "marque|NOM",
@@ -7297,7 +7600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "signe|NOM",
@@ -7321,7 +7625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "difficulté|NOM",
@@ -7345,7 +7650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "échange|NOM",
@@ -7369,7 +7675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "relation|NOM",
@@ -7393,7 +7700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "terrain|NOM",
@@ -7417,7 +7725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "occasion|NOM",
@@ -7441,7 +7750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : avoir l’occasion de + infinitif."
     },
     {
       "stable_lexeme_key": "chaîne|NOM",
@@ -7465,7 +7775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "robe|NOM",
@@ -7489,7 +7800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "période|NOM",
@@ -7513,7 +7825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "doigt|NOM",
@@ -7537,7 +7850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "contact|NOM",
@@ -7561,7 +7875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "union|NOM",
@@ -7585,7 +7900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "économie|NOM",
@@ -7609,7 +7925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "chiffre|NOM",
@@ -7633,7 +7950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Désigne les symboles de 0 à 9 servant à écrire les nombres."
     },
     {
       "stable_lexeme_key": "élément|NOM",
@@ -7657,7 +7975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "prisonnier|NOM",
@@ -7681,7 +8000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "naissance|NOM",
@@ -7705,7 +8025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "bouche|NOM",
@@ -7729,7 +8050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "escalier|NOM",
@@ -7753,7 +8075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "retraite|NOM",
@@ -7777,7 +8100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Expression courante : « prendre sa retraite »."
     },
     {
       "stable_lexeme_key": "transport|NOM",
@@ -7801,7 +8125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "auberge|NOM",
@@ -7825,7 +8150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "construction|NOM",
@@ -7849,7 +8175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fer|NOM",
@@ -7873,7 +8200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "production|NOM",
@@ -7897,7 +8225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "article|NOM",
@@ -7921,7 +8250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "titre|NOM",
@@ -7945,7 +8275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "achat|NOM",
@@ -7969,7 +8300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "justice|NOM",
@@ -7993,7 +8325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "logement|NOM",
@@ -8017,7 +8350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "possibilité|NOM",
@@ -8041,7 +8375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "territoire|NOM",
@@ -8065,7 +8400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "style|NOM",
@@ -8089,7 +8425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "beauté|NOM",
@@ -8113,7 +8450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "artiste|NOM",
@@ -8137,7 +8475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "chaise|NOM",
@@ -8161,7 +8500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sécurité|NOM",
@@ -8185,7 +8525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "chapeau|NOM",
@@ -8209,7 +8550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "larme|NOM",
@@ -8233,7 +8575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "concerner|VER",
@@ -8257,7 +8600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Verbe transitif direct : construit sans préposition."
     },
     {
       "stable_lexeme_key": "placer|VER",
@@ -8281,7 +8625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "entraîner|VER",
@@ -8305,7 +8650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "remplir|VER",
@@ -8329,7 +8675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "hésiter|VER",
@@ -8353,7 +8700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : hésiter entre A et B."
     },
     {
       "stable_lexeme_key": "appartenir|VER",
@@ -8377,7 +8725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : appartenir à + nom ou pronom."
     },
     {
       "stable_lexeme_key": "abandonner|VER",
@@ -8401,7 +8750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "constater|VER",
@@ -8425,7 +8775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "consacrer|VER",
@@ -8449,7 +8800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : consacrer quelque chose à + nom."
     },
     {
       "stable_lexeme_key": "engager|VER",
@@ -8473,7 +8825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Désigne ici le fait d’embaucher par contrat."
     },
     {
       "stable_lexeme_key": "taire|VER",
@@ -8497,7 +8850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Emploi transitif ici : taire quelque chose (ne pas le dire)."
     },
     {
       "stable_lexeme_key": "moquer|VER",
@@ -8521,7 +8875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "S’emploie aujourd’hui presque toujours à la forme pronominale : se moquer de."
     },
     {
       "stable_lexeme_key": "enlever|VER",
@@ -8545,7 +8900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sauter|VER",
@@ -8569,7 +8925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "séparer|VER",
@@ -8593,7 +8950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "brûler|VER",
@@ -8617,7 +8975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "surveiller|VER",
@@ -8641,7 +9000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ramener|VER",
@@ -8665,7 +9025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "payer|VER",
@@ -8689,7 +9050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "prouver|VER",
@@ -8713,7 +9075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fixer|VER",
@@ -8737,7 +9100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "conseiller|VER",
@@ -8761,7 +9125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Constructions courantes : conseiller à quelqu’un de + infinitif, ou conseiller de + infinitif."
     },
     {
       "stable_lexeme_key": "décrire|VER",
@@ -8785,7 +9150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "inspirer|VER",
@@ -8809,7 +9175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "adapter|VER",
@@ -8833,7 +9200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : adapter quelque chose à + besoin ou situation."
     },
     {
       "stable_lexeme_key": "convaincre|VER",
@@ -8857,7 +9225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Constructions courantes : convaincre quelqu’un de + nom/infinitif, ou convaincre que + proposition."
     },
     {
       "stable_lexeme_key": "casser|VER",
@@ -8881,7 +9250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "exprimer|VER",
@@ -8905,7 +9275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "confirmer|VER",
@@ -8929,7 +9300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "retenir|VER",
@@ -8953,7 +9325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "louer|VER",
@@ -8977,7 +9350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Signifie ici payer pour utiliser un bien (côté locataire)."
     },
     {
       "stable_lexeme_key": "enfermer|VER",
@@ -9001,7 +9375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "attaquer|VER",
@@ -9025,7 +9400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "planter|VER",
@@ -9049,7 +9425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "dépendre|VER",
@@ -9073,7 +9450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : dépendre de + nom ou proposition."
     },
     {
       "stable_lexeme_key": "fonctionner|VER",
@@ -9097,7 +9475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rapprocher|VER",
@@ -9121,7 +9500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "évoquer|VER",
@@ -9145,7 +9525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "autoriser|VER",
@@ -9169,7 +9550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : autoriser quelqu’un à + infinitif."
     },
     {
       "stable_lexeme_key": "déposer|VER",
@@ -9193,7 +9575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "vérifier|VER",
@@ -9217,7 +9600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "coller|VER",
@@ -9241,7 +9625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "appuyer|VER",
@@ -9265,7 +9650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Emploi intransitif ici, suivi de « sur » (appuyer sur)."
     },
     {
       "stable_lexeme_key": "évoluer|VER",
@@ -9289,7 +9675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "exposer|VER",
@@ -9313,7 +9700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "définir|VER",
@@ -9337,7 +9725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "exclamer|VER",
@@ -9361,7 +9750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Ne s’emploie qu’à la forme pronominale : s’exclamer."
     },
     {
       "stable_lexeme_key": "glisser|VER",
@@ -9385,7 +9775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "avouer|VER",
@@ -9409,7 +9800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mesurer|VER",
@@ -9433,7 +9825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rassurer|VER",
@@ -9457,7 +9850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "inscrire|VER",
@@ -9481,7 +9875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "diviser|VER",
@@ -9505,7 +9900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "citer|VER",
@@ -9529,7 +9925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "conserver|VER",
@@ -9553,7 +9950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ramasser|VER",
@@ -9577,7 +9975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mentir|VER",
@@ -9601,7 +10000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ignorer|VER",
@@ -9625,7 +10025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fonder|VER",
@@ -9649,7 +10050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "privilégier|VER",
@@ -9673,7 +10075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "consommer|VER",
@@ -9697,7 +10100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Sens large : utiliser une ressource ou un produit."
     },
     {
       "stable_lexeme_key": "insister|VER",
@@ -9721,7 +10125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : insister sur + nom."
     },
     {
       "stable_lexeme_key": "cultiver|VER",
@@ -9745,7 +10150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "libérer|VER",
@@ -9769,7 +10175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "animer|VER",
@@ -9793,7 +10200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "allonger|VER",
@@ -9817,7 +10225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "illustrer|VER",
@@ -9841,7 +10250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "applaudir|VER",
@@ -9865,7 +10275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "critiquer|VER",
@@ -9889,7 +10300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Sens péjoratif ici : reprocher des défauts, juger sévèrement."
     },
     {
       "stable_lexeme_key": "accomplir|VER",
@@ -9913,7 +10325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "désespérer|VER",
@@ -9937,7 +10350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : désespérer de + infinitif."
     },
     {
       "stable_lexeme_key": "compléter|VER",
@@ -9961,7 +10375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "célébrer|VER",
@@ -9985,7 +10400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "attraper|VER",
@@ -10009,7 +10425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rattraper|VER",
@@ -10033,7 +10450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "dater|VER",
@@ -10057,7 +10475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "peindre|VER",
@@ -10081,7 +10500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "physique|ADJ",
@@ -10105,7 +10525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "familial|ADJ",
@@ -10129,7 +10550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "étrange|ADJ",
@@ -10153,7 +10575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "littéraire|ADJ",
@@ -10177,7 +10600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "profond|ADJ",
@@ -10201,7 +10625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "privé|ADJ",
@@ -10225,7 +10650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "ouvert|ADJ",
@@ -10249,7 +10675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sombre|ADJ",
@@ -10273,7 +10700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "faible|ADJ",
@@ -10297,7 +10725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "récent|ADJ",
@@ -10321,7 +10750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "unique|ADJ",
@@ -10345,7 +10775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "électronique|ADJ",
@@ -10369,7 +10800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "technique|ADJ",
@@ -10393,7 +10825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "artistique|ADJ",
@@ -10417,7 +10850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "financier|ADJ",
@@ -10441,7 +10875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "réel|ADJ",
@@ -10465,7 +10900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "complètement|ADV",
@@ -10489,7 +10925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "debout|ADV",
@@ -10513,7 +10950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "voire|ADV",
@@ -10537,7 +10975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fort|ADV",
@@ -10561,7 +11000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "autrefois|ADV",
@@ -10585,7 +11025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "parfaitement|ADV",
@@ -10609,7 +11050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "régulièrement|ADV",
@@ -10633,7 +11075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "absolument|ADV",
@@ -10657,7 +11100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "sorte|NOM",
@@ -10681,7 +11125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : une sorte de + nom."
     },
     {
       "stable_lexeme_key": "public|NOM",
@@ -10705,7 +11150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "état|NOM",
@@ -10729,7 +11175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "expérience|NOM",
@@ -10753,7 +11200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "pouvoir|NOM",
@@ -10777,7 +11225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "commissaire|NOM",
@@ -10801,7 +11250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "esprit|NOM",
@@ -10825,7 +11275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "système|NOM",
@@ -10849,7 +11300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "avenir|NOM",
@@ -10873,7 +11325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "plupart|NOM",
@@ -10897,7 +11350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Toujours précédé de l’article défini « la » : « la plupart (de / des) »."
     },
     {
       "stable_lexeme_key": "ligne|NOM",
@@ -10921,7 +11375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "action|NOM",
@@ -10945,7 +11400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "compte|NOM",
@@ -10969,7 +11425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "cadre|NOM",
@@ -10993,7 +11450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Locution courante : « dans le cadre de » + nom."
     },
     {
       "stable_lexeme_key": "politique|NOM",
@@ -11017,7 +11475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "résultat|NOM",
@@ -11041,7 +11500,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "mouvement|NOM",
@@ -11065,7 +11525,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "intérêt|NOM",
@@ -11089,7 +11550,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Constructions courantes : avoir de l’intérêt pour / susciter l’intérêt."
     },
     {
       "stable_lexeme_key": "lier|VER",
@@ -11113,7 +11575,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "valoir|VER",
@@ -11137,7 +11600,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "échapper|VER",
@@ -11161,7 +11625,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : échapper à + nom."
     },
     {
       "stable_lexeme_key": "empêcher|VER",
@@ -11185,7 +11650,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : empêcher quelqu’un de + infinitif."
     },
     {
       "stable_lexeme_key": "attirer|VER",
@@ -11209,7 +11675,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "importer|VER",
@@ -11233,7 +11700,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "augmenter|VER",
@@ -11257,7 +11725,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Emploi transitif ici : faire croître une quantité ou un montant."
     },
     {
       "stable_lexeme_key": "estimer|VER",
@@ -11281,7 +11750,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "éviter|VER",
@@ -11305,7 +11775,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "adresser|VER",
@@ -11329,7 +11800,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tendre|VER",
@@ -11353,7 +11825,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "tenter|VER",
@@ -11377,7 +11850,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "charger|VER",
@@ -11401,7 +11875,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "rejoindre|VER",
@@ -11425,7 +11900,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "affirmer|VER",
@@ -11449,7 +11925,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : affirmer que + proposition."
     },
     {
       "stable_lexeme_key": "imposer|VER",
@@ -11473,7 +11950,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "réduire|VER",
@@ -11497,7 +11975,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "atteindre|VER",
@@ -11521,7 +12000,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "intellectuel|ADJ",
@@ -11545,7 +12025,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "issu|ADJ",
@@ -11569,7 +12050,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : être issu de + nom."
     },
     {
       "stable_lexeme_key": "essentiel|ADJ",
@@ -11593,7 +12075,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "fameux|ADJ",
@@ -11617,7 +12100,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "forcément|ADV",
@@ -11641,7 +12125,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "essentiellement|ADV",
@@ -11665,7 +12150,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "chercheur|NOM",
@@ -11689,7 +12175,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "réseau|NOM",
@@ -11713,7 +12200,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "débat|NOM",
@@ -11737,7 +12225,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "représentation|NOM",
@@ -11761,7 +12250,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "lien|NOM",
@@ -11785,7 +12275,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "capacité|NOM",
@@ -11809,7 +12300,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : la capacité de + infinitif ou nom."
     },
     {
       "stable_lexeme_key": "lutter|VER",
@@ -11833,7 +12325,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : lutter contre + nom."
     },
     {
       "stable_lexeme_key": "souligner|VER",
@@ -11857,7 +12350,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "disposer|VER",
@@ -11881,7 +12375,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Dans ce sens, se construit avec « de » : disposer de + nom."
     },
     {
       "stable_lexeme_key": "étendre|VER",
@@ -11905,7 +12400,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "soutenir|VER",
@@ -11929,7 +12425,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "appliquer|VER",
@@ -11953,7 +12450,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": null
     },
     {
       "stable_lexeme_key": "craindre|VER",
@@ -11977,7 +12475,8 @@
         "authoring_surface": "ChatGPT external semantic authoring",
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
-      }
+      },
+      "usage_note_fr": "Construction courante : craindre de + infinitif."
     }
   ],
   "artifact_hash": "d75edb08d175ad21897bc53e577a23819cc34ccc64712c1d5705955aefd16c7f"

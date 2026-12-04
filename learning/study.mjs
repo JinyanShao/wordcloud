@@ -1,5 +1,5 @@
 import {createStudyStore, studyKey} from './study-store.mjs';
-import {getMessages} from './i18n.mjs?v=learning-13';
+import {getMessages} from './i18n.mjs?v=learning-21';
 
 const button = (text,action,className = 'word-action') => {
   const el = document.createElement('button');

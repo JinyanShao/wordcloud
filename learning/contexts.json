@@ -1,1 +1,3173 @@
-{"14232":[{"entry":1,"sense":"2","rl":38679,"lex":"II","bel":251,"example":"Tu es à l’hôpital","source":[["L’Inceste","title"],["Angot, Christine","author"],["1999","date"],["p. 59","biblScope"]],"zh":"在某处","fr":"Se trouver dans un lieu.","note":"场所用 être à。描述状态时则可直接接形容词。","pattern":"être à + lieu"}],"1157":[{"entry":1,"sense":"1","rl":26434,"lex":"I.1","bel":2721,"example":"ont chacun une voiture","source":[["Patria o muerte","title"],["Perrut, Dominique","author"],["2009","date"],["p. 137","biblScope"]],"zh":"有，拥有","fr":"Quelqu’un possède quelque chose."}],"5081":[{"entry":1,"sense":"9","rl":39134,"lex":"II.1a","bel":5841,"example":"faire de la politique","source":[["Le jour où mon père s’est tu","title"],["Linhart, Virginie","author"],["2008","date"],["p. 99","biblScope"]],"zh":"从事，参与","fr":"Pratiquer une activité.","note":"faire de la politique 指从事政治活动。","pattern":"faire de la politique"}],"9997":[{"entry":1,"sense":"27","rl":45088,"lex":"II.1","bel":14940,"example":"prendre un billet","source":[["","title"],["","author"],["20 11 2002","date"],["","biblScope"]],"zh":"买票","fr":"Acheter quelque chose, ici un billet.","note":"这里指买票。prendre le train 则指乘火车。","pattern":"prendre un billet"}],"9311":[{"entry":1,"sense":"12","rl":38563,"lex":"VI.a","bel":1519,"example":"passa ses vêtements","source":[["Le Téméraire","title"],["Boulanger, Daniel","author"],["1962","date"],["p. 179","biblScope"]],"zh":"穿上","fr":"Mettre un vêtement sur soi.","note":"这里是把衣服穿上。passer sur un pont 指经过桥。","pattern":"passer ses vêtements"}],"9249":[{"entry":1,"sense":"15","rl":28658,"lex":"I.1","bel":18095,"example":"parler français","source":[["","title"],["","author"],["02 2008","date"],["http://www.cedricdarvaldebayen.fr/?p=104","ref"]],"zh":"说法语","fr":"Utiliser une langue pour parler.","note":"parler français 指使用法语。parler de français 指谈论法语。","pattern":"parler + langue"},{"entry":1,"sense":"4","rl":47496,"lex":"II.1","bel":16053,"example":"a parlé de Plawy","source":[["Les Orpailleurs","title"],["Jonquet, Thierry","author"],["1993","date"],["p. 380","biblScope"]],"zh":"谈及，谈论","fr":"Dire quelque chose sur un sujet.","note":"parler de 引出话题。","pattern":"parler de + sujet"}],"13067":[{"entry":1,"sense":"6","rl":47953,"lex":"I.1b","bel":5388,"example":"du travail bien fait","source":[["La Cerise","title"],["Boudard, Alphonse","author"],["1963","date"],["p. 400","biblScope"]],"zh":"做工，完成的质量","fr":"La façon dont un travail a été réalisé.","pattern":"du travail bien fait"}],"9871":[{"entry":1,"sense":"2","rl":33165,"lex":"2","bel":671,"example":"la porte d’un meuble bas","source":[["","title"],["","author"],["21 09 2002","date"],["","biblScope"]],"zh":"柜门","fr":"La partie qui ferme un meuble ou un placard.","pattern":"la porte d’un meuble","note":"porte 在这里是名词。porte 也可以是 porter 的变位。"}],"13068":[{"entry":1,"sense":"4","rl":44391,"lex":"III","bel":706,"example":"travaille le bois","source":[["","title"],["","author"],["05 05 2002","date"],["","biblScope"]],"zh":"加工木材","fr":"Façonner une matière.","note":"travailler le bois 是加工木材。travailler sur un projet 是做项目。","pattern":"travailler le bois"}],"8440":[{"entry":2,"sense":"5","rl":38359,"lex":"IV.2","bel":1042,"example":"mère des vertus","source":[["Les Indiens","title"],["Lang, Luc","author"],["2001","date"],["p. 383","biblScope"]],"zh":"根源","fr":"Ce qui est à l’origine de quelque chose.","note":"此处是比喻。mer 指海，两词发音相同。","pattern":"être mère de"}],"13871":[{"entry":1,"sense":"1","rl":38635,"lex":"I","bel":522,"example":"appris à écrire","source":[["Signes de vie, le pacte autobiographique 2","title"],["Lejeune, Philippe","author"],["2005","date"],["p. 159","biblScope"]],"zh":"写，书写","fr":"Former des mots avec des lettres."}],"9882":[{"entry":1,"sense":"5","rl":45273,"lex":"III.1","bel":15301,"example":"porter aussitôt à table","source":[["","title"],["","author"],["02 2008","date"],["http://cuisinemarocaine.free.fr/plats/fruits_mer_safran.htm","ref"]],"zh":"端上桌","fr":"Transporter quelque chose jusqu’à un autre endroit, ici la table.","pattern":"porter à table","note":"porter à table 是把食物端上桌。porter un vêtement 则是穿着。"}],"2461":[{"entry":1,"sense":"7","rl":30267,"lex":"I.2","bel":8680,"example":"chêne clair","source":[["Douleur exquise","title"],["Calle, Sophie","author"],["2003","date"],["p. 219","biblScope"]],"zh":"浅色的","fr":"D’une couleur peu foncée.","note":"颜色浅与意思清楚是 clair 的不同义项。","pattern":"chêne clair"}],"5263":[{"entry":1,"sense":"4","rl":41414,"lex":"V","bel":2133,"example":"au fin fond","source":[["La Maison des autres","title"],["Clavel, Bernard","author"],["1962","date"],["p. 267","biblScope"]],"zh":"在最深处","fr":"Tout au fond, à l’endroit le plus éloigné.","note":"fin 在这里是形容词。la fin 是名词，表示结束。","pattern":"au fin fond de"}],"5280":[{"entry":1,"sense":"4","rl":29982,"lex":"II.1","bel":14703,"example":"fini de croquer","source":[["Un homme de passage","title"],["Doubrovsky, Serge","author"],["2011","date"],["p. 156","biblScope"]],"zh":"做完某事","fr":"Terminer une action.","note":"finir de + 不定式表示做完。finir par + 不定式表示最终做了。","pattern":"finir de + infinitif"}],"5541":[{"entry":1,"sense":"1","rl":35650,"lex":"","bel":26484,"example":"le froid de novembre","source":[["Zone","title"],["Degaudenzi, Jean-Louis","author"],["1987","date"],["p. 165","biblScope"]],"zh":"寒冷","fr":"Une température basse que l’on ressent.","note":"le froid 是名词。froid 也可以是形容词。","pattern":"le froid de novembre"}],"5542":[{"entry":1,"sense":"9","rl":29927,"lex":"II","bel":6903,"example":"trop froid, trop méthodique","source":[["Patria o muerte","title"],["Perrut, Dominique","author"],["2009","date"],["p. 533","biblScope"]],"zh":"冷冰冰的，缺少生气","fr":"Qui manque de chaleur ou d’animation.","note":"描述叙述风格时可用这个比喻义。"}],"7205":[{"entry":1,"sense":"1","rl":28039,"lex":"","bel":18798,"example":"le milieu de la journée","source":[["Le Méridien de Greenwich","title"],["Echenoz, Jean","author"],["1979","date"],["p. 119","biblScope"]],"zh":"白天的中段","fr":"La partie du jour entre le lever et le coucher du soleil.","note":"une journée 强调一天中的时段。un jour 也常用来数日子。","pattern":"au milieu de la journée"}],"7385":[{"entry":1,"sense":"3","rl":28103,"lex":"","bel":22202,"example":"La lecture de ce livre","source":[["L’Histoire et ses méthodes","title"],["Sans mention d’auteur","author"],["1961","date"],["p. 732","biblScope"]],"zh":"阅读","fr":"L’action de lire un texte pour soi.","note":"lire 是动词，lecture 是名词。","pattern":"la lecture de + nom"}],"7388":[{"entry":1,"sense":"3","rl":48515,"lex":"II.2","bel":22271,"example":"lent à charger","source":[["","title"],["","author"],["02 2008","date"],["http://users.info.unicaen.fr/~karczma/cochon/compage.html","ref"]],"zh":"加载缓慢","fr":"Qui prend du temps pour agir ou fonctionner.","note":"lent / lente 是形容词形式。lentement 修饰动作。","pattern":"lent à + infinitif"}],"7389":[{"entry":1,"sense":"1","rl":36365,"lex":"","bel":5744,"example":"vole si lentement","source":[["Qu’as-tu fait de tes frères ?","title"],["Arnaud, Claude","author"],["2010","date"],["p. 132","biblScope"]],"zh":"缓慢地","fr":"Sans aller vite.","note":"用副词修饰动作。描述人或事物本身则用 lent 或 lente。"}],"7390":[{"entry":1,"sense":"1","rl":36364,"lex":"","bel":12388,"example":"d’une lenteur d’escargot","source":[["","title"],["","author"],["12 07 2002","date"],["","biblScope"]],"zh":"缓慢","fr":"Le fait de manquer de vitesse.","note":"lenteur 是名词，lent 是形容词。","pattern":"d’une lenteur d’escargot"}],"8013":[{"entry":1,"sense":"1","rl":28324,"lex":"I.2","bel":1758,"example":"la montagne et la mer","source":[["Autoportrait","title"],["Levé, Édouard","author"],["2005","date"],["p. 17","biblScope"]],"zh":"海","fr":"Une vaste étendue d’eau salée.","note":"mer 指海，mère 指母亲，两词同音。"}],"9069":[{"entry":1,"sense":"1","rl":37722,"lex":"I","bel":21266,"example":"l’ouverture des vannes","source":[["","title"],["","author"],["27 08 2002","date"],["","biblScope"]],"zh":"打开","fr":"L’action de rendre quelque chose ouvert.","note":"ouverture 也可指留下的开口。这里强调动作。","pattern":"l’ouverture des vannes"}],"9074":[{"entry":1,"sense":"11","rl":37727,"lex":"I","bel":12579,"example":"La fenêtre s’ouvrit","source":[["Un mathématicien aux prises avec le siècle","title"],["Schwartz, Laurent","author"],["1997","date"],["p. 478","biblScope"]],"zh":"打开了","fr":"Devenir ouvert.","note":"La fenêtre s’ouvre 没有说明谁动手。On ouvre la fenêtre 则有施事。","pattern":"la fenêtre s’ouvre"}],"9258":[{"entry":1,"sense":"6","rl":44834,"lex":"II.3","bel":14512,"example":"quelques paroles de la chanson","source":[["Jours de colère","title"],["Germain, Sylvie","author"],["1989","date"],["p. 331","biblScope"]],"zh":"歌词","fr":"Les mots que l’on chante dans une chanson.","note":"这个义项用复数 paroles。","pattern":"les paroles d’une chanson"}],"13873":[{"entry":1,"sense":"6","rl":38636,"lex":"I","bel":2141,"example":"différentes formes d’écriture","source":[["","title"],["","author"],["16 06 1999","date"],["","biblScope"]],"zh":"文字系统","fr":"Un système de signes pour écrire une langue."}],"14231":[{"entry":1,"sense":"2","rl":27430,"lex":"II","bel":15511,"example":"les êtres réels","source":[["Les Années","title"],["Ernaux, Annie","author"],["2008","date"],["p. 15","biblScope"]],"zh":"生物，存在的个体","fr":"Un organisme ou une créature.","note":"être 在这里是名词，与动词 être 区分。"}],"13685":[{"entry":1,"sense":"1","rl":29880,"lex":"","bel":1978,"example":"Ce que je veux","source":[["Gouttière","title"],["Forlani, Remo","author"],["1989","date"],["p. 328","biblScope"]],"zh":"想，打算","fr":"Avoir l’intention de faire quelque chose.","note":"vouloir 表示意愿，pouvoir 表示能做。"}],"524":[{"entry":1,"sense":"1","rl":42618,"lex":"b","bel":7664,"example":"à vingt ans","source":[["Les Gracques","title"],["Giraudoux, Jean","author"],["1958","date"],["p. ?","biblScope"]],"zh":"岁，年","fr":"Une durée de douze mois.","note":"说年龄常用 avoir … ans。","pattern":"à + âge + ans"}],"5859":[{"entry":1,"sense":"1","rl":39055,"lex":"I.2","bel":756,"example":"un grand pays","source":[["Le Bonheur à San Miniato","title"],["Ormesson (d’), Jean","author"],["1987","date"],["p. 181","biblScope"]],"zh":"大的","fr":"De grande taille ou d’étendue importante."}],"13435":[{"entry":1,"sense":"1","rl":29797,"lex":"I.a","bel":872,"example":"venus deux jours à Paris","source":[["« Chéri, tu m’écoutes ? : alors répète ce que je viens de dire... »","title"],["Buron (de), Nicole","author"],["1998","date"],["p. 23","biblScope"]],"zh":"来，到","fr":"Aller vers le lieu dont on parle.","note":"venir + 地点；venir de + 不定式另表示刚做完。"}],"9495":[{"entry":1,"sense":"1","rl":39175,"lex":"I.2","bel":8106,"example":"un si petit pays","source":[["La Consolante","title"],["Gavalda, Anna","author"],["2008","date"],["p. 301","biblScope"]],"zh":"小的","fr":"De taille réduite."}],"5171":[{"entry":1,"sense":"1","rl":27515,"lex":"I","bel":2343,"example":"dit une femme","source":[["Jours de guerre : Ma vie sous l’Occupation","title"],["Auroy, Berthe","author"],["2008","date"],["p. 337","biblScope"]],"zh":"成年女性","fr":"Une personne adulte de genre féminin.","note":"ma femme 在日常用法中常指妻子。"}],"6145":[{"entry":1,"sense":"11","rl":49780,"lex":"II.1","bel":20647,"example":"à la même heure","source":[["La Promesse de l’aube","title"],["Gary, Romain","author"],["1960","date"],["p. 211","biblScope"]],"zh":"在同一时间点","fr":"Le moment où l’on fait habituellement quelque chose.","note":"une heure 也可表示六十分钟。","pattern":"à la même heure"}],"13173":[{"entry":1,"sense":"1","rl":29734,"lex":"I.1","bel":19633,"example":"trouve un trésor","source":[["Les mots pour le dire","title"],["Cardinal, Marie","author"],["1975","date"],["p. 104","biblScope"]],"zh":"找到","fr":"Découvrir ce que l’on cherchait.","note":"chercher 表示寻找，trouver 表示找到。"}],"5089":[{"entry":1,"sense":"1","rl":27496,"lex":"","bel":267,"example":"il faut donc le reprendre","source":[["Comment parlent les sportifs","title"],["Sans mention d’auteur","author"],["1954","date"],["p. 82","biblScope"]],"zh":"必须，需要","fr":"Il est nécessaire de faire quelque chose.","note":"falloir 常用非人称形式 il faut。","pattern":"il faut + infinitif"}],"8039":[{"entry":1,"sense":"1","rl":45208,"lex":"V.1","bel":2488,"example":"mettrait en prison","source":[["La chienne de ma vie","title"],["Duneton, Claude","author"],["2007","date"],["p. 34","biblScope"]],"zh":"把……放入，送入","fr":"Placer quelqu’un ou quelque chose dans un endroit.","pattern":"mettre en prison"}],"8230":[{"entry":1,"sense":"10","rl":47142,"lex":"V","bel":19566,"example":"il y eut du monde","source":[["Celui qui voulait voir la mer","title"],["Clavel, Bernard","author"],["1963","date"],["p. 182","biblScope"]],"zh":"人多，有人","fr":"Un certain nombre de personnes.","note":"du monde 指人群。le monde 也可指世界。","pattern":"il y a du monde"}],"3902":[{"entry":1,"sense":"1","rl":34123,"lex":"I.2","bel":15241,"example":"donner un cadeau","source":[["Le Livre de ma mère","title"],["Cohen, Albert","author"],["1954","date"],["p. 67","biblScope"]],"zh":"赠送","fr":"Offrir quelque chose à quelqu’un.","pattern":"donner un cadeau"}],"351":[{"entry":1,"sense":"4","rl":54751,"lex":"I.2","bel":233,"example":"aimé le foot","source":[["Nous, les Moins-que-Rien, Fils aînés de Personne : 12 (+ 1) autobiographies","title"],["Roubaud, Jacques","author"],["2006","date"],["p. 304","biblScope"]],"zh":"喜欢","fr":"Trouver quelque chose agréable."}],"3587":[{"entry":1,"sense":"1","rl":41511,"lex":"I.2","bel":5221,"example":"demanda l’adresse","source":[["Les Adieux","title"],["Bastide, François-Régis","author"],["1956","date"],["p. 39","biblScope"]],"zh":"询问","fr":"Dire quelle information ou quelle chose on veut obtenir.","note":"demander 是请求或询问，répondre 是回答。","pattern":"demander l’adresse"}],"9408":[{"entry":1,"sense":"2","rl":50983,"lex":"II.2","bel":1329,"example":"Je pense que","source":[["Un roman russe","title"],["Carrère, Emmanuel","author"],["2007","date"],["p. 248","biblScope"]],"zh":"我认为","fr":"Croire que quelque chose est vrai.","note":"penser que 接从句。penser à 常指想起某人或某事。","pattern":"penser que + phrase"}],"10873":[{"entry":1,"sense":"1","rl":29161,"lex":"I","bel":331,"example":"regarder les veaux","source":[["La Traversée du Pont des Arts","title"],["Roy, Claude","author"],["1979","date"],["p. 68","biblScope"]],"zh":"看，注视","fr":"Diriger ses yeux vers quelqu’un ou quelque chose.","note":"regarder 是主动看；voir 还可以只表示看见。"}],"9466":[{"entry":1,"sense":"1","rl":50473,"lex":"II","bel":15477,"example":"une personne âgée","source":[["","title"],["","author"],["27 06 2013","date"],["http://fr.wikipedia.org/wiki/Ost%C3%A9oporose","ref"]],"zh":"人，个人","fr":"Un être humain pris individuellement.","pattern":"une personne âgée"}],"9287":[{"entry":1,"sense":"3","rl":46133,"lex":"I.1b","bel":26925,"example":"que je parte","source":[["Total Khéops","title"],["Izzo, Jean-Claude","author"],["1995","date"],["p. 118","biblScope"]],"zh":"离开","fr":"Quitter l’endroit où l’on se trouve.","note":"partir 强调出发或离开。sortir 强调从里面出去。"}],"593":[{"entry":1,"sense":"1","rl":53745,"lex":"2a","bel":973,"example":"cette année","source":[["","title"],["","author"],["17 05 2002","date"],["","biblScope"]],"zh":"今年","fr":"La période de douze mois dont on parle."}],"7716":[{"entry":1,"sense":"1","rl":30630,"lex":"I.2","bel":1820,"example":"à la maison","source":[["Éclats d’enfance","title"],["Sizun, Marie","author"],["2009","date"],["p. 77","biblScope"]],"zh":"在家","fr":"Le bâtiment ou le lieu où l’on habite.","pattern":"à la maison"}],"3665":[{"entry":1,"sense":"1","rl":45373,"lex":"1","bel":826,"example":"est devenue si belle","source":[["Un diamant brut Vézelay-Paris 1938-1950","title"],["Szczupak-Thomas, Yvette","author"],["2008","date"],["p. 318","biblScope"]],"zh":"变得","fr":"Passer à un nouvel état."}],"11900":[{"entry":1,"sense":"1","rl":46530,"lex":"I.2","bel":17989,"example":"qu’elle est seule","source":[["","title"],["","author"],["02 2008","date"],["http://dussydelf.free.fr/sentinel/fanfics/lueurs04.html","ref"]],"zh":"独自","fr":"Sans compagnie."}],"11499":[{"entry":1,"sense":"1","rl":29203,"lex":"I","bel":33905,"example":"Répondez-moi","source":[["La Répétition ou l’Amour puni","title"],["Anouilh, Jean","author"],["1950","date"],["p. 45","biblScope"]],"zh":"回答","fr":"Donner une réponse à ce qui est demandé."}],"4724":[{"entry":1,"sense":"1","rl":27325,"lex":"I","bel":6887,"example":"J’entends un cri","source":[["La Puissance des mouches","title"],["Salvayre, Lydie","author"],["1995","date"],["p. 97","biblScope"]],"zh":"听见","fr":"Percevoir un son.","note":"entendre 是听见。écouter 表示主动听。"}],"5501":[{"entry":1,"sense":"1","rl":30788,"lex":"III","bel":14108,"example":"la langue française","source":[["Mon évasion","title"],["Groult, Benoîte","author"],["2008","date"],["p. 213","biblScope"]],"zh":"法语的，法国的","fr":"Qui se rapporte à la France ou à sa langue."}],"484":[{"entry":1,"sense":"1","rl":26291,"lex":"I.1","bel":40,"example":"de vrais amis","source":[["","title"],["","author"],["19 05 1999","date"],["","biblScope"]],"zh":"朋友","fr":"Des personnes liées par l’amitié."}],"13623":[{"entry":1,"sense":"8","rl":34709,"lex":"III.1","bel":10414,"example":"je vécus à Paris","source":[["Voyage au bout de la révolution : de Pékin à Sochaux","title"],["Brière-Blanchet, Claire","author"],["2009","date"],["p. 221","biblScope"]],"zh":"住，生活","fr":"Passer sa vie dans un certain lieu ou d’une certaine façon."}],"2769":[{"entry":1,"sense":"3","rl":56384,"lex":"2","bel":33803,"example":"Tu as compris","source":[["Le Déluge","title"],["Le Clézio, Jean-Marie Gustave","author"],["1996","date"],["p. 183","biblScope"]],"zh":"明白","fr":"Saisir le sens de quelque chose."}],"2283":[{"entry":1,"sense":"1","rl":26738,"lex":"","bel":4808,"example":"cherché dans tout le village","source":[["Et le jour pour eux sera comme la nuit","title"],["Bois, Ariane","author"],["2009","date"],["p. 75","biblScope"]],"zh":"寻找","fr":"Essayer de trouver quelqu’un ou quelque chose.","note":"chercher 是寻找的过程，trouver 表示结果。"}],"5098":[{"entry":1,"sense":"1","rl":39233,"lex":"I.b","bel":2907,"example":"une famille de six enfants","source":[["Nous, les Moins-que-Rien, Fils aînés de Personne : 12 (+ 1) autobiographies","title"],["Roubaud, Jacques","author"],["2006","date"],["p. 25","biblScope"]],"zh":"家庭","fr":"Les parents et leurs enfants."}],"5755":[{"entry":1,"sense":"1","rl":27685,"lex":"","bel":31826,"example":"les gens qui doutent","source":[["Les gens qui doutent","title"],["Sylvestre, Anne","author"],["1977","date"],["Comment je m’appelle","ref"]],"zh":"人们","fr":"Des personnes, sans préciser lesquelles."}],"8765":[{"entry":1,"sense":"1","rl":50690,"lex":"1","bel":1174,"example":"dans la nuit","source":[["Ceux de 14","title"],["Genevoix, Maurice","author"],["1950","date"],["p. 12","biblScope"]],"zh":"夜间","fr":"La partie du jour où le soleil est couché.","pattern":"dans la nuit"}],"10252":[{"entry":1,"sense":"1","rl":48079,"lex":"I.2","bel":21411,"example":"près de sa mère","source":[["Tristes tropiques","title"],["Lévi-Strauss, Claude","author"],["1955","date"],["p. 332","biblScope"]],"zh":"在……附近","fr":"À une petite distance de quelque chose ou de quelqu’un.","pattern":"près de + nom"}],"9514":[{"entry":1,"sense":"1","rl":28765,"lex":"","bel":15668,"example":"viendra peut-être","source":[["Journal 1977-1990","title"],["Lagarce, Jean-Luc","author"],["2007","date"],["p. 173","biblScope"]],"zh":"也许","fr":"Il est possible que cela arrive."}],"2664":[{"entry":1,"sense":"1","rl":48184,"lex":"IV","bel":3869,"example":"a commencé à tanguer","source":[["","title"],["","author"],["26 07 1999","date"],["","biblScope"]],"zh":"开始","fr":"Entrer dans le début d’une action.","note":"commencer à + 不定式表示开始做某事。","pattern":"commencer à + infinitif"}],"8674":[{"entry":1,"sense":"1","rl":56392,"lex":"I.1","bel":33491,"example":"les noms de fleurs","source":[["Les Noisettes sauvages","title"],["Sabatier, Robert","author"],["1974","date"],["p. 130","biblScope"]],"zh":"名称","fr":"Des mots qui servent à nommer des êtres ou des choses."}],"13647":[{"entry":1,"sense":"2","rl":29866,"lex":"2a","bel":2721,"example":"chacun une voiture","source":[["Patria o muerte","title"],["Perrut, Dominique","author"],["2009","date"],["p. 137","biblScope"]],"zh":"汽车","fr":"Un véhicule automobile."}],"12407":[{"entry":1,"sense":"1","rl":29525,"lex":"I","bel":5701,"example":"on suit un guide","source":[["","title"],["","author"],["02 2008","date"],["http://generaliste.over-blog.fr/article-13960008-6.html","ref"]],"zh":"跟随","fr":"Aller derrière quelqu’un qui avance."}],"3749":[{"entry":1,"sense":"1","rl":27137,"lex":"I.b","bel":4405,"example":"Dites-moi plutôt pourquoi","source":[["D’autres vies que la mienne","title"],["Carrère, Emmanuel","author"],["2009","date"],["p. 186","biblScope"]],"zh":"告诉，说","fr":"Exprimer quelque chose avec des mots.","note":"dire quelque chose à quelqu’un，代词 moi 在肯定命令式里放在动词后。"}],"9976":[{"entry":1,"sense":"6","rl":55655,"lex":"I.1b","bel":32355,"example":"le fruit peut pourrir","source":[["","title"],["","author"],["13 05 2019","date"],["https://sympa-sympa.com/inspiration-conseils/9-astuces-pour-choisir-les-meilleurs-fruits-177060/","ref"]],"zh":"可能","fr":"Quelque chose risque ou est susceptible d’arriver.","note":"这里是可能性。pouvoir 也能表示能力或许可。"}],"406":[{"entry":1,"sense":"4","rl":38793,"lex":"VIII.2","bel":2109,"example":"Le bleu lui va à ravir","source":[["L’Enfant des Lumières","title"],["Chandernagor, Françoise","author"],["1995","date"],["p. 329","biblScope"]],"zh":"适合，衬","fr":"Être bien assorti à quelqu’un.","note":"aller à quelqu’un 指衣服或颜色很适合对方。","pattern":"aller à ravir"}],"11753":[{"entry":1,"sense":"1","rl":29343,"lex":"1","bel":3097,"example":"Il faut savoir que","source":[["","title"],["","author"],["20 10 2002","date"],["","biblScope"]],"zh":"知道","fr":"Connaître un fait avec certitude.","note":"savoir que 接事实从句，connaître 常直接接人、地方或主题。","pattern":"savoir que + phrase"}],"12739":[{"entry":1,"sense":"1","rl":49405,"lex":"I.1","bel":34007,"example":"le temps nécessaire","source":[["Carnets d’oflag","title"],["Hyvernaud, Georges","author"],["1999","date"],["p. 58","biblScope"]],"zh":"所需时间","fr":"La durée nécessaire pour faire quelque chose."}],"802":[{"entry":1,"sense":"3","rl":47410,"lex":"V.2b","bel":21717,"example":"Il arrive que la mère soit inquiète","source":[["Éclats d’enfance","title"],["Sizun, Marie","author"],["2009","date"],["p. 53","biblScope"]],"zh":"有时会发生","fr":"Quelque chose se produit parfois.","note":"il arrive que + 虚拟式可引出偶尔发生的情况。","pattern":"il arrive que + subjonctif"}],"5255":[{"entry":1,"sense":"2","rl":29941,"lex":"I","bel":1277,"example":"sa fille de 12 ans","source":[["Et le jour pour eux sera comme la nuit","title"],["Bois, Ariane","author"],["2009","date"],["p. 40","biblScope"]],"zh":"女儿","fr":"L’enfant de sexe ou de genre féminin par rapport à ses parents.","note":"sa fille 指她或他的女儿，une fille 可以仅指一个女孩。"}],"821":[{"entry":1,"sense":"2","rl":40153,"lex":"V.2a","bel":22511,"example":"arrêté de monter à cheval","source":[["La Consolante","title"],["Gavalda, Anna","author"],["2008","date"],["p. 502","biblScope"]],"zh":"停止做某事","fr":"Ne plus faire une activité.","note":"arrêter de + 不定式；continuer à 表示继续。","pattern":"arrêter de + infinitif"}],"7168":[{"entry":1,"sense":"1","rl":34406,"lex":"II","bel":7572,"example":"du jeune couple","source":[["","title"],["","author"],["20 01 2003","date"],["","biblScope"]],"zh":"年轻的","fr":"Qui est au début de sa vie."}],"12623":[{"entry":1,"sense":"6","rl":50734,"lex":"III","bel":26761,"example":"Le quartier est très vivant, très fréquenté par les touristes, très sûr","source":[["","title"],["","author"],["18 09 2014","date"],["http://www.centreparis.com/location-paris/pigalle-3/fiche-146.html","ref"]],"zh":"安全的","fr":"Où l’on est à l’abri du danger.","note":"un quartier sûr 指安全的地方；être sûr de 表示对事情有把握。"}],"2173":[{"entry":1,"sense":"1","rl":26703,"lex":"I","bel":1524,"example":"pénétrèrent tous trois dans la chambre","source":[["Sur la ligne blanche","title"],["Embareck, Michel","author"],["1984","date"],["p. 189","biblScope"]],"zh":"房间","fr":"Une pièce habitable de la maison."}],"13270":[{"entry":1,"sense":"1","rl":29625,"lex":"I.1a","bel":9102,"example":"une bosse sur la tête","source":[["","title"],["","author"],["27 06 2002","date"],["","biblScope"]],"zh":"头部","fr":"La partie supérieure du corps, au-dessus du cou."}],"11130":[{"entry":1,"sense":"7","rl":29244,"lex":"I","bel":4000,"example":"revenir par le chemin des écoliers","source":[["Trois hommes à abattre : le petit bleu de la côte ouest","title"],["Manchette, Jean-Patrick","author"],["1976","date"],["p. 78","biblScope"]],"zh":"返回","fr":"Retourner à l’endroit d’où l’on est parti.","note":"revenir par 引出返回的路线。","pattern":"revenir par + itinéraire"}],"9442":[{"entry":1,"sense":"6","rl":56713,"lex":"II","bel":1791,"example":"permet de le reconnaître","source":[["","title"],["","author"],["02 2008","date"],["http://atable.blog.lemonde.fr/category/pianos-du-web/","ref"]],"zh":"使……成为可能","fr":"Donner le moyen de faire quelque chose.","note":"permettre de 可表示使之成为可能。permettre à quelqu’un de 可表示允许或让某人做到。","pattern":"permettre de + infinitif"}],"13541":[{"entry":1,"sense":"1","rl":33615,"lex":"I.1a","bel":1605,"example":"un très vieil homme","source":[["Patria o muerte","title"],["Perrut, Dominique","author"],["2009","date"],["p. 354","biblScope"]],"zh":"年老的","fr":"Qui a un âge avancé.","note":"vieux 在阳性元音或哑音 h 开头的单数名词前可变为 vieil。"}],"10969":[{"entry":1,"sense":"1","rl":29190,"lex":"I","bel":27375,"example":"me rendre le livre","source":[["Un diamant brut Vézelay-Paris 1938-1950","title"],["Szczupak-Thomas, Yvette","author"],["2008","date"],["p. 51","biblScope"]],"zh":"归还","fr":"Redonner ce qu’on avait pris ou emprunté.","note":"rendre 表示还给对方。donner 表示给。","pattern":"rendre quelque chose à quelqu’un"}],"4762":[{"entry":1,"sense":"1","rl":27338,"lex":"I.1","bel":2420,"example":"Julien entra","source":[["Les Fruits de l’hiver","title"],["Clavel, Bernard","author"],["1968","date"],["p. 128","biblScope"]],"zh":"进去","fr":"Passer de l’extérieur à l’intérieur.","note":"entrer 指进入，sortir 指出去。"}],"8216":[{"entry":1,"sense":"2","rl":28402,"lex":"II.1","bel":17449,"example":"reste un moment","source":[["J’ai voulu porter l’étoile jaune : journal de Françoise Siefridt, chrétienne et résistante","title"],["Siefridt, Françoise","author"],["2010","date"],["p. 148","biblScope"]],"zh":"待一会儿","fr":"Une durée limitée, souvent courte."}],"7704":[{"entry":1,"sense":"1","rl":44182,"lex":"II","bel":13210,"example":"contré par la main","source":[["","title"],["","author"],["05 09 2002","date"],["","biblScope"]],"zh":"手","fr":"La partie du corps située au bout du bras."}],"3672":[{"entry":1,"sense":"4","rl":29996,"lex":"2","bel":25557,"example":"Je dois à mes parents mon nom","source":[["Qu’as-tu fait de tes frères ?","title"],["Arnaud, Claude","author"],["2010","date"],["p. 151","biblScope"]],"zh":"归功于，得益于","fr":"Être redevable de quelque chose à quelqu’un.","note":"这里是欠人情或归因于某人。devoir + 不定式另表示义务或推测。","pattern":"devoir quelque chose à quelqu’un"}],"2249":[{"entry":1,"sense":"2.a","rl":38569,"lex":"II","bel":1460,"example":"des vêtements chauds","source":[["Une vie","title"],["Veil, Simone","author"],["2007","date"],["p. 49","biblScope"]],"zh":"保暖的","fr":"Qui protège contre le froid, pour un vêtement.","note":"描述衣服时指保暖。un plat chaud 指温度高。","pattern":"des vêtements chauds"}],"7463":[{"entry":1,"sense":"3","rl":28141,"lex":"2","bel":432,"example":"il a lu le dossier","source":[["Retour d’exil d’une femme recherchée","title"],["Castel, Hélène","author"],["2009","date"],["p. 153","biblScope"]],"zh":"阅读，读懂","fr":"Prendre connaissance d’un texte en le lisant.","note":"lire 是读；écrire 是写。lu 是 lire 的过去分词。","pattern":"lire un dossier"}],"9905":[{"entry":1,"sense":"2","rl":28890,"lex":"","bel":16260,"example":"Tout est possible","source":[["","title"],["","author"],["02 2008","date"],["http://www.laurent.dureau.fr/2007/11/29/ataraxique-etes-vous","ref"]],"zh":"可行的，能做到的","fr":"Que l’on peut faire ou réaliser."}],"5262":[{"entry":1,"sense":"2","rl":27548,"lex":"I.1","bel":6192,"example":"à la fin des guerres de religion","source":[["","title"],["","author"],["12 02 2012","date"],["","biblScope"]],"zh":"结束时","fr":"Le dernier moment d’une période.","note":"à la fin de + 名词。fin 作形容词可以表示细、薄等。","pattern":"à la fin de + période"}],"6194":[{"entry":1,"sense":"1","rl":27827,"lex":"1a","bel":11812,"example":"une menace pour l’homme","source":[["","title"],["","author"],["09 08 2002","date"],["","biblScope"]],"zh":"人类","fr":"L’être humain en général.","note":"l’homme 在这里泛指人类。un homme 通常指男性。"}],"1515":[{"entry":1,"sense":"1","rl":38876,"lex":"I.2","bel":6797,"example":"du très bon raisin","source":[["Ensemble, c’est tout","title"],["Gavalda, Anna","author"],["2004","date"],["p. 219","biblScope"]],"zh":"好的，好吃的","fr":"De qualité agréable ou satisfaisante."}],"4649":[{"entry":1,"sense":"2","rl":33153,"lex":"I.1","bel":1217,"example":"l’enfant de mon frère cadet","source":[["Toute la nuit","title"],["Forest, Philippe","author"],["1999","date"],["p. 233","biblScope"]],"zh":"子女","fr":"Une personne par rapport à ses parents.","note":"这个义项强调亲属关系，年龄不限。"}],"11085":[{"entry":1,"sense":"1","rl":45374,"lex":"II","bel":5353,"example":"rester jeune et svelte","source":[["","title"],["","author"],["25 06 1999","date"],["","biblScope"]],"zh":"保持","fr":"Continuer à être dans le même état.","note":"rester + 形容词表示保持状态。devenir 表示发生变化。","pattern":"rester + adjectif"}],"1335":[{"entry":1,"sense":"1","rl":26479,"lex":"I.1","bel":10442,"example":"une fille très belle","source":[["Rendez-vous","title"],["Angot, Christine","author"],["2006","date"],["p. 346","biblScope"]],"zh":"美丽的","fr":"Agréable à regarder.","note":"belle 是 beau 的阴性形式。"}],"3371":[{"entry":1,"sense":"3","rl":32995,"lex":"1b","bel":26838,"example":"Je te crois","source":[["Un barrage contre le Pacifique","title"],["Duras, Marguerite","author"],["1950","date"],["p. 145","biblScope"]],"zh":"相信你","fr":"Considérer que quelqu’un dit la vérité.","note":"croire quelqu’un 指相信对方说的话。croire en quelqu’un 可以表示对其有信心。","pattern":"croire quelqu’un"}],"12037":[{"entry":1,"sense":"2","rl":29437,"lex":"","bel":278,"example":"sortir très tard le soir","source":[["En marge des jours","title"],["Pontalis, Jean-Bertrand","author"],["2002","date"],["p. 61","biblScope"]],"zh":"夜晚，晚上","fr":"Le temps qui suit le coucher du soleil, avant la nuit avancée."}],"11123":[{"entry":1,"sense":"1","rl":38157,"lex":"I","bel":27560,"example":"se sont retrouvés","source":[["L’Heure théâtrale","title"],["Marcel, Gabriel","author"],["1959","date"],["p. 121","biblScope"]],"zh":"再次见面","fr":"Revenir en contact après avoir été séparés."}],"7935":[{"entry":1,"sense":"1","rl":28280,"lex":"","bel":1467,"example":"Chaque matin","source":[["Joue-nous « España » : roman de mémoire","title"],["François, Jocelyne","author"],["1980","date"],["p. 107","biblScope"]],"zh":"每天早晨","fr":"Les premières heures du jour.","pattern":"chaque matin"}]}
+{
+  "14232": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 38679,
+      "lex": "II",
+      "bel": 251,
+      "example": "Tu es à l’hôpital",
+      "source": [
+        [
+          "L’Inceste",
+          "title"
+        ],
+        [
+          "Angot, Christine",
+          "author"
+        ],
+        [
+          "1999",
+          "date"
+        ],
+        [
+          "p. 59",
+          "biblScope"
+        ]
+      ],
+      "zh": "在某处",
+      "fr": "Se trouver dans un lieu.",
+      "note": "场所用 être à。描述状态时则可直接接形容词。",
+      "pattern": "être à + lieu",
+      "note_fr": "On utilise « être à » pour un lieu ; pour un état, l’adjectif suit directement « être »."
+    }
+  ],
+  "1157": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 26434,
+      "lex": "I.1",
+      "bel": 2721,
+      "example": "ont chacun une voiture",
+      "source": [
+        [
+          "Patria o muerte",
+          "title"
+        ],
+        [
+          "Perrut, Dominique",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 137",
+          "biblScope"
+        ]
+      ],
+      "zh": "有，拥有",
+      "fr": "Quelqu’un possède quelque chose."
+    }
+  ],
+  "5081": [
+    {
+      "entry": 1,
+      "sense": "9",
+      "rl": 39134,
+      "lex": "II.1a",
+      "bel": 5841,
+      "example": "faire de la politique",
+      "source": [
+        [
+          "Le jour où mon père s’est tu",
+          "title"
+        ],
+        [
+          "Linhart, Virginie",
+          "author"
+        ],
+        [
+          "2008",
+          "date"
+        ],
+        [
+          "p. 99",
+          "biblScope"
+        ]
+      ],
+      "zh": "从事，参与",
+      "fr": "Pratiquer une activité.",
+      "note": "faire de la politique 指从事政治活动。",
+      "pattern": "faire de la politique",
+      "note_fr": "« Faire de la politique » signifie exercer une activité politique."
+    }
+  ],
+  "9997": [
+    {
+      "entry": 1,
+      "sense": "27",
+      "rl": 45088,
+      "lex": "II.1",
+      "bel": 14940,
+      "example": "prendre un billet",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "20 11 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "买票",
+      "fr": "Acheter quelque chose, ici un billet.",
+      "note": "这里指买票。prendre le train 则指乘火车。",
+      "pattern": "prendre un billet",
+      "note_fr": "Ici, « prendre » signifie acheter (un billet) ; « prendre le train » signifie voyager en train."
+    }
+  ],
+  "9311": [
+    {
+      "entry": 1,
+      "sense": "12",
+      "rl": 38563,
+      "lex": "VI.a",
+      "bel": 1519,
+      "example": "passa ses vêtements",
+      "source": [
+        [
+          "Le Téméraire",
+          "title"
+        ],
+        [
+          "Boulanger, Daniel",
+          "author"
+        ],
+        [
+          "1962",
+          "date"
+        ],
+        [
+          "p. 179",
+          "biblScope"
+        ]
+      ],
+      "zh": "穿上",
+      "fr": "Mettre un vêtement sur soi.",
+      "note": "这里是把衣服穿上。passer sur un pont 指经过桥。",
+      "pattern": "passer ses vêtements",
+      "note_fr": "Signifie enfiler un vêtement ; « passer sur un pont » signifie traverser un pont."
+    }
+  ],
+  "9249": [
+    {
+      "entry": 1,
+      "sense": "15",
+      "rl": 28658,
+      "lex": "I.1",
+      "bel": 18095,
+      "example": "parler français",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "02 2008",
+          "date"
+        ],
+        [
+          "http://www.cedricdarvaldebayen.fr/?p=104",
+          "ref"
+        ]
+      ],
+      "zh": "说法语",
+      "fr": "Utiliser une langue pour parler.",
+      "note": "parler français 指使用法语。parler de français 指谈论法语。",
+      "pattern": "parler + langue",
+      "note_fr": "« Parler français » = utiliser la langue ; « parler de français » = discuter au sujet du français."
+    },
+    {
+      "entry": 1,
+      "sense": "4",
+      "rl": 47496,
+      "lex": "II.1",
+      "bel": 16053,
+      "example": "a parlé de Plawy",
+      "source": [
+        [
+          "Les Orpailleurs",
+          "title"
+        ],
+        [
+          "Jonquet, Thierry",
+          "author"
+        ],
+        [
+          "1993",
+          "date"
+        ],
+        [
+          "p. 380",
+          "biblScope"
+        ]
+      ],
+      "zh": "谈及，谈论",
+      "fr": "Dire quelque chose sur un sujet.",
+      "note": "parler de 引出话题。",
+      "pattern": "parler de + sujet",
+      "note_fr": "« Parler de » introduit le sujet de la conversation."
+    }
+  ],
+  "13067": [
+    {
+      "entry": 1,
+      "sense": "6",
+      "rl": 47953,
+      "lex": "I.1b",
+      "bel": 5388,
+      "example": "du travail bien fait",
+      "source": [
+        [
+          "La Cerise",
+          "title"
+        ],
+        [
+          "Boudard, Alphonse",
+          "author"
+        ],
+        [
+          "1963",
+          "date"
+        ],
+        [
+          "p. 400",
+          "biblScope"
+        ]
+      ],
+      "zh": "做工，完成的质量",
+      "fr": "La façon dont un travail a été réalisé.",
+      "pattern": "du travail bien fait"
+    }
+  ],
+  "9871": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 33165,
+      "lex": "2",
+      "bel": 671,
+      "example": "la porte d’un meuble bas",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "21 09 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "柜门",
+      "fr": "La partie qui ferme un meuble ou un placard.",
+      "pattern": "la porte d’un meuble",
+      "note": "porte 在这里是名词。porte 也可以是 porter 的变位。",
+      "note_fr": "« Porte » est ici le nom féminin ; attention à ne pas le confondre avec le verbe « porter » conjugué."
+    }
+  ],
+  "13068": [
+    {
+      "entry": 1,
+      "sense": "4",
+      "rl": 44391,
+      "lex": "III",
+      "bel": 706,
+      "example": "travaille le bois",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "05 05 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "加工木材",
+      "fr": "Façonner une matière.",
+      "note": "travailler le bois 是加工木材。travailler sur un projet 是做项目。",
+      "pattern": "travailler le bois",
+      "note_fr": "« Travailler le bois » = façonner la matière ; « travailler sur un projet » = œuvrer sur un dossier."
+    }
+  ],
+  "8440": [
+    {
+      "entry": 2,
+      "sense": "5",
+      "rl": 38359,
+      "lex": "IV.2",
+      "bel": 1042,
+      "example": "mère des vertus",
+      "source": [
+        [
+          "Les Indiens",
+          "title"
+        ],
+        [
+          "Lang, Luc",
+          "author"
+        ],
+        [
+          "2001",
+          "date"
+        ],
+        [
+          "p. 383",
+          "biblScope"
+        ]
+      ],
+      "zh": "根源",
+      "fr": "Ce qui est à l’origine de quelque chose.",
+      "note": "此处是比喻。mer 指海，两词发音相同。",
+      "pattern": "être mère de",
+      "note_fr": "Emploi figuré de « mère » ; homophone de « la mer »."
+    }
+  ],
+  "13871": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 38635,
+      "lex": "I",
+      "bel": 522,
+      "example": "appris à écrire",
+      "source": [
+        [
+          "Signes de vie, le pacte autobiographique 2",
+          "title"
+        ],
+        [
+          "Lejeune, Philippe",
+          "author"
+        ],
+        [
+          "2005",
+          "date"
+        ],
+        [
+          "p. 159",
+          "biblScope"
+        ]
+      ],
+      "zh": "写，书写",
+      "fr": "Former des mots avec des lettres."
+    }
+  ],
+  "9882": [
+    {
+      "entry": 1,
+      "sense": "5",
+      "rl": 45273,
+      "lex": "III.1",
+      "bel": 15301,
+      "example": "porter aussitôt à table",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "02 2008",
+          "date"
+        ],
+        [
+          "http://cuisinemarocaine.free.fr/plats/fruits_mer_safran.htm",
+          "ref"
+        ]
+      ],
+      "zh": "端上桌",
+      "fr": "Transporter quelque chose jusqu’à un autre endroit, ici la table.",
+      "pattern": "porter à table",
+      "note": "porter à table 是把食物端上桌。porter un vêtement 则是穿着。",
+      "note_fr": "« Porter à table » = apporter un plat à table ; « porter un vêtement » = être habillé avec."
+    }
+  ],
+  "2461": [
+    {
+      "entry": 1,
+      "sense": "7",
+      "rl": 30267,
+      "lex": "I.2",
+      "bel": 8680,
+      "example": "chêne clair",
+      "source": [
+        [
+          "Douleur exquise",
+          "title"
+        ],
+        [
+          "Calle, Sophie",
+          "author"
+        ],
+        [
+          "2003",
+          "date"
+        ],
+        [
+          "p. 219",
+          "biblScope"
+        ]
+      ],
+      "zh": "浅色的",
+      "fr": "D’une couleur peu foncée.",
+      "note": "颜色浅与意思清楚是 clair 的不同义项。",
+      "pattern": "chêne clair",
+      "note_fr": "« Clair » peut qualifier une couleur peu foncée ou une idée facile à comprendre."
+    }
+  ],
+  "5263": [
+    {
+      "entry": 1,
+      "sense": "4",
+      "rl": 41414,
+      "lex": "V",
+      "bel": 2133,
+      "example": "au fin fond",
+      "source": [
+        [
+          "La Maison des autres",
+          "title"
+        ],
+        [
+          "Clavel, Bernard",
+          "author"
+        ],
+        [
+          "1962",
+          "date"
+        ],
+        [
+          "p. 267",
+          "biblScope"
+        ]
+      ],
+      "zh": "在最深处",
+      "fr": "Tout au fond, à l’endroit le plus éloigné.",
+      "note": "fin 在这里是形容词。la fin 是名词，表示结束。",
+      "pattern": "au fin fond de",
+      "note_fr": "« Fin » est ici adjectif ; « la fin » (nom féminin) signifie le terme ou l’achèvement."
+    }
+  ],
+  "5280": [
+    {
+      "entry": 1,
+      "sense": "4",
+      "rl": 29982,
+      "lex": "II.1",
+      "bel": 14703,
+      "example": "fini de croquer",
+      "source": [
+        [
+          "Un homme de passage",
+          "title"
+        ],
+        [
+          "Doubrovsky, Serge",
+          "author"
+        ],
+        [
+          "2011",
+          "date"
+        ],
+        [
+          "p. 156",
+          "biblScope"
+        ]
+      ],
+      "zh": "做完某事",
+      "fr": "Terminer une action.",
+      "note": "finir de + 不定式表示做完。finir par + 不定式表示最终做了。",
+      "pattern": "finir de + infinitif",
+      "note_fr": "« Finir de + infinitif » marque l’achèvement ; « finir par + infinitif » exprime le résultat final."
+    }
+  ],
+  "5541": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 35650,
+      "lex": "",
+      "bel": 26484,
+      "example": "le froid de novembre",
+      "source": [
+        [
+          "Zone",
+          "title"
+        ],
+        [
+          "Degaudenzi, Jean-Louis",
+          "author"
+        ],
+        [
+          "1987",
+          "date"
+        ],
+        [
+          "p. 165",
+          "biblScope"
+        ]
+      ],
+      "zh": "寒冷",
+      "fr": "Une température basse que l’on ressent.",
+      "note": "le froid 是名词。froid 也可以是形容词。",
+      "pattern": "le froid de novembre",
+      "note_fr": "« Le froid » est ici un nom ; « froid » s’emploie aussi comme adjectif."
+    }
+  ],
+  "5542": [
+    {
+      "entry": 1,
+      "sense": "9",
+      "rl": 29927,
+      "lex": "II",
+      "bel": 6903,
+      "example": "trop froid, trop méthodique",
+      "source": [
+        [
+          "Patria o muerte",
+          "title"
+        ],
+        [
+          "Perrut, Dominique",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 533",
+          "biblScope"
+        ]
+      ],
+      "zh": "冷冰冰的，缺少生气",
+      "fr": "Qui manque de chaleur ou d’animation.",
+      "note": "描述叙述风格时可用这个比喻义。",
+      "note_fr": "Sens figuré utilisé pour décrire un ton ou un style distant et méthodique."
+    }
+  ],
+  "7205": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 28039,
+      "lex": "",
+      "bel": 18798,
+      "example": "le milieu de la journée",
+      "source": [
+        [
+          "Le Méridien de Greenwich",
+          "title"
+        ],
+        [
+          "Echenoz, Jean",
+          "author"
+        ],
+        [
+          "1979",
+          "date"
+        ],
+        [
+          "p. 119",
+          "biblScope"
+        ]
+      ],
+      "zh": "白天的中段",
+      "fr": "La partie du jour entre le lever et le coucher du soleil.",
+      "note": "une journée 强调一天中的时段。un jour 也常用来数日子。",
+      "pattern": "au milieu de la journée",
+      "note_fr": "« Une journée » met l’accent sur la durée vécue ; « un jour » sert surtout à compter les jours."
+    }
+  ],
+  "7385": [
+    {
+      "entry": 1,
+      "sense": "3",
+      "rl": 28103,
+      "lex": "",
+      "bel": 22202,
+      "example": "La lecture de ce livre",
+      "source": [
+        [
+          "L’Histoire et ses méthodes",
+          "title"
+        ],
+        [
+          "Sans mention d’auteur",
+          "author"
+        ],
+        [
+          "1961",
+          "date"
+        ],
+        [
+          "p. 732",
+          "biblScope"
+        ]
+      ],
+      "zh": "阅读",
+      "fr": "L’action de lire un texte pour soi.",
+      "note": "lire 是动词，lecture 是名词。",
+      "pattern": "la lecture de + nom",
+      "note_fr": "« Lire » est le verbe ; « la lecture » est le nom d’action correspondant."
+    }
+  ],
+  "7388": [
+    {
+      "entry": 1,
+      "sense": "3",
+      "rl": 48515,
+      "lex": "II.2",
+      "bel": 22271,
+      "example": "lent à charger",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "02 2008",
+          "date"
+        ],
+        [
+          "http://users.info.unicaen.fr/~karczma/cochon/compage.html",
+          "ref"
+        ]
+      ],
+      "zh": "加载缓慢",
+      "fr": "Qui prend du temps pour agir ou fonctionner.",
+      "note": "lent / lente 是形容词形式。lentement 修饰动作。",
+      "pattern": "lent à + infinitif",
+      "note_fr": "« Lent / lente » sont les formes de l’adjectif ; « lentement » est l’adverbe qui modifie le verbe."
+    }
+  ],
+  "7389": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 36365,
+      "lex": "",
+      "bel": 5744,
+      "example": "vole si lentement",
+      "source": [
+        [
+          "Qu’as-tu fait de tes frères ?",
+          "title"
+        ],
+        [
+          "Arnaud, Claude",
+          "author"
+        ],
+        [
+          "2010",
+          "date"
+        ],
+        [
+          "p. 132",
+          "biblScope"
+        ]
+      ],
+      "zh": "缓慢地",
+      "fr": "Sans aller vite.",
+      "note": "用副词修饰动作。描述人或事物本身则用 lent 或 lente。",
+      "note_fr": "L’adverbe modifie l’action ; pour qualifier une personne ou une chose, on emploie « lent / lente »."
+    }
+  ],
+  "7390": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 36364,
+      "lex": "",
+      "bel": 12388,
+      "example": "d’une lenteur d’escargot",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "12 07 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "缓慢",
+      "fr": "Le fait de manquer de vitesse.",
+      "note": "lenteur 是名词，lent 是形容词。",
+      "pattern": "d’une lenteur d’escargot",
+      "note_fr": "« La lenteur » est le nom ; « lent » est l’adjectif."
+    }
+  ],
+  "8013": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 28324,
+      "lex": "I.2",
+      "bel": 1758,
+      "example": "la montagne et la mer",
+      "source": [
+        [
+          "Autoportrait",
+          "title"
+        ],
+        [
+          "Levé, Édouard",
+          "author"
+        ],
+        [
+          "2005",
+          "date"
+        ],
+        [
+          "p. 17",
+          "biblScope"
+        ]
+      ],
+      "zh": "海",
+      "fr": "Une vaste étendue d’eau salée.",
+      "note": "mer 指海，mère 指母亲，两词同音。",
+      "note_fr": "« La mer » (étendue d’eau) et « la mère » (parent) sont homophones."
+    }
+  ],
+  "9069": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 37722,
+      "lex": "I",
+      "bel": 21266,
+      "example": "l’ouverture des vannes",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "27 08 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "打开",
+      "fr": "L’action de rendre quelque chose ouvert.",
+      "note": "ouverture 也可指留下的开口。这里强调动作。",
+      "pattern": "l’ouverture des vannes",
+      "note_fr": "« Ouverture » peut aussi désigner un orifice ; ici, il désigne l’action d’ouvrir."
+    }
+  ],
+  "9074": [
+    {
+      "entry": 1,
+      "sense": "11",
+      "rl": 37727,
+      "lex": "I",
+      "bel": 12579,
+      "example": "La fenêtre s’ouvrit",
+      "source": [
+        [
+          "Un mathématicien aux prises avec le siècle",
+          "title"
+        ],
+        [
+          "Schwartz, Laurent",
+          "author"
+        ],
+        [
+          "1997",
+          "date"
+        ],
+        [
+          "p. 478",
+          "biblScope"
+        ]
+      ],
+      "zh": "打开了",
+      "fr": "Devenir ouvert.",
+      "note": "La fenêtre s’ouvre 没有说明谁动手。On ouvre la fenêtre 则有施事。",
+      "pattern": "la fenêtre s’ouvre",
+      "note_fr": "« La fenêtre s’ouvre » ne précise pas qui agit, contrairement à « On ouvre la fenêtre »."
+    }
+  ],
+  "9258": [
+    {
+      "entry": 1,
+      "sense": "6",
+      "rl": 44834,
+      "lex": "II.3",
+      "bel": 14512,
+      "example": "quelques paroles de la chanson",
+      "source": [
+        [
+          "Jours de colère",
+          "title"
+        ],
+        [
+          "Germain, Sylvie",
+          "author"
+        ],
+        [
+          "1989",
+          "date"
+        ],
+        [
+          "p. 331",
+          "biblScope"
+        ]
+      ],
+      "zh": "歌词",
+      "fr": "Les mots que l’on chante dans une chanson.",
+      "note": "这个义项用复数 paroles。",
+      "pattern": "les paroles d’une chanson",
+      "note_fr": "Dans le sens de texte chanté, on emploie le pluriel « les paroles »."
+    }
+  ],
+  "13873": [
+    {
+      "entry": 1,
+      "sense": "6",
+      "rl": 38636,
+      "lex": "I",
+      "bel": 2141,
+      "example": "différentes formes d’écriture",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "16 06 1999",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "文字系统",
+      "fr": "Un système de signes pour écrire une langue."
+    }
+  ],
+  "14231": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 27430,
+      "lex": "II",
+      "bel": 15511,
+      "example": "les êtres réels",
+      "source": [
+        [
+          "Les Années",
+          "title"
+        ],
+        [
+          "Ernaux, Annie",
+          "author"
+        ],
+        [
+          "2008",
+          "date"
+        ],
+        [
+          "p. 15",
+          "biblScope"
+        ]
+      ],
+      "zh": "生物，存在的个体",
+      "fr": "Un organisme ou une créature.",
+      "note": "être 在这里是名词，与动词 être 区分。",
+      "note_fr": "« Être » est ici le nom masculin (« un être »), à distinguer du verbe « être »."
+    }
+  ],
+  "13685": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29880,
+      "lex": "",
+      "bel": 1978,
+      "example": "Ce que je veux",
+      "source": [
+        [
+          "Gouttière",
+          "title"
+        ],
+        [
+          "Forlani, Remo",
+          "author"
+        ],
+        [
+          "1989",
+          "date"
+        ],
+        [
+          "p. 328",
+          "biblScope"
+        ]
+      ],
+      "zh": "想，打算",
+      "fr": "Avoir l’intention de faire quelque chose.",
+      "note": "vouloir 表示意愿，pouvoir 表示能做。",
+      "note_fr": "« Vouloir » exprime l’intention ou le désir ; « pouvoir » exprime la capacité ou la permission."
+    }
+  ],
+  "524": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 42618,
+      "lex": "b",
+      "bel": 7664,
+      "example": "à vingt ans",
+      "source": [
+        [
+          "Les Gracques",
+          "title"
+        ],
+        [
+          "Giraudoux, Jean",
+          "author"
+        ],
+        [
+          "1958",
+          "date"
+        ],
+        [
+          "p. ?",
+          "biblScope"
+        ]
+      ],
+      "zh": "岁，年",
+      "fr": "Une durée de douze mois.",
+      "note": "说年龄常用 avoir … ans。",
+      "pattern": "à + âge + ans",
+      "note_fr": "Pour indiquer l’âge, le français emploie « avoir … ans » (et non « être »)."
+    }
+  ],
+  "5859": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 39055,
+      "lex": "I.2",
+      "bel": 756,
+      "example": "un grand pays",
+      "source": [
+        [
+          "Le Bonheur à San Miniato",
+          "title"
+        ],
+        [
+          "Ormesson (d’), Jean",
+          "author"
+        ],
+        [
+          "1987",
+          "date"
+        ],
+        [
+          "p. 181",
+          "biblScope"
+        ]
+      ],
+      "zh": "大的",
+      "fr": "De grande taille ou d’étendue importante."
+    }
+  ],
+  "13435": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29797,
+      "lex": "I.a",
+      "bel": 872,
+      "example": "venus deux jours à Paris",
+      "source": [
+        [
+          "« Chéri, tu m’écoutes ? : alors répète ce que je viens de dire... »",
+          "title"
+        ],
+        [
+          "Buron (de), Nicole",
+          "author"
+        ],
+        [
+          "1998",
+          "date"
+        ],
+        [
+          "p. 23",
+          "biblScope"
+        ]
+      ],
+      "zh": "来，到",
+      "fr": "Aller vers le lieu dont on parle.",
+      "note": "venir + 地点；venir de + 不定式另表示刚做完。",
+      "note_fr": "« Venir + lieu » indique le déplacement ; « venir de + infinitif » exprime le passé récent."
+    }
+  ],
+  "9495": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 39175,
+      "lex": "I.2",
+      "bel": 8106,
+      "example": "un si petit pays",
+      "source": [
+        [
+          "La Consolante",
+          "title"
+        ],
+        [
+          "Gavalda, Anna",
+          "author"
+        ],
+        [
+          "2008",
+          "date"
+        ],
+        [
+          "p. 301",
+          "biblScope"
+        ]
+      ],
+      "zh": "小的",
+      "fr": "De taille réduite."
+    }
+  ],
+  "5171": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 27515,
+      "lex": "I",
+      "bel": 2343,
+      "example": "dit une femme",
+      "source": [
+        [
+          "Jours de guerre : Ma vie sous l’Occupation",
+          "title"
+        ],
+        [
+          "Auroy, Berthe",
+          "author"
+        ],
+        [
+          "2008",
+          "date"
+        ],
+        [
+          "p. 337",
+          "biblScope"
+        ]
+      ],
+      "zh": "成年女性",
+      "fr": "Une personne adulte de genre féminin.",
+      "note": "ma femme 在日常用法中常指妻子。",
+      "note_fr": "Dans l’usage courant, « ma femme » désigne souvent l’épouse."
+    }
+  ],
+  "6145": [
+    {
+      "entry": 1,
+      "sense": "11",
+      "rl": 49780,
+      "lex": "II.1",
+      "bel": 20647,
+      "example": "à la même heure",
+      "source": [
+        [
+          "La Promesse de l’aube",
+          "title"
+        ],
+        [
+          "Gary, Romain",
+          "author"
+        ],
+        [
+          "1960",
+          "date"
+        ],
+        [
+          "p. 211",
+          "biblScope"
+        ]
+      ],
+      "zh": "在同一时间点",
+      "fr": "Le moment où l’on fait habituellement quelque chose.",
+      "note": "une heure 也可表示六十分钟。",
+      "pattern": "à la même heure",
+      "note_fr": "« Une heure » désigne aussi une durée de soixante minutes."
+    }
+  ],
+  "13173": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29734,
+      "lex": "I.1",
+      "bel": 19633,
+      "example": "trouve un trésor",
+      "source": [
+        [
+          "Les mots pour le dire",
+          "title"
+        ],
+        [
+          "Cardinal, Marie",
+          "author"
+        ],
+        [
+          "1975",
+          "date"
+        ],
+        [
+          "p. 104",
+          "biblScope"
+        ]
+      ],
+      "zh": "找到",
+      "fr": "Découvrir ce que l’on cherchait.",
+      "note": "chercher 表示寻找，trouver 表示找到。",
+      "note_fr": "« Chercher » exprime la tentative ; « trouver » exprime le résultat obtenu."
+    }
+  ],
+  "5089": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 27496,
+      "lex": "",
+      "bel": 267,
+      "example": "il faut donc le reprendre",
+      "source": [
+        [
+          "Comment parlent les sportifs",
+          "title"
+        ],
+        [
+          "Sans mention d’auteur",
+          "author"
+        ],
+        [
+          "1954",
+          "date"
+        ],
+        [
+          "p. 82",
+          "biblScope"
+        ]
+      ],
+      "zh": "必须，需要",
+      "fr": "Il est nécessaire de faire quelque chose.",
+      "note": "falloir 常用非人称形式 il faut。",
+      "pattern": "il faut + infinitif",
+      "note_fr": "« Falloir » s’emploie uniquement à la forme impersonnelle « il faut »."
+    }
+  ],
+  "8039": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 45208,
+      "lex": "V.1",
+      "bel": 2488,
+      "example": "mettrait en prison",
+      "source": [
+        [
+          "La chienne de ma vie",
+          "title"
+        ],
+        [
+          "Duneton, Claude",
+          "author"
+        ],
+        [
+          "2007",
+          "date"
+        ],
+        [
+          "p. 34",
+          "biblScope"
+        ]
+      ],
+      "zh": "把……放入，送入",
+      "fr": "Placer quelqu’un ou quelque chose dans un endroit.",
+      "pattern": "mettre en prison"
+    }
+  ],
+  "8230": [
+    {
+      "entry": 1,
+      "sense": "10",
+      "rl": 47142,
+      "lex": "V",
+      "bel": 19566,
+      "example": "il y eut du monde",
+      "source": [
+        [
+          "Celui qui voulait voir la mer",
+          "title"
+        ],
+        [
+          "Clavel, Bernard",
+          "author"
+        ],
+        [
+          "1963",
+          "date"
+        ],
+        [
+          "p. 182",
+          "biblScope"
+        ]
+      ],
+      "zh": "人多，有人",
+      "fr": "Un certain nombre de personnes.",
+      "note": "du monde 指人群。le monde 也可指世界。",
+      "pattern": "il y a du monde",
+      "note_fr": "« Du monde » désigne un ensemble de personnes ; « le monde » désigne la planète ou la société."
+    }
+  ],
+  "3902": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 34123,
+      "lex": "I.2",
+      "bel": 15241,
+      "example": "donner un cadeau",
+      "source": [
+        [
+          "Le Livre de ma mère",
+          "title"
+        ],
+        [
+          "Cohen, Albert",
+          "author"
+        ],
+        [
+          "1954",
+          "date"
+        ],
+        [
+          "p. 67",
+          "biblScope"
+        ]
+      ],
+      "zh": "赠送",
+      "fr": "Offrir quelque chose à quelqu’un.",
+      "pattern": "donner un cadeau"
+    }
+  ],
+  "351": [
+    {
+      "entry": 1,
+      "sense": "4",
+      "rl": 54751,
+      "lex": "I.2",
+      "bel": 233,
+      "example": "aimé le foot",
+      "source": [
+        [
+          "Nous, les Moins-que-Rien, Fils aînés de Personne : 12 (+ 1) autobiographies",
+          "title"
+        ],
+        [
+          "Roubaud, Jacques",
+          "author"
+        ],
+        [
+          "2006",
+          "date"
+        ],
+        [
+          "p. 304",
+          "biblScope"
+        ]
+      ],
+      "zh": "喜欢",
+      "fr": "Trouver quelque chose agréable."
+    }
+  ],
+  "3587": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 41511,
+      "lex": "I.2",
+      "bel": 5221,
+      "example": "demanda l’adresse",
+      "source": [
+        [
+          "Les Adieux",
+          "title"
+        ],
+        [
+          "Bastide, François-Régis",
+          "author"
+        ],
+        [
+          "1956",
+          "date"
+        ],
+        [
+          "p. 39",
+          "biblScope"
+        ]
+      ],
+      "zh": "询问",
+      "fr": "Dire quelle information ou quelle chose on veut obtenir.",
+      "note": "demander 是请求或询问，répondre 是回答。",
+      "pattern": "demander l’adresse",
+      "note_fr": "« Demander » exprime la requête ou la question ; « répondre » y apporte la réplique."
+    }
+  ],
+  "9408": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 50983,
+      "lex": "II.2",
+      "bel": 1329,
+      "example": "Je pense que",
+      "source": [
+        [
+          "Un roman russe",
+          "title"
+        ],
+        [
+          "Carrère, Emmanuel",
+          "author"
+        ],
+        [
+          "2007",
+          "date"
+        ],
+        [
+          "p. 248",
+          "biblScope"
+        ]
+      ],
+      "zh": "我认为",
+      "fr": "Croire que quelque chose est vrai.",
+      "note": "penser que 接从句。penser à 常指想起某人或某事。",
+      "pattern": "penser que + phrase",
+      "note_fr": "« Penser que » introduit une opinion ; « penser à » signifie avoir quelqu’un ou quelque chose à l’esprit."
+    }
+  ],
+  "10873": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29161,
+      "lex": "I",
+      "bel": 331,
+      "example": "regarder les veaux",
+      "source": [
+        [
+          "La Traversée du Pont des Arts",
+          "title"
+        ],
+        [
+          "Roy, Claude",
+          "author"
+        ],
+        [
+          "1979",
+          "date"
+        ],
+        [
+          "p. 68",
+          "biblScope"
+        ]
+      ],
+      "zh": "看，注视",
+      "fr": "Diriger ses yeux vers quelqu’un ou quelque chose.",
+      "note": "regarder 是主动看；voir 还可以只表示看见。",
+      "note_fr": "« Regarder » est une action volontaire ; « voir » peut être simplement involontaire."
+    }
+  ],
+  "9466": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 50473,
+      "lex": "II",
+      "bel": 15477,
+      "example": "une personne âgée",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "27 06 2013",
+          "date"
+        ],
+        [
+          "http://fr.wikipedia.org/wiki/Ost%C3%A9oporose",
+          "ref"
+        ]
+      ],
+      "zh": "人，个人",
+      "fr": "Un être humain pris individuellement.",
+      "pattern": "une personne âgée"
+    }
+  ],
+  "9287": [
+    {
+      "entry": 1,
+      "sense": "3",
+      "rl": 46133,
+      "lex": "I.1b",
+      "bel": 26925,
+      "example": "que je parte",
+      "source": [
+        [
+          "Total Khéops",
+          "title"
+        ],
+        [
+          "Izzo, Jean-Claude",
+          "author"
+        ],
+        [
+          "1995",
+          "date"
+        ],
+        [
+          "p. 118",
+          "biblScope"
+        ]
+      ],
+      "zh": "离开",
+      "fr": "Quitter l’endroit où l’on se trouve.",
+      "note": "partir 强调出发或离开。sortir 强调从里面出去。",
+      "note_fr": "« Partir » insiste sur le départ ; « sortir » insiste sur le fait de quitter un espace clos."
+    }
+  ],
+  "593": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 53745,
+      "lex": "2a",
+      "bel": 973,
+      "example": "cette année",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "17 05 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "今年",
+      "fr": "La période de douze mois dont on parle."
+    }
+  ],
+  "7716": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 30630,
+      "lex": "I.2",
+      "bel": 1820,
+      "example": "à la maison",
+      "source": [
+        [
+          "Éclats d’enfance",
+          "title"
+        ],
+        [
+          "Sizun, Marie",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 77",
+          "biblScope"
+        ]
+      ],
+      "zh": "在家",
+      "fr": "Le bâtiment ou le lieu où l’on habite.",
+      "pattern": "à la maison"
+    }
+  ],
+  "3665": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 45373,
+      "lex": "1",
+      "bel": 826,
+      "example": "est devenue si belle",
+      "source": [
+        [
+          "Un diamant brut Vézelay-Paris 1938-1950",
+          "title"
+        ],
+        [
+          "Szczupak-Thomas, Yvette",
+          "author"
+        ],
+        [
+          "2008",
+          "date"
+        ],
+        [
+          "p. 318",
+          "biblScope"
+        ]
+      ],
+      "zh": "变得",
+      "fr": "Passer à un nouvel état."
+    }
+  ],
+  "11900": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 46530,
+      "lex": "I.2",
+      "bel": 17989,
+      "example": "qu’elle est seule",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "02 2008",
+          "date"
+        ],
+        [
+          "http://dussydelf.free.fr/sentinel/fanfics/lueurs04.html",
+          "ref"
+        ]
+      ],
+      "zh": "独自",
+      "fr": "Sans compagnie."
+    }
+  ],
+  "11499": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29203,
+      "lex": "I",
+      "bel": 33905,
+      "example": "Répondez-moi",
+      "source": [
+        [
+          "La Répétition ou l’Amour puni",
+          "title"
+        ],
+        [
+          "Anouilh, Jean",
+          "author"
+        ],
+        [
+          "1950",
+          "date"
+        ],
+        [
+          "p. 45",
+          "biblScope"
+        ]
+      ],
+      "zh": "回答",
+      "fr": "Donner une réponse à ce qui est demandé."
+    }
+  ],
+  "4724": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 27325,
+      "lex": "I",
+      "bel": 6887,
+      "example": "J’entends un cri",
+      "source": [
+        [
+          "La Puissance des mouches",
+          "title"
+        ],
+        [
+          "Salvayre, Lydie",
+          "author"
+        ],
+        [
+          "1995",
+          "date"
+        ],
+        [
+          "p. 97",
+          "biblScope"
+        ]
+      ],
+      "zh": "听见",
+      "fr": "Percevoir un son.",
+      "note": "entendre 是听见。écouter 表示主动听。",
+      "note_fr": "« Entendre » est la perception passive d’un son ; « écouter » est une attention volontaire."
+    }
+  ],
+  "5501": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 30788,
+      "lex": "III",
+      "bel": 14108,
+      "example": "la langue française",
+      "source": [
+        [
+          "Mon évasion",
+          "title"
+        ],
+        [
+          "Groult, Benoîte",
+          "author"
+        ],
+        [
+          "2008",
+          "date"
+        ],
+        [
+          "p. 213",
+          "biblScope"
+        ]
+      ],
+      "zh": "法语的，法国的",
+      "fr": "Qui se rapporte à la France ou à sa langue."
+    }
+  ],
+  "484": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 26291,
+      "lex": "I.1",
+      "bel": 40,
+      "example": "de vrais amis",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "19 05 1999",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "朋友",
+      "fr": "Des personnes liées par l’amitié."
+    }
+  ],
+  "13623": [
+    {
+      "entry": 1,
+      "sense": "8",
+      "rl": 34709,
+      "lex": "III.1",
+      "bel": 10414,
+      "example": "je vécus à Paris",
+      "source": [
+        [
+          "Voyage au bout de la révolution : de Pékin à Sochaux",
+          "title"
+        ],
+        [
+          "Brière-Blanchet, Claire",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 221",
+          "biblScope"
+        ]
+      ],
+      "zh": "住，生活",
+      "fr": "Passer sa vie dans un certain lieu ou d’une certaine façon."
+    }
+  ],
+  "2769": [
+    {
+      "entry": 1,
+      "sense": "3",
+      "rl": 56384,
+      "lex": "2",
+      "bel": 33803,
+      "example": "Tu as compris",
+      "source": [
+        [
+          "Le Déluge",
+          "title"
+        ],
+        [
+          "Le Clézio, Jean-Marie Gustave",
+          "author"
+        ],
+        [
+          "1996",
+          "date"
+        ],
+        [
+          "p. 183",
+          "biblScope"
+        ]
+      ],
+      "zh": "明白",
+      "fr": "Saisir le sens de quelque chose."
+    }
+  ],
+  "2283": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 26738,
+      "lex": "",
+      "bel": 4808,
+      "example": "cherché dans tout le village",
+      "source": [
+        [
+          "Et le jour pour eux sera comme la nuit",
+          "title"
+        ],
+        [
+          "Bois, Ariane",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 75",
+          "biblScope"
+        ]
+      ],
+      "zh": "寻找",
+      "fr": "Essayer de trouver quelqu’un ou quelque chose.",
+      "note": "chercher 是寻找的过程，trouver 表示结果。",
+      "note_fr": "« Chercher » décrit l’action de recherche ; « trouver » décrit la découverte."
+    }
+  ],
+  "5098": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 39233,
+      "lex": "I.b",
+      "bel": 2907,
+      "example": "une famille de six enfants",
+      "source": [
+        [
+          "Nous, les Moins-que-Rien, Fils aînés de Personne : 12 (+ 1) autobiographies",
+          "title"
+        ],
+        [
+          "Roubaud, Jacques",
+          "author"
+        ],
+        [
+          "2006",
+          "date"
+        ],
+        [
+          "p. 25",
+          "biblScope"
+        ]
+      ],
+      "zh": "家庭",
+      "fr": "Les parents et leurs enfants."
+    }
+  ],
+  "5755": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 27685,
+      "lex": "",
+      "bel": 31826,
+      "example": "les gens qui doutent",
+      "source": [
+        [
+          "Les gens qui doutent",
+          "title"
+        ],
+        [
+          "Sylvestre, Anne",
+          "author"
+        ],
+        [
+          "1977",
+          "date"
+        ],
+        [
+          "Comment je m’appelle",
+          "ref"
+        ]
+      ],
+      "zh": "人们",
+      "fr": "Des personnes, sans préciser lesquelles."
+    }
+  ],
+  "8765": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 50690,
+      "lex": "1",
+      "bel": 1174,
+      "example": "dans la nuit",
+      "source": [
+        [
+          "Ceux de 14",
+          "title"
+        ],
+        [
+          "Genevoix, Maurice",
+          "author"
+        ],
+        [
+          "1950",
+          "date"
+        ],
+        [
+          "p. 12",
+          "biblScope"
+        ]
+      ],
+      "zh": "夜间",
+      "fr": "La partie du jour où le soleil est couché.",
+      "pattern": "dans la nuit"
+    }
+  ],
+  "10252": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 48079,
+      "lex": "I.2",
+      "bel": 21411,
+      "example": "près de sa mère",
+      "source": [
+        [
+          "Tristes tropiques",
+          "title"
+        ],
+        [
+          "Lévi-Strauss, Claude",
+          "author"
+        ],
+        [
+          "1955",
+          "date"
+        ],
+        [
+          "p. 332",
+          "biblScope"
+        ]
+      ],
+      "zh": "在……附近",
+      "fr": "À une petite distance de quelque chose ou de quelqu’un.",
+      "pattern": "près de + nom"
+    }
+  ],
+  "9514": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 28765,
+      "lex": "",
+      "bel": 15668,
+      "example": "viendra peut-être",
+      "source": [
+        [
+          "Journal 1977-1990",
+          "title"
+        ],
+        [
+          "Lagarce, Jean-Luc",
+          "author"
+        ],
+        [
+          "2007",
+          "date"
+        ],
+        [
+          "p. 173",
+          "biblScope"
+        ]
+      ],
+      "zh": "也许",
+      "fr": "Il est possible que cela arrive."
+    }
+  ],
+  "2664": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 48184,
+      "lex": "IV",
+      "bel": 3869,
+      "example": "a commencé à tanguer",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "26 07 1999",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "开始",
+      "fr": "Entrer dans le début d’une action.",
+      "note": "commencer à + 不定式表示开始做某事。",
+      "pattern": "commencer à + infinitif",
+      "note_fr": "Construction courante : commencer à + infinitif."
+    }
+  ],
+  "8674": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 56392,
+      "lex": "I.1",
+      "bel": 33491,
+      "example": "les noms de fleurs",
+      "source": [
+        [
+          "Les Noisettes sauvages",
+          "title"
+        ],
+        [
+          "Sabatier, Robert",
+          "author"
+        ],
+        [
+          "1974",
+          "date"
+        ],
+        [
+          "p. 130",
+          "biblScope"
+        ]
+      ],
+      "zh": "名称",
+      "fr": "Des mots qui servent à nommer des êtres ou des choses."
+    }
+  ],
+  "13647": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 29866,
+      "lex": "2a",
+      "bel": 2721,
+      "example": "chacun une voiture",
+      "source": [
+        [
+          "Patria o muerte",
+          "title"
+        ],
+        [
+          "Perrut, Dominique",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 137",
+          "biblScope"
+        ]
+      ],
+      "zh": "汽车",
+      "fr": "Un véhicule automobile."
+    }
+  ],
+  "12407": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29525,
+      "lex": "I",
+      "bel": 5701,
+      "example": "on suit un guide",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "02 2008",
+          "date"
+        ],
+        [
+          "http://generaliste.over-blog.fr/article-13960008-6.html",
+          "ref"
+        ]
+      ],
+      "zh": "跟随",
+      "fr": "Aller derrière quelqu’un qui avance."
+    }
+  ],
+  "3749": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 27137,
+      "lex": "I.b",
+      "bel": 4405,
+      "example": "Dites-moi plutôt pourquoi",
+      "source": [
+        [
+          "D’autres vies que la mienne",
+          "title"
+        ],
+        [
+          "Carrère, Emmanuel",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 186",
+          "biblScope"
+        ]
+      ],
+      "zh": "告诉，说",
+      "fr": "Exprimer quelque chose avec des mots.",
+      "note": "dire quelque chose à quelqu’un，代词 moi 在肯定命令式里放在动词后。",
+      "note_fr": "« Dire quelque chose à quelqu’un » ; à l’impératif affirmatif, « moi » se place après le verbe (« Dites-moi »)."
+    }
+  ],
+  "9976": [
+    {
+      "entry": 1,
+      "sense": "6",
+      "rl": 55655,
+      "lex": "I.1b",
+      "bel": 32355,
+      "example": "le fruit peut pourrir",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "13 05 2019",
+          "date"
+        ],
+        [
+          "https://sympa-sympa.com/inspiration-conseils/9-astuces-pour-choisir-les-meilleurs-fruits-177060/",
+          "ref"
+        ]
+      ],
+      "zh": "可能",
+      "fr": "Quelque chose risque ou est susceptible d’arriver.",
+      "note": "这里是可能性。pouvoir 也能表示能力或许可。",
+      "note_fr": "Exprime ici la possibilité ; « pouvoir » exprime aussi la capacité ou l’autorisation."
+    }
+  ],
+  "406": [
+    {
+      "entry": 1,
+      "sense": "4",
+      "rl": 38793,
+      "lex": "VIII.2",
+      "bel": 2109,
+      "example": "Le bleu lui va à ravir",
+      "source": [
+        [
+          "L’Enfant des Lumières",
+          "title"
+        ],
+        [
+          "Chandernagor, Françoise",
+          "author"
+        ],
+        [
+          "1995",
+          "date"
+        ],
+        [
+          "p. 329",
+          "biblScope"
+        ]
+      ],
+      "zh": "适合，衬",
+      "fr": "Être bien assorti à quelqu’un.",
+      "note": "aller à quelqu’un 指衣服或颜色很适合对方。",
+      "pattern": "aller à ravir",
+      "note_fr": "« Aller à quelqu’un » signifie qu’un vêtement ou une couleur met la personne en valeur."
+    }
+  ],
+  "11753": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29343,
+      "lex": "1",
+      "bel": 3097,
+      "example": "Il faut savoir que",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "20 10 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "知道",
+      "fr": "Connaître un fait avec certitude.",
+      "note": "savoir que 接事实从句，connaître 常直接接人、地方或主题。",
+      "pattern": "savoir que + phrase",
+      "note_fr": "« Savoir que » introduit un fait ; « connaître » s’emploie directement devant une personne, un lieu ou un domaine."
+    }
+  ],
+  "12739": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 49405,
+      "lex": "I.1",
+      "bel": 34007,
+      "example": "le temps nécessaire",
+      "source": [
+        [
+          "Carnets d’oflag",
+          "title"
+        ],
+        [
+          "Hyvernaud, Georges",
+          "author"
+        ],
+        [
+          "1999",
+          "date"
+        ],
+        [
+          "p. 58",
+          "biblScope"
+        ]
+      ],
+      "zh": "所需时间",
+      "fr": "La durée nécessaire pour faire quelque chose."
+    }
+  ],
+  "802": [
+    {
+      "entry": 1,
+      "sense": "3",
+      "rl": 47410,
+      "lex": "V.2b",
+      "bel": 21717,
+      "example": "Il arrive que la mère soit inquiète",
+      "source": [
+        [
+          "Éclats d’enfance",
+          "title"
+        ],
+        [
+          "Sizun, Marie",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 53",
+          "biblScope"
+        ]
+      ],
+      "zh": "有时会发生",
+      "fr": "Quelque chose se produit parfois.",
+      "note": "il arrive que + 虚拟式可引出偶尔发生的情况。",
+      "pattern": "il arrive que + subjonctif",
+      "note_fr": "La tournure « il arrive que » est suivie du subjonctif pour exprimer un fait occasionnel."
+    }
+  ],
+  "5255": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 29941,
+      "lex": "I",
+      "bel": 1277,
+      "example": "sa fille de 12 ans",
+      "source": [
+        [
+          "Et le jour pour eux sera comme la nuit",
+          "title"
+        ],
+        [
+          "Bois, Ariane",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 40",
+          "biblScope"
+        ]
+      ],
+      "zh": "女儿",
+      "fr": "L’enfant de sexe ou de genre féminin par rapport à ses parents.",
+      "note": "sa fille 指她或他的女儿，une fille 可以仅指一个女孩。",
+      "note_fr": "« Sa fille » marque la filiation ; « une fille » seule désigne une jeune personne de sexe féminin."
+    }
+  ],
+  "821": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 40153,
+      "lex": "V.2a",
+      "bel": 22511,
+      "example": "arrêté de monter à cheval",
+      "source": [
+        [
+          "La Consolante",
+          "title"
+        ],
+        [
+          "Gavalda, Anna",
+          "author"
+        ],
+        [
+          "2008",
+          "date"
+        ],
+        [
+          "p. 502",
+          "biblScope"
+        ]
+      ],
+      "zh": "停止做某事",
+      "fr": "Ne plus faire une activité.",
+      "note": "arrêter de + 不定式；continuer à 表示继续。",
+      "pattern": "arrêter de + infinitif",
+      "note_fr": "« Arrêter de + infinitif » s’oppose à « continuer à / de + infinitif »."
+    }
+  ],
+  "7168": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 34406,
+      "lex": "II",
+      "bel": 7572,
+      "example": "du jeune couple",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "20 01 2003",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "年轻的",
+      "fr": "Qui est au début de sa vie."
+    }
+  ],
+  "12623": [
+    {
+      "entry": 1,
+      "sense": "6",
+      "rl": 50734,
+      "lex": "III",
+      "bel": 26761,
+      "example": "Le quartier est très vivant, très fréquenté par les touristes, très sûr",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "18 09 2014",
+          "date"
+        ],
+        [
+          "http://www.centreparis.com/location-paris/pigalle-3/fiche-146.html",
+          "ref"
+        ]
+      ],
+      "zh": "安全的",
+      "fr": "Où l’on est à l’abri du danger.",
+      "note": "un quartier sûr 指安全的地方；être sûr de 表示对事情有把握。",
+      "note_fr": "« Un quartier sûr » = sans danger ; « être sûr de » = avoir la certitude de."
+    }
+  ],
+  "2173": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 26703,
+      "lex": "I",
+      "bel": 1524,
+      "example": "pénétrèrent tous trois dans la chambre",
+      "source": [
+        [
+          "Sur la ligne blanche",
+          "title"
+        ],
+        [
+          "Embareck, Michel",
+          "author"
+        ],
+        [
+          "1984",
+          "date"
+        ],
+        [
+          "p. 189",
+          "biblScope"
+        ]
+      ],
+      "zh": "房间",
+      "fr": "Une pièce habitable de la maison."
+    }
+  ],
+  "13270": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29625,
+      "lex": "I.1a",
+      "bel": 9102,
+      "example": "une bosse sur la tête",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "27 06 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "头部",
+      "fr": "La partie supérieure du corps, au-dessus du cou."
+    }
+  ],
+  "11130": [
+    {
+      "entry": 1,
+      "sense": "7",
+      "rl": 29244,
+      "lex": "I",
+      "bel": 4000,
+      "example": "revenir par le chemin des écoliers",
+      "source": [
+        [
+          "Trois hommes à abattre : le petit bleu de la côte ouest",
+          "title"
+        ],
+        [
+          "Manchette, Jean-Patrick",
+          "author"
+        ],
+        [
+          "1976",
+          "date"
+        ],
+        [
+          "p. 78",
+          "biblScope"
+        ]
+      ],
+      "zh": "返回",
+      "fr": "Retourner à l’endroit d’où l’on est parti.",
+      "note": "revenir par 引出返回的路线。",
+      "pattern": "revenir par + itinéraire",
+      "note_fr": "« Revenir par » introduit l’itinéraire emprunté au retour."
+    }
+  ],
+  "9442": [
+    {
+      "entry": 1,
+      "sense": "6",
+      "rl": 56713,
+      "lex": "II",
+      "bel": 1791,
+      "example": "permet de le reconnaître",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "02 2008",
+          "date"
+        ],
+        [
+          "http://atable.blog.lemonde.fr/category/pianos-du-web/",
+          "ref"
+        ]
+      ],
+      "zh": "使……成为可能",
+      "fr": "Donner le moyen de faire quelque chose.",
+      "note": "permettre de 可表示使之成为可能。permettre à quelqu’un de 可表示允许或让某人做到。",
+      "pattern": "permettre de + infinitif",
+      "note_fr": "« Permettre de » rend quelque chose possible ; « permettre à quelqu’un de » donne l’autorisation ou le moyen."
+    }
+  ],
+  "13541": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 33615,
+      "lex": "I.1a",
+      "bel": 1605,
+      "example": "un très vieil homme",
+      "source": [
+        [
+          "Patria o muerte",
+          "title"
+        ],
+        [
+          "Perrut, Dominique",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 354",
+          "biblScope"
+        ]
+      ],
+      "zh": "年老的",
+      "fr": "Qui a un âge avancé.",
+      "note": "vieux 在阳性元音或哑音 h 开头的单数名词前可变为 vieil。",
+      "note_fr": "Devant un nom masculin singulier commençant par une voyelle ou un h muet, « vieux » devient « vieil »."
+    }
+  ],
+  "10969": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 29190,
+      "lex": "I",
+      "bel": 27375,
+      "example": "me rendre le livre",
+      "source": [
+        [
+          "Un diamant brut Vézelay-Paris 1938-1950",
+          "title"
+        ],
+        [
+          "Szczupak-Thomas, Yvette",
+          "author"
+        ],
+        [
+          "2008",
+          "date"
+        ],
+        [
+          "p. 51",
+          "biblScope"
+        ]
+      ],
+      "zh": "归还",
+      "fr": "Redonner ce qu’on avait pris ou emprunté.",
+      "note": "rendre 表示还给对方。donner 表示给。",
+      "pattern": "rendre quelque chose à quelqu’un",
+      "note_fr": "« Rendre » signifie restituer ce qu’on avait emprunté ; « donner » signifie offrir ou remettre."
+    }
+  ],
+  "4762": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 27338,
+      "lex": "I.1",
+      "bel": 2420,
+      "example": "Julien entra",
+      "source": [
+        [
+          "Les Fruits de l’hiver",
+          "title"
+        ],
+        [
+          "Clavel, Bernard",
+          "author"
+        ],
+        [
+          "1968",
+          "date"
+        ],
+        [
+          "p. 128",
+          "biblScope"
+        ]
+      ],
+      "zh": "进去",
+      "fr": "Passer de l’extérieur à l’intérieur.",
+      "note": "entrer 指进入，sortir 指出去。",
+      "note_fr": "« Entrer » = passer de l’extérieur vers l’intérieur ; « sortir » = mouvement inverse."
+    }
+  ],
+  "8216": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 28402,
+      "lex": "II.1",
+      "bel": 17449,
+      "example": "reste un moment",
+      "source": [
+        [
+          "J’ai voulu porter l’étoile jaune : journal de Françoise Siefridt, chrétienne et résistante",
+          "title"
+        ],
+        [
+          "Siefridt, Françoise",
+          "author"
+        ],
+        [
+          "2010",
+          "date"
+        ],
+        [
+          "p. 148",
+          "biblScope"
+        ]
+      ],
+      "zh": "待一会儿",
+      "fr": "Une durée limitée, souvent courte."
+    }
+  ],
+  "7704": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 44182,
+      "lex": "II",
+      "bel": 13210,
+      "example": "contré par la main",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "05 09 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "手",
+      "fr": "La partie du corps située au bout du bras."
+    }
+  ],
+  "3672": [
+    {
+      "entry": 1,
+      "sense": "4",
+      "rl": 29996,
+      "lex": "2",
+      "bel": 25557,
+      "example": "Je dois à mes parents mon nom",
+      "source": [
+        [
+          "Qu’as-tu fait de tes frères ?",
+          "title"
+        ],
+        [
+          "Arnaud, Claude",
+          "author"
+        ],
+        [
+          "2010",
+          "date"
+        ],
+        [
+          "p. 151",
+          "biblScope"
+        ]
+      ],
+      "zh": "归功于，得益于",
+      "fr": "Être redevable de quelque chose à quelqu’un.",
+      "note": "这里是欠人情或归因于某人。devoir + 不定式另表示义务或推测。",
+      "pattern": "devoir quelque chose à quelqu’un",
+      "note_fr": "Signifie ici être redevable ; « devoir + infinitif » exprime aussi l’obligation ou la probabilité."
+    }
+  ],
+  "2249": [
+    {
+      "entry": 1,
+      "sense": "2.a",
+      "rl": 38569,
+      "lex": "II",
+      "bel": 1460,
+      "example": "des vêtements chauds",
+      "source": [
+        [
+          "Une vie",
+          "title"
+        ],
+        [
+          "Veil, Simone",
+          "author"
+        ],
+        [
+          "2007",
+          "date"
+        ],
+        [
+          "p. 49",
+          "biblScope"
+        ]
+      ],
+      "zh": "保暖的",
+      "fr": "Qui protège contre le froid, pour un vêtement.",
+      "note": "描述衣服时指保暖。un plat chaud 指温度高。",
+      "pattern": "des vêtements chauds",
+      "note_fr": "Pour un vêtement, « chaud » signifie qui protège du froid ; pour un plat, il indique la température."
+    }
+  ],
+  "7463": [
+    {
+      "entry": 1,
+      "sense": "3",
+      "rl": 28141,
+      "lex": "2",
+      "bel": 432,
+      "example": "il a lu le dossier",
+      "source": [
+        [
+          "Retour d’exil d’une femme recherchée",
+          "title"
+        ],
+        [
+          "Castel, Hélène",
+          "author"
+        ],
+        [
+          "2009",
+          "date"
+        ],
+        [
+          "p. 153",
+          "biblScope"
+        ]
+      ],
+      "zh": "阅读，读懂",
+      "fr": "Prendre connaissance d’un texte en le lisant.",
+      "note": "lire 是读；écrire 是写。lu 是 lire 的过去分词。",
+      "pattern": "lire un dossier",
+      "note_fr": "« Lire » s’oppose à « écrire » ; « lu » en est le participe passé."
+    }
+  ],
+  "9905": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 28890,
+      "lex": "",
+      "bel": 16260,
+      "example": "Tout est possible",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "02 2008",
+          "date"
+        ],
+        [
+          "http://www.laurent.dureau.fr/2007/11/29/ataraxique-etes-vous",
+          "ref"
+        ]
+      ],
+      "zh": "可行的，能做到的",
+      "fr": "Que l’on peut faire ou réaliser."
+    }
+  ],
+  "5262": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 27548,
+      "lex": "I.1",
+      "bel": 6192,
+      "example": "à la fin des guerres de religion",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "12 02 2012",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "结束时",
+      "fr": "Le dernier moment d’une période.",
+      "note": "à la fin de + 名词。fin 作形容词可以表示细、薄等。",
+      "pattern": "à la fin de + période",
+      "note_fr": "Locution : « à la fin de » + nom ; comme adjectif, « fin » signifie mince ou délicat."
+    }
+  ],
+  "6194": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 27827,
+      "lex": "1a",
+      "bel": 11812,
+      "example": "une menace pour l’homme",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "09 08 2002",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "人类",
+      "fr": "L’être humain en général.",
+      "note": "l’homme 在这里泛指人类。un homme 通常指男性。",
+      "note_fr": "« L’homme » désigne ici l’être humain en général ; « un homme » désigne un adulte de sexe masculin."
+    }
+  ],
+  "1515": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 38876,
+      "lex": "I.2",
+      "bel": 6797,
+      "example": "du très bon raisin",
+      "source": [
+        [
+          "Ensemble, c’est tout",
+          "title"
+        ],
+        [
+          "Gavalda, Anna",
+          "author"
+        ],
+        [
+          "2004",
+          "date"
+        ],
+        [
+          "p. 219",
+          "biblScope"
+        ]
+      ],
+      "zh": "好的，好吃的",
+      "fr": "De qualité agréable ou satisfaisante."
+    }
+  ],
+  "4649": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 33153,
+      "lex": "I.1",
+      "bel": 1217,
+      "example": "l’enfant de mon frère cadet",
+      "source": [
+        [
+          "Toute la nuit",
+          "title"
+        ],
+        [
+          "Forest, Philippe",
+          "author"
+        ],
+        [
+          "1999",
+          "date"
+        ],
+        [
+          "p. 233",
+          "biblScope"
+        ]
+      ],
+      "zh": "子女",
+      "fr": "Une personne par rapport à ses parents.",
+      "note": "这个义项强调亲属关系，年龄不限。",
+      "note_fr": "Met ici l’accent sur le lien de filiation, quel que soit l’âge."
+    }
+  ],
+  "11085": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 45374,
+      "lex": "II",
+      "bel": 5353,
+      "example": "rester jeune et svelte",
+      "source": [
+        [
+          "",
+          "title"
+        ],
+        [
+          "",
+          "author"
+        ],
+        [
+          "25 06 1999",
+          "date"
+        ],
+        [
+          "",
+          "biblScope"
+        ]
+      ],
+      "zh": "保持",
+      "fr": "Continuer à être dans le même état.",
+      "note": "rester + 形容词表示保持状态。devenir 表示发生变化。",
+      "pattern": "rester + adjectif",
+      "note_fr": "« Rester + adjectif » exprime la continuité d’un état ; « devenir » marque un changement."
+    }
+  ],
+  "1335": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 26479,
+      "lex": "I.1",
+      "bel": 10442,
+      "example": "une fille très belle",
+      "source": [
+        [
+          "Rendez-vous",
+          "title"
+        ],
+        [
+          "Angot, Christine",
+          "author"
+        ],
+        [
+          "2006",
+          "date"
+        ],
+        [
+          "p. 346",
+          "biblScope"
+        ]
+      ],
+      "zh": "美丽的",
+      "fr": "Agréable à regarder.",
+      "note": "belle 是 beau 的阴性形式。",
+      "note_fr": "« Belle » est la forme féminine de l’adjectif « beau »."
+    }
+  ],
+  "3371": [
+    {
+      "entry": 1,
+      "sense": "3",
+      "rl": 32995,
+      "lex": "1b",
+      "bel": 26838,
+      "example": "Je te crois",
+      "source": [
+        [
+          "Un barrage contre le Pacifique",
+          "title"
+        ],
+        [
+          "Duras, Marguerite",
+          "author"
+        ],
+        [
+          "1950",
+          "date"
+        ],
+        [
+          "p. 145",
+          "biblScope"
+        ]
+      ],
+      "zh": "相信你",
+      "fr": "Considérer que quelqu’un dit la vérité.",
+      "note": "croire quelqu’un 指相信对方说的话。croire en quelqu’un 可以表示对其有信心。",
+      "pattern": "croire quelqu’un",
+      "note_fr": "« Croire quelqu’un » = estimer qu’il dit la vérité ; « croire en quelqu’un » = avoir confiance en lui."
+    }
+  ],
+  "12037": [
+    {
+      "entry": 1,
+      "sense": "2",
+      "rl": 29437,
+      "lex": "",
+      "bel": 278,
+      "example": "sortir très tard le soir",
+      "source": [
+        [
+          "En marge des jours",
+          "title"
+        ],
+        [
+          "Pontalis, Jean-Bertrand",
+          "author"
+        ],
+        [
+          "2002",
+          "date"
+        ],
+        [
+          "p. 61",
+          "biblScope"
+        ]
+      ],
+      "zh": "夜晚，晚上",
+      "fr": "Le temps qui suit le coucher du soleil, avant la nuit avancée."
+    }
+  ],
+  "11123": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 38157,
+      "lex": "I",
+      "bel": 27560,
+      "example": "se sont retrouvés",
+      "source": [
+        [
+          "L’Heure théâtrale",
+          "title"
+        ],
+        [
+          "Marcel, Gabriel",
+          "author"
+        ],
+        [
+          "1959",
+          "date"
+        ],
+        [
+          "p. 121",
+          "biblScope"
+        ]
+      ],
+      "zh": "再次见面",
+      "fr": "Revenir en contact après avoir été séparés."
+    }
+  ],
+  "7935": [
+    {
+      "entry": 1,
+      "sense": "1",
+      "rl": 28280,
+      "lex": "",
+      "bel": 1467,
+      "example": "Chaque matin",
+      "source": [
+        [
+          "Joue-nous « España » : roman de mémoire",
+          "title"
+        ],
+        [
+          "François, Jocelyne",
+          "author"
+        ],
+        [
+          "1980",
+          "date"
+        ],
+        [
+          "p. 107",
+          "biblScope"
+        ]
+      ],
+      "zh": "每天早晨",
+      "fr": "Les premières heures du jour.",
+      "pattern": "chaque matin"
+    }
+  ]
+}

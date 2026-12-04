@@ -48,13 +48,13 @@ class GlossAccuracyTests(unittest.TestCase):
             )
             self.assertTrue(entry["zh"].strip(), f"Empty override gloss for {nid}")
 
-    def test_zero_missing_glosses_for_all_a1_and_a2_words(self) -> None:
+    def test_zero_missing_glosses_for_all_a1_a2_and_b1_words(self) -> None:
         missing = []
         for row in self.nodes:
             level = row[3]
-            if level in ("A1", "A2") and not self.effective_gloss(row).strip():
+            if level in ("A1", "A2", "B1") and not self.effective_gloss(row).strip():
                 missing.append((row[0], row[1], row[2], level))
-        self.assertEqual(missing, [], f"Missing A1/A2 glosses: {missing[:10]}")
+        self.assertEqual(missing, [], f"Missing A1/A2/B1 glosses: {missing[:10]}")
 
     def test_no_profanity_or_corrupted_strings_surface(self) -> None:
         leaked = []
@@ -93,7 +93,7 @@ class GlossAccuracyTests(unittest.TestCase):
         cjk_re = re.compile(r"[\u4e00-\u9fff]")
         seen_pairs = set()
         aller_edges = 0
-        self.assertEqual(len(payload["relations"]), 160)
+        self.assertEqual(len(payload["relations"]), 218)
         for rel in payload["relations"]:
             a, b = str(rel["a"]), str(rel["b"])
             self.assertIn(a, self.nodes_by_id, f"Missing core relation endpoint {a}")
@@ -116,6 +116,36 @@ class GlossAccuracyTests(unittest.TestCase):
         for a, b in payload["suppressEdges"]:
             self.assertIn(str(a), self.nodes_by_id)
             self.assertIn(str(b), self.nodes_by_id)
+
+        insights = payload.get("familyInsights", [])
+        self.assertEqual(len(insights), 28)
+        for item in insights:
+            self.assertIn(str(item["a"]), self.nodes_by_id)
+            self.assertIn(str(item["b"]), self.nodes_by_id)
+            self.assertIn(item["alignment"], {"transparent", "shifted", "opaque"})
+            self.assertTrue(item["note_zh"].strip())
+            self.assertTrue(item["note_fr"].strip())
+            self.assertIsNone(cjk_re.search(item["note_fr"]), f"CJK leaked into insight note_fr: {item['note_fr']}")
+
+    def test_french_usage_notes_parity_and_cleanliness(self) -> None:
+        cjk_re = re.compile(r"[\u4e00-\u9fff]")
+        missing_lsc_fr = []
+        for rec in self.lsc.values():
+            if rec.get("usage_note_zh"):
+                note_fr = rec.get("usage_note_fr") or ""
+                if not note_fr.strip() or cjk_re.search(note_fr):
+                    missing_lsc_fr.append(rec["stable_lexeme_key"])
+        self.assertEqual(missing_lsc_fr, [], f"Invalid/missing usage_note_fr: {missing_lsc_fr}")
+
+        contexts = json.loads((ROOT / "learning" / "contexts.json").read_text(encoding="utf-8"))
+        missing_ctx_fr = []
+        for nid, rows in contexts.items():
+            for idx, row in enumerate(rows):
+                if row.get("note"):
+                    note_fr = row.get("note_fr") or ""
+                    if not note_fr.strip() or cjk_re.search(note_fr):
+                        missing_ctx_fr.append((nid, idx))
+        self.assertEqual(missing_ctx_fr, [], f"Invalid/missing context note_fr: {missing_ctx_fr}")
 
 
 if __name__ == "__main__":

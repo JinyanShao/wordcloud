@@ -26,6 +26,7 @@ const files = [
   'learning/study.mjs',
   'learning/study-store.mjs',
   'learning/reader.mjs',
+  'learning/patterns.mjs',
   'learning/i18n.mjs',
   'learning/speech.mjs',
   'learning/core-relations.json',
