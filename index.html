@@ -19,7 +19,7 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=learning-11">
+  <link rel="stylesheet" href="styles.css?v=learning-12">
 </head>
 <body>
   <header class="topbar">
@@ -86,9 +86,11 @@
           <span class="sheet-grip" aria-hidden="true"></span>
           <span id="panel-sheet-label">展开详情</span>
         </button>
-        <button id="panel-sheet-peek" class="sheet-peek-btn" type="button">收起看图</button>
+        <div class="panel-sheet-actions">
+          <button id="panel-sheet-peek" class="sheet-peek-btn" type="button">收起看图</button>
+          <button id="panel-close" class="panel-close" type="button" aria-label="关闭详情">×</button>
+        </div>
       </div>
-      <button id="panel-close" class="panel-close" type="button" aria-label="关闭详情">×</button>
       <div id="panel-content"></div>
     </aside>
 
@@ -190,6 +192,6 @@
   <script src="graph-core.js?v=split-senses-1"></script>
   <script src="learner-content.js?v=phase-1"></script>
   <script src="learner-sense-content.js?v=phase-2c"></script>
-  <script src="app.js?v=learning-11"></script>
+  <script src="app.js?v=learning-12"></script>
 </body>
 </html>

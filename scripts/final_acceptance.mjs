@@ -61,7 +61,17 @@ try {
   const bootResources = await page.evaluate(() =>
     performance.getEntriesByType('resource').map((r) => new URL(r.name).pathname)
   );
-  assert.equal(bootResources.some((p) => /learning\/|graph-senses\//.test(p)), false, `Unexpected boot fetch: ${bootResources}`);
+  const allowedBootLearning = new Set([
+    '/learning/i18n.mjs',
+    '/learning/core-relations.json',
+    '/learning/gloss-en.json',
+    '/learning/gloss-overrides.json',
+  ]);
+  assert.equal(
+    bootResources.some((p) => /graph-senses\//.test(p) || (/learning\//.test(p) && !allowedBootLearning.has(p))),
+    false,
+    `Unexpected boot fetch: ${bootResources}`
+  );
   report.checks.boot = {ok: true, resourceCount: bootResources.length};
   await shot(page, 'desktop-home.png');
   report.axe.home = await runAxe(page);
@@ -212,8 +222,10 @@ try {
   assert.match(await page.locator('[data-study-status]').innerText(), /已保存 · 下次/);
   await page.locator('[data-study-close]').click();
 
-  // Persistence check across full reload
+  // Persistence check across full reload (also verifies ?word= deep link survives reload)
   await page.reload();
+  await page.locator('.word-title').filter({hasText: 'jour'}).waitFor();
+  await page.locator('#reset').click();
   await page.locator('#stats').filter({hasText: '9,046'}).waitFor();
   await page.locator('#search').fill('zzmotaccept');
   await page.waitForFunction(() => document.querySelector('#search-results')?.getAttribute('aria-busy') === 'false');
@@ -310,50 +322,244 @@ try {
   await cleanContext.close();
   await context.close();
 
-  // 2. Mobile (390x844) Layout & Overflow Check
-  const mobileCtx = await browser.newContext({...devices['iPhone 13'], viewport: {width: 390, height: 844}, reducedMotion: 'reduce'});
-  const mPage = await mobileCtx.newPage();
-  mPage.on('console', (msg) => {
-    if (msg.type() === 'error' && !/favicon/i.test(msg.location()?.url || '')) {
-      consoleErrors.push(`${msg.text()} (${msg.location()?.url || ''})`);
-    }
+  const rectsOverlap = (a, b, pad = 0) => Boolean(
+    a && b && a.x < b.x + b.w - pad && a.x + a.w - pad > b.x && a.y < b.y + b.h - pad && a.y + a.h - pad > b.y
+  );
+
+  const attachErrorListeners = (targetPage) => {
+    targetPage.on('console', (msg) => {
+      if (msg.type() === 'error' && !/favicon/i.test(msg.location()?.url || '')) {
+        consoleErrors.push(`${msg.text()} (${msg.location()?.url || ''})`);
+      }
+    });
+    targetPage.on('pageerror', (err) => pageErrors.push(err.message));
+    targetPage.on('response', (res) => {
+      if (res.status() >= 400 && new URL(res.url()).pathname !== '/favicon.ico') {
+        failedRequests.push(`${res.status()} ${res.url()}`);
+      }
+    });
+  };
+
+  const inspectLayout = (targetPage) => targetPage.evaluate(() => {
+    const box = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || el.classList.contains('hidden')) return null;
+      const r = el.getBoundingClientRect();
+      return {x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right), bottom: Math.round(r.bottom)};
+    };
+    const buttons = [...document.querySelectorAll('.topbar-actions button')].map((b) => {
+      const r = b.getBoundingClientRect();
+      return {id: b.id, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), scrollW: Math.round(b.scrollWidth), clientW: Math.round(b.clientWidth)};
+    });
+    return {
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      topbar: box('.topbar'),
+      brand: box('.brand'),
+      search: box('.searchbox'),
+      actions: box('.topbar-actions'),
+      stats: box('#stats'),
+      legend: box('#legend'),
+      focusBar: box('#focus-bar'),
+      focusBack: box('#focus-back'),
+      focusLegend: box('#focus-legend'),
+      panel: box('#panel'),
+      panelClose: box('#panel-close'),
+      sheetToggle: box('#panel-sheet-toggle'),
+      sheetPeek: box('#panel-sheet-peek'),
+      addBtn: box('#add-open'),
+      zoomIn: box('#zoom-in'),
+      zoomControls: box('.zoom-controls'),
+      buttons,
+    };
   });
-  mPage.on('pageerror', (err) => pageErrors.push(err.message));
-  mPage.on('response', (res) => {
-    if (res.status() >= 400 && new URL(res.url()).pathname !== '/favicon.ico') {
-      failedRequests.push(`${res.status()} ${res.url()}`);
+
+  // 2. Mobile Matrix: 360x780 & 390x844 across zh / fr / en
+  report.checks.mobileMatrix = [];
+  for (const vp of [{name: '360x780', width: 360, height: 780}, {name: '390x844', width: 390, height: 844}]) {
+    for (const lang of ['zh', 'fr', 'en']) {
+      const mobileCtx = await browser.newContext({
+        viewport: {width: vp.width, height: vp.height},
+        hasTouch: true,
+        isMobile: true,
+        deviceScaleFactor: 2,
+        reducedMotion: 'reduce',
+      });
+      const mPage = await mobileCtx.newPage();
+      attachErrorListeners(mPage);
+      const targetUrl = new URL(lang === 'zh' ? '' : `?lang=${lang}`, url).toString();
+      await mPage.goto(targetUrl);
+      await mPage.locator('#stats').filter({hasText: /9[.,\s]?046/}).waitFor();
+
+      const home = await inspectLayout(mPage);
+      assert(home.scrollWidth <= home.innerWidth, `${vp.name}-${lang} home overflow: ${JSON.stringify(home)}`);
+      assert(!rectsOverlap(home.brand, home.actions), `${vp.name}-${lang} brand overlaps actions`);
+      assert.equal(new Set(home.buttons.map((b) => b.top)).size, 1, `${vp.name}-${lang} topbar wrapped`);
+      assert.deepEqual(home.buttons.filter((b) => b.scrollW > b.clientW + 1), [], `${vp.name}-${lang} button clipped`);
+      assert(!rectsOverlap(home.legend, home.addBtn), `${vp.name}-${lang} legend overlaps addBtn`);
+      if (lang !== 'zh') {
+        const uiText = await mPage.evaluate(() => document.querySelector('.topbar').innerText + ' ' + document.querySelector('#stats').innerText);
+        assert.equal(/[\u4e00-\u9fff]/.test(uiText), false, `${vp.name}-${lang} CJK leaked on home: ${uiText}`);
+      }
+      if (vp.width === 390 && lang === 'zh') await shot(mPage, 'mobile-home.png');
+
+      // Pinch zoom + single-finger lift handoff + focus sheet tests on 390x844 zh
+      if (vp.width === 390 && lang === 'zh') {
+        const cdp = await mobileCtx.newCDPSession(mPage);
+        const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints});
+        const frames = () => mPage.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+        const beforePinch = await mPage.locator('#stage').evaluate((el) => el.toDataURL());
+        await touch('touchStart', [{x: 130, y: 380, id: 1}, {x: 260, y: 380, id: 2}]);
+        await touch('touchMove', [{x: 90, y: 380, id: 1}, {x: 300, y: 380, id: 2}]);
+        await touch('touchEnd', [{x: 300, y: 380, id: 2}]);
+        await frames();
+        const afterPinch = await mPage.locator('#stage').evaluate((el) => el.toDataURL());
+        assert.notEqual(afterPinch, beforePinch, 'pinch zoom did not alter canvas');
+        // Continue panning with the single remaining finger (id: 1) without lifting it first
+        await touch('touchMove', [{x: 185, y: 445, id: 1}]);
+        await touch('touchEnd', []);
+        await frames();
+        const afterFollowPan = await mPage.locator('#stage').evaluate((el) => el.toDataURL());
+        assert.notEqual(afterFollowPan, afterPinch, 'single-finger lift after pinch broke panning');
+
+        await mPage.locator('#family-start').click();
+        await mPage.locator('.word-title').filter({hasText: 'lent'}).waitFor();
+        await shot(mPage, 'mobile-focus-lent.png');
+      }
+
+      // Open écrire focus via deep link & test sheet bar layout + 3-state transitions
+      const focusUrl = new URL(lang === 'zh' ? '?word=écrire' : `?lang=${lang}&word=écrire`, url).toString();
+      await mPage.goto(focusUrl);
+      await mPage.locator('.word-title').filter({hasText: 'écrire'}).waitFor();
+      await mPage.locator('.sense-section').waitFor();
+      const focus = await inspectLayout(mPage);
+      assert(focus.scrollWidth <= focus.innerWidth, `${vp.name}-${lang} focus overflow`);
+      assert(!rectsOverlap(focus.panelClose, focus.sheetPeek), `${vp.name}-${lang} #panel-close overlaps #panel-sheet-peek`);
+      assert(!rectsOverlap(focus.panelClose, focus.sheetToggle), `${vp.name}-${lang} #panel-close overlaps #panel-sheet-toggle`);
+
+      if (vp.width === 360 && lang === 'zh') {
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'half');
+        await mPage.locator('#panel-sheet-toggle').click();
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'expanded');
+        await mPage.locator('#panel-sheet-toggle').click();
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'half');
+        await mPage.locator('#panel-sheet-peek').click();
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'peek');
+        await mPage.locator('#panel-sheet-peek').click();
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'half');
+        // Blank canvas tap collapses half -> peek without leaving focus
+        await mPage.mouse.click(315, 175);
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'peek');
+        assert.equal(await mPage.locator('.word-title').innerText(), 'écrire');
+        // Drag grip upward: peek -> half -> expanded
+        const dragSheet = async (deltaY) => {
+          const barBox = await mPage.locator('#panel-sheet-toggle').boundingBox();
+          const sx = Math.round(barBox.x + barBox.width / 2);
+          const sy = Math.round(barBox.y + barBox.height / 2);
+          await mPage.mouse.move(sx, sy);
+          await mPage.mouse.down();
+          await mPage.mouse.move(sx, sy + deltaY, {steps: 8});
+          await mPage.mouse.up();
+        };
+        await dragSheet(-240);
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'half');
+        await dragSheet(-260);
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'expanded');
+        await dragSheet(260);
+        assert.equal(await mPage.locator('#panel').getAttribute('data-sheet'), 'half');
+      }
+
+      if (lang !== 'zh') {
+        const panelTxt = await mPage.locator('#panel').innerText();
+        assert.equal(/[\u4e00-\u9fff]/.test(panelTxt), false, `${vp.name}-${lang} CJK leaked in panel`);
+      }
+
+      await mPage.locator('#reader-open').click();
+      await mPage.locator('#reader-vocab .reader-vocab-item').first().waitFor();
+      const readerOverflow = await mPage.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        splitCols: getComputedStyle(document.querySelector('#reader-dialog .reader-split')).gridTemplateColumns,
+      }));
+      assert(readerOverflow.scrollWidth <= readerOverflow.innerWidth, `${vp.name}-${lang} reader overflow`);
+      assert.equal(readerOverflow.splitCols.split(/\s+/).length, 1, `${vp.name}-${lang} mobile reader not single-col`);
+      if (vp.width === 390 && lang === 'zh') await shot(mPage, 'mobile-reader.png');
+      await mPage.locator('[data-reader-close]').click();
+
+      report.checks.mobileMatrix.push({profile: `${vp.name}-${lang}`, ok: true});
+      await mobileCtx.close();
     }
-  });
+  }
 
-  await mPage.goto(url);
-  await mPage.locator('#stats').filter({hasText: '9,046'}).waitFor();
-  const homeOverflow = await mPage.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  assert(homeOverflow.scrollWidth <= homeOverflow.innerWidth, JSON.stringify(homeOverflow));
-  await shot(mPage, 'mobile-home.png');
+  // 3. Tablet Matrix: 768x1024, 820x1180, 1024x768 (touch enabled)
+  report.checks.tabletMatrix = [];
+  for (const vp of [
+    {name: '768x1024', width: 768, height: 1024, portrait: true},
+    {name: '820x1180', width: 820, height: 1180, portrait: true},
+    {name: '1024x768', width: 1024, height: 768, portrait: false},
+  ]) {
+    for (const lang of ['zh', 'fr']) {
+      const tabletCtx = await browser.newContext({
+        viewport: {width: vp.width, height: vp.height},
+        hasTouch: true,
+        isMobile: false,
+        deviceScaleFactor: 2,
+        reducedMotion: 'reduce',
+      });
+      const tPage = await tabletCtx.newPage();
+      attachErrorListeners(tPage);
 
-  await mPage.locator('#family-start').click();
-  await mPage.locator('.word-title').filter({hasText: 'lent'}).waitFor();
-  const panelOverflow = await mPage.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  assert(panelOverflow.scrollWidth <= panelOverflow.innerWidth, JSON.stringify(panelOverflow));
-  await shot(mPage, 'mobile-focus-lent.png');
+      const homeUrl = new URL(lang === 'zh' ? '' : `?lang=${lang}`, url).toString();
+      await tPage.goto(homeUrl);
+      await tPage.locator('#stats').filter({hasText: /9[.,\s]?046/}).waitFor();
+      const home = await inspectLayout(tPage);
+      assert(home.scrollWidth <= home.innerWidth, `${vp.name}-${lang} tablet home overflow`);
+      assert.equal(new Set(home.buttons.map((b) => b.top)).size, 1, `${vp.name}-${lang} tablet topbar wrapped`);
+      assert(!rectsOverlap(home.brand, home.search), `${vp.name}-${lang} brand overlaps search`);
+      assert(!rectsOverlap(home.search, home.actions), `${vp.name}-${lang} search overlaps actions`);
 
-  await mPage.locator('#reader-open').click();
-  await mPage.locator('#reader-vocab .reader-vocab-item').first().waitFor();
-  await shot(mPage, 'mobile-reader.png');
-  await mPage.locator('[data-reader-close]').click();
+      const focusUrl = new URL(lang === 'zh' ? '?word=écrire' : `?lang=${lang}&word=écrire`, url).toString();
+      await tPage.goto(focusUrl);
+      await tPage.locator('.word-title').filter({hasText: 'écrire'}).waitFor();
+      await tPage.locator('.sense-section').waitFor();
+      await tPage.waitForTimeout(300);
 
-  report.checks.mobile = {homeOverflow, panelOverflow};
+      const focus = await inspectLayout(tPage);
+      assert(focus.scrollWidth <= focus.innerWidth, `${vp.name}-${lang} tablet focus overflow`);
+      assert(!rectsOverlap(focus.focusLegend, focus.panel), `${vp.name}-${lang} focusLegend overlaps panel`);
+      assert(!rectsOverlap(focus.focusLegend, focus.addBtn), `${vp.name}-${lang} focusLegend overlaps addBtn`);
+      assert(!rectsOverlap(focus.focusLegend, focus.zoomControls), `${vp.name}-${lang} focusLegend overlaps zoomControls`);
+      assert(!rectsOverlap(focus.focusLegend, focus.stats), `${vp.name}-${lang} focusLegend overlaps stats`);
+      assert(!rectsOverlap(focus.focusBar, focus.panel), `${vp.name}-${lang} focusBar overlaps panel`);
+      assert(!rectsOverlap(focus.focusBar, focus.stats), `${vp.name}-${lang} focusBar overlaps stats`);
+      assert(!rectsOverlap(focus.addBtn, focus.panel), `${vp.name}-${lang} addBtn overlaps panel`);
+      assert(focus.zoomIn.w >= 40 && focus.zoomIn.h >= 40, `${vp.name}-${lang} zoomIn too small: ${JSON.stringify(focus.zoomIn)}`);
+      assert(focus.focusBack.w >= 38 && focus.focusBack.h >= 38, `${vp.name}-${lang} focusBack too small: ${JSON.stringify(focus.focusBack)}`);
+      assert(focus.panelClose.w >= 40 && focus.panelClose.h >= 40, `${vp.name}-${lang} panelClose too small: ${JSON.stringify(focus.panelClose)}`);
+      assert(focus.addBtn.w >= 44 && focus.addBtn.h >= 44, `${vp.name}-${lang} addBtn too small: ${JSON.stringify(focus.addBtn)}`);
+      if (lang === 'zh') await shot(tPage, `tablet-${vp.name}-focus.png`);
+
+      await tPage.locator('#reader-open').click();
+      await tPage.locator('#reader-vocab .reader-vocab-item').first().waitFor();
+      const splitCols = await tPage.evaluate(() => getComputedStyle(document.querySelector('#reader-dialog .reader-split')).gridTemplateColumns);
+      if (vp.portrait) {
+        assert.equal(splitCols.split(/\s+/).length, 1, `${vp.name}-${lang} portrait tablet reader should be 1 col, got ${splitCols}`);
+      } else {
+        assert.equal(splitCols.split(/\s+/).length, 2, `${vp.name}-${lang} landscape tablet reader should be 2 cols, got ${splitCols}`);
+      }
+      await tPage.locator('[data-reader-close]').click();
+
+      report.checks.tabletMatrix.push({profile: `${vp.name}-${lang}`, zoomIn: `${focus.zoomIn.w}x${focus.zoomIn.h}`, ok: true});
+      await tabletCtx.close();
+    }
+  }
+
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`);
   assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join('; ')}`);
   assert.deepEqual(failedRequests, [], `Failed requests: ${failedRequests.join('; ')}`);
   report.checks.zeroErrors = true;
-  await mobileCtx.close();
 } finally {
   await browser.close();
   if (keepEvidence) {

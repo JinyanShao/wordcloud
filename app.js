@@ -14,6 +14,7 @@
   const trailEl = $("#trail");
   const focusLegend = $("#focus-legend");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const coarsePointer = matchMedia("(pointer: coarse)");
   const PERSONAL_KEY = "wordcloud.personal.v2";
   const MOBILE_BREAKPOINT = 720;
   const CANVAS_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
@@ -304,6 +305,7 @@
       i18nMod = mod;
       const initial = mod.resolveInitialLang(window.location.search, mod.loadSavedLang());
       applyUiLanguage(initial);
+    syncViewportTop();
       openInitialWordFromUrl();
       $("#lang-toggle")?.addEventListener("click", () => {
         const next = mod.nextLang(uiLang);
@@ -573,6 +575,18 @@
     return width <= MOBILE_BREAKPOINT;
   }
 
+  function isCoarsePointer() {
+    return isMobileLayout() || coarsePointer.matches;
+  }
+
+  function syncViewportTop() {
+    const topbar = document.querySelector(".topbar");
+    if (!topbar) return;
+    const h = Math.ceil(topbar.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--topbar-h", `${h}px`);
+    viewport.style.top = window.innerWidth <= MOBILE_BREAKPOINT ? `${h}px` : "";
+  }
+
   function canvasDpr(cssWidth, cssHeight) {
     const deviceDpr = Math.max(1, window.devicePixelRatio || 1);
     const mobile = cssWidth <= MOBILE_BREAKPOINT;
@@ -583,12 +597,7 @@
   }
 
   function resize() {
-    const topbar = document.querySelector(".topbar");
-    if (topbar) {
-      viewport.style.top = window.innerWidth <= MOBILE_BREAKPOINT
-        ? `${Math.ceil(topbar.getBoundingClientRect().height)}px`
-        : "";
-    }
+    syncViewportTop();
     const rect = viewport.getBoundingClientRect();
     width = Math.max(1, rect.width);
     height = Math.max(1, rect.height);
@@ -773,15 +782,29 @@
     return { topSafe, bottomSafe, availH, centerScreenY: topSafe + availH / 2 };
   }
 
+  function desktopPanelReserve(panelVisible = !panel.classList.contains("hidden")) {
+    if (isMobileLayout() || !panelVisible) return 0;
+    const measured = panel.getBoundingClientRect().width;
+    const panelW = measured || (width <= 900 ? 308 : width <= 1024 ? 340 : 360);
+    const rightGap = width <= 1024 ? 16 : 18;
+    return panelW + rightGap + 12;
+  }
+
   function focusScaleFor(count) {
     if (isMobileLayout()) return count > 6 ? .86 : .94;
+    if (width <= 900) return count > 10 ? .72 : .80;
+    if (width <= 1024) return count > 12 ? .78 : .90;
     if (count > 12) return .86;
     return 1.02;
   }
 
   function focusViewTarget(center, scale, panelVisible = true) {
-    const xShift = width > 900 ? 135 / scale : 0;
-    if (!isMobileLayout()) return { x: center.x + xShift, y: center.y, scale };
+    if (!isMobileLayout()) {
+      const reserve = desktopPanelReserve(panelVisible);
+      const openCenterX = (width - reserve) / 2;
+      const xShift = reserve ? (width / 2 - openCenterX) / scale : 0;
+      return { x: center.x + xShift, y: center.y, scale };
+    }
     const topSafe = 62;
     const bottomSafe = !panelVisible
       ? 24
@@ -842,16 +865,25 @@
     if (focusConnections.length <= 10) {
       if (isMobileLayout()) {
         const mobileAvail = Math.max(140, height - 62 - (Math.round(height * 0.42) + 12));
-        const rx = Math.max(108, Math.min(width * .345, 136));
-        const ry = Math.max(84, Math.min(width * .31, (mobileAvail - 34) * .425));
+        const rx = Math.max(88, Math.min(width * .285, 128));
+        const ry = Math.max(80, Math.min(width * .30, (mobileAvail - 34) * .42));
         positionRing(focusConnections, center, rx / focusScale, -Math.PI / 2, ry / focusScale);
       } else {
-        positionRing(focusConnections, center, 215 / focusScale);
+        const availW = Math.max(320, width - desktopPanelReserve(true));
+        const availH = Math.max(320, height - 130);
+        const radiusScreen = width <= 900
+          ? Math.min(215, availW * .30, availH * .32)
+          : Math.min(215, availW * .33, availH * .34);
+        positionRing(focusConnections, center, radiusScreen / focusScale);
       }
     } else {
+      const availW = Math.max(320, width - desktopPanelReserve(true));
+      const availH = Math.max(320, height - 130);
+      const outerScreen = Math.min(300, availW * .38, availH * .38);
+      const innerScreen = Math.min(178, outerScreen * .6);
       const split = Math.ceil(focusConnections.length / 2);
-      positionRing(focusConnections.slice(0, split), center, 178 / focusScale);
-      positionRing(focusConnections.slice(split), center, 300 / focusScale, -Math.PI / 2 + Math.PI / Math.max(1, focusConnections.length - split));
+      positionRing(focusConnections.slice(0, split), center, innerScreen / focusScale);
+      positionRing(focusConnections.slice(split), center, outerScreen / focusScale, -Math.PI / 2 + Math.PI / Math.max(1, focusConnections.length - split));
     }
 
     focusEdges = focusConnections.map((edge, index) => ({
@@ -862,6 +894,7 @@
       const directIds = new Set([node.id, ...focusConnections.map((edge) => edge.other)]);
       const usedSatellites = new Set();
       let satelliteIndex = 0;
+      const satDistScreen = width <= 900 ? 58 : width <= 1024 ? 70 : 84;
       for (const parentConnection of focusConnections) {
         if (satelliteIndex >= 16) break;
         const parent = nodeById.get(parentConnection.other);
@@ -876,8 +909,8 @@
           const satellite = nodeById.get(String(edge.other));
           const branchSpread = satellites.length > 1 ? .68 : 0;
           const angle = parent._focusAngle + (localIndex - (satellites.length - 1) / 2) * branchSpread;
-          satellite.targetX = parent.targetX + Math.cos(angle) * 84 / focusScale;
-          satellite.targetY = parent.targetY + Math.sin(angle) * 84 / focusScale;
+          satellite.targetX = parent.targetX + Math.cos(angle) * satDistScreen / focusScale;
+          satellite.targetY = parent.targetY + Math.sin(angle) * satDistScreen / focusScale;
           satellite._focusAngle = angle;
           satellite.targetAlpha = .52;
           satellite.focusRole = "satellite";
@@ -991,10 +1024,11 @@
   function drawEdgeChip(text, x, y, color, alpha) {
     if (!text) return;
     const mobile = isMobileLayout();
-    const fontSize = mobile ? 10.5 : 10;
-    const h = mobile ? 23 : 21;
+    const compactTablet = !mobile && width <= 900;
+    const fontSize = mobile ? 10.5 : compactTablet ? 9 : 10;
+    const h = mobile ? 23 : compactTablet ? 19 : 21;
     ctx.font = `600 ${fontSize}px ${CANVAS_FONT}`;
-    const w = ctx.measureText(text).width + (mobile ? 20 : 17);
+    const w = ctx.measureText(text).width + (mobile ? 20 : compactTablet ? 13 : 17);
     ctx.globalAlpha = Math.min(1, alpha * .98);
     roundedRect(x - w / 2, y - h / 2, w, h, h / 2);
     ctx.fillStyle = "#fbfaf7"; ctx.fill();
@@ -1072,7 +1106,7 @@
     ctx.fillStyle = center ? "rgba(251,250,247,.7)" : "#74756e";
     ctx.fillText(node.pos, x + leftPad + wordWidth + gap, point.y + .3);
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    const hitPadding = mobile ? 6 : 3;
+    const hitPadding = isCoarsePointer() ? 7 : 3;
     hitBoxes.set(node.id, { x: x - hitPadding, y: y - hitPadding, w: w + hitPadding * 2, h: h + hitPadding * 2 });
   }
 
@@ -1093,7 +1127,8 @@
       ctx.textAlign = labelOnLeft ? "right" : "left";
       ctx.fillText(node.word, p.x + (labelOnLeft ? -6 : 6), p.y - 3);
       const labelX = labelOnLeft ? p.x - labelWidth - 10 : p.x - 7;
-      hitBoxes.set(node.id, { x: labelX, y: p.y - 9, w: labelWidth + 17, h: 18 });
+      const satPad = isCoarsePointer() ? 6 : 0;
+      hitBoxes.set(node.id, { x: labelX - satPad, y: p.y - 9 - satPad, w: labelWidth + 17 + satPad * 2, h: 18 + satPad * 2 });
       ctx.textAlign = "left";
       return;
     }
@@ -1252,10 +1287,11 @@
         if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) return nodeById.get(id);
       }
     }
-    const mobile = isMobileLayout();
-    let best = null, bestDistance = selected ? (mobile ? 9 : 5) : (mobile ? 18 : 12);
-    const coarseLimit = mobile ? 24 : 13;
+    const coarse = isCoarsePointer();
+    let best = null, bestDistance = selected ? (coarse ? 10 : 5) : (coarse ? 19 : 12);
+    const coarseLimit = coarse ? 25 : 13;
     for (const node of allNodes) {
+      if (selected && isMobileLayout() && node.focusRole === "background") continue;
       const p = screen(node);
       if (Math.abs(p.x - x) > coarseLimit || Math.abs(p.y - y) > coarseLimit) continue;
       const hitRadius = selected && node.focusRole === "background" ? Math.max(2, nodeRadius(node) * .68) : nodeRadius(node);
@@ -1921,10 +1957,20 @@
     activePointers.delete(event.pointerId);
     if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
     if (wasPinching) {
-      pinchStart = null;
-      dragging = false;
-      moved = true;
-      if (!activePointers.size) canvas.classList.remove("dragging");
+      if (activePointers.size >= 2) {
+        beginPinch();
+      } else if (activePointers.size === 1) {
+        pinchStart = null;
+        const [rem] = activePointers.values();
+        dragging = true;
+        moved = true;
+        dragStart = { clientX: rem.x, clientY: rem.y, x: view.x, y: view.y };
+      } else {
+        pinchStart = null;
+        dragging = false;
+        moved = true;
+        canvas.classList.remove("dragging");
+      }
       return;
     }
     if (!dragging) {
@@ -1934,17 +1980,32 @@
     dragging = false; canvas.classList.remove("dragging");
     if (!moved) {
       const hit = hitTest(event.clientX, event.clientY);
-      if (!hit && selected && !isMobileLayout()) fitHome();
-      else if (hit?.focusRole === "background") enterFocus(hit.id, { resetTrail: true });
+      if (!hit && selected) {
+        if (isMobileLayout()) {
+          if (!panel.classList.contains("hidden") && sheetMode !== "peek") setSheetMode("peek");
+        } else {
+          fitHome();
+        }
+      } else if (hit?.focusRole === "background") enterFocus(hit.id, { resetTrail: true });
       else if (hit) enterFocus(hit.id);
     }
   });
   canvas.addEventListener("pointercancel", (event) => {
     activePointers.delete(event.pointerId);
-    pinchStart = null;
-    dragging = false;
-    moved = true;
-    canvas.classList.remove("dragging");
+    if (activePointers.size >= 2) {
+      beginPinch();
+    } else if (activePointers.size === 1) {
+      pinchStart = null;
+      const [rem] = activePointers.values();
+      dragging = true;
+      moved = true;
+      dragStart = { clientX: rem.x, clientY: rem.y, x: view.x, y: view.y };
+    } else {
+      pinchStart = null;
+      dragging = false;
+      moved = true;
+      canvas.classList.remove("dragging");
+    }
   });
   canvas.addEventListener("pointerleave", () => { if (!dragging) { hovered = null; tooltip.classList.add("hidden"); requestDraw(); } });
   canvas.addEventListener("wheel", (event) => {
@@ -2093,6 +2154,7 @@
       badge.textContent = "";
       badge.classList.add("hidden");
     }
+    syncViewportTop();
   }
 
   function syncStudyBadgeFromStorage() {
@@ -2235,7 +2297,61 @@
   $("#zoom-in")?.addEventListener("click", () => zoomBy(1.38));
   $("#zoom-out")?.addEventListener("click", () => zoomBy(1 / 1.38));
 
+  let sheetDrag = null;
+  let suppressSheetToggleClick = false;
+  const sheetBar = panel.querySelector(".panel-sheet-bar");
+  sheetBar?.addEventListener("pointerdown", (event) => {
+    if (!isMobileLayout() || event.target.closest("#panel-sheet-peek, #panel-close")) return;
+    sheetDrag = {
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      startHeight: panel.getBoundingClientRect().height,
+      moved: false,
+    };
+  });
+  window.addEventListener("pointermove", (event) => {
+    if (!sheetDrag || event.pointerId !== sheetDrag.pointerId) return;
+    const dy = event.clientY - sheetDrag.startY;
+    if (!sheetDrag.moved) {
+      if (Math.abs(dy) < 8) return;
+      sheetDrag.moved = true;
+    }
+    panel.style.transition = "none";
+    const maxH = Math.max(240, Math.round(window.innerHeight * 0.88));
+    const nextH = Math.max(64, Math.min(maxH, Math.round(sheetDrag.startHeight - dy)));
+    panel.style.height = `${nextH}px`;
+  });
+  function finishSheetDrag(event) {
+    if (!sheetDrag || event.pointerId !== sheetDrag.pointerId) return;
+    const drag = sheetDrag;
+    sheetDrag = null;
+    panel.style.transition = "";
+    const curH = panel.getBoundingClientRect().height;
+    panel.style.height = "";
+    if (!drag.moved) return;
+    suppressSheetToggleClick = true;
+    setTimeout(() => { suppressSheetToggleClick = false; }, 120);
+    const dy = event.clientY - drag.startY;
+    const ratio = curH / Math.max(1, window.innerHeight);
+    let nextMode = sheetMode;
+    if (ratio >= 0.60) {
+      nextMode = "expanded";
+    } else if (ratio <= 0.22) {
+      nextMode = "peek";
+    } else if (dy > 42) {
+      nextMode = sheetMode === "expanded" && ratio > 0.34 ? "half" : "peek";
+    } else if (dy < -42) {
+      nextMode = sheetMode === "peek" && ratio < 0.56 ? "half" : "expanded";
+    } else {
+      nextMode = "half";
+    }
+    setSheetMode(nextMode);
+  }
+  window.addEventListener("pointerup", finishSheetDrag);
+  window.addEventListener("pointercancel", finishSheetDrag);
+
   $("#panel-sheet-toggle")?.addEventListener("click", () => {
+    if (suppressSheetToggleClick) { suppressSheetToggleClick = false; return; }
     setSheetMode(sheetMode === "expanded" ? "half" : "expanded");
   });
   $("#panel-sheet-peek")?.addEventListener("click", () => {
@@ -2308,6 +2424,37 @@
     }
   });
 
-  window.addEventListener("resize", resize);
+  function syncVisualViewport() {
+    const vv = window.visualViewport;
+    const vvHeight = vv ? Math.round(vv.height) : window.innerHeight;
+    const bottomInset = vv ? Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop))) : 0;
+    document.documentElement.style.setProperty("--vv-height", `${vvHeight}px`);
+    document.documentElement.style.setProperty("--vv-bottom-inset", `${bottomInset}px`);
+    const keyboardOpen = Boolean(vv && (window.innerHeight - vv.height > 120));
+    document.documentElement.classList.toggle("keyboard-open", keyboardOpen);
+    if (keyboardOpen) {
+      const active = document.activeElement;
+      if (active && /^(INPUT|TEXTAREA)$/.test(active.tagName)) {
+        if (isMobileLayout() && panel.contains(active) && sheetMode !== "expanded") {
+          setSheetMode("expanded", { animate: false });
+        }
+        requestAnimationFrame(() => active.scrollIntoView({ block: "nearest" }));
+      }
+    }
+  }
+  document.addEventListener("focusin", (event) => {
+    const target = event.target;
+    if (!target || !/^(INPUT|TEXTAREA)$/.test(target.tagName)) return;
+    if (isMobileLayout() && panel.contains(target) && sheetMode !== "expanded") {
+      setSheetMode("expanded", { animate: false });
+    }
+    if (document.documentElement.classList.contains("keyboard-open")) {
+      requestAnimationFrame(() => target.scrollIntoView({ block: "nearest" }));
+    }
+  });
+  window.visualViewport?.addEventListener("resize", syncVisualViewport);
+  window.visualViewport?.addEventListener("scroll", syncVisualViewport);
+  window.addEventListener("resize", () => { resize(); syncVisualViewport(); });
   resize();
+  syncVisualViewport();
 })();
