@@ -1,94 +1,94 @@
-# wordcloud
+# wordcloud — Carte lexicale interactive du français
 
-Live Demo: https://jinyanshao.github.io/wordcloud/
+> **Accès direct en ligne** :
+> - **Français (interface 100 % française)** : https://jinyanshao.github.io/wordcloud/?lang=fr
+> - **English–French (`EN–FR`)** : https://jinyanshao.github.io/wordcloud/?lang=en
+> - **Chinois–Français (`中文–法语`, par défaut)** : https://jinyanshao.github.io/wordcloud/
+> - *Liens directs par mot* : [`?lang=fr&word=écrire`](https://jinyanshao.github.io/wordcloud/?lang=fr&word=%C3%A9crire) · [`?lang=en&word=aller`](https://jinyanshao.github.io/wordcloud/?lang=en&word=aller) · [`?lang=fr&word=porte`](https://jinyanshao.github.io/wordcloud/?lang=fr&word=porte)
 
-An interactive French vocabulary graph demo built from DBnary/Wiktionary-derived lexical data. Built while learning French myself, not as an academic exercise — this project doubles as evidence of a long-term commitment to living and working in French-speaking Switzerland.
+En tant qu'apprenante de français installée en Suisse romande, j'ai conçu **wordcloud** comme un outil de travail quotidien plutôt qu'un simple dictionnaire alphabétique. Je suis partie d'un constat simple : on mémorise bien mieux un mot lorsqu'on voit comment il rayonne autour d'une famille morphologique, de ses nuances d'usage, de ses antonymes et de ses faux amis.
 
-## Engineering Summary
+L'application fonctionne entièrement dans le navigateur, sans framework frontend ni serveur applicatif : le rendu Canvas, la recherche par formes fléchies (Lexique 4), les définitions Wiktionnaire chargées à la demande, le lecteur interactif de textes et la répétition espacée locale (FSRS) reposent sur des artefacts statiques reproductibles.
 
-- Static browser application backed by a reproducible lexical-data pipeline that exports `graph-data.js` and `data/build-summary.json`.
-- External linguistic sources are explicitly listed, versioned, and license-scoped, with pinned DBnary snapshot checks in the rebuild path.
-- Graph generation separates source-grounded formal relations from layout-only signals, then exports deterministic coordinates for repeatable browser rendering.
-- Automated gates validate source hashes, full rebuild invariants when raw data is present, and clean-checkout runtime consistency for the committed static release.
-- Cross-platform reproducibility work keeps graph layout stable across environments instead of depending on ad hoc generated coordinates.
-- GitHub Pages deploys the packaged static site from `main`, and CI blocks deployment when the generated build summary drifts from documentation.
-- DBnary/Démonette relations are marked as sourced; AI-assisted or hand-authored project relations are marked separately as project-reviewed, not as externally evidence-checked claims.
+---
 
-面向中文母语者的法语词汇关系网络。不是词典，而是一张可以探索的词网：全景呈现学习进阶与自然词群，聚焦呈现每个词的正式关系、法语义项与教学辨析。
+## Aperçu sur ordinateur, tablette et mobile
 
-## 产品形态
+| Ordinateur (`1440×960`) | Tablette (`768×1024`) | Mobile (`390×844`) |
+| :---: | :---: | :---: |
+| ![Vue focus sur ordinateur](docs/screenshots/desktop-focus.png) | ![Vue focus sur tablette](docs/screenshots/tablet-focus.png) | ![Vue focus sur mobile](docs/screenshots/mobile-focus.png) |
 
-- **全景词网**：9,000+ 词的交互散点图。半径表示学习进阶（越靠中心越高频、越基础），角度表示可信关系形成的自然词群，坐标构建时计算并固定，每次打开一致。
-- **聚焦词网**：点击任意词，以它为中心发散出正式关系——不同关系不同颜色，实线为确认关系，虚线为少量自动候选。侧栏词卡优先展示法语义项（Wiktionnaire），再展示中文提示与关系辨析。
-- **关系分层**：词族派生（Démonette）、明示近义/反义（Wiktionnaire/DBnary）来自可追溯数据源；`compare` 等教学辨析为 AI 辅助或手工编辑并经项目审校；拼写/读音相似只作为虚线候选，不冒充语言事实。
+---
+
+## Ce que propose l'application
+
+- **Carte globale radiale (`9 067` nœuds)** : le rayon reflète le niveau CECR et la fréquence (mots fréquents au centre, lexique plus avancé en périphérie) ; l'angle regroupe les mots par proximité sémantique et dérivationnelle calculée de façon déterministe.
+- **Graphe focalisé par mot** : un clic sur un mot déploie ses relations formelles codées par couleur (dérivation Démonette, synonymie/antonymie DBnary, comparaisons pédagogiques annotées) tout en gardant les candidats automatiques séparés en pointillés fins.
+- **Recherche par formes fléchies (`Lexique 4`)** : saisir `chevaux`, `écrivent` ou `prenaient` renvoie directement au lemme (`cheval`, `écrire`, `prendre`), avec API, genre grammatical et formes courantes cliquables pour écouter la prononciation française (audio natif Wiktionnaire / Lingua Libre avec repli synthèse vocale et préchargement compatible iOS Safari).
+- **Lecteur de textes & révision espacée (`FSRS`)** : collez un texte français pour analyser chaque mot en contexte (y compris les élisions comme `l'`), ajoutez vos propres mots, liens et notes, puis révisez avec `ts-fsrs` (rappel libre ou dictée en contexte) et exportez/fusionnez vos données en JSON entre appareils.
+- **Interface trilingue sans friction** : bascule instantanée `FR / EN / 中文` synchronisée avec l'URL (`?lang=`), mode `?lang=fr` garanti sans sinogrammes, et mode `?lang=en` enrichi de gloses anglaises sur le cœur haute fréquence.
+
+---
+
+## Architecture et garanties d'ingénierie
+
+Je me suis concentrée sur la traçabilité des données et la légèreté du runtime :
+
+- **Chargement paresseux strict** : au démarrage, le navigateur ne charge que le graphe minimal (`graph-core.js`), l'i18n et les index légers ; les `45 095` définitions Wiktionnaire (`graph-senses/`), les `48 417` clés de formes fléchies (`learning/forms/`) et les métadonnées (`learning/meta/`) sont fragmentés en 64 seaux et chargés uniquement à la demande.
+- **Séparation stricte des sources et des annotations** : les relations issues de Démonette / DBnary sont marquées `sourced` ; les comparaisons pédagogiques ou aides rédigées sont explicitement étiquetées comme annotées par le projet (`editorial_reviewed` / `ai_reviewed`), sans jamais être présentées comme des preuves lexicographiques externes.
+- **Pipeline déterministe et portes de validation CI** : les coordonnées du graphe, la connectivité (1 seule composante connexe, 0 nœud isolé), la cohérence des fragments et la non-régression documentaire sont vérifiées automatiquement avant tout déploiement sur GitHub Pages.
+
+### Lancer en local & vérifier
+
+```bash
+# 1. Démarrer le serveur de prévisualisation statique
+bun scripts/preview.mjs . 8877
+# Ou avec Python : python3 -m http.server 8877
+
+# 2. Exécuter la suite complète de tests et contrôles
+bun test
+python3 -m unittest discover -s tests -p "test_*.py"
+python3 scripts/validate_runtime.py
+python3 scripts/split_runtime.py --check
+python3 scripts/validate_learning.py
+
+# 3. Exécuter la recette Playwright multi-écrans (desktop, mobile 360/390, tablette 768/820/1024)
+bun scripts/final_acceptance.mjs
+```
+
+Pour la reconstruction complète depuis les sources brutes (`FLELex`, `Lexique 4`, `Démonette 2`, `DBnary`, `CFDICT`, `RL-fr`), voir [DATA_PIPELINE.md](DATA_PIPELINE.md) et [learning/SOURCES.md](learning/SOURCES.md).
+
+---
+
+## English Summary
+
+**wordcloud** is a zero-framework, static browser French lexical graph I built while learning French in French-speaking Switzerland. Instead of treating vocabulary as an isolated alphabetical list, it organizes `9,046` eligible French words radially by CEFR level and frequency, and expands each selected word into a typed constellation of derivations, synonyms, antonyms, pedagogical nuances, and confusables.
+
+- **Three UI modes**: [Pure French (`?lang=fr`)](https://jinyanshao.github.io/wordcloud/?lang=fr), [English–French (`?lang=en`)](https://jinyanshao.github.io/wordcloud/?lang=en), and [Chinese–French (default)](https://jinyanshao.github.io/wordcloud/), with shareable `?word=` deep links.
+- **Learning workflow**: inflected-form search (`chevaux → cheval`), native French audio pronunciation with iOS Safari gesture-safe prefetch, an interactive text reader with elision breakdown, personal notes/links, local `ts-fsrs` spaced repetition, and JSON cross-device backup/merge.
+- **Verified engineering**: deterministic graph export (`9,067` rendered nodes, `9,187` formal relations, `45,095` French definitions, single connected component), 64-shard lazy loading, `50/50` automated unit tests (`bun test` + `unittest`), and multi-viewport Playwright + `axe-core` acceptance checks across desktop (`1440×960`), mobile (`360×780`, `390×844`), and tablet (`768×1024`, `820×1180`, `1024×768`).
+
+---
+
+## 中文说明
+
+面向中文母语者与法语学习者的交互式法语词汇关系网络（支持 `中文 / Français / English` 三语实时切换与单字深链直达）：
 
 当前规模（见 `data/build-summary.json`）：9,067 个渲染节点 · 9,187 条正式关系 · 21,055 条布局连接 · 45,095 条法语义项定义 · 74.2% 主词至少有一条正式关系 · 全图单连通分量。
 
-## 快速开始
+---
 
-浏览器直接用静态文件即可，无需构建。仓库保留已经导出的 `graph-data.js`，所以可以直接打开本地页面：
+## Sources linguistiques et licences / Data Sources & Licenses
 
-```bash
-python3 -m http.server 8000
-# 打开 http://localhost:8000/index.html
-```
-
-## 数据管线
-
-浏览器只消费 `graph-data.js`。原始数据、SQLite、中间 JSON 和报告体积较大，不随仓库提交；需要重建时再下载来源数据并生成到 `data/raw/`、`data/processed/` 和 `data/reports/`。
-
-```bash
-python3 -m pip install -r requirements-build.txt
-pnpm install
-
-python3 scripts/build_data.py build        # 词库（FleLex + Lexique + CFDICT）
-python3 scripts/apply_audit_review.py      # 应用 v1 分层抽检决定
-python3 scripts/build_data.py sync-review
-python3 scripts/build_graph.py             # 关系图：候选、正式边、制图边
-node scripts/layout.mjs                    # 确定性坐标
-python3 scripts/export_runtime.py          # 导出浏览器载荷与 data/build-summary.json
-python3 scripts/build_summary.py           # 可单独从 graph-data.js 刷新构建摘要
-python3 scripts/validate_runtime.py        # clean checkout 静态发布校验（同 pnpm check）
-python3 scripts/validate_data.py           # full rebuild / data-quality 校验（同 pnpm check:full，需要 raw/processed 数据）
-```
-
-辅助工具：
-
-- `python3 scripts/build_gap_list.py` — 核心词缺口清单（哪些高频词最缺正式关系）
-- `python3 scripts/ai_compare_draft.py` — 为高频近义对起草 `compare` 教学辨析（completion API，人工接受后以 `ai_reviewed` 入库）
-- `python3 scripts/ai_first_edge_draft.py` — 为零关系核心词起草首条正式关系（同上）
-
-完整说明见 [DATA_PIPELINE.md](DATA_PIPELINE.md)。
-
-### AI 起草配置
-
-两个 AI 起草脚本读取环境变量 `WORDCLOUD_API_KEY` / `WORDCLOUD_MODEL` / `WORDCLOUD_API_BASE`，或项目根目录的 `.env.local`（已被 `.gitignore` 忽略，请勿提交密钥）。AI 草稿一律先写入 `data/processed/ai-*-drafts.json`，通过结构与端点校验并被人工接受后，下次 `build_graph.py` 重建时才进入正式词网；它们不标记为 DBnary/Démonette sourced，也不声称逐项外部证据已自动证明。
-
-## 数据来源与许可
-
-| 来源 | 用途 | 许可 |
+| Source | Rôle | Licence |
 |---|---|---|
-| [FLELex / Beacco](https://cental.uclouvain.be/cefrlex/flelex/download/) | CEFR 等级与频率 | CC BY-NC-SA 4.0（**非商业**） |
-| [Lexique 4.00](https://www.lexique.org/) | 词形索引、IPA 音标、名词性别与频率 | CC BY-SA 4.0 |
-| [Démonette 2.0](https://demonette.fr/) | 直接派生与词族 | CC BY-SA 4.0 |
-| [DBnary（Wiktionnaire）](https://kaiko.getalp.org/about-dbnary/) | 法语义项、例句、明示近义/反义 | CC BY-SA 3.0+ |
-| [CFDICT](https://chine.in/mandarin/dictionnaire/CFDICT/) | 中文释义提示 | CC BY-SA 3.0 |
-| [RL-fr / BEL-RL-fr v3.2（ATILF）](https://doi.org/10.82270/lexical-system-fr/v3.2) | 语境搭配与真实语料短摘录 | CC BY 4.0（原引文作品版权独立） |
-| [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | FSRS 间隔重复记忆调度 | MIT（见 `learning/vendor/ts-fsrs.LICENSE.txt`） |
+| [FLELex / Beacco](https://cental.uclouvain.be/cefrlex/flelex/download/) | Niveaux CEFR et position radiale | CC BY-NC-SA 4.0 (**non commercial**) |
+| [Lexique 4.00](https://www.lexique.org/) | Index des formes fléchies, API, genre, fréquences | CC BY-SA 4.0 |
+| [Démonette 2.0](https://demonette.fr/) | Dérivation morphologique et familles lexicales | CC BY-SA 4.0 |
+| [DBnary / Wiktionnaire](https://kaiko.getalp.org/about-dbnary/) | Définitions françaises, exemples, synonymes/antonymes | CC BY-SA 3.0+ |
+| [CFDICT](https://chine.in/mandarin/dictionnaire/CFDICT/) | Gloses chinoises de référence | CC BY-SA 3.0 |
+| [RL-fr & BEL-RL-fr v3.2 (ATILF)](https://doi.org/10.82270/lexical-system-fr/v3.2) | Collocations et courts extraits attestés | CC BY 4.0 (droits des œuvres cités réservés) |
+| [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | Algorithme local de répétition espacée FSRS | MIT (`learning/vendor/ts-fsrs.LICENSE.txt`) |
 
-每个核心构建来源的版本、哈希与用途登记在 `data/sources.json`；学习资源署名与边界说明见 [learning/SOURCES.md](learning/SOURCES.md)。
-
-## 许可
-
-- **软件代码**：本项目自有源码采用 MIT 许可证发布（见 [LICENSE](LICENSE)）。
-- **第三方语言学数据与衍生词网产物**：受上表各上游数据源许可约束，**不属于 MIT 授权范围**。**特别注意 FLELex 为 CC BY-NC-SA 4.0，包含其分级或频率衍生信息的词网数据产物不得用于商业用途**；再分发基于 Lexique 4 / Démonette 2 / DBnary / CFDICT 的数据产物时，须保留署名并以相同方式共享（CC BY-SA），同时遵守 `data/sources.json` 中对局部审校种子（`data.js`）的限制声明。
-
-## 仓库结构
-
-```
-index.html / app.js / styles.css   浏览器端（无框架，canvas 渲染）
-graph-data.js                      生成的浏览器载荷（勿手改）
-scripts/                           数据管线与 AI 起草脚本
-sql/schema.sql                     SQLite 结构
-data/sources.json                  来源登记
-```
+- **Code applicatif** : licence **MIT** (voir [LICENSE](LICENSE)).
+- **Données linguistiques et dérivés du graphe** : soumis aux licences amont ci-dessus (en particulier **FLELex CC BY-NC-SA 4.0**, usage non commercial uniquement) ; détails complets dans [NOTICE.md](NOTICE.md), `data/sources.json` et [learning/SOURCES.md](learning/SOURCES.md).
