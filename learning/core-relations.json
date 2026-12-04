@@ -37,1120 +37,1440 @@
       "b": 13435,
       "relation": "ant",
       "label": "去 vs 来",
-      "explanation": "aller（去，远离说话者）与 venir（来，朝向说话者）是最核心的位移反义对。"
+      "explanation": "aller（去，远离说话者）与 venir（来，朝向说话者）是最核心的位移反义对。",
+      "label_fr": "Aller vs venir",
+      "explanation_fr": "« Aller » indique un mouvement vers un lieu éloigné du locuteur ; « venir » indique un mouvement vers le locuteur ou son interlocuteur."
     },
     {
       "a": 406,
       "b": 9287,
       "relation": "compare",
       "label": "去向 vs 出发",
-      "explanation": "aller 强调目的地（aller à Paris），partir 强调离开起点（partir de Lyon / partir pour Paris）。"
+      "explanation": "aller 强调目的地（aller à Paris），partir 强调离开起点（partir de Lyon / partir pour Paris）。",
+      "label_fr": "Aller vs partir",
+      "explanation_fr": "« Aller » met l’accent sur la destination (aller à Paris) ; « partir » met l’accent sur le départ depuis un point d’origine (partir de Lyon)."
     },
     {
       "a": 406,
       "b": 802,
       "relation": "compare",
       "label": "前往 vs 到达",
-      "explanation": "aller 表示前往的过程，arriver 表示抵达终点。"
+      "explanation": "aller 表示前往的过程，arriver 表示抵达终点。",
+      "label_fr": "Aller vs arriver",
+      "explanation_fr": "« Aller » décrit le trajet ou le déplacement en cours ; « arriver » exprime l’atteinte de la destination finale."
     },
     {
       "a": 406,
       "b": 11108,
       "relation": "compare",
       "label": "去 vs 回去",
-      "explanation": "retourner 表示回到之前去过的地方（远离当前说话点），与 revenir（回到当前说话点）对应。"
+      "explanation": "retourner 表示回到之前去过的地方（远离当前说话点），与 revenir（回到当前说话点）对应。",
+      "label_fr": "Aller vs retourner",
+      "explanation_fr": "« Retourner » signifie revenir dans un lieu où l’on est déjà allé (loin du point d’énonciation), par opposition à « revenir »."
     },
     {
       "a": 406,
       "b": 13690,
       "relation": "syn",
       "label": "出行扩展",
-      "explanation": "voyager 表示长途旅行、出差，与日常位移 aller 形成频率梯度。"
+      "explanation": "voyager 表示长途旅行、出差，与日常位移 aller 形成频率梯度。",
+      "label_fr": "Déplacement étendu",
+      "explanation_fr": "« Voyager » désigne un déplacement sur une longue distance (loisir ou travail), là où « aller » reste le verbe de mouvement quotidien."
     },
     {
       "a": 13435,
       "b": 9287,
       "relation": "ant",
       "label": "来 vs 离开",
-      "explanation": "venir（到来）与 partir（出发离开）构成基本来去反义。"
+      "explanation": "venir（到来）与 partir（出发离开）构成基本来去反义。",
+      "label_fr": "Venir vs partir",
+      "explanation_fr": "« Venir » (arriver vers ici) et « partir » (quitter un lieu) forment l’opposition de base des déplacements."
     },
     {
       "a": 13435,
       "b": 802,
       "relation": "compare",
       "label": "来 vs 到达",
-      "explanation": "venir 强调朝向说话者移动，arriver 强调抵达结果。"
+      "explanation": "venir 强调朝向说话者移动，arriver 强调抵达结果。",
+      "label_fr": "Venir vs arriver",
+      "explanation_fr": "« Venir » marque l’orientation vers le locuteur ; « arriver » souligne le moment précis où l’on parvient à destination."
     },
     {
       "a": 13435,
       "b": 11130,
       "relation": "compare",
       "label": "来 vs 回来",
-      "explanation": "revenir（回到说话者所在处）与 retourner（回到另一处）是法语最易混对比。"
+      "explanation": "revenir（回到说话者所在处）与 retourner（回到另一处）是法语最易混对比。",
+      "label_fr": "Venir vs revenir",
+      "explanation_fr": "« Revenir » signifie venir de nouveau à l’endroit où se trouve le locuteur, à ne pas confondre avec « retourner »."
     },
     {
       "a": 9287,
       "b": 802,
       "relation": "ant",
       "label": "出发 vs 到达",
-      "explanation": "partir（出发）与 arriver（到达）是出行场景的核心反义词。"
+      "explanation": "partir（出发）与 arriver（到达）是出行场景的核心反义词。",
+      "label_fr": "Partir vs arriver",
+      "explanation_fr": "« Partir » (quitter le point de départ) et « arriver » (parvenir à destination) encadrent tout trajet."
     },
     {
       "a": 9287,
       "b": 11085,
       "relation": "ant",
       "label": "离开 vs 留下",
-      "explanation": "partir（离开）与 rester（留下、待在原地）互为反义。"
+      "explanation": "partir（离开）与 rester（留下、待在原地）互为反义。",
+      "label_fr": "Partir vs rester",
+      "explanation_fr": "« Partir » (s’en aller) s’oppose directement à « rester » (demeurer sur place)."
     },
     {
       "a": 11130,
       "b": 11108,
       "relation": "compare",
       "label": "回来 vs 回去",
-      "explanation": "revenir 朝向说话人当前位置，retourner 远离说话人当前位置。"
+      "explanation": "revenir 朝向说话人当前位置，retourner 远离说话人当前位置。",
+      "label_fr": "Revenir vs retourner",
+      "explanation_fr": "« Revenir » ramène vers l’endroit où l’on parle actuellement ; « retourner » ramène vers un autre lieu déjà visité."
     },
     {
       "a": 11130,
       "b": 10995,
       "relation": "compare",
       "label": "回来 vs 回家",
-      "explanation": "rentrer 特指回到家里、国内或室内，日常口语极高频。"
+      "explanation": "rentrer 特指回到家里、国内或室内，日常口语极高频。",
+      "label_fr": "Revenir vs rentrer",
+      "explanation_fr": "« Rentrer » s’emploie spécifiquement pour revenir chez soi, dans son pays ou à l’intérieur d’un bâtiment."
     },
     {
       "a": 9976,
       "b": 3672,
       "relation": "compare",
       "label": "能够 vs 必须",
-      "explanation": "pouvoir（能够/可以）与 devoir（应该/必须）是法语最常用的情态动词对。"
+      "explanation": "pouvoir（能够/可以）与 devoir（应该/必须）是法语最常用的情态动词对。",
+      "label_fr": "Pouvoir vs devoir",
+      "explanation_fr": "« Pouvoir » exprime la possibilité ou la permission ; « devoir » exprime l’obligation ou la probabilité."
     },
     {
       "a": 9976,
       "b": 13685,
       "relation": "compare",
       "label": "能够 vs 想要",
-      "explanation": "pouvoir（客观能力或允许）与 vouloir（主观意愿）常成对使用（vouloir, c'est pouvoir）。"
+      "explanation": "pouvoir（客观能力或允许）与 vouloir（主观意愿）常成对使用（vouloir, c'est pouvoir）。",
+      "label_fr": "Pouvoir vs vouloir",
+      "explanation_fr": "« Pouvoir » relève de la capacité ou des conditions objectives ; « vouloir » exprime la volonté personnelle."
     },
     {
       "a": 9976,
       "b": 11753,
       "relation": "compare",
       "label": "能够 vs 会做",
-      "explanation": "pouvoir 表示条件允许（Je peux nager aujourd'hui），savoir 表示掌握技能（Je sais nager）。"
+      "explanation": "pouvoir 表示条件允许（Je peux nager aujourd'hui），savoir 表示掌握技能（Je sais nager）。",
+      "label_fr": "Pouvoir vs savoir",
+      "explanation_fr": "« Pouvoir » indique que les circonstances permettent l’action (Je peux nager aujourd’hui) ; « savoir » indique la maîtrise d’un savoir-faire (Je sais nager)."
     },
     {
       "a": 3672,
       "b": 5089,
       "relation": "compare",
       "label": "主语 devoir vs 无人称 il faut",
-      "explanation": "devoir 接具体人称主语（je dois），falloir 只用无人称（il faut + 不定式 / que 虚拟式）。"
+      "explanation": "devoir 接具体人称主语（je dois），falloir 只用无人称（il faut + 不定式 / que 虚拟式）。",
+      "label_fr": "Devoir vs falloir",
+      "explanation_fr": "« Devoir » prend un sujet personnel (je dois partir) ; « falloir » est toujours impersonnel (il faut partir / il faut que je parte)."
     },
     {
       "a": 5089,
       "b": 13685,
       "relation": "compare",
       "label": "必要 vs 意愿",
-      "explanation": "il faut（客观必要）与 vouloir（个人想要）常用于表达理由与选择。"
+      "explanation": "il faut（客观必要）与 vouloir（个人想要）常用于表达理由与选择。",
+      "label_fr": "Falloir vs vouloir",
+      "explanation_fr": "« Il faut » exprime une nécessité objective ou extérieure, tandis que « vouloir » exprime un souhait personnel."
     },
     {
       "a": 14232,
       "b": 1157,
       "relation": "compare",
       "label": "法语两大助动词",
-      "explanation": "être 与 avoir 既是最核心实义动词，也是构成复合过去时的两大助动词。"
+      "explanation": "être 与 avoir 既是最核心实义动词，也是构成复合过去时的两大助动词。",
+      "label_fr": "Les deux auxiliaires",
+      "explanation_fr": "« Être » et « avoir » sont à la fois des verbes pleins essentiels et les deux auxiliaires des temps composés (passé composé, plus-que-parfait…)."
     },
     {
       "a": 14232,
       "b": 3665,
       "relation": "compare",
       "label": "状态 vs 变成",
-      "explanation": "être 表示静态状态，devenir 表示状态的变化过程。"
+      "explanation": "être 表示静态状态，devenir 表示状态的变化过程。",
+      "label_fr": "État vs changement",
+      "explanation_fr": "« Être » décrit un état stable ; « devenir » marque le passage d’un état à un autre."
     },
     {
       "a": 14232,
       "b": 11841,
       "relation": "compare",
       "label": "是 vs 似乎是",
-      "explanation": "sembler（似乎、看起来）比 être 更委婉、带主观判断。"
+      "explanation": "sembler（似乎、看起来）比 être 更委婉、带主观判断。",
+      "label_fr": "Être vs sembler",
+      "explanation_fr": "« Sembler » atténue l’affirmation par rapport à « être » en introduisant une impression ou un jugement subjectif."
     },
     {
       "a": 14232,
       "b": 9199,
       "relation": "compare",
       "label": "是 vs 显得",
-      "explanation": "paraître 侧重外在表现出的印象，与 sembler 同属系动词族。"
+      "explanation": "paraître 侧重外在表现出的印象，与 sembler 同属系动词族。",
+      "label_fr": "Être vs paraître",
+      "explanation_fr": "« Paraître » met l’accent sur l’apparence extérieure perçue, dans la même famille d’attributs que « sembler »."
     },
     {
       "a": 14232,
       "b": 4952,
       "relation": "syn",
       "label": "存在",
-      "explanation": "exister 强调客观存在，对应 être 的哲学与存在义项。"
+      "explanation": "exister 强调客观存在，对应 être 的哲学与存在义项。",
+      "label_fr": "Existence réelle",
+      "explanation_fr": "« Exister » insiste sur la réalité objective ou philosophique de l’existence, correspondant au sens fort de « être »."
     },
     {
       "a": 11753,
       "b": 2928,
       "relation": "compare",
       "label": "知道事实 vs 认识熟悉",
-      "explanation": "savoir 接从句或动词（知道某事/会某技能），connaître 接名词（认识某人/熟悉某地）。"
+      "explanation": "savoir 接从句或动词（知道某事/会某技能），connaître 接名词（认识某人/熟悉某地）。",
+      "label_fr": "Savoir vs connaître",
+      "explanation_fr": "« Savoir » est suivi d’une proposition ou d’un infinitif (savoir que…, savoir faire) ; « connaître » est suivi d’un nom (connaître quelqu’un, un lieu)."
     },
     {
       "a": 11753,
       "b": 6383,
       "relation": "ant",
       "label": "知道 vs 不知道",
-      "explanation": "ignorer（不知道、忽视）是 savoir 的正式反义词。"
+      "explanation": "ignorer（不知道、忽视）是 savoir 的正式反义词。",
+      "label_fr": "Savoir vs ignorer",
+      "explanation_fr": "« Ignorer » (ne pas savoir, méconnaître) est l’antonyme soutenu de « savoir »."
     },
     {
       "a": 11753,
       "b": 2769,
       "relation": "compare",
       "label": "知道 vs 理解",
-      "explanation": "savoir 是知晓信息，comprendre 是真正理解含义。"
+      "explanation": "savoir 是知晓信息，comprendre 是真正理解含义。",
+      "label_fr": "Savoir vs comprendre",
+      "explanation_fr": "« Savoir » signifie détenir une information ; « comprendre » signifie en saisir le sens profond ou les raisons."
     },
     {
       "a": 692,
       "b": 2769,
       "relation": "cause",
       "label": "学习 → 理解",
-      "explanation": "apprendre（学习/学会）与 comprendre（理解）构成学习闭环。"
+      "explanation": "apprendre（学习/学会）与 comprendre（理解）构成学习闭环。",
+      "label_fr": "Apprendre → comprendre",
+      "explanation_fr": "« Apprendre » (acquérir une connaissance) mène naturellement à « comprendre » (en assimiler la logique)."
     },
     {
       "a": 692,
       "b": 4712,
       "relation": "ant",
       "label": "学 vs 教",
-      "explanation": "apprendre（学，也可表“教给某人”）与 enseigner（教授、教学）互为视角反义。"
+      "explanation": "apprendre（学，也可表“教给某人”）与 enseigner（教授、教学）互为视角反义。",
+      "label_fr": "Apprendre vs enseigner",
+      "explanation_fr": "« Enseigner » désigne l’action du professeur qui transmet, alors qu’« apprendre » désigne le plus souvent l’élève qui acquiert (ou le fait d’apprendre quelque chose à quelqu’un)."
     },
     {
       "a": 4762,
       "b": 12108,
       "relation": "ant",
       "label": "进入 vs 出去",
-      "explanation": "entrer（进入）与 sortir（离开/出门）是最基础的空间反义动词。"
+      "explanation": "entrer（进入）与 sortir（离开/出门）是最基础的空间反义动词。",
+      "label_fr": "Entrer vs sortir",
+      "explanation_fr": "« Entrer » (pénétrer à l’intérieur) et « sortir » (aller dehors) forment l’opposition spatiale fondamentale."
     },
     {
       "a": 8268,
       "b": 3631,
       "relation": "ant",
       "label": "上去 vs 下去",
-      "explanation": "monter（上升/上车）与 descendre（下降/下车）互为反义。"
+      "explanation": "monter（上升/上车）与 descendre（下降/下车）互为反义。",
+      "label_fr": "Monter vs descendre",
+      "explanation_fr": "« Monter » (aller vers le haut ou monter dans un véhicule) s’oppose à « descendre » (aller vers le bas ou quitter un véhicule)."
     },
     {
       "a": 9074,
       "b": 5185,
       "relation": "ant",
       "label": "打开 vs 关闭",
-      "explanation": "ouvrir（打开/营业）与 fermer（关闭/打烊）互为反义。"
+      "explanation": "ouvrir（打开/营业）与 fermer（关闭/打烊）互为反义。",
+      "label_fr": "Ouvrir vs fermer",
+      "explanation_fr": "« Ouvrir » (débloquer un accès ou démarrer un commerce) s’oppose à « fermer »."
     },
     {
       "a": 2664,
       "b": 5280,
       "relation": "ant",
       "label": "开始 vs 结束",
-      "explanation": "commencer（开始）与 finir（结束/完成）互为反义。"
+      "explanation": "commencer（开始）与 finir（结束/完成）互为反义。",
+      "label_fr": "Commencer vs finir",
+      "explanation_fr": "« Commencer » marque le début d’une action ou d’une période ; « finir » en marque l’achèvement."
     },
     {
       "a": 2283,
       "b": 13173,
       "relation": "cause",
       "label": "寻找 → 找到",
-      "explanation": "chercher（寻找过程）与 trouver（找到结果）构成典型动作—结果对。"
+      "explanation": "chercher（寻找过程）与 trouver（找到结果）构成典型动作—结果对。",
+      "label_fr": "Chercher → trouver",
+      "explanation_fr": "« Chercher » exprime l’effort ou la quête en cours ; « trouver » en exprime le résultat réussi."
     },
     {
       "a": 9426,
       "b": 5666,
       "relation": "ant",
       "label": "失去/输 vs 赢得/赚",
-      "explanation": "perdre（丢失/输掉）与 gagner（赢得/赚取）互为反义。"
+      "explanation": "perdre（丢失/输掉）与 gagner（赢得/赚取）互为反义。",
+      "label_fr": "Perdre vs gagner",
+      "explanation_fr": "« Perdre » (égarer un objet ou essuyer une défaite) s’oppose à « gagner » (remporter ou obtenir un revenu)."
     },
     {
       "a": 3902,
       "b": 9997,
       "relation": "ant",
       "label": "给 vs 拿",
-      "explanation": "donner（给出）与 prendre（拿取）是最基本的双向动作反义。"
+      "explanation": "donner（给出）与 prendre（拿取）是最基本的双向动作反义。",
+      "label_fr": "Donner vs prendre",
+      "explanation_fr": "« Donner » (céder à autrui) et « prendre » (saisir ou emporter) décrivent deux directions opposées de transfert."
     },
     {
       "a": 3902,
       "b": 10781,
       "relation": "ant",
       "label": "给 vs 收",
-      "explanation": "donner（给予）与 recevoir（收到/接待）构成施受反义对。"
+      "explanation": "donner（给予）与 recevoir（收到/接待）构成施受反义对。",
+      "label_fr": "Donner vs recevoir",
+      "explanation_fr": "« Donner » correspond au point de vue de celui qui offre ; « recevoir » à celui qui accueille ou obtient."
     },
     {
       "a": 3902,
       "b": 8901,
       "relation": "compare",
       "label": "普通给 vs 赠送",
-      "explanation": "offrir 强调作为礼物赠送或主动提供，比 donner 更正式温暖。"
+      "explanation": "offrir 强调作为礼物赠送或主动提供，比 donner 更正式温暖。",
+      "label_fr": "Donner vs offrir",
+      "explanation_fr": "« Offrir » insiste sur le geste gratuit, généreux ou poli (cadeau, service), plus soutenu que « donner »."
     },
     {
       "a": 10370,
       "b": 4590,
       "relation": "ant",
       "label": "借出 vs 借入",
-      "explanation": "prêter（借给别人）与 emprunter（向别人借来）是法语最高频易混反义对。"
+      "explanation": "prêter（借给别人）与 emprunter（向别人借来）是法语最高频易混反义对。",
+      "label_fr": "Prêter vs emprunter",
+      "explanation_fr": "« Prêter » signifie confier temporairement quelque chose à quelqu’un ; « emprunter » signifie le demander et le recevoir temporairement."
     },
     {
       "a": 132,
       "b": 13429,
       "relation": "ant",
       "label": "买 vs 卖",
-      "explanation": "acheter（购买）与 vendre（出售）构成交易反义对。"
+      "explanation": "acheter（购买）与 vendre（出售）构成交易反义对。",
+      "label_fr": "Acheter vs vendre",
+      "explanation_fr": "« Acheter » (acquérir contre paiement) et « vendre » (céder contre paiement) forment l’axe du commerce."
     },
     {
       "a": 132,
       "b": 9372,
       "relation": "cause",
       "label": "购买 → 付款",
-      "explanation": "acheter（买下商品）与 payer（支付款项）紧密配合。"
+      "explanation": "acheter（买下商品）与 payer（支付款项）紧密配合。",
+      "label_fr": "Acheter → payer",
+      "explanation_fr": "« Acheter » désigne l’acte d’acquisition ; « payer » désigne le règlement de la somme due."
     },
     {
       "a": 9372,
       "b": 3308,
       "relation": "compare",
       "label": "人付款 vs 物花费",
-      "explanation": "payer 主语是人（Je paie 10 CHF），coûter 主语是物（Ça coûte 10 CHF）。"
+      "explanation": "payer 主语是人（Je paie 10 CHF），coûter 主语是物（Ça coûte 10 CHF）。",
+      "label_fr": "Payer vs coûter",
+      "explanation_fr": "La personne « paie » un montant (Je paie 10 CHF), tandis que l’objet « coûte » un prix (Ce livre coûte 10 CHF)."
     },
     {
       "a": 3587,
       "b": 11499,
       "relation": "ant",
       "label": "问/请求 vs 回答",
-      "explanation": "demander（提问/请求）与 répondre（回答/回复）构成问答核心对。"
+      "explanation": "demander（提问/请求）与 répondre（回答/回复）构成问答核心对。",
+      "label_fr": "Demander vs répondre",
+      "explanation_fr": "« Demander » formule une question ou une requête ; « répondre » y apporte une réplique."
     },
     {
       "a": 13862,
       "b": 4724,
       "relation": "compare",
       "label": "主动听 vs 听到",
-      "explanation": "écouter 强调主动倾听，entendre 强调自然听见声音。"
+      "explanation": "écouter 强调主动倾听，entendre 强调自然听见声音。",
+      "label_fr": "Écouter vs entendre",
+      "explanation_fr": "« Écouter » est une attention volontaire ; « entendre » est la perception auditive involontaire."
     },
     {
       "a": 13641,
       "b": 10873,
       "relation": "compare",
       "label": "看见 vs 主动看",
-      "explanation": "voir 强调视觉结果（看见），regarder 强调主动注视/观看。"
+      "explanation": "voir 强调视觉结果（看见），regarder 强调主动注视/观看。",
+      "label_fr": "Voir vs regarder",
+      "explanation_fr": "« Voir » est la perception visuelle simple ; « regarder » implique une attention dirigée et volontaire."
     },
     {
       "a": 13641,
       "b": 8273,
       "relation": "cause",
       "label": "展示 → 看见",
-      "explanation": "montrer（给别人看/展示）对应 voir（看见）。"
+      "explanation": "montrer（给别人看/展示）对应 voir（看见）。",
+      "label_fr": "Montrer → voir",
+      "explanation_fr": "« Montrer » consiste à placer sous les yeux d’autrui pour lui permettre de « voir »."
     },
     {
       "a": 7463,
       "b": 13871,
       "relation": "compare",
       "label": "读 vs 写",
-      "explanation": "lire（阅读）与 écrire（书写）是语言输入输出核心对。"
+      "explanation": "lire（阅读）与 écrire（书写）是语言输入输出核心对。",
+      "label_fr": "Lire vs écrire",
+      "explanation_fr": "« Lire » (comprendre un écrit) et « écrire » (produire un écrit) constituent les deux versants complémentaires de l’écrit."
     },
     {
       "a": 7849,
       "b": 3265,
       "relation": "compare",
       "label": "走 vs 跑",
-      "explanation": "marcher（步行/运转）与 courir（奔跑）构成速度梯度对比。"
+      "explanation": "marcher（步行/运转）与 courir（奔跑）构成速度梯度对比。",
+      "label_fr": "Marcher vs courir",
+      "explanation_fr": "« Marcher » désigne le déplacement à pied à allure normale ; « courir » implique la vitesse."
     },
     {
       "a": 351,
       "b": 4448,
       "relation": "ant",
       "label": "喜欢 vs 讨厌",
-      "explanation": "aimer（喜欢/爱）与 détester（讨厌/憎恨）互为反义。"
+      "explanation": "aimer（喜欢/爱）与 détester（讨厌/憎恨）互为反义。",
+      "label_fr": "Aimer vs détester",
+      "explanation_fr": "« Aimer » (éprouver de l’affection ou du goût) s’oppose à « détester » (éprouver de l’aversion)."
     },
     {
       "a": 351,
       "b": 10302,
       "relation": "compare",
       "label": "喜欢 vs 更喜欢",
-      "explanation": "préférer 用于两者比较中表达更偏好哪一个。"
+      "explanation": "préférer 用于两者比较中表达更偏好哪一个。",
+      "label_fr": "Aimer vs préférer",
+      "explanation_fr": "« Préférer » permet de hiérarchiser deux goûts ou deux options (aimer mieux X que Y)."
     },
     {
       "a": 7791,
       "b": 1499,
       "relation": "compare",
       "label": "吃 vs 喝",
-      "explanation": "manger（吃）与 boire（喝）是餐饮最基本动词对。"
+      "explanation": "manger（吃）与 boire（喝）是餐饮最基本动词对。",
+      "label_fr": "Manger vs boire",
+      "explanation_fr": "« Manger » concerne les aliments solides ; « boire » concerne les liquides."
     },
     {
       "a": 3913,
       "b": 11576,
       "relation": "ant",
       "label": "睡觉 vs 醒来",
-      "explanation": "dormir（睡觉）与 réveiller（唤醒/se réveiller 醒来）互为反义。"
+      "explanation": "dormir（睡觉）与 réveiller（唤醒/se réveiller 醒来）互为反义。",
+      "label_fr": "Dormir vs réveiller",
+      "explanation_fr": "« Dormir » (être dans le sommeil) s’oppose à « réveiller » / « se réveiller » (sortir du sommeil)."
     },
     {
       "a": 13068,
       "b": 11027,
       "relation": "ant",
       "label": "工作 vs 休息",
-      "explanation": "travailler（工作/学习）与 se reposer（休息）互为反义。"
+      "explanation": "travailler（工作/学习）与 se reposer（休息）互为反义。",
+      "label_fr": "Travailler vs se reposer",
+      "explanation_fr": "« Travailler » (fournir un effort professionnel ou intellectuel) s’oppose à « se reposer » (récupérer)."
     },
     {
       "a": 13068,
       "b": 7193,
       "relation": "compare",
       "label": "工作 vs 玩耍",
-      "explanation": "travailler（工作）与 jouer（玩/演奏/扮演）构成日常对照。"
+      "explanation": "travailler（工作）与 jouer（玩/演奏/扮演）构成日常对照。",
+      "label_fr": "Travailler vs jouer",
+      "explanation_fr": "« Travailler » relève de l’activité sérieuse ou productive ; « jouer » relève du loisir, du sport ou de la musique."
     },
     {
       "a": 6145,
       "b": 8133,
       "relation": "compare",
       "label": "小时 vs 分钟",
-      "explanation": "heure（小时/点钟）与 minute（分钟）构成基础时间刻度。"
+      "explanation": "heure（小时/点钟）与 minute（分钟）构成基础时间刻度。",
+      "label_fr": "Heure vs minute",
+      "explanation_fr": "« Heure » (60 minutes ou moment de la journée) et « minute » forment les unités de base du temps courant."
     },
     {
       "a": 6145,
       "b": 12739,
       "relation": "compare",
       "label": "时刻 vs 时间",
-      "explanation": "heure 指具体几点或小时数，temps 指抽象时间（或天气）。"
+      "explanation": "heure 指具体几点或小时数，temps 指抽象时间（或天气）。",
+      "label_fr": "Heure vs temps",
+      "explanation_fr": "« Heure » désigne un moment précis ou une durée horaire ; « temps » désigne la durée générale (ou la météo)."
     },
     {
       "a": 6145,
       "b": 8216,
       "relation": "compare",
       "label": "小时 vs 片刻",
-      "explanation": "moment 表示一段或某一瞬间，常与 heure 对比时间长短。"
+      "explanation": "moment 表示一段或某一瞬间，常与 heure 对比时间长短。",
+      "label_fr": "Heure vs moment",
+      "explanation_fr": "« Moment » désigne un instant ou une période indéterminée, contrairement à la mesure précise de l’« heure »."
     },
     {
       "a": 7935,
       "b": 12037,
       "relation": "ant",
       "label": "早晨 vs 傍晚",
-      "explanation": "matin（上午/早晨）与 soir（晚上/傍晚）互为一天两端的反义。"
+      "explanation": "matin（上午/早晨）与 soir（晚上/傍晚）互为一天两端的反义。",
+      "label_fr": "Matin vs soir",
+      "explanation_fr": "« Matin » (début de journée) et « soir » (fin de journée) bornent le cycle quotidien."
     },
     {
       "a": 7199,
       "b": 7935,
       "relation": "compare",
       "label": "一天中的早晨",
-      "explanation": "jour（白天/天）包含 matin（早晨）与 soir（晚上）。"
+      "explanation": "jour（白天/天）包含 matin（早晨）与 soir（晚上）。",
+      "label_fr": "Jour et matin",
+      "explanation_fr": "« Jour » désigne l’ensemble de la journée ou la clarté diurne, dont le « matin » est la première partie."
     },
     {
       "a": 7199,
       "b": 12037,
       "relation": "compare",
       "label": "一天中的夜晚",
-      "explanation": "jour 与 soir / nuit 共同构成日常时间表达。"
+      "explanation": "jour 与 soir / nuit 共同构成日常时间表达。",
+      "label_fr": "Jour et soir",
+      "explanation_fr": "« Jour » et « soir » (suivi de « nuit ») structurent le découpage naturel du temps quotidien."
     },
     {
       "a": 5859,
       "b": 9495,
       "relation": "ant",
       "label": "大/高 vs 小/矮",
-      "explanation": "grand 与 petit 是法语最核心的形容词反义对。"
+      "explanation": "grand 与 petit 是法语最核心的形容词反义对。",
+      "label_fr": "Grand vs petit",
+      "explanation_fr": "« Grand » et « petit » forment le couple d’adjectifs de dimension le plus fondamental."
     },
     {
       "a": 1515,
       "b": 7957,
       "relation": "ant",
       "label": "好 vs 坏",
-      "explanation": "bon（好的/美味的）与 mauvais（坏的/糟糕的）互为反义。"
+      "explanation": "bon（好的/美味的）与 mauvais（坏的/糟糕的）互为反义。",
+      "label_fr": "Bon vs mauvais",
+      "explanation_fr": "« Bon » (qualité positive ou goût agréable) s’oppose directement à « mauvais »."
     },
     {
       "a": 2249,
       "b": 5542,
       "relation": "ant",
       "label": "热 vs 冷",
-      "explanation": "chaud（热的/暖的）与 froid（冷的）互为反义。"
+      "explanation": "chaud（热的/暖的）与 froid（冷的）互为反义。",
+      "label_fr": "Chaud vs froid",
+      "explanation_fr": "« Chaud » et « froid » opposent les deux extrêmes de température (météo, boissons, sensations)."
     },
     {
       "a": 5057,
       "b": 3700,
       "relation": "ant",
       "label": "容易 vs 困难",
-      "explanation": "facile（简单容易）与 difficile（困难）互为反义。"
+      "explanation": "facile（简单容易）与 difficile（困难）互为反义。",
+      "label_fr": "Facile vs difficile",
+      "explanation_fr": "« Facile » (simple à réaliser ou comprendre) s’oppose à « difficile »."
     },
     {
       "a": 10701,
       "b": 7388,
       "relation": "ant",
       "label": "快 vs 慢",
-      "explanation": "rapide（快的）与 lent（慢的）互为反义。"
+      "explanation": "rapide（快的）与 lent（慢的）互为反义。",
+      "label_fr": "Rapide vs lent",
+      "explanation_fr": "« Rapide » (à grande vitesse) s’oppose à « lent » (qui prend du temps)."
     },
     {
       "a": 13702,
       "b": 5151,
       "relation": "ant",
       "label": "真 vs 假",
-      "explanation": "vrai（真实的/对的）与 faux（假的/错的）互为反义。"
+      "explanation": "vrai（真实的/对的）与 faux（假的/错的）互为反义。",
+      "label_fr": "Vrai vs faux",
+      "explanation_fr": "« Vrai » (conforme à la réalité ou exact) s’oppose à « faux »."
     },
     {
       "a": 8740,
       "b": 13541,
       "relation": "ant",
       "label": "新 vs 旧/老",
-      "explanation": "nouveau（新的）与 vieux（老的/旧的）互为反义。"
+      "explanation": "nouveau（新的）与 vieux（老的/旧的）互为反义。",
+      "label_fr": "Nouveau vs vieux",
+      "explanation_fr": "« Nouveau » (récent ou inédit) s’oppose à « vieux » (ancien ou âgé)."
     },
     {
       "a": 7168,
       "b": 13541,
       "relation": "ant",
       "label": "年轻 vs 年老",
-      "explanation": "jeune（年轻的）与 vieux（年老的）用于形容年龄反义。"
+      "explanation": "jeune（年轻的）与 vieux（年老的）用于形容年龄反义。",
+      "label_fr": "Jeune vs vieux",
+      "explanation_fr": "« Jeune » et « vieux » opposent les extrêmes d’âge pour les personnes et certains êtres vivants."
     },
     {
       "a": 6194,
       "b": 5171,
       "relation": "ant",
       "label": "男人 vs 女人",
-      "explanation": "homme 与 femme 构成基础人物性别对称。"
+      "explanation": "homme 与 femme 构成基础人物性别对称。",
+      "label_fr": "Homme vs femme",
+      "explanation_fr": "« Homme » et « femme » forment le couple de noms génériques de personne le plus courant."
     },
     {
       "a": 10461,
       "b": 8440,
       "relation": "ant",
       "label": "父亲 vs 母亲",
-      "explanation": "père 与 mère 构成核心家庭称谓对称。"
+      "explanation": "père 与 mère 构成核心家庭称谓对称。",
+      "label_fr": "Père vs mère",
+      "explanation_fr": "« Père » et « mère » forment la paire parentale de base en français."
     },
     {
       "a": 5569,
       "b": 12565,
       "relation": "ant",
       "label": "兄弟 vs 姐妹",
-      "explanation": "frère 与 soeur 构成同辈亲属称谓对称。"
+      "explanation": "frère 与 soeur 构成同辈亲属称谓对称。",
+      "label_fr": "Frère vs sœur",
+      "explanation_fr": "« Frère » et « sœur » désignent respectivement la fratrie masculine et féminine."
     },
     {
       "a": "1157",
       "b": "9906",
       "relation": "syn",
       "label": "拥有",
-      "explanation": "拥有"
+      "explanation": "posséder 强调法律或正式意义上的“拥有/占有”，比高频通用动词 avoir 更书面准确。",
+      "label_fr": "Avoir vs posséder",
+      "explanation_fr": "« Posséder » insiste sur la propriété réelle ou juridique et appartient à un registre plus soutenu qu’« avoir »."
     },
     {
       "a": "1157",
       "b": "7816",
       "relation": "ant",
       "label": "拥有 vs 缺少",
-      "explanation": "拥有 vs 缺少"
+      "explanation": "avoir（拥有）与 manquer（缺少/想念：manquer de argent；Tu me manques）互为语义反义。",
+      "label_fr": "Avoir vs manquer",
+      "explanation_fr": "« Avoir » exprime la possession, alors que « manquer » indique l’absence ou le défaut (manquer de temps) ; attention aussi à la construction affective « tu me manques »."
     },
     {
       "a": "1157",
       "b": "12752",
       "relation": "compare",
       "label": "持有 vs 握住",
-      "explanation": "持有 vs 握住"
+      "explanation": "avoir 表示一般性拥有，tenir 强调手里拿着、握住或坚持（tenir un livre / tenir à）。",
+      "label_fr": "Avoir vs tenir",
+      "explanation_fr": "« Avoir » exprime la possession générale ; « tenir » implique une prise physique dans la main ou le maintien d’une position (tenir à quelqu’un)."
     },
     {
       "a": "9976",
       "b": "5089",
       "relation": "compare",
       "label": "能够 vs 必须",
-      "explanation": "能够 vs 必须"
+      "explanation": "pouvoir（客观可以）与 falloir（无人称必须：il faut）共同构建法语情态表达主干。",
+      "label_fr": "Pouvoir vs falloir",
+      "explanation_fr": "« Pouvoir » exprime la possibilité personnelle ou matérielle ; « falloir » impose une nécessité impersonnelle (« il faut »)."
     },
     {
       "a": "9976",
       "b": "9442",
       "relation": "cause",
       "label": "允许 → 能够",
-      "explanation": "允许 → 能够"
+      "explanation": "permettre（允许/使成为可能）是导致对方 pouvoir（能够）的直接前置条件。",
+      "label_fr": "Permettre → pouvoir",
+      "explanation_fr": "« Permettre » crée la condition ou donne l’autorisation qui rend « pouvoir » effectif."
     },
     {
       "a": "9442",
       "b": "6933",
       "relation": "ant",
       "label": "允许 vs 禁止",
-      "explanation": "允许 vs 禁止"
+      "explanation": "permettre（允许/准许）与 interdire（禁止：interdire à qqn de faire）构成严格的规则反义对。",
+      "label_fr": "Permettre vs interdire",
+      "explanation_fr": "« Permettre » (autoriser) et « interdire » (défendre par règle ou loi) forment une opposition normative nette."
     },
     {
       "a": "3672",
       "b": "9442",
       "relation": "compare",
       "label": "必须 vs 允许",
-      "explanation": "必须 vs 允许"
+      "explanation": "devoir 表示有义务去做，permettre 表示被允许或有条件去做，常用于规则对比。",
+      "label_fr": "Devoir vs permettre",
+      "explanation_fr": "« Devoir » marque l’obligation morale ou pratique ; « permettre » ouvre une possibilité ou accorde une autorisation."
     },
     {
       "a": "5089",
       "b": "1366",
       "relation": "syn",
       "label": "需要",
-      "explanation": "需要"
+      "explanation": "il faut（需要/必须）与 avoir besoin de（需要某物/做某事）在日常表达中常可互换。",
+      "label_fr": "Falloir vs besoin",
+      "explanation_fr": "« Il faut » et l’expression « avoir besoin de » expriment tous deux la nécessité, l’un par verbe impersonnel, l’autre par nom."
     },
     {
       "a": "9408",
       "b": "3371",
       "relation": "compare",
       "label": "认为 vs 相信",
-      "explanation": "认为 vs 相信"
+      "explanation": "penser 侧重理性思考或看法（Je pense que...），croire 侧重相信、信以为真或宗教信仰。",
+      "label_fr": "Penser vs croire",
+      "explanation_fr": "« Penser » relève de l’opinion réfléchie ; « croire » engage la conviction, la confiance ou la croyance."
     },
     {
       "a": "9408",
       "b": "11419",
       "relation": "syn",
       "label": "思考",
-      "explanation": "思考"
+      "explanation": "penser 是泛指“想/认为”，réfléchir 强调仔细、深入地思考某问题（réfléchir à）。",
+      "label_fr": "Penser vs réfléchir",
+      "explanation_fr": "« Réfléchir » (à quelque chose) désigne une réflexion approfondie et attentive, plus ciblée que « penser »."
     },
     {
       "a": "9408",
       "b": "6377",
       "relation": "compare",
       "label": "思考 vs 想法",
-      "explanation": "思考 vs 想法"
+      "explanation": "penser 是“思考”的动作，idée 是思考产出的“想法/主意”（avoir une idée）。",
+      "label_fr": "Penser vs idée",
+      "explanation_fr": "« Penser » décrit l’activité mentale ; « idée » nomme le résultat ou le concept produit par la pensée."
     },
     {
       "a": "2769",
       "b": "4971",
       "relation": "compare",
       "label": "理解 vs 解释",
-      "explanation": "理解 vs 解释"
+      "explanation": "comprendre 是接收方“听懂/理解”，expliquer 是讲述方“解释清楚”，构成沟通闭环。",
+      "label_fr": "Comprendre vs expliquer",
+      "explanation_fr": "« Expliquer » est le geste pédagogique de l’émetteur pour permettre à l’interlocuteur de « comprendre »."
     },
     {
       "a": "4971",
       "b": "3749",
       "relation": "compare",
       "label": "解释 vs 说",
-      "explanation": "解释 vs 说"
+      "explanation": "dire 只是陈述或说出话语，expliquer 是把原因、方法或逻辑讲明白。",
+      "label_fr": "Expliquer vs dire",
+      "explanation_fr": "« Dire » rapporte simplement un propos ; « expliquer » en détaille le sens, la cause ou le fonctionnement."
     },
     {
       "a": "4971",
       "b": "8273",
       "relation": "compare",
       "label": "解释 vs 展示",
-      "explanation": "解释 vs 展示"
+      "explanation": "expliquer 侧重用语言阐述道理，montrer 侧重用示范或实物展示让人看到。",
+      "label_fr": "Expliquer vs montrer",
+      "explanation_fr": "« Expliquer » passe par le discours et le raisonnement ; « montrer » s’appuie sur l’exemple visuel ou la démonstration."
     },
     {
       "a": "9050",
       "b": "10706",
       "relation": "ant",
       "label": "忘记 vs 想起",
-      "explanation": "忘记 vs 想起"
+      "explanation": "oublier（忘记）与 se rappeler（想起，直接接宾语：Je me le rappelle）互为记忆反义对。",
+      "label_fr": "Oublier vs rappeler",
+      "explanation_fr": "« Oublier » (perdre le souvenir) s’oppose à « se rappeler » (retrouver en mémoire, construction directe sans « de »)."
     },
     {
       "a": "1093",
       "b": "8554",
       "relation": "ant",
       "label": "另一个 vs 同一个",
-      "explanation": "另一个 vs 同一个"
+      "explanation": "autre（另一个/不同的）与 même（同一个/相同的）构成指示与同一性的基本反义。",
+      "label_fr": "Autre vs même",
+      "explanation_fr": "« Autre » introduit la distinction ou l’altérité ; « même » affirme l’identité ou la similitude exacte."
     },
     {
       "a": "1093",
       "b": "3713",
       "relation": "syn",
       "label": "不同",
-      "explanation": "不同"
+      "explanation": "autre 强调“不是这一个”，différent 强调性质或特征上“彼此不一样”。",
+      "label_fr": "Autre vs différent",
+      "explanation_fr": "« Autre » marque la distinction numérique ou de choix ; « différent » souligne une divergence de nature ou de qualité."
     },
     {
       "a": "8554",
       "b": "3713",
       "relation": "ant",
       "label": "相同 vs 不同",
-      "explanation": "相同 vs 不同"
+      "explanation": "même（相同的）与 différent（不同的）在对比事物异同时成对出现。",
+      "label_fr": "Même vs différent",
+      "explanation_fr": "« Même » indique l’identité ou l’égalité, à l’opposé exact de « différent »."
     },
     {
       "a": "11900",
       "b": "13300",
       "relation": "syn",
       "label": "唯一；独自",
-      "explanation": "唯一；独自"
+      "explanation": "seul 侧重“独自一人/仅此而已”，unique 侧重“独一无二、无可替代”。",
+      "label_fr": "Seul vs unique",
+      "explanation_fr": "« Seul » exprime l’isolement ou la restriction quantitative ; « unique » met en valeur le caractère exceptionnel et sans égal."
     },
     {
       "a": "11900",
       "b": "8678",
       "relation": "ant",
       "label": "单个 vs 众多",
-      "explanation": "单个 vs 众多"
+      "explanation": "seul（单个的/孤单的）与 nombreux（众多的/大量的）构成数量反义。",
+      "label_fr": "Seul vs nombreux",
+      "explanation_fr": "« Seul » renvoie à l’unité isolée, en opposition directe avec la grande quantité exprimée par « nombreux »."
     },
     {
       "a": "3623",
       "b": "540",
       "relation": "compare",
       "label": "最近/最后 vs 从前",
-      "explanation": "最近/最后 vs 从前"
+      "explanation": "dernier 指时间或顺序上的“最近一次/最后一个”，ancien 指“以前的/古老的”（放在名词前表“前任”）。",
+      "label_fr": "Dernier vs ancien",
+      "explanation_fr": "« Dernier » désigne le plus récent ou le final ; « ancien » évoque le passé ou l’âge (avant le nom : un ancien collègue)."
     },
     {
       "a": "8252",
       "b": "7670",
       "relation": "compare",
       "label": "先生 vs 女士",
-      "explanation": "先生 vs 女士"
+      "explanation": "monsieur（先生）与 madame（女士）是法语社交与书信中最核心的礼貌称谓对。",
+      "label_fr": "Monsieur vs madame",
+      "explanation_fr": "« Monsieur » et « madame » constituent les deux formules de civilité de base à l’oral comme à l’écrit."
     },
     {
       "a": "8252",
       "b": "7672",
       "relation": "compare",
       "label": "先生 vs 小姐",
-      "explanation": "先生 vs 小姐"
+      "explanation": "monsieur 对应男性礼貌称谓，mademoiselle 传统用于年轻未婚女性（现代行政文书已普遍改用 madame）。",
+      "label_fr": "Monsieur vs mademoiselle",
+      "explanation_fr": "« Monsieur » s’oppose traditionnellement à « mademoiselle » pour les jeunes femmes (désormais remplacé par « madame » dans l’usage administratif)."
     },
     {
       "a": "7670",
       "b": "7672",
       "relation": "compare",
       "label": "女士 vs 小姐",
-      "explanation": "女士 vs 小姐"
+      "explanation": "madame 现为法语及瑞士法语区通用的女性正式敬称，mademoiselle 在现代官方场合已逐步停用。",
+      "label_fr": "Madame vs mademoiselle",
+      "explanation_fr": "« Madame » est aujourd’hui le titre universel de politesse pour toute femme adulte, « mademoiselle » étant devenu désuet dans les textes officiels."
     },
     {
       "a": "8252",
       "b": "6194",
       "relation": "compare",
       "label": "尊称 vs 男人",
-      "explanation": "尊称 vs 男人"
+      "explanation": "monsieur 是带礼貌距离的称呼（先生），homme 指一般意义上的“男人/人类”。",
+      "label_fr": "Monsieur vs homme",
+      "explanation_fr": "« Monsieur » relève de l’adresse polie ; « homme » désigne l’être humain de sexe masculin de façon neutre ou générale."
     },
     {
       "a": "7670",
       "b": "5171",
       "relation": "compare",
       "label": "尊称 vs 女人",
-      "explanation": "尊称 vs 女人"
+      "explanation": "madame 是尊称（女士），femme 指一般意义上的“女人”或“妻子”（ma femme）。",
+      "label_fr": "Madame vs femme",
+      "explanation_fr": "« Madame » est un titre de civilité, tandis que « femme » désigne la personne de sexe féminin ou l’épouse."
     },
     {
       "a": "5755",
       "b": "9466",
       "relation": "compare",
       "label": "人们（复数）vs 个人",
-      "explanation": "人们（复数）vs 个人"
+      "explanation": "gens 永远作复数使用（les gens sont），personne 作单数名词表示“某个人”（阴性：une personne），作代词配合 ne 表“无人”。",
+      "label_fr": "Gens vs personne",
+      "explanation_fr": "« Gens » est toujours pluriel (des gens gentils) ; « personne » comme nom est féminin singulier (une personne), et pronom négatif avec « ne »."
     },
     {
       "a": "5755",
       "b": "8230",
       "relation": "syn",
       "label": "大家；人们",
-      "explanation": "大家；人们"
+      "explanation": "gens 泛指“人们”，tout le monde（所有人/大家）则是法语口语极高频的同义表达。",
+      "label_fr": "Gens vs monde",
+      "explanation_fr": "« Les gens » et « tout le monde » (attention au verbe au singulier avec « tout le monde ») désignent tous deux un ensemble de personnes."
     },
     {
       "a": "5755",
       "b": "5098",
       "relation": "compare",
       "label": "人们 vs 家人",
-      "explanation": "人们 vs 家人"
+      "explanation": "gens 泛指社会上的“人们”，famille 特指有血缘或婚姻关系的“家人/家庭”。",
+      "label_fr": "Gens vs famille",
+      "explanation_fr": "« Gens » renvoie à des individus quelconques ; « famille » désigne précisément le cercle des proches et parents."
     },
     {
       "a": "9466",
       "b": "2339",
       "relation": "compare",
       "label": "人 vs 物",
-      "explanation": "人 vs 物"
+      "explanation": "personne 指“人”，chose 指“物/事情”（quelqu’un vs quelque chose），区分生命与非生命对象。",
+      "label_fr": "Personne vs chose",
+      "explanation_fr": "« Personne » (être humain) et « chose » (objet ou fait abstrait) fondent la distinction entre animé et inanimé."
     },
     {
       "a": "2339",
       "b": "8820",
       "relation": "syn",
       "label": "东西；物品",
-      "explanation": "东西；物品"
+      "explanation": "chose 既可指具体物品也可指抽象事情，objet 专指具体可触碰的实体“物品”。",
+      "label_fr": "Chose vs objet",
+      "explanation_fr": "« Chose » couvre autant les faits abstraits que le concret ; « objet » désigne un article matériel précis."
     },
     {
       "a": "2339",
       "b": "228",
       "relation": "compare",
       "label": "事情 vs 事务",
-      "explanation": "事情 vs 事务"
+      "explanation": "chose 泛指普通事物，affaire 常指商业事务、个人私事或值得处理的事件（les affaires）。",
+      "label_fr": "Chose vs affaire",
+      "explanation_fr": "« Chose » reste très général ; « affaire » implique un enjeu pratique, personnel, juridique ou commercial."
     },
     {
       "a": "8674",
       "b": "10315",
       "relation": "compare",
       "label": "姓/名字 vs 名",
-      "explanation": "姓/名字 vs 名"
+      "explanation": "nom（或 nom de famille）指“姓氏/名称”，prénom 指“名”。",
+      "label_fr": "Nom vs prénom",
+      "explanation_fr": "« Nom » (nom de famille) désigne le patronyme ; « prénom » désigne le nom personnel qui le précède."
     },
     {
       "a": "8674",
       "b": "680",
       "relation": "compare",
       "label": "名字 vs 叫作",
-      "explanation": "名字 vs 叫作"
+      "explanation": "nom 是“名字”，s’appeler / appeler 是“叫作/称呼”（Quel est votre nom ? / Comment vous appelez-vous ?）。",
+      "label_fr": "Nom vs appeler",
+      "explanation_fr": "« Nom » est le substantif ; « appeler / s’appeler » est le verbe courant pour demander ou donner son nom."
     },
     {
       "a": "8440",
       "b": "4649",
       "relation": "compare",
       "label": "母亲 vs 孩子",
-      "explanation": "母亲 vs 孩子"
+      "explanation": "mère（母亲）与 enfant（孩子）构成直系亲子称谓对（注意 enfant 随性别可作阳性或阴性）。",
+      "label_fr": "Mère vs enfant",
+      "explanation_fr": "« Mère » et « enfant » (un ou une enfant selon le sexe) forment le lien filial direct."
     },
     {
       "a": "10461",
       "b": "4649",
       "relation": "compare",
       "label": "父亲 vs 孩子",
-      "explanation": "父亲 vs 孩子"
+      "explanation": "père（父亲）与 enfant（孩子）对应父子/父女亲属关系。",
+      "label_fr": "Père vs enfant",
+      "explanation_fr": "« Père » et « enfant » expriment la relation paternelle de base."
     },
     {
       "a": "524",
       "b": "593",
       "relation": "compare",
       "label": "计年单位 vs 一整年",
-      "explanation": "计年单位 vs 一整年"
+      "explanation": "an 偏重纯计数单位（j’ai 20 ans，il y a deux ans），année 强调一整年的过程与体验（une bonne année，toute l’année）。",
+      "label_fr": "An vs année",
+      "explanation_fr": "« An » sert surtout à compter les unités de temps (j’ai vingt ans) ; « année » envisage la durée vécue (une bonne année, toute l’année)."
     },
     {
       "a": "524",
       "b": "11998",
       "relation": "compare",
       "label": "年 vs 世纪",
-      "explanation": "年 vs 世纪"
+      "explanation": "an（1 年）与 siècle（100 年/世纪）构成跨度不同的历史时间单位。",
+      "label_fr": "An vs siècle",
+      "explanation_fr": "« An » mesure une année simple ; « siècle » regroupe cent ans pour situer une époque historique."
     },
     {
       "a": "593",
       "b": "11838",
       "relation": "compare",
       "label": "年 vs 周",
-      "explanation": "年 vs 周"
+      "explanation": "année（年）由 52 个 semaine（周）构成，同为强调时间跨度的阴性时间名词。",
+      "label_fr": "Année vs semaine",
+      "explanation_fr": "« Année » et « semaine » sont deux noms féminins exprimant des durées calendaires vécues."
     },
     {
       "a": "8765",
       "b": "7935",
       "relation": "compare",
       "label": "夜晚 vs 早晨",
-      "explanation": "夜晚 vs 早晨"
+      "explanation": "nuit（夜晚）结束迎来 matin（早晨），在日常作息中构成交替节点。",
+      "label_fr": "Nuit vs matin",
+      "explanation_fr": "« Nuit » désigne la période d’obscurité qui précède le lever du « matin »."
     },
     {
       "a": "8765",
       "b": "12037",
       "relation": "compare",
       "label": "深夜 vs 傍晚",
-      "explanation": "深夜 vs 傍晚"
+      "explanation": "soir 指傍晚至入夜前（18–22 点左右，问候用 bonsoir），nuit 指深夜睡眠时段（道别用 bonne nuit）。",
+      "label_fr": "Nuit vs soir",
+      "explanation_fr": "« Soir » couvre la fin de journée (on salue avec « bonsoir ») ; « nuit » désigne les heures sombres de sommeil (« bonne nuit »)."
     },
     {
       "a": "8216",
       "b": "12739",
       "relation": "compare",
       "label": "时刻 vs 时间",
-      "explanation": "时刻 vs 时间"
+      "explanation": "moment 指某一段特定时刻，temps 指持续流逝的时间整体或可用时间（avoir le temps）。",
+      "label_fr": "Moment vs temps",
+      "explanation_fr": "« Moment » isole un court intervalle particulier, là où « temps » représente la durée globale ou la disponibilité."
     },
     {
       "a": "8216",
       "b": "8133",
       "relation": "compare",
       "label": "片刻 vs 分钟",
-      "explanation": "片刻 vs 分钟"
+      "explanation": "moment 表示模糊的“一会儿/片刻”，minute 是精确的 60 秒时间单位。",
+      "label_fr": "Moment vs minute",
+      "explanation_fr": "« Moment » reste une durée subjective et souple, contrairement à la « minute » qui est exactement mesurée."
     },
     {
       "a": "9871",
       "b": "5175",
       "relation": "compare",
       "label": "门 vs 窗",
-      "explanation": "门 vs 窗"
+      "explanation": "porte（门）用于人员出入，fenêtre（窗）用于采光通风，是室内空间核心建筑名词对。",
+      "label_fr": "Porte vs fenêtre",
+      "explanation_fr": "« Porte » permet de passer d’un espace à un autre ; « fenêtre » laisse entrer l’air et la lumière."
     },
     {
       "a": "9871",
       "b": "9074",
       "relation": "compare",
       "label": "门 → 打开",
-      "explanation": "门 → 打开"
+      "explanation": "ouvrir la porte（开门）是日常最高频动宾搭配之一。",
+      "label_fr": "Porte → ouvrir",
+      "explanation_fr": "« Ouvrir la porte » forme une collocation de base de la vie quotidienne."
     },
     {
       "a": "9871",
       "b": "5185",
       "relation": "compare",
       "label": "门 → 关闭",
-      "explanation": "门 → 关闭"
+      "explanation": "fermer la porte（关门/锁门）与 ouvrir la porte 构成标准动作对。",
+      "label_fr": "Porte → fermer",
+      "explanation_fr": "« Fermer la porte » (à clé ou simplement) s’oppose à « ouvrir la porte »."
     },
     {
       "a": "9871",
       "b": "2533",
       "relation": "compare",
       "label": "门 vs 钥匙",
-      "explanation": "门 vs 钥匙"
+      "explanation": "clé（钥匙）是打开或锁上 porte（门）的常用工具。",
+      "label_fr": "Porte vs clé",
+      "explanation_fr": "« Clé » (ou clef) est l’objet associé au verrouillage et à l’ouverture d’une « porte »."
     },
     {
       "a": "9871",
       "b": "4762",
       "relation": "compare",
       "label": "门 → 进入",
-      "explanation": "门 → 进入"
+      "explanation": "entrer par la porte（从门进入）体现通道与位移动作的直接关联。",
+      "label_fr": "Porte → entrer",
+      "explanation_fr": "La « porte » est le passage habituel pour « entrer » dans une pièce ou un bâtiment."
     },
     {
       "a": "2173",
       "b": "11671",
       "relation": "compare",
       "label": "卧室 vs 厅/室",
-      "explanation": "卧室 vs 厅/室"
+      "explanation": "chambre 特指带床的“卧室”，salle 指公共功能厅室（如 salle de classe、salle à manger、salle de bains）。",
+      "label_fr": "Chambre vs salle",
+      "explanation_fr": "« Chambre » désigne la pièce où l’on dort ; « salle » désigne une pièce destinée à une activité commune (salle de bain, salle à manger)."
     },
     {
       "a": "2173",
       "b": "7474",
       "relation": "compare",
       "label": "卧室 vs 床",
-      "explanation": "卧室 vs 床"
+      "explanation": "chambre（卧室）是放置 lit（床）的核心空间。",
+      "label_fr": "Chambre vs lit",
+      "explanation_fr": "La « chambre » se définit par la présence du « lit »."
     },
     {
       "a": "2173",
       "b": "7716",
       "relation": "compare",
       "label": "房间 vs 房子",
-      "explanation": "房间 vs 房子"
+      "explanation": "chambre 是房子里的单个房间，maison 是整栋住宅（部分整体关系）。",
+      "label_fr": "Chambre vs maison",
+      "explanation_fr": "La « chambre » est une pièce à l’intérieur de l’ensemble que forme la « maison »."
     },
     {
       "a": "7716",
       "b": "672",
       "relation": "compare",
       "label": "独栋房 vs 公寓",
-      "explanation": "独栋房 vs 公寓"
+      "explanation": "maison 指独栋或连排房屋，appartement 指公寓楼里的套间单元。",
+      "label_fr": "Maison vs appartement",
+      "explanation_fr": "« Maison » désigne un bâtiment individuel ; « appartement » désigne un logement situé dans un immeuble."
     },
     {
       "a": "11309",
       "b": "11287",
       "relation": "compare",
       "label": "街道 vs 公路",
-      "explanation": "街道 vs 公路"
+      "explanation": "rue 指城镇内部的“街道”，route 指连接城镇或乡村之间的“公路”。",
+      "label_fr": "Rue vs route",
+      "explanation_fr": "« Rue » désigne une voie urbaine bordée de bâtiments ; « route » désigne une voie reliant des villes ou traversant la campagne."
     },
     {
       "a": "11309",
       "b": "2275",
       "relation": "compare",
       "label": "街道 vs 小路",
-      "explanation": "街道 vs 小路"
+      "explanation": "rue 是城市硬化街道，chemin 多指乡间小路、山径或抽象“道路/途径”。",
+      "label_fr": "Rue vs chemin",
+      "explanation_fr": "« Rue » est une voie de ville aménagée ; « chemin » évoque un sentier rural ou, au figuré, une voie à suivre."
     },
     {
       "a": "11309",
       "b": "13558",
       "relation": "compare",
       "label": "街道 vs 城市",
-      "explanation": "街道 vs 城市"
+      "explanation": "rue（街道）是组成 ville（城市）交通脉络的基本单元。",
+      "label_fr": "Rue vs ville",
+      "explanation_fr": "Les « rues » forment le réseau urbain à l’intérieur d’une « ville »."
     },
     {
       "a": "10252",
       "b": "7520",
       "relation": "ant",
       "label": "近 vs 远",
-      "explanation": "近 vs 远"
+      "explanation": "près (de)（近/在附近）与 loin (de)（远/远离）是空间距离核心反义对。",
+      "label_fr": "Près vs loin",
+      "explanation_fr": "« Près » (de) et « loin » (de) forment l’opposition fondamentale de distance spatiale ou temporelle."
     },
     {
       "a": "10252",
       "b": "1092",
       "relation": "compare",
       "label": "附近 vs 周围",
-      "explanation": "附近 vs 周围"
+      "explanation": "près de 强调紧邻某一点的近距离，autour de 强调环绕在四周。",
+      "label_fr": "Près vs autour",
+      "explanation_fr": "« Près de » indique la proximité immédiate ; « autour de » décrit ce qui entoure de tous côtés."
     },
     {
       "a": "10252",
       "b": "3535",
       "relation": "syn",
       "label": "旁边；附近",
-      "explanation": "旁边；附近"
+      "explanation": "près de 与 à côté de（在……旁边）在指示位置时高度同义，à côté de 更具方向感。",
+      "label_fr": "Près vs côté",
+      "explanation_fr": "« Près de » (proche) et la locution « à côté de » (juste à côté) servent tous deux à situer un lieu proche."
     },
     {
       "a": "13771",
       "b": "13641",
       "relation": "cause",
       "label": "眼睛 → 看见",
-      "explanation": "眼睛 → 看见"
+      "explanation": "œil（复数 yeux）是产生 voir（看见）视觉结果的器官。",
+      "label_fr": "Œil → voir",
+      "explanation_fr": "L’« œil » (pluriel : les yeux) est l’organe qui permet de « voir »."
     },
     {
       "a": "13771",
       "b": "10873",
       "relation": "cause",
       "label": "眼睛 → 注视",
-      "explanation": "眼睛 → 注视"
+      "explanation": "regarder（主动注视）比 voir 更强调目光有意识的停留。",
+      "label_fr": "Œil → regarder",
+      "explanation_fr": "« Regarder » engage volontairement le regard porté par les « yeux »."
     },
     {
       "a": "13771",
       "b": "13588",
       "relation": "compare",
       "label": "眼睛 vs 脸",
-      "explanation": "眼睛 vs 脸"
+      "explanation": "œil（眼睛）位于 visage（面部/脸庞）上，属于身体部位的包含对比。",
+      "label_fr": "Œil vs visage",
+      "explanation_fr": "L’« œil » est l’un des traits essentiels du « visage »."
     },
     {
       "a": "13771",
       "b": "13270",
       "relation": "compare",
       "label": "眼睛 vs 头",
-      "explanation": "眼睛 vs 头"
+      "explanation": "œil（眼睛）与 tête（头部）构成局部与整体的人体部位对照。",
+      "label_fr": "Œil vs tête",
+      "explanation_fr": "L’« œil » appartient à la « tête », utilisée aussi au figuré pour l’esprit ou la direction."
     },
     {
       "a": "7704",
       "b": "1662",
       "relation": "compare",
       "label": "手 vs 手臂",
-      "explanation": "手 vs 手臂"
+      "explanation": "main（手/手掌）连接在 bras（手臂）末端，常见于动作与尺寸区分。",
+      "label_fr": "Main vs bras",
+      "explanation_fr": "La « main » termine le « bras » ; les deux mots apparaissent souvent dans les expressions courantes."
     },
     {
       "a": "7704",
       "b": "9579",
       "relation": "compare",
       "label": "手 vs 脚",
-      "explanation": "手 vs 脚"
+      "explanation": "main（手）与 pied（脚）构成上下肢末端的基本人体对称词（à pied 步行 / fait main 手工）。",
+      "label_fr": "Main vs pied",
+      "explanation_fr": "« Main » et « pied » opposent les extrémités supérieures et inférieures (fait main vs à pied)."
     },
     {
       "a": "4724",
       "b": "13651",
       "relation": "compare",
       "label": "听见 vs 声音",
-      "explanation": "听见 vs 声音"
+      "explanation": "entendre（听到）常与 voix（人声/嗓音）搭配（entendre une voix）。",
+      "label_fr": "Entendre vs voix",
+      "explanation_fr": "« Entendre » s’associe fréquemment à « voix » lorsqu’on perçoit quelqu’un parler."
     },
     {
       "a": "4724",
       "b": "1726",
       "relation": "compare",
       "label": "听见 vs 噪音",
-      "explanation": "听见 vs 噪音"
+      "explanation": "entendre（听到）与 bruit（噪音/响声）常构成高频搭配（entendre du bruit）。",
+      "label_fr": "Entendre vs bruit",
+      "explanation_fr": "« Entendre » s’emploie couramment avec « bruit » pour désigner un son soudain ou gênant."
     },
     {
       "a": "3048",
       "b": "821",
       "relation": "ant",
       "label": "继续 vs 停止",
-      "explanation": "继续 vs 停止"
+      "explanation": "continuer（继续做某事：continuer à/de）与 arrêter（停止/停下：arrêter de）互为过程反义。",
+      "label_fr": "Continuer vs arrêter",
+      "explanation_fr": "« Continuer » (prolonger une action) s’oppose à « arrêter » (l’interrompre définitivement ou provisoirement)."
     },
     {
       "a": "3048",
       "b": "2664",
       "relation": "compare",
       "label": "继续 vs 开始",
-      "explanation": "继续 vs 开始"
+      "explanation": "commencer 是动作的起点，continuer 是进入动作后保持不中断。",
+      "label_fr": "Continuer vs commencer",
+      "explanation_fr": "« Commencer » lance l’action ; « continuer » la poursuit dans la durée."
     },
     {
       "a": "3048",
       "b": "5280",
       "relation": "ant",
       "label": "继续 vs 结束",
-      "explanation": "继续 vs 结束"
+      "explanation": "continuer（持续进行）与 finir（结束完结）分别指向是否抵达终点。",
+      "label_fr": "Continuer vs finir",
+      "explanation_fr": "« Continuer » maintient l’action ouverte, là où « finir » la mène à son terme."
     },
     {
       "a": "3048",
       "b": "12407",
       "relation": "compare",
       "label": "继续 vs 跟随",
-      "explanation": "继续 vs 跟随"
+      "explanation": "continuer 强调自己不中断地推进，suivre 强调在后面跟随路线、课程或他人。",
+      "label_fr": "Continuer vs suivre",
+      "explanation_fr": "« Continuer » porte sur la poursuite d’une action ; « suivre » implique d’accompagner une trace, un cours ou une personne."
     },
     {
       "a": "11123",
       "b": "13173",
       "relation": "compare",
       "label": "重逢/找回 vs 找到",
-      "explanation": "重逢/找回 vs 找到"
+      "explanation": "trouver 是首次或意外“找到”，retrouver 是“再次找回”丢失之物或与人“相聚重逢”。",
+      "label_fr": "Retrouver vs trouver",
+      "explanation_fr": "« Trouver » exprime une découverte ; « retrouver » signifie récupérer ce qui était perdu ou rejoindre quelqu’un."
     },
     {
       "a": "11123",
       "b": "9426",
       "relation": "ant",
       "label": "找回 vs 丢失",
-      "explanation": "找回 vs 丢失"
+      "explanation": "perdre（丢失/走散）与 retrouver（找回/重逢）构成失而复得反义对。",
+      "label_fr": "Retrouver vs perdre",
+      "explanation_fr": "« Perdre » et « retrouver » décrivent la perte puis la récupération d’un objet ou d’un contact."
     },
     {
       "a": "11123",
       "b": "2283",
       "relation": "compare",
       "label": "找回 vs 寻找",
-      "explanation": "找回 vs 寻找"
+      "explanation": "chercher 是寻找，retrouver 强调终于重新找到之前熟悉或遗失的对象。",
+      "label_fr": "Retrouver vs chercher",
+      "explanation_fr": "« Chercher » exprime la recherche active ; « retrouver » aboutit à rejoindre ou récupérer ce que l’on cherchait."
     },
     {
       "a": "10969",
       "b": "3902",
       "relation": "compare",
       "label": "归还 vs 给予",
-      "explanation": "归还 vs 给予"
+      "explanation": "donner 是把东西送给别人，rendre 是把借来或拿走的东西“归还”原主（也可表“使变得……”）。",
+      "label_fr": "Rendre vs donner",
+      "explanation_fr": "« Donner » cède quelque chose librement ; « rendre » restitue ce qui avait été prêté ou pris (ou signifie « faire devenir »)."
     },
     {
       "a": "10969",
       "b": "9997",
       "relation": "ant",
       "label": "归还 vs 拿走",
-      "explanation": "归还 vs 拿走"
+      "explanation": "prendre（拿走/借走）与 rendre（归还）构成借还闭环。",
+      "label_fr": "Rendre vs prendre",
+      "explanation_fr": "« Prendre » (saisir ou emprunter) et « rendre » (restituer) forment la boucle inverse du prêt."
     },
     {
       "a": "10969",
       "b": "10370",
       "relation": "compare",
       "label": "归还 vs 借出",
-      "explanation": "归还 vs 借出"
+      "explanation": "prêter 是借出，rendre 是借方把物品还给对方，视角互补。",
+      "label_fr": "Rendre vs prêter",
+      "explanation_fr": "Celui qui reçoit un objet « prêté » doit ensuite le « rendre » à son propriétaire."
     },
     {
       "a": "8077",
       "b": "7731",
       "relation": "ant",
       "label": "更好 vs 糟糕",
-      "explanation": "更好 vs 糟糕"
+      "explanation": "mieux（更好地，bien 的比较级副词）与 mal（糟糕地）构成评价副词对比。",
+      "label_fr": "Mieux vs mal",
+      "explanation_fr": "« Mieux » (comparatif de « bien ») s’oppose à « mal » pour qualifier la manière dont une action se déroule."
     },
     {
       "a": "8077",
       "b": "7983",
       "relation": "compare",
       "label": "更好（副词）vs 更好（形容词）",
-      "explanation": "更好（副词）vs 更好（形容词）"
+      "explanation": "mieux 是副词（修饰动词：Il chante mieux），meilleur 是形容词（修饰名词：un meilleur livre），最易混淆。",
+      "label_fr": "Mieux vs meilleur",
+      "explanation_fr": "« Mieux » est un adverbe qui modifie un verbe (Il travaille mieux) ; « meilleur » est un adjectif qui qualifie un nom (un meilleur résultat)."
     },
     {
       "a": "9514",
       "b": "12623",
       "relation": "ant",
       "label": "也许 vs 确定",
-      "explanation": "也许 vs 确定"
+      "explanation": "peut-être（也许/可能）表达不确定推测，sûr（确定的/肯定的）表达高度把握。",
+      "label_fr": "Peut-être vs sûr",
+      "explanation_fr": "« Peut-être » marque le doute ou l’éventualité, à l’opposé de la certitude exprimée par « sûr »."
     },
     {
       "a": "9514",
       "b": "9230",
       "relation": "compare",
       "label": "也许 vs 有时",
-      "explanation": "也许 vs 有时"
+      "explanation": "peut-être 表示概率上的“可能”，parfois 表示频率上的“有时/偶尔”，初学常混用。",
+      "label_fr": "Peut-être vs parfois",
+      "explanation_fr": "« Peut-être » porte sur la probabilité (hypothèse), tandis que « parfois » porte sur la fréquence (de temps en temps)."
     },
     {
       "a": "9514",
       "b": "9905",
       "relation": "syn",
       "label": "可能",
-      "explanation": "可能"
+      "explanation": "peut-être（副词，也许）与 c’est possible（形容词，有可能）常可互相改写表达。",
+      "label_fr": "Peut-être vs possible",
+      "explanation_fr": "« Peut-être » (adverbe) et « possible » (adjectif dans « c’est possible ») expriment tous deux l’éventualité."
     },
     {
       "a": "4485",
       "b": "1499",
       "relation": "compare",
       "label": "水 → 喝",
-      "explanation": "水 → 喝"
+      "explanation": "boire de l’eau（喝水）是法语部分冠词 de l’ 入门经典搭配。",
+      "label_fr": "Eau → boire",
+      "explanation_fr": "« Boire de l’eau » illustre l’emploi courant de l’article partitif devant un nom indénombrable."
     },
     {
       "a": "4485",
       "b": "1848",
       "relation": "compare",
       "label": "水 vs 咖啡",
-      "explanation": "水 vs 咖啡"
+      "explanation": "eau（水）与 café（咖啡）是日常饮品点单中最常并列出现的一组词汇。",
+      "label_fr": "Eau vs café",
+      "explanation_fr": "« Eau » et « café » figurent parmi les boissons les plus courantes du quotidien."
     },
     {
       "a": "4485",
       "b": "13559",
       "relation": "compare",
       "label": "水 vs 葡萄酒",
-      "explanation": "水 vs 葡萄酒"
+      "explanation": "eau（水）与 vin（葡萄酒）在法语区餐饮文化中常对照提及。",
+      "label_fr": "Eau vs vin",
+      "explanation_fr": "« Eau » et « vin » forment une paire classique à table dans la culture francophone."
     },
     {
       "a": "4485",
       "b": "8013",
       "relation": "compare",
       "label": "水 vs 大海",
-      "explanation": "水 vs 大海"
+      "explanation": "eau 指可饮用或一般物质形态的“水”，mer 特指广袤的“大海/海洋”。",
+      "label_fr": "Eau vs mer",
+      "explanation_fr": "« Eau » désigne l’élément liquide en général ; « mer » nomme l’étendue d’eau salée géographique."
     },
     {
       "a": "7791",
       "b": "9101",
       "relation": "compare",
       "label": "吃 → 面包",
-      "explanation": "吃 → 面包"
+      "explanation": "manger du pain（吃面包）与 boire de l’eau 同为部分冠词核心入门搭配。",
+      "label_fr": "Manger → pain",
+      "explanation_fr": "« Manger du pain » est l’exemple classique d’article partitif masculin singulier."
     },
     {
       "a": "5501",
       "b": "560",
       "relation": "compare",
       "label": "法语/法国的 vs 英语/英国的",
-      "explanation": "法语/法国的 vs 英语/英国的"
+      "explanation": "français（法语/法国的）与 anglais（英语/英国的）是语言与国籍词汇最常见对照（作语言用小写阳性单数：le français）。",
+      "label_fr": "Français vs anglais",
+      "explanation_fr": "« Français » et « anglais » désignent à la fois la langue (nom masculin sans majuscule : parler français) et la nationalité."
     },
     {
       "a": "5501",
       "b": "7335",
       "relation": "compare",
       "label": "法语 vs 语言",
-      "explanation": "法语 vs 语言"
+      "explanation": "français 是一门具体语言，langue 是“语言”上位词（la langue française）。",
+      "label_fr": "Français vs langue",
+      "explanation_fr": "Le « français » est une « langue » particulière ; le mot « langue » désigne le système linguistique en général."
     },
     {
       "a": "5501",
       "b": "9373",
       "relation": "compare",
       "label": "法国的 vs 国家",
-      "explanation": "法国的 vs 国家"
+      "explanation": "français（法国的/法语）与 pays（国家）常用于介绍国籍与国家背景。",
+      "label_fr": "Français vs pays",
+      "explanation_fr": "« Français » relie l’adjectif de nationalité au concept général de « pays »."
     },
     {
       "a": "4932",
       "b": "10563",
       "relation": "compare",
       "label": "例子 vs 问题",
-      "explanation": "例子 vs 问题"
+      "explanation": "exemple（例子，par exemple）与 question（问题，poser une question）是课堂和阅读最高频学习元语言。",
+      "label_fr": "Exemple vs question",
+      "explanation_fr": "« Exemple » (par exemple) et « question » (poser une question) structurent le discours explicatif et scolaire."
     },
     {
       "a": "10563",
       "b": "11500",
       "relation": "ant",
       "label": "问题 vs 回答",
-      "explanation": "问题 vs 回答"
+      "explanation": "question（问题）与 réponse（回答）互为对应反义，分别对应动词 demander 与 répondre。",
+      "label_fr": "Question vs réponse",
+      "explanation_fr": "« Question » et « réponse » constituent le couple nominal correspondant aux verbes « demander » et « répondre »."
     }
   ]
 }

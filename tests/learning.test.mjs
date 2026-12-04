@@ -244,15 +244,14 @@ describe('speech voice and native audio selection', () => {
   });
 });
 
-describe('trilingual UI i18n', () => {
-  it('resolves URL query ?lang=fr|en ahead of stored preference and defaults to zh', () => {
-    expect(resolveInitialLang('?lang=fr', 'en')).toBe('fr');
-    expect(resolveInitialLang('?lang=en', 'zh')).toBe('en');
+describe('bilingual UI i18n (zh / fr)', () => {
+  it('resolves URL query ?lang=fr ahead of stored preference and defaults unknown values to zh', () => {
+    expect(resolveInitialLang('?lang=fr', 'zh')).toBe('fr');
+    expect(resolveInitialLang('?lang=en', 'zh')).toBe('zh');
     expect(resolveInitialLang('', 'fr')).toBe('fr');
     expect(resolveInitialLang('', '')).toBe('zh');
     expect(nextLang('zh')).toBe('fr');
-    expect(nextLang('fr')).toBe('en');
-    expect(nextLang('en')).toBe('zh');
+    expect(nextLang('fr')).toBe('zh');
     for (const lang of SUPPORTED_LANGS) {
       const msg = getMessages(lang);
       expect(msg.title.length).toBeGreaterThan(5);
@@ -260,7 +259,7 @@ describe('trilingual UI i18n', () => {
     }
   });
 
-  it('enforces zero CJK characters across all fr (pure French) and en (English-French) dictionaries and helpers', () => {
+  it('enforces zero CJK characters across all fr (pure French) dictionaries and helpers', () => {
     const collectStrings = (obj, out = []) => {
       if (typeof obj === 'string') {
         out.push(obj);
@@ -271,16 +270,14 @@ describe('trilingual UI i18n', () => {
       }
       return out;
     };
-    for (const lang of ['fr', 'en']) {
-      const msg = getMessages(lang);
-      const allStrings = collectStrings(msg);
-      const leaks = allStrings.filter((s) => hasCjk(s));
-      expect(leaks).toEqual([]);
-      expect(hasCjk(translateFormTag('现在时', lang))).toBe(false);
-      expect(hasCjk(translateFormTag('过去分词', lang))).toBe(false);
-      expect(hasCjk(translateMorphLabel('词性转换', 'conversion', lang))).toBe(false);
-      expect(hasCjk(translateMorphLabel('前缀 · re-', 'prefixation', lang))).toBe(false);
-      expect(hasCjk(translateMorphLabel('异形词族 · -able', 'semantic_derivation', lang))).toBe(false);
-    }
+    const msg = getMessages('fr');
+    const allStrings = collectStrings(msg);
+    const leaks = allStrings.filter((s) => hasCjk(s));
+    expect(leaks).toEqual([]);
+    expect(hasCjk(translateFormTag('现在时', 'fr'))).toBe(false);
+    expect(hasCjk(translateFormTag('过去分词', 'fr'))).toBe(false);
+    expect(hasCjk(translateMorphLabel('词性转换', 'conversion', 'fr'))).toBe(false);
+    expect(hasCjk(translateMorphLabel('前缀 · re-', 'prefixation', 'fr'))).toBe(false);
+    expect(hasCjk(translateMorphLabel('异形词族 · -able', 'semantic_derivation', 'fr'))).toBe(false);
   });
 });

@@ -37,8 +37,40 @@ jobs:
           python3 scripts/validate_learner_content.py --runtime
           python3 -m unittest discover -s tests -p "test_*.py"
 
+  browser-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Playwright & test dependencies
+        run: |
+          bun install --frozen-lockfile || npm ci || bun install
+          bunx playwright install chromium --with-deps
+
+      - name: Run frontend unit tests
+        run: bun test
+
+      - name: Run multi-viewport Playwright & axe-core acceptance
+        run: |
+          bun scripts/preview.mjs . 8877 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8877/ >/dev/null; then break; fi
+            sleep 0.5
+          done
+          bun scripts/final_acceptance.mjs
+
   deploy:
-    needs: runtime-ci
+    needs: [runtime-ci, browser-ci]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

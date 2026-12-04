@@ -29,7 +29,6 @@ const files = [
   'learning/i18n.mjs',
   'learning/speech.mjs',
   'learning/core-relations.json',
-  'learning/gloss-en.json',
   'learning/gloss-overrides.json',
   'learning/SOURCES.md',
   'learning/vendor/ts-fsrs.mjs',

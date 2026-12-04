@@ -72,7 +72,6 @@
   const learnerRelationsByPair = new Map();
   const learnerSenseByLexeme = new Map(LEARNER_SENSE_CONTENT.records.map((record) => [String(record.lexeme_id), record]));
   let glossOverrides = {};
-  let glossEn = {};
   let suppressedEdgePairs = new Set();
   function mergeCoreRelations(payload) {
     if (!payload || typeof payload !== "object") return;
@@ -91,7 +90,8 @@
         if (already) continue;
         const base = {
           a, b, relation: rel.relation, dimension: "pedagogical_core", subtype: "core_curated",
-          direction: "", label: rel.label || "", explanation: rel.explanation || "",
+          direction: "", label: rel.label || "", label_fr: rel.label_fr || "",
+          explanation: rel.explanation || "", explanation_fr: rel.explanation_fr || "",
           confidence: 0.99, review: "editorial_reviewed", kind: "official",
         };
         if (!officialAdj.has(a)) officialAdj.set(a, []);
@@ -104,20 +104,9 @@
       enterFocus(selected, { addTrail: false, preserveCenter: true });
     }
   }
-  fetch("learning/core-relations.json?v=learning-11")
+  fetch("learning/core-relations.json?v=learning-13")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => mergeCoreRelations(data))
-    .catch(() => {});
-  fetch("learning/gloss-en.json?v=learning-11")
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (!data || typeof data.glosses !== "object") return;
-      glossEn = data.glosses;
-      if (uiLang === "en" && selected) {
-        const current = nodeById.get(selected);
-        if (current) renderPanel(current, { preserveScroll: true });
-      }
-    })
     .catch(() => {});
   let uiLang = "zh";
   let i18nMod = null;
@@ -233,6 +222,10 @@
     syncSheetLabels();
     setText("#map-copy p", uiMsg.mapIntro);
     setText("#family-start", uiMsg.familyStart);
+    document.querySelectorAll("[data-curated-id]").forEach((btn) => {
+      const label = uiMsg.curatedEntries?.[btn.dataset.curatedId];
+      if (label) btn.textContent = label;
+    });
     setText("#legend-toggle", uiMsg.legendToggle);
     setText("#notice-open", uiMsg.legendNoticeBtn);
     const legendSpans = document.querySelectorAll("#legend-body > p > span");
@@ -300,7 +293,7 @@
     delete document.documentElement.dataset.i18nPending;
     requestDraw();
   }
-  import("./learning/i18n.mjs?v=learning-11")
+  import("./learning/i18n.mjs?v=learning-13")
     .then((mod) => {
       i18nMod = mod;
       const initial = mod.resolveInitialLang(window.location.search, mod.loadSavedLang());
@@ -964,9 +957,16 @@
     const mappedLabel = edge.label && relMap[edge.label] ? relMap[edge.label] : null;
     const relationName = relMap[edge.relation] || edge.relation || tr("edgeReviewedFallback", "项目审校");
     const chipLabel = uiLang === "zh" ? (mappedLabel || relationName) : (relShort[edge.relation] || relationName);
-    const rawNote = mappedLabel || !edge.label ? "" : edge.label;
-    const note = uiLang === "zh" ? rawNote : (hasCjkText(rawNote) ? "" : rawNote);
-    return { ...style, alpha: .95, label: chipLabel, fullLabel: relationName, note };
+    let note = "";
+    if (uiLang === "fr") {
+      const rawFr = edge.label_fr || (mappedLabel || !edge.label ? "" : edge.label);
+      note = rawFr && !hasCjkText(rawFr) ? rawFr : "";
+    } else {
+      note = mappedLabel || !edge.label ? "" : edge.label;
+    }
+    const rawExplanation = uiLang === "fr" ? (edge.explanation_fr || "") : (edge.explanation || "");
+    const explanation = rawExplanation && (uiLang === "zh" || !hasCjkText(rawExplanation)) ? rawExplanation : "";
+    return { ...style, alpha: .95, label: chipLabel, fullLabel: relationName, note, explanation };
   }
 
   function updateAnimations(now) {
@@ -1316,11 +1316,6 @@
       if (node.personal && node.gloss && !hasCjkText(node.gloss)) return node.gloss;
       return "";
     }
-    if (uiLang === "en") {
-      if (glossEn[id]) return glossEn[id];
-      if (node.personal && node.gloss && !hasCjkText(node.gloss)) return node.gloss;
-      return "";
-    }
     return learnerSenseByLexeme.get(id)?.gloss_zh_short || glossOverrides[id]?.zh || node.gloss;
   }
 
@@ -1333,7 +1328,8 @@
     const visual = visualFor(edge);
     const baseLabel = visual.fullLabel || visual.label;
     const caption = visual.note ? `${baseLabel} · ${visual.note}` : baseLabel;
-    return `<button class="relation-item ${edge.kind}" style="--relation-color:${visual.color}" data-node="${escapeHtml(node.id)}"><strong>${escapeHtml(node.word)}</strong><em>${escapeHtml(posNames[node.pos] || node.pos)}</em><small>${escapeHtml(caption)}</small>${glossPreview(node)}</button>`;
+    const explainHtml = visual.explanation ? `<span class="relation-explain">${escapeHtml(visual.explanation)}</span>` : "";
+    return `<button class="relation-item ${edge.kind}" style="--relation-color:${visual.color}" data-node="${escapeHtml(node.id)}"><strong>${escapeHtml(node.word)}</strong><em>${escapeHtml(posNames[node.pos] || node.pos)}</em><small>${escapeHtml(caption)}</small>${glossPreview(node)}${explainHtml}</button>`;
   }
 
   const senseMask = atob(GRAPH_SENSE_MASK);
@@ -1487,8 +1483,8 @@
 
   function usageForSense(node, group, sense) {
     if (node.id !== "7199" || node.word !== "jour" || group.entry !== 1 || sense.number !== "8") return "";
-    const sum = uiLang === "fr" ? "Collocations & exemples" : uiLang === "en" ? "Collocations & examples" : "搭配与例证";
-    const note = uiLang === "fr" ? "Emplois associés · aube et crépuscule" : uiLang === "en" ? "Related usage · dawn & nightfall" : "相关用法 · 黎明与入夜";
+    const sum = uiLang === "fr" ? "Collocations & exemples" : "搭配与例证";
+    const note = uiLang === "fr" ? "Emplois associés · aube et crépuscule" : "相关用法 · 黎明与入夜";
     return `<details class="sense-usage">
       <summary>${escapeHtml(sum)}</summary>
       <p lang="fr">Le jour se lève. · Le jour tombe.</p>
@@ -1541,9 +1537,8 @@
     const readAria = tr("readSentenceAria", "在阅读器中拆解此句");
     if (uiLang !== "zh") {
       if (!record.example_fr) return "";
-      const exHeading = uiLang === "fr" ? "Exemple en contexte" : "Example in context";
       return `<section class="panel-section learner-sense-section">
-        <h2>${escapeHtml(exHeading)}</h2>
+        <h2>Exemple en contexte</h2>
         <p class="learner-example"><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></span></p>
       </section>`;
     }
@@ -1561,7 +1556,7 @@
   function getSpeaker() {
     if (speechApi) return Promise.resolve(speechApi);
     if (!speechPromise) {
-      speechPromise = import("./learning/speech.mjs?v=learning-11").then(({ createFrenchSpeaker }) => {
+      speechPromise = import("./learning/speech.mjs?v=learning-13").then(({ createFrenchSpeaker }) => {
         speechApi = createFrenchSpeaker({ getMessages: () => uiMsg });
         return speechApi;
       });
@@ -1696,8 +1691,6 @@
       } else {
         primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelRawGloss", "中文提示 · 可能不完整"))}</span>${escapeHtml(node.gloss || "—")}</p>`;
       }
-    } else if (uiLang === "en" && glossEn[String(node.id)]) {
-      primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelCoreGloss", "English Gloss"))}</span>${escapeHtml(glossEn[String(node.id)])}</p>`;
     } else if (node.personal && node.gloss && !hasCjkText(node.gloss)) {
       primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelRawGloss", "Note"))}</span>${escapeHtml(node.gloss)}</p>`;
     }
@@ -2019,6 +2012,9 @@
 
   function openFamily(word = "lent") { enterFocus(`family-${word}`, { resetTrail: true }); }
   $("#family-start").addEventListener("click", () => openFamily());
+  document.querySelectorAll("[data-curated-id]").forEach((btn) => {
+    btn.addEventListener("click", () => enterFocus(btn.dataset.curatedId, { resetTrail: true }));
+  });
 
   const formBuckets = new Map();
   let searchRevision = 0;
@@ -2177,7 +2173,7 @@
   function getStudy() {
     if (studyApi) return Promise.resolve(studyApi);
     if (!studyPromise) {
-      studyPromise = import("./learning/study.mjs?v=learning-11").then(({ setupStudy }) => {
+      studyPromise = import("./learning/study.mjs?v=learning-13").then(({ setupStudy }) => {
         studyApi = setupStudy({
           nodes: allNodes,
           neighbors: (id) => connectionsFor(String(id), 16).map((edge) => edge.other),
@@ -2258,7 +2254,7 @@
   function getReader() {
     if (readerApi) return Promise.resolve(readerApi);
     if (!readerPromise) {
-      readerPromise = import("./learning/reader.mjs?v=learning-11").then(({ setupReader }) => {
+      readerPromise = import("./learning/reader.mjs?v=learning-13").then(({ setupReader }) => {
         readerApi = setupReader({
           lookupExact: (key, id) => (id ? nodeById.get(id) : searchIndex.filter((item) => item.key === key).map((item) => item.node)),
           lookupForms,

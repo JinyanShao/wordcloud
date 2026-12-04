@@ -1,4 +1,4 @@
-import { getMessages, translateFormTag } from './i18n.mjs?v=learning-11';
+import { getMessages, translateFormTag } from './i18n.mjs?v=learning-13';
 
 export function normalizeFrench(word) {
   return String(word || '')
@@ -139,78 +139,78 @@ export const FUNCTION_WORDS = {
 };
 
 const ELISION_I18N = {
-  "l'": { fr: ['Article défini élidé (le / la)', 'Devant un nom singulier commençant par une voyelle ou un h muet.'], en: ['Elided definite article (le / la)', '"the" before a singular noun starting with a vowel or mute h.'] },
-  "d'": { fr: ['Préposition élidée (de)', 'Introduit un complément, une origine ou un thème devant voyelle / h muet.'], en: ['Elided preposition (de)', '"of / from / about" before a vowel or mute h.'] },
-  "qu'": { fr: ['Conjonction ou pronom relatif élidé (que)', 'Introduit une subordonnée ou une comparaison devant voyelle / h muet.'], en: ['Elided conjunction / relative pronoun (que)', '"that / whom / than" before a vowel or mute h.'] },
-  "n'": { fr: ['Adverbe de négation élidé (ne)', 'Forme la négation avec pas, plus, jamais, rien…'], en: ['Elided negation particle (ne)', 'Pairs with pas / plus / jamais to form negation.'] },
-  "j'": { fr: ['Pronom sujet élidé (je)', '1re personne du singulier devant un verbe à voyelle / h muet.'], en: ['Elided subject pronoun (je)', '"I" before a verb starting with a vowel or mute h.'] },
-  "s'": { fr: ['Pronom réfléchi ou conjonction élidé (se / si)', 'Pronom réfléchi (verbe pronominal) ou conjonction (s’il / s’ils).'], en: ['Elided reflexive pronoun / conjunction (se / si)', '"oneself" (reflexive verb) or "if" (s’il / s’ils).'] },
-  "c'": { fr: ['Pronom démonstratif élidé (ce)', 'Sujet neutre fréquent dans c’est / c’était.'], en: ['Elided demonstrative pronoun (ce)', '"it / this / that" (commonly in c’est / c’était).'] },
-  "m'": { fr: ['Pronom élidé (me)', 'Complément d’objet ou pronom réfléchi (1re pers. sg.).'], en: ['Elided pronoun (me)', '"me / myself" (object or reflexive pronoun).'] },
-  "t'": { fr: ['Pronom élidé (te)', 'Complément d’objet ou pronom réfléchi (2e pers. sg.).'], en: ['Elided pronoun (te)', '"you / yourself" (object or reflexive pronoun).'] },
-  "jusqu'": { fr: ['Préposition élidée (jusque)', 'Marque une limite dans l’espace ou le temps (jusqu’à / jusqu’ici).'], en: ['Elided preposition (jusque)', '"until / up to" (e.g. jusqu’à / jusqu’ici).'] },
-  "lorsqu'": { fr: ['Conjonction élidée (lorsque)', 'Introduit une circonstance temporelle (« quand »).'], en: ['Elided conjunction (lorsque)', '"when" (before a vowel or mute h).'] },
-  "puisqu'": { fr: ['Conjonction élidée (puisque)', 'Introduit une cause déjà admise (« étant donné que »).'], en: ['Elided conjunction (puisque)', '"since / seeing that".'] },
-  "quoiqu'": { fr: ['Conjonction élidée (quoique)', 'Introduit une concession (« bien que »).'], en: ['Elided conjunction (quoique)', '"although / even though".'] },
+  "l'": { fr: ['Article défini élidé (le / la)', 'Devant un nom singulier commençant par une voyelle ou un h muet.'] },
+  "d'": { fr: ['Préposition élidée (de)', 'Introduit un complément, une origine ou un thème devant voyelle / h muet.'] },
+  "qu'": { fr: ['Conjonction ou pronom relatif élidé (que)', 'Introduit une subordonnée ou une comparaison devant voyelle / h muet.'] },
+  "n'": { fr: ['Adverbe de négation élidé (ne)', 'Forme la négation avec pas, plus, jamais, rien…'] },
+  "j'": { fr: ['Pronom sujet élidé (je)', '1re personne du singulier devant un verbe à voyelle / h muet.'] },
+  "s'": { fr: ['Pronom réfléchi ou conjonction élidé (se / si)', 'Pronom réfléchi (verbe pronominal) ou conjonction (s’il / s’ils).'] },
+  "c'": { fr: ['Pronom démonstratif élidé (ce)', 'Sujet neutre fréquent dans c’est / c’était.'] },
+  "m'": { fr: ['Pronom élidé (me)', 'Complément d’objet ou pronom réfléchi (1re pers. sg.).'] },
+  "t'": { fr: ['Pronom élidé (te)', 'Complément d’objet ou pronom réfléchi (2e pers. sg.).'] },
+  "jusqu'": { fr: ['Préposition élidée (jusque)', 'Marque une limite dans l’espace ou le temps (jusqu’à / jusqu’ici).'] },
+  "lorsqu'": { fr: ['Conjonction élidée (lorsque)', 'Introduit une circonstance temporelle (« quand »).'] },
+  "puisqu'": { fr: ['Conjonction élidée (puisque)', 'Introduit une cause déjà admise (« étant donné que »).'] },
+  "quoiqu'": { fr: ['Conjonction élidée (quoique)', 'Introduit une concession (« bien que »).'] },
 };
 
 const FN_ROLE_I18N = {
-  '定冠词（阳性单数）': { fr: ['Article défini (masc. sg.)', 'Détermine un nom masculin singulier identifié.'], en: ['Definite article (masc. sg.)', '"the" before a masculine singular noun.'] },
-  '定冠词（阴性单数）': { fr: ['Article défini (fém. sg.)', 'Détermine un nom féminin singulier identifié.'], en: ['Definite article (fem. sg.)', '"the" before a feminine singular noun.'] },
-  '定冠词（复数）': { fr: ['Article défini (pluriel)', 'Détermine un nom pluriel identifié.'], en: ['Definite article (plural)', '"the" before a plural noun.'] },
-  '不定冠词（阳性单数）': { fr: ['Article indéfini (masc. sg.)', 'Introduit un nom masculin singulier non encore précisé.'], en: ['Indefinite article (masc. sg.)', '"a / an" before a masculine singular noun.'] },
-  '不定冠词（阴性单数）': { fr: ['Article indéfini (fém. sg.)', 'Introduit un nom féminin singulier non encore précisé.'], en: ['Indefinite article (fem. sg.)', '"a / an" before a feminine singular noun.'] },
-  '不定冠词 / 缩合冠词（复数）': { fr: ['Article indéfini / contracté (pl.)', 'Pluriel indéfini ou contraction de + les.'], en: ['Indefinite / contracted article (pl.)', '"some" or contraction of de + les.'] },
-  '部分冠词 / 缩合冠词': { fr: ['Article partitif / contracté', 'Quantité indénombrable ou contraction de + le.'], en: ['Partitive / contracted article', '"some" (uncountable) or contraction of de + le.'] },
-  '缩合介词（à + le）': { fr: ['Article contracté (à + le)', 'Contraction obligatoire de la préposition à et de le.'], en: ['Contracted preposition (à + le)', '"to the / at the / in the" (masc. sg.).'] },
-  '缩合介词（à + les）': { fr: ['Article contracté (à + les)', 'Contraction obligatoire de la préposition à et de les.'], en: ['Contracted preposition (à + les)', '"to the / at the" (plural).'] },
-  '介词': { fr: ['Préposition', 'Mot invariable reliant deux éléments de la phrase.'], en: ['Preposition', 'Invariable grammatical link word.'] },
-  '介词 / 副代词': { fr: ['Préposition / pronom adverbial', 'Indique un lieu/moyen ou remplace « de + nom ».'], en: ['Preposition / adverbial pronoun', '"in / by" or replaces "de + noun".'] },
-  '副词 / 连词': { fr: ['Adverbe / conjonction', 'Relie les étapes du discours ou précise une circonstance.'], en: ['Adverb / conjunction', 'Links clauses or sequences events.'] },
-  '副词': { fr: ['Adverbe', 'Précise le temps, la manière, la négation ou l’intensité.'], en: ['Adverb', 'Modifies a verb, adjective, or clause.'] },
-  '连词': { fr: ['Conjonction', 'Relie deux propositions ou groupes de mots.'], en: ['Conjunction', 'Connects words or clauses.'] },
-  '连词 / 副词': { fr: ['Conjonction / adverbe', 'Introduit une comparaison, une condition ou une nuance.'], en: ['Conjunction / adverb', 'Introduces a condition, comparison, or nuance.'] },
-  '连词 / 关系代词': { fr: ['Conjonction / pronom relatif', 'Introduit une subordonnée ou reprend un antécédent.'], en: ['Conjunction / relative pronoun', 'Introduces a clause ("that / whom / than").'] },
-  '关系代词 / 疑问代词': { fr: ['Pronom relatif / interrogatif', 'Reprend un sujet ou pose une question sur une personne.'], en: ['Relative / interrogative pronoun', '"who / which / that".'] },
-  '关系代词': { fr: ['Pronom relatif', 'Remplace un complément introduit par « de ».'], en: ['Relative pronoun', '"whose / of which / of whom".'] },
-  '关系副词 / 疑问副词': { fr: ['Adverbe relatif / interrogatif', 'Situe un lieu ou un moment.'], en: ['Relative / interrogative adverb', '"where / when".'] },
-  '连词 / 疑问副词': { fr: ['Conjonction / adverbe interrogatif', 'Exprime le moment (« quand »).'], en: ['Conjunction / interrogative adverb', '"when".'] },
-  '疑问副词 / 方式副词': { fr: ['Adverbe interrogatif / de manière', 'Interroge ou précise la manière.'], en: ['Interrogative / manner adverb', '"how".'] },
-  '连词词组成分': { fr: ['Locution conjonctive', 'Employé dans « parce que » pour exprimer la cause.'], en: ['Conjunction element', 'Used in "parce que" ("because").'] },
-  '否定副词': { fr: ['Adverbe de négation', 'Participe à la construction négative (ne… pas).'], en: ['Negation adverb', 'Forms French negation (ne… pas).'] },
-  '时间副词': { fr: ['Adverbe de temps', 'Situe l’action dans le temps.'], en: ['Time adverb', 'Specifies when an action takes place.'] },
-  '程度副词': { fr: ['Adverbe de degré', 'Modifie l’intensité d’un adjectif ou d’un adverbe.'], en: ['Degree adverb', 'Modifies intensity or degree.'] },
-  '数量/程度副词': { fr: ['Adverbe de quantité', 'Exprime une quantité ou une intensité.'], en: ['Quantity / degree adverb', 'Expresses quantity or extent.'] },
-  '主语人称代词': { fr: ['Pronom personnel sujet', 'Désigne le sujet grammatical du verbe.'], en: ['Subject personal pronoun', 'Grammatical subject of the verb.'] },
-  '主语代词': { fr: ['Pronom indéfini sujet', 'Désigne les gens en général ou « nous » à l’oral.'], en: ['Subject pronoun', '"one / people / we" (informal).'] },
-  '人称代词': { fr: ['Pronom personnel', 'Pronom sujet ou complément selon la position.'], en: ['Personal pronoun', 'Subject or object personal pronoun.'] },
-  '宾语/自反代词': { fr: ['Pronom complément / réfléchi', 'Complément d’objet ou pronom réfléchi devant le verbe.'], en: ['Object / reflexive pronoun', 'Direct/indirect object or reflexive pronoun.'] },
-  '自反代词': { fr: ['Pronom réfléchi', 'Construit les verbes pronominaux (3e personne).'], en: ['Reflexive pronoun', '"oneself / each other" in pronominal verbs.'] },
-  '重读/间接宾语代词': { fr: ['Pronom tonique / COI', 'Forme tonique ou complément indirect (« à lui / à elle »).'], en: ['Stressed / indirect object pronoun', '"him / to him / to her".'] },
-  '代词 / 主有形容词': { fr: ['Pronom COI / déterminant possessif', '« À eux/elles » devant un verbe, ou possessif devant un nom singulier.'], en: ['Indirect pronoun / possessive', '"to them" or "their" (before a singular noun).'] },
-  '主有形容词': { fr: ['Déterminant possessif', 'Indique la possession et s’accorde avec le nom possédé.'], en: ['Possessive determiner', 'Indicates possession and agrees with the noun.'] },
-  '指示代词 / 指示形容词': { fr: ['Pronom ou déterminant démonstratif', 'Désigne un élément proche ou déjà mentionné.'], en: ['Demonstrative pronoun / determiner', '"this / that / it".'] },
-  '指示形容词': { fr: ['Déterminant démonstratif', 'Désigne précisément le nom qu’il accompagne.'], en: ['Demonstrative determiner', '"this / that / these / those".'] },
-  '指示代词': { fr: ['Pronom démonstratif', 'Désigne un fait, une idée ou un objet déjà évoqué.'], en: ['Demonstrative pronoun', '"this / that".'] },
-  '指示代词（阳性单数）': { fr: ['Pronom démonstratif (masc. sg.)', 'Reprend un nom masculin singulier (souvent suivi de de/qui/que).'], en: ['Demonstrative pronoun (masc. sg.)', '"the one" (masculine singular).'] },
-  '指示代词（阴性单数）': { fr: ['Pronom démonstratif (fém. sg.)', 'Reprend un nom féminin singulier.'], en: ['Demonstrative pronoun (fem. sg.)', '"the one" (feminine singular).'] },
-  '指示代词（阳性复数）': { fr: ['Pronom démonstratif (masc. pl.)', 'Reprend un nom masculin pluriel.'], en: ['Demonstrative pronoun (masc. pl.)', '"the ones / those" (masculine plural).'] },
-  '指示代词（阴性复数）': { fr: ['Pronom démonstratif (fém. pl.)', 'Reprend un nom féminin pluriel.'], en: ['Demonstrative pronoun (fem. pl.)', '"the ones / those" (feminine plural).'] },
-  '泛指形容词': { fr: ['Déterminant indéfini', 'Indique une quantité ou une identité imprécise.'], en: ['Indefinite determiner', 'Indicates an unspecified quantity or identity.'] },
-  '泛指代词 / 形容词': { fr: ['Déterminant ou pronom indéfini', 'Exprime une pluralité ou une quantité indéterminée.'], en: ['Indefinite pronoun / determiner', 'Expresses an unspecified quantity.'] },
-  '否定泛指代词 / 形容词': { fr: ['Déterminant / pronom indéfini négatif', 'Exprime l’absence totale avec « ne ».'], en: ['Negative indefinite determiner/pronoun', '"none / not any" (paired with ne).'] },
-  '泛指代词 / 形容词（复数）': { fr: ['Déterminant / pronom indéfini (pl.)', 'Exprime la totalité ou l’altérité au pluriel.'], en: ['Indefinite pronoun / determiner (pl.)', '"all / others" (plural).'] },
-  '泛指形容词（阴性单数）': { fr: ['Déterminant indéfini (fém. sg.)', 'Exprime la totalité au féminin singulier.'], en: ['Indefinite determiner (fem. sg.)', '"all / the whole" (feminine singular).'] },
-  '泛指形容词（阴性复数）': { fr: ['Déterminant indéfini (fém. pl.)', 'Exprime la totalité au féminin pluriel.'], en: ['Indefinite determiner (fem. pl.)', '"all / every" (feminine plural).'] },
-  '形容词 / 代词（复数）': { fr: ['Adjectif / pronom (pluriel)', 'Exprime l’identité ou l’insistance au pluriel.'], en: ['Adjective / pronoun (plural)', '"same / themselves" (plural).'] },
-  '副代词': { fr: ['Pronom adverbial', 'Remplace un lieu ou un complément introduit par « à ».'], en: ['Adverbial pronoun', '"there" or replaces "à + thing".'] },
+  '定冠词（阳性单数）': { fr: ['Article défini (masc. sg.)', 'Détermine un nom masculin singulier identifié.'] },
+  '定冠词（阴性单数）': { fr: ['Article défini (fém. sg.)', 'Détermine un nom féminin singulier identifié.'] },
+  '定冠词（复数）': { fr: ['Article défini (pluriel)', 'Détermine un nom pluriel identifié.'] },
+  '不定冠词（阳性单数）': { fr: ['Article indéfini (masc. sg.)', 'Introduit un nom masculin singulier non encore précisé.'] },
+  '不定冠词（阴性单数）': { fr: ['Article indéfini (fém. sg.)', 'Introduit un nom féminin singulier non encore précisé.'] },
+  '不定冠词 / 缩合冠词（复数）': { fr: ['Article indéfini / contracté (pl.)', 'Pluriel indéfini ou contraction de + les.'] },
+  '部分冠词 / 缩合冠词': { fr: ['Article partitif / contracté', 'Quantité indénombrable ou contraction de + le.'] },
+  '缩合介词（à + le）': { fr: ['Article contracté (à + le)', 'Contraction obligatoire de la préposition à et de le.'] },
+  '缩合介词（à + les）': { fr: ['Article contracté (à + les)', 'Contraction obligatoire de la préposition à et de les.'] },
+  '介词': { fr: ['Préposition', 'Mot invariable reliant deux éléments de la phrase.'] },
+  '介词 / 副代词': { fr: ['Préposition / pronom adverbial', 'Indique un lieu/moyen ou remplace « de + nom ».'] },
+  '副词 / 连词': { fr: ['Adverbe / conjonction', 'Relie les étapes du discours ou précise une circonstance.'] },
+  '副词': { fr: ['Adverbe', 'Précise le temps, la manière, la négation ou l’intensité.'] },
+  '连词': { fr: ['Conjonction', 'Relie deux propositions ou groupes de mots.'] },
+  '连词 / 副词': { fr: ['Conjonction / adverbe', 'Introduit une comparaison, une condition ou une nuance.'] },
+  '连词 / 关系代词': { fr: ['Conjonction / pronom relatif', 'Introduit une subordonnée ou reprend un antécédent.'] },
+  '关系代词 / 疑问代词': { fr: ['Pronom relatif / interrogatif', 'Reprend un sujet ou pose une question sur une personne.'] },
+  '关系代词': { fr: ['Pronom relatif', 'Remplace un complément introduit par « de ».'] },
+  '关系副词 / 疑问副词': { fr: ['Adverbe relatif / interrogatif', 'Situe un lieu ou un moment.'] },
+  '连词 / 疑问副词': { fr: ['Conjonction / adverbe interrogatif', 'Exprime le moment (« quand »).'] },
+  '疑问副词 / 方式副词': { fr: ['Adverbe interrogatif / de manière', 'Interroge ou précise la manière.'] },
+  '连词词组成分': { fr: ['Locution conjonctive', 'Employé dans « parce que » pour exprimer la cause.'] },
+  '否定副词': { fr: ['Adverbe de négation', 'Participe à la construction négative (ne… pas).'] },
+  '时间副词': { fr: ['Adverbe de temps', 'Situe l’action dans le temps.'] },
+  '程度副词': { fr: ['Adverbe de degré', 'Modifie l’intensité d’un adjectif ou d’un adverbe.'] },
+  '数量/程度副词': { fr: ['Adverbe de quantité', 'Exprime une quantité ou une intensité.'] },
+  '主语人称代词': { fr: ['Pronom personnel sujet', 'Désigne le sujet grammatical du verbe.'] },
+  '主语代词': { fr: ['Pronom indéfini sujet', 'Désigne les gens en général ou « nous » à l’oral.'] },
+  '人称代词': { fr: ['Pronom personnel', 'Pronom sujet ou complément selon la position.'] },
+  '宾语/自反代词': { fr: ['Pronom complément / réfléchi', 'Complément d’objet ou pronom réfléchi devant le verbe.'] },
+  '自反代词': { fr: ['Pronom réfléchi', 'Construit les verbes pronominaux (3e personne).'] },
+  '重读/间接宾语代词': { fr: ['Pronom tonique / COI', 'Forme tonique ou complément indirect (« à lui / à elle »).'] },
+  '代词 / 主有形容词': { fr: ['Pronom COI / déterminant possessif', '« À eux/elles » devant un verbe, ou possessif devant un nom singulier.'] },
+  '主有形容词': { fr: ['Déterminant possessif', 'Indique la possession et s’accorde avec le nom possédé.'] },
+  '指示代词 / 指示形容词': { fr: ['Pronom ou déterminant démonstratif', 'Désigne un élément proche ou déjà mentionné.'] },
+  '指示形容词': { fr: ['Déterminant démonstratif', 'Désigne précisément le nom qu’il accompagne.'] },
+  '指示代词': { fr: ['Pronom démonstratif', 'Désigne un fait, une idée ou un objet déjà évoqué.'] },
+  '指示代词（阳性单数）': { fr: ['Pronom démonstratif (masc. sg.)', 'Reprend un nom masculin singulier (souvent suivi de de/qui/que).'] },
+  '指示代词（阴性单数）': { fr: ['Pronom démonstratif (fém. sg.)', 'Reprend un nom féminin singulier.'] },
+  '指示代词（阳性复数）': { fr: ['Pronom démonstratif (masc. pl.)', 'Reprend un nom masculin pluriel.'] },
+  '指示代词（阴性复数）': { fr: ['Pronom démonstratif (fém. pl.)', 'Reprend un nom féminin pluriel.'] },
+  '泛指形容词': { fr: ['Déterminant indéfini', 'Indique une quantité ou une identité imprécise.'] },
+  '泛指代词 / 形容词': { fr: ['Déterminant ou pronom indéfini', 'Exprime une pluralité ou une quantité indéterminée.'] },
+  '否定泛指代词 / 形容词': { fr: ['Déterminant / pronom indéfini négatif', 'Exprime l’absence totale avec « ne ».'] },
+  '泛指代词 / 形容词（复数）': { fr: ['Déterminant / pronom indéfini (pl.)', 'Exprime la totalité ou l’altérité au pluriel.'] },
+  '泛指形容词（阴性单数）': { fr: ['Déterminant indéfini (fém. sg.)', 'Exprime la totalité au féminin singulier.'] },
+  '泛指形容词（阴性复数）': { fr: ['Déterminant indéfini (fém. pl.)', 'Exprime la totalité au féminin pluriel.'] },
+  '形容词 / 代词（复数）': { fr: ['Adjectif / pronom (pluriel)', 'Exprime l’identité ou l’insistance au pluriel.'] },
+  '副代词': { fr: ['Pronom adverbial', 'Remplace un lieu ou un complément introduit par « à ».'] },
 };
 
 function describeElision(elKey, lang) {
   if (lang === 'zh') return ELISION_PREFIXES[elKey] || ['', ''];
   const hit = ELISION_I18N[elKey]?.[lang];
   if (hit) return hit;
-  return lang === 'fr' ? ['Élision', 'Forme élidée devant voyelle ou h muet.'] : ['Elision', 'Elided form before a vowel or mute h.'];
+  return ['Élision', 'Forme élidée devant voyelle ou h muet.'];
 }
 
 function describeFnWord(word, lang) {
@@ -219,7 +219,7 @@ function describeFnWord(word, lang) {
   if (lang === 'zh') return zh;
   const hit = FN_ROLE_I18N[zh[0]]?.[lang];
   if (hit) return hit;
-  return lang === 'fr' ? ['Mot grammatical', 'Mot-outil du français.'] : ['Function word', 'French grammatical word.'];
+  return ['Mot grammatical', 'Mot-outil du français.'];
 }
 
 const ELISION_RE = /^([cdjlmnst]|qu|jusqu|lorsqu|puisqu|quoiqu)['’](.+)$/iu;

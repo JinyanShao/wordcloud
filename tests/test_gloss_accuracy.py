@@ -86,19 +86,27 @@ class GlossAccuracyTests(unittest.TestCase):
             gloss = self.effective_gloss(self.nodes_by_id[nid])
             self.assertIn(token, gloss, f"{nid} expected '{token}' in '{gloss}'")
 
-    def test_core_relations_integrity_and_aller_richness(self) -> None:
+    def test_core_relations_integrity_and_bilingual_depth(self) -> None:
         core_path = ROOT / "learning" / "core-relations.json"
         payload = json.loads(core_path.read_text(encoding="utf-8"))
         valid_rel = {"syn", "ant", "compare", "drift", "trap", "cause", "fam"}
+        cjk_re = re.compile(r"[\u4e00-\u9fff]")
         seen_pairs = set()
         aller_edges = 0
+        self.assertEqual(len(payload["relations"]), 160)
         for rel in payload["relations"]:
             a, b = str(rel["a"]), str(rel["b"])
             self.assertIn(a, self.nodes_by_id, f"Missing core relation endpoint {a}")
             self.assertIn(b, self.nodes_by_id, f"Missing core relation endpoint {b}")
             self.assertNotEqual(a, b)
             self.assertIn(rel["relation"], valid_rel)
+            self.assertTrue(rel["label"].strip())
             self.assertTrue(rel["explanation"].strip())
+            self.assertNotEqual(rel["explanation"].strip(), rel["label"].strip(), f"Stub explanation for {a}<->{b}")
+            self.assertTrue(rel.get("label_fr", "").strip(), f"Missing label_fr for {a}<->{b}")
+            self.assertTrue(rel.get("explanation_fr", "").strip(), f"Missing explanation_fr for {a}<->{b}")
+            self.assertIsNone(cjk_re.search(rel["label_fr"]), f"CJK leaked into label_fr: {rel['label_fr']}")
+            self.assertIsNone(cjk_re.search(rel["explanation_fr"]), f"CJK leaked into explanation_fr: {rel['explanation_fr']}")
             key = (min(a, b), max(a, b), rel["relation"])
             self.assertNotIn(key, seen_pairs, f"Duplicate core relation {key}")
             seen_pairs.add(key)
@@ -108,19 +116,6 @@ class GlossAccuracyTests(unittest.TestCase):
         for a, b in payload["suppressEdges"]:
             self.assertIn(str(a), self.nodes_by_id)
             self.assertIn(str(b), self.nodes_by_id)
-
-    def test_english_glosses_integrity_and_zero_cjk(self) -> None:
-        en_path = ROOT / "learning" / "gloss-en.json"
-        payload = json.loads(en_path.read_text(encoding="utf-8"))
-        glosses = payload["glosses"]
-        self.assertGreaterEqual(len(glosses), 300)
-        cjk_re = re.compile(r"[\u4e00-\u9fff]")
-        for nid, text in glosses.items():
-            self.assertIn(str(nid), self.nodes_by_id, f"Unknown EN gloss id {nid}")
-            self.assertTrue(text.strip())
-            self.assertIsNone(cjk_re.search(text), f"CJK leaked into EN gloss {nid}: {text}")
-        for key in ("406", "1157", "9976", "7716", "14232"):
-            self.assertIn(key, glosses)
 
 
 if __name__ == "__main__":

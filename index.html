@@ -11,7 +11,7 @@
       try {
         var q = new URLSearchParams(location.search).get('lang');
         var l = (q || localStorage.getItem('wordcloud.ui.lang') || 'zh').toLowerCase();
-        if (l === 'fr' || l === 'en') {
+        if (l === 'fr') {
           document.documentElement.lang = l;
           document.documentElement.dataset.i18nPending = '1';
           setTimeout(function () { delete document.documentElement.dataset.i18nPending; }, 700);
@@ -19,7 +19,7 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=learning-12">
+  <link rel="stylesheet" href="styles.css?v=learning-13">
 </head>
 <body>
   <header class="topbar">
@@ -35,14 +35,21 @@
       <button id="reader-open" class="quiet-button" type="button">阅读</button>
       <button id="study-open" class="quiet-button" type="button"><span id="study-open-label">学习</span><span id="study-badge" class="study-badge hidden"></span></button>
       <button id="reset" class="quiet-button" type="button">全图</button>
-      <button id="lang-toggle" class="quiet-button lang-toggle" type="button" title="切换界面语言：中文 / Français / English">中文</button>
+      <button id="lang-toggle" class="quiet-button lang-toggle" type="button" title="切换界面语言：中文 / Français">中文</button>
     </div>
   </header>
 
   <main id="viewport">
     <canvas id="stage" aria-label="可缩放的法语词汇关系图"></canvas>
     <div class="map-copy" id="map-copy">
-      <p>搜索一个词，认识它的词族。</p><button id="family-start" class="quiet-button" type="button">试试 lent 词族</button>
+      <p>搜索一个词，认识它的词族。</p>
+      <div class="map-copy-actions">
+        <button id="family-start" class="quiet-button" type="button">试试 lent 词族</button>
+        <button class="quiet-button" type="button" data-curated-id="406">动词网 · aller</button>
+        <button class="quiet-button" type="button" data-curated-id="11753">辨析 · savoir / connaître</button>
+        <button class="quiet-button" type="button" data-curated-id="7199">语境 · jour</button>
+        <button class="quiet-button" type="button" data-curated-id="13871">词族 · écrire</button>
+      </div>
     </div>
     <nav id="focus-bar" class="focus-bar hidden" aria-label="探索路径">
       <button id="focus-back" type="button" aria-label="wordcloud 法语词网，返回全图" title="返回全图">←</button>
@@ -192,6 +199,6 @@
   <script src="graph-core.js?v=split-senses-1"></script>
   <script src="learner-content.js?v=phase-1"></script>
   <script src="learner-sense-content.js?v=phase-2c"></script>
-  <script src="app.js?v=learning-12"></script>
+  <script src="app.js?v=learning-13"></script>
 </body>
 </html>

@@ -20,7 +20,10 @@ const shotsDir = join(evidenceDir, 'screenshots');
 mkdirSync(shotsDir, {recursive: true});
 
 const url = process.env.WORDCLOUD_URL || 'http://127.0.0.1:8877/';
-const browser = await chromium.launch({channel: 'chrome', headless: process.env.HEADED !== '1'});
+const browser = await chromium.launch({
+  headless: process.env.HEADED !== '1',
+  ...(process.env.CI ? {} : {channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome'}),
+});
 const report = {url, checks: {}, axe: {}, screenshots: []};
 
 async function shot(page, name) {
@@ -64,7 +67,6 @@ try {
   const allowedBootLearning = new Set([
     '/learning/i18n.mjs',
     '/learning/core-relations.json',
-    '/learning/gloss-en.json',
     '/learning/gloss-overrides.json',
   ]);
   assert.equal(
@@ -75,6 +77,20 @@ try {
   report.checks.boot = {ok: true, resourceCount: bootResources.length};
   await shot(page, 'desktop-home.png');
   report.axe.home = await runAxe(page);
+
+  // Curated theme entry -> aller + bilingual core-relation explanation
+  await page.locator('[data-curated-id="406"]').click();
+  await page.locator('.word-title').filter({hasText: 'aller'}).waitFor();
+  assert.match(await page.locator('#panel').innerText(), /aller（去，远离说话者）/);
+  await page.locator('#lang-toggle').click();
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr');
+  const frAllerText = await page.locator('#panel').innerText();
+  assert.match(frAllerText, /mouvement vers un lieu éloigné/);
+  assert.equal(/[\u4e00-\u9fff]/.test(frAllerText), false, `CJK leaked in FR panel: ${frAllerText}`);
+  await page.locator('#lang-toggle').click();
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
+  await page.locator('#reset').click();
+  report.checks.curatedEntriesAndExplanations = true;
 
   // Verify in-app full sources & licenses dialog
   await page.locator('#legend-toggle').click();
@@ -100,7 +116,7 @@ try {
   await page.keyboard.press('Enter');
   await page.locator('.word-title').filter({hasText: 'cheval'}).waitFor();
   assert.match(await page.locator('#panel').innerText(), /来自词形检索：chevaux/);
-  assert.match(await page.locator('.word-meta').innerText(), /阳性 · m\./);
+  await page.locator('.word-meta [data-meta-slot]').filter({hasText: /阳性 · m\./}).waitFor();
   await page.keyboard.press('Escape');
   await page.locator('#panel').waitFor({state: 'hidden'});
   assert.equal(await page.locator('#search').inputValue(), '');
@@ -376,10 +392,10 @@ try {
     };
   });
 
-  // 2. Mobile Matrix: 360x780 & 390x844 across zh / fr / en
+  // 2. Mobile Matrix: 360x780 & 390x844 across zh / fr
   report.checks.mobileMatrix = [];
   for (const vp of [{name: '360x780', width: 360, height: 780}, {name: '390x844', width: 390, height: 844}]) {
-    for (const lang of ['zh', 'fr', 'en']) {
+    for (const lang of ['zh', 'fr']) {
       const mobileCtx = await browser.newContext({
         viewport: {width: vp.width, height: vp.height},
         hasTouch: true,
