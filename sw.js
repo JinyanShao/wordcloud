@@ -1,0 +1,112 @@
+const CACHE_NAME = "wordcloud-v1";
+const SHARD_CACHE_NAME = "wordcloud-shards-v1";
+const MAX_SHARD_ENTRIES = 220;
+
+const PRECACHE_URLS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./styles.css?v=learning-21",
+  "./app.js?v=learning-21",
+  "./graph-core.js?v=split-senses-1",
+  "./learner-content.js?v=phase-1",
+  "./learner-sense-content.js?v=learning-21",
+  "./learning/i18n.mjs?v=learning-21",
+  "./learning/study.mjs?v=learning-21",
+  "./learning/study-store.mjs",
+  "./learning/gist-sync.mjs",
+  "./learning/reader.mjs?v=learning-21",
+  "./learning/patterns.mjs?v=learning-21",
+  "./learning/vendor/ts-fsrs.mjs",
+  "./learning/contexts.json",
+];
+
+function isShardRequest(url) {
+  return (
+    url.pathname.includes("/graph-senses/") ||
+    url.pathname.includes("/learning/forms/") ||
+    url.pathname.includes("/learning/meta/")
+  );
+}
+
+async function trimCache(cache, maxEntries) {
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) return;
+  const excess = keys.length - maxEntries;
+  for (let i = 0; i < excess; i += 1) {
+    await cache.delete(keys[i]);
+  }
+}
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  const keep = new Set([CACHE_NAME, SHARD_CACHE_NAME]);
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((key) => !keep.has(key)).map((key) => caches.delete(key)))
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  if (isShardRequest(url)) {
+    event.respondWith(
+      caches.open(SHARD_CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response.ok) {
+          await cache.put(request, response.clone());
+          trimCache(cache, MAX_SHARD_ENTRIES);
+        }
+        return response;
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      });
+    })
+  );
+});

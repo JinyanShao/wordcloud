@@ -1,0 +1,20 @@
+{
+  "name": "wordcloud · 法语词网",
+  "short_name": "wordcloud",
+  "description": "从疏密与连接中探索法语词汇 — Carte lexicale interactive du français",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbfaf7",
+  "theme_color": "#fbfaf7",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

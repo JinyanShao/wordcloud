@@ -16,6 +16,8 @@ RUNTIME_FILES = (
     "graph-core.js",
     "learner-content.js",
     "learner-sense-content.js",
+    "manifest.webmanifest",
+    "sw.js",
     "LICENSE",
     "NOTICE.md",
 )
@@ -23,6 +25,7 @@ RUNTIME_FILES = (
 RUNTIME_DIRS = (
     "graph-senses",
     "learning",
+    "icons",
 )
 
 

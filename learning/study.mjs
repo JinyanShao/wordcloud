@@ -1,4 +1,5 @@
 import {createStudyStore, studyKey} from './study-store.mjs';
+import {clearGistConfig, loadGistConfig, pullGistSync, pushGistSync, saveGistConfig} from './gist-sync.mjs';
 import {getMessages} from './i18n.mjs?v=learning-21';
 
 const button = (text,action,className = 'word-action') => {
@@ -643,11 +644,129 @@ export function setupStudy({
     const actions = document.createElement('div');
     actions.className = 'study-actions';
     actions.append(download, mergeBtn, restore);
+
+    const gistCfg = loadGistConfig(localStorage);
+    const gistBox = document.createElement('section');
+    gistBox.className = 'backup-gist-box';
+    const gistTitle = document.createElement('h3');
+    gistTitle.textContent = t.gistHeading;
+    const gistIntro = paragraph(t.gistIntro, 'candidate-note');
+
+    const fields = document.createElement('div');
+    fields.className = 'backup-gist-fields';
+
+    const tokenLabel = document.createElement('label');
+    tokenLabel.className = 'backup-gist-field';
+    const tokenSpan = document.createElement('span');
+    tokenSpan.textContent = t.gistTokenLabel;
+    const tokenInput = document.createElement('input');
+    tokenInput.type = 'password';
+    tokenInput.autocomplete = 'off';
+    tokenInput.spellcheck = false;
+    tokenInput.placeholder = t.gistTokenPh;
+    tokenInput.value = gistCfg.token;
+    tokenLabel.append(tokenSpan, tokenInput);
+
+    const idLabel = document.createElement('label');
+    idLabel.className = 'backup-gist-field';
+    const idSpan = document.createElement('span');
+    idSpan.textContent = t.gistIdLabel;
+    const idInput = document.createElement('input');
+    idInput.type = 'text';
+    idInput.autocomplete = 'off';
+    idInput.spellcheck = false;
+    idInput.placeholder = t.gistIdPh;
+    idInput.value = gistCfg.gistId;
+    idLabel.append(idSpan, idInput);
+
+    fields.append(tokenLabel, idLabel);
+
+    const lastSyncedEl = paragraph(
+      gistCfg.lastSyncedAt ? t.gistLastSynced(formatDate(gistCfg.lastSyncedAt)) : '',
+      'candidate-note',
+    );
+    if (!gistCfg.lastSyncedAt) lastSyncedEl.classList.add('hidden');
+
+    const gistSyncBtn = button(t.gistSyncBtn, () => {}, 'primary-button');
+    const gistPullBtn = button(t.gistPullBtn, () => {});
+    const gistClearBtn = button(t.gistClearBtn, () => {});
+    const gistActions = document.createElement('div');
+    gistActions.className = 'study-actions';
+    gistActions.append(gistSyncBtn, gistPullBtn, gistClearBtn);
+
+    const setGistBusy = (busy) => {
+      gistSyncBtn.disabled = busy;
+      gistPullBtn.disabled = busy;
+      gistClearBtn.disabled = busy;
+    };
+    const handleGistError = (err, tNow) => {
+      if (err?.status === 401 || err?.status === 403) status.textContent = tNow.gistAuthErr;
+      else if (err?.status === 404) status.textContent = tNow.gistNotFoundErr;
+      else status.textContent = tNow.gistErr;
+    };
+
+    gistSyncBtn.onclick = async () => {
+      const tNow = st();
+      const token = tokenInput.value.trim();
+      const gistId = idInput.value.trim();
+      if (!token) { status.textContent = tNow.gistNeedToken; tokenInput.focus(); return; }
+      setGistBusy(true);
+      status.textContent = tNow.gistSyncing;
+      try {
+        const res = await pushGistSync({ token, gistId, store });
+        idInput.value = res.gistId;
+        saveGistConfig(localStorage, { token, gistId: res.gistId, lastSyncedAt: res.syncedAt });
+        lastSyncedEl.textContent = tNow.gistLastSynced(formatDate(res.syncedAt));
+        lastSyncedEl.classList.remove('hidden');
+        if (res.merged) { restorePersonal(); sync(); }
+        status.textContent = res.created ? tNow.gistCreated(res.gistId) : tNow.gistSynced(res.merged);
+      } catch (err) {
+        handleGistError(err, tNow);
+      } finally {
+        setGistBusy(false);
+      }
+    };
+
+    gistPullBtn.onclick = async () => {
+      const tNow = st();
+      const token = tokenInput.value.trim();
+      const gistId = idInput.value.trim();
+      if (!token) { status.textContent = tNow.gistNeedToken; tokenInput.focus(); return; }
+      if (!gistId) { status.textContent = tNow.gistNeedId; idInput.focus(); return; }
+      setGistBusy(true);
+      status.textContent = tNow.gistSyncing;
+      try {
+        const res = await pullGistSync({ token, gistId, store });
+        saveGistConfig(localStorage, { token, gistId: res.gistId, lastSyncedAt: res.syncedAt });
+        lastSyncedEl.textContent = tNow.gistLastSynced(formatDate(res.syncedAt));
+        lastSyncedEl.classList.remove('hidden');
+        restorePersonal();
+        sync();
+        status.textContent = tNow.gistPulled(res.merged);
+      } catch (err) {
+        handleGistError(err, tNow);
+      } finally {
+        setGistBusy(false);
+      }
+    };
+
+    gistClearBtn.onclick = () => {
+      clearGistConfig(localStorage);
+      tokenInput.value = '';
+      idInput.value = '';
+      lastSyncedEl.textContent = '';
+      lastSyncedEl.classList.add('hidden');
+      status.textContent = st().gistCleared;
+    };
+
+    gistBox.append(gistTitle, gistIntro, fields, lastSyncedEl, gistActions);
+
     body.replaceChildren(
       button(t.backStudy,showHome),
       paragraph(t.backupIntro),
       picker,
-      actions
+      actions,
+      gistBox
     );
   }
 
