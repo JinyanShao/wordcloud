@@ -280,45 +280,115 @@ export function buildRootGalaxies(nodes) {
     })
     .filter((g) => g.members.length >= 2);
 
-  // Arrange galaxies in a 6x4 clean grid around origin (0, 0)
-  const cols = 6;
-  const rows = Math.ceil(activeGalaxies.length / cols);
-  const spacingX = 300;
-  const spacingY = 250;
-  const offsetX = ((cols - 1) * spacingX) / 2;
-  const offsetY = ((rows - 1) * spacingY) / 2;
+  // Compute natural celestial radius per galaxy
+  const prepared = activeGalaxies.map((galaxy, idx) => ({
+    ...galaxy,
+    orderIdx: idx,
+    inkColor: galaxy.origin === 'greek' ? '#3a4652' : '#1f1e1b',
+    radius: Math.min(118, Math.max(54, 40 + Math.sqrt(galaxy.members.length) * 13.5)),
+  }));
 
-  const galaxies = activeGalaxies.map((galaxy, idx) => {
-    const col = idx % cols;
-    const row = Math.floor(idx / cols);
-    // Slight stagger on odd rows for organic constellation feel
-    const stagger = row % 2 === 1 ? 52 : -26;
-    const cx = col * spacingX - offsetX + stagger;
-    const cy = row * spacingY - offsetY;
-    const radius = Math.min(115, Math.max(58, 44 + Math.sqrt(galaxy.members.length) * 14));
+  // Sort largest hubs toward inner celestial rings for balanced composition
+  const placed = prepared
+    .slice()
+    .sort((a, b) => b.members.length - a.members.length || a.orderIdx - b.orderIdx);
 
+  const goldenAngle = 2.399963229728653;
+  placed.forEach((g, i) => {
+    if (i === 0) {
+      g.cx = 0;
+      g.cy = 0;
+      return;
+    }
+    const angle = i * goldenAngle + 0.4;
+    const dist = 135 + Math.sqrt(i) * 132;
+    g.cx = Math.cos(angle) * dist * 1.42;
+    g.cy = Math.sin(angle) * dist * 0.92;
+  });
+
+  // Deterministic circle-packing relaxation with generous label clearance
+  for (let iter = 0; iter < 60; iter += 1) {
+    for (let i = 0; i < placed.length; i += 1) {
+      for (let j = i + 1; j < placed.length; j += 1) {
+        const a = placed[i];
+        const b = placed[j];
+        let dx = b.cx - a.cx;
+        let dy = b.cy - a.cy;
+        const dist = Math.hypot(dx, dy) || 0.01;
+        const minDist = a.radius + b.radius + 78;
+        if (dist < minDist) {
+          const push = (minDist - dist) * 0.5;
+          dx /= dist;
+          dy /= dist;
+          a.cx -= dx * push;
+          a.cy -= dy * push;
+          b.cx += dx * push;
+          b.cy += dy * push;
+        }
+      }
+    }
+  }
+
+  // Re-center constellation around (0, 0)
+  const meanX = placed.reduce((s, g) => s + g.cx, 0) / Math.max(1, placed.length);
+  const meanY = placed.reduce((s, g) => s + g.cy, 0) / Math.max(1, placed.length);
+  for (const g of placed) {
+    g.cx -= meanX;
+    g.cy -= meanY;
+  }
+
+  function buildConstellationLinks(members, positions) {
+    const n = members.length;
+    if (n <= 1) return [];
+    const pts = members.map((m) => positions.get(m.id));
+    const inTree = new Array(n).fill(false);
+    inTree[0] = true;
+    const links = [];
+    for (let step = 1; step < n; step += 1) {
+      let bestU = -1;
+      let bestV = -1;
+      let bestD = Infinity;
+      for (let u = 0; u < n; u += 1) {
+        if (!inTree[u]) continue;
+        for (let v = 0; v < n; v += 1) {
+          if (inTree[v]) continue;
+          const d = Math.hypot(pts[u].x - pts[v].x, pts[u].y - pts[v].y);
+          if (d < bestD) {
+            bestD = d;
+            bestU = u;
+            bestV = v;
+          }
+        }
+      }
+      if (bestV !== -1) {
+        inTree[bestV] = true;
+        links.push([bestU, bestV]);
+      }
+    }
+    return links;
+  }
+
+  const galaxies = placed.map((galaxy) => {
     const positions = new Map();
-    const goldenAngle = 2.399963229728653;
     galaxy.members.forEach((member, mIdx) => {
       if (mIdx === 0) {
-        positions.set(member.id, { x: cx, y: cy });
+        positions.set(member.id, { x: galaxy.cx, y: galaxy.cy });
         return;
       }
       const norm = (mIdx + 0.5) / galaxy.members.length;
-      const r = 22 + Math.sqrt(norm) * (radius - 22);
-      const angle = mIdx * goldenAngle + (idx * 0.7);
+      const r = 20 + Math.sqrt(norm) * (galaxy.radius - 20);
+      const angle = mIdx * goldenAngle + galaxy.orderIdx * 0.85;
       positions.set(member.id, {
-        x: cx + Math.cos(angle) * r,
-        y: cy + Math.sin(angle) * r,
+        x: galaxy.cx + Math.cos(angle) * r,
+        y: galaxy.cy + Math.sin(angle) * r,
       });
     });
 
+    const links = buildConstellationLinks(galaxy.members, positions);
     return {
       ...galaxy,
-      cx,
-      cy,
-      radius,
       positions,
+      links,
     };
   });
 
@@ -326,7 +396,7 @@ export function buildRootGalaxies(nodes) {
   const nodePositions = new Map();
   for (const g of galaxies) {
     for (const [id, pos] of g.positions) {
-      nodePositions.set(id, { ...pos, galaxyId: g.id, color: g.color });
+      nodePositions.set(id, { ...pos, galaxyId: g.id, color: g.inkColor });
     }
   }
 

@@ -511,6 +511,7 @@
   let rootGalaxyState = null;
   let rootGalaxyPromise = null;
   let galaxyHitBoxes = [];
+  let hoveredGalaxyId = null;
   let mapFilter = "all";
 
   function loadPersonal() {
@@ -1374,38 +1375,87 @@
     const filterMine = mapFilter === "mine";
     const isMineNode = (node) => Boolean(node.personal || studyApi?.isTracked?.(node));
     if (filterRoots) {
+      const originPt = screen({ drawX: 0, drawY: 0 });
+      ctx.save();
+      ctx.strokeStyle = "rgba(118, 112, 102, 0.085)";
+      ctx.lineWidth = 0.75;
+      for (const ringR of [220, 440, 660]) {
+        const srRing = ringR * view.scale;
+        if (srRing > 40 && srRing < Math.max(width, height) * 1.6) {
+          ctx.beginPath();
+          ctx.arc(originPt.x, originPt.y, srRing, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      const axisSpan = 720 * view.scale;
+      ctx.beginPath();
+      ctx.moveTo(originPt.x - axisSpan, originPt.y);
+      ctx.lineTo(originPt.x + axisSpan, originPt.y);
+      ctx.moveTo(originPt.x, originPt.y - axisSpan * 0.72);
+      ctx.lineTo(originPt.x, originPt.y + axisSpan * 0.72);
+      ctx.stroke();
+      ctx.restore();
+
       for (const g of rootGalaxyState.galaxies) {
         const centerPt = screen({ drawX: g.cx, drawY: g.cy });
         const sr = g.radius * view.scale;
-        if (!visible(centerPt, sr + 80)) continue;
+        if (!visible(centerPt, sr + 90)) continue;
+        const isHoveredG = hoveredGalaxyId === g.id;
+        const isGreek = g.origin === "greek";
+        const baseRgb = isHoveredG ? "214, 50, 34" : (isGreek ? "58, 70, 82" : "31, 30, 27");
         ctx.save();
-        const grad = ctx.createRadialGradient(centerPt.x, centerPt.y, sr * 0.08, centerPt.x, centerPt.y, sr * 1.05);
-        grad.addColorStop(0, `${g.color}1e`);
-        grad.addColorStop(0.7, `${g.color}0d`);
-        grad.addColorStop(1, `${g.color}00`);
+        const grad = ctx.createRadialGradient(centerPt.x, centerPt.y, sr * 0.05, centerPt.x, centerPt.y, sr * 1.12);
+        grad.addColorStop(0, `rgba(${baseRgb}, ${isHoveredG ? 0.075 : 0.042})`);
+        grad.addColorStop(0.65, `rgba(${baseRgb}, ${isHoveredG ? 0.025 : 0.012})`);
+        grad.addColorStop(1, `rgba(${baseRgb}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(centerPt.x, centerPt.y, sr * 1.05, 0, Math.PI * 2);
+        ctx.arc(centerPt.x, centerPt.y, sr * 1.12, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = `${g.color}28`;
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 5]);
+
+        ctx.strokeStyle = `rgba(${baseRgb}, ${isHoveredG ? 0.48 : (isGreek ? 0.22 : 0.14)})`;
+        ctx.lineWidth = isHoveredG ? 1.05 : 0.65;
+        if (isGreek) ctx.setLineDash([1.6, 3.4]);
         ctx.beginPath();
         ctx.arc(centerPt.x, centerPt.y, sr, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
+
+        // Cardinal astronomical tick marks
+        ctx.strokeStyle = `rgba(${baseRgb}, ${isHoveredG ? 0.55 : 0.24})`;
+        ctx.lineWidth = 0.7;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          ctx.beginPath();
+          ctx.moveTo(centerPt.x + dx * (sr - 2.5), centerPt.y + dy * (sr - 2.5));
+          ctx.lineTo(centerPt.x + dx * (sr + 2.5), centerPt.y + dy * (sr + 2.5));
+          ctx.stroke();
+        }
+
+        // Minimal constellation spanning tree links
+        ctx.strokeStyle = `rgba(${baseRgb}, ${isHoveredG ? 0.44 : 0.19})`;
+        ctx.lineWidth = isHoveredG ? 1.05 : 0.72;
+        const links = g.links || [];
+        for (const [u, v] of links) {
+          const a = g.members[u];
+          const b = g.members[v];
+          if (!a || !b) continue;
+          const pa = screen(a);
+          const pb = screen(b);
+          ctx.beginPath();
+          ctx.moveTo(pa.x, pa.y);
+          ctx.lineTo(pb.x, pb.y);
+          ctx.stroke();
+        }
+
+        // Core star Swiss vermilion anchor ring
         const core = g.members[0];
         if (core) {
           const cp = screen(core);
-          ctx.strokeStyle = `${g.color}30`;
-          ctx.lineWidth = 0.85;
-          for (let i = 1; i < g.members.length; i += 1) {
-            const mp = screen(g.members[i]);
-            ctx.beginPath();
-            ctx.moveTo(cp.x, cp.y);
-            ctx.lineTo(mp.x, mp.y);
-            ctx.stroke();
-          }
+          ctx.strokeStyle = isHoveredG ? "#d63222" : "rgba(214, 50, 34, 0.55)";
+          ctx.lineWidth = isHoveredG ? 1.3 : 0.9;
+          ctx.beginPath();
+          ctx.arc(cp.x, cp.y, Math.max(4.5, nodeRadius(core) * 0.9 + 2.5), 0, Math.PI * 2);
+          ctx.stroke();
         }
         ctx.restore();
       }
@@ -1468,7 +1518,7 @@
         : hasFilter
           ? (hit && (isFilteredLandmark || (view.scale > 2.4 && node.size > 2.8) || view.scale > 3.6))
           : (isDefaultLandmark || (view.scale > 1.18 && node.size > 4.4) || (view.scale > 2.15 && node.size > 3.1) || view.scale > 4.5);
-      if (labelByZoom) {
+      if (labelByZoom && !(filterRoots && view.scale < 0.82)) {
         const priority = (filterMine && mineFlag) ? 70 : (isDefaultLandmark || isFilteredLandmark) ? (20 + Math.log10((node.freq || 0) + 1) * 10 + (curatedNodeIds.has(node.id) ? 4 : 0)) : node.size;
         labels.push({ node, p, priority, isLandmark: (isDefaultLandmark || isFilteredLandmark) && !mineFlag });
       }
@@ -1510,34 +1560,75 @@
       }
     }
     if (filterRoots) {
+      const compact = view.scale < 0.82;
       for (const g of rootGalaxyState.galaxies) {
-        const pt = screen({ drawX: g.cx, drawY: g.cy - g.radius - 12 });
-        if (!visible(pt, 120)) continue;
-        const compact = view.scale < 0.8;
+        const centerPt = screen({ drawX: g.cx, drawY: g.cy });
+        const sr = g.radius * view.scale;
+        const pt = { x: centerPt.x, y: centerPt.y - sr - (compact ? 11 : 14) };
+        if (!visible(pt, 140)) continue;
+        const isHoveredG = hoveredGalaxyId === g.id;
+        const isGreek = g.origin === "greek";
         const meaning = uiLang === "fr" ? g.meaning_fr : g.meaning_zh;
         const rootText = compact ? g.root.split(" / ")[0] : g.root;
         const meaningText = compact ? meaning.split(/[、,]/)[0].trim() : meaning;
-        const label = `${rootText} · ${meaningText} (${g.members.length})`;
-        ctx.font = `600 ${isMobileLayout() || compact ? 10 : 11}px ${CANVAS_FONT}`;
-        const tw = ctx.measureText(label).width;
-        const pw = tw + (compact ? 12 : 16);
-        const ph = compact ? 20 : 22;
-        const px = pt.x - pw / 2;
-        const py = pt.y - ph / 2;
+        const subLabel = `${meaningText} · ${g.members.length}`;
+
         ctx.save();
-        ctx.globalAlpha = 0.94;
-        roundedRect(px, py, pw, ph, 11);
-        ctx.fillStyle = "#fbfaf7";
-        ctx.fill();
-        ctx.strokeStyle = g.color;
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-        ctx.fillStyle = g.color;
+        ctx.globalAlpha = 1;
+        const rootFontSize = compact ? (isMobileLayout() ? 10.5 : 11.5) : 13;
+        const subFontSize = compact ? 9.5 : 10.5;
+        ctx.font = `650 ${rootFontSize}px ${CANVAS_FONT}`;
+        const rootW = ctx.measureText(rootText).width;
+        ctx.font = `500 ${subFontSize}px ${CANVAS_FONT}`;
+        const subW = ctx.measureText(subLabel).width;
+        const boxW = Math.max(rootW + 14, subW) + 12;
+        const boxH = rootFontSize + subFontSize + 10;
+
+        // Editorial atlas typography with clean paper halo (zero pill boxes)
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(label, pt.x, pt.y + 0.5);
+
+        const rootY = pt.y - subFontSize * 0.52;
+        const subY = pt.y + rootFontSize * 0.62;
+
+        ctx.font = `650 ${rootFontSize}px ${CANVAS_FONT}`;
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#f6f2ea";
+        ctx.strokeText(rootText, pt.x + 5, rootY);
+        ctx.fillStyle = isHoveredG ? "#d63222" : "#141312";
+        ctx.fillText(rootText, pt.x + 5, rootY);
+
+        // Tiny origin marker dot (filled vermilion for Latin, hollow ring for Greek)
+        const dotX = pt.x + 5 - rootW / 2 - 7;
+        ctx.beginPath();
+        ctx.arc(dotX, rootY, 2.1, 0, Math.PI * 2);
+        if (isGreek) {
+          ctx.strokeStyle = isHoveredG ? "#d63222" : "#3a4652";
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "#d63222";
+          ctx.fill();
+        }
+
+        ctx.font = `500 ${subFontSize}px ${CANVAS_FONT}`;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#f6f2ea";
+        ctx.strokeText(subLabel, pt.x, subY);
+        ctx.fillStyle = isHoveredG ? "#141312" : "#767066";
+        ctx.fillText(subLabel, pt.x, subY);
         ctx.restore();
-        galaxyHitBoxes.push({ galaxy: g, x: px - 4, y: py - 4, w: pw + 8, h: ph + 8 });
+
+        galaxyHitBoxes.push({
+          galaxy: g,
+          cx: centerPt.x,
+          cy: centerPt.y,
+          sr,
+          x: pt.x - boxW / 2,
+          y: pt.y - boxH / 2,
+          w: boxW,
+          h: boxH,
+        });
       }
     }
     if (hovered && !selected) {
@@ -2339,10 +2430,26 @@
       view.x = dragStart.x - dx / view.scale; view.y = dragStart.y - dy / view.scale; viewTween = null; requestDraw();
       return;
     }
-    const hit = hitTest(event.clientX, event.clientY);
+    const overviewRoots = mapFilter === "roots" && !selected && view.scale < 0.82;
+    const hit = overviewRoots ? null : hitTest(event.clientX, event.clientY);
     const next = hit ? hit.id : null;
-    if (next !== hovered) { hovered = next; requestDraw(); }
-    canvas.style.cursor = hit ? "pointer" : "grab";
+    let nextGalaxy = null;
+    if (!hit && !selected && mapFilter === "roots" && galaxyHitBoxes.length) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = event.clientX - rect.left;
+      const cy = event.clientY - rect.top;
+      const gHit = galaxyHitBoxes.find((b) =>
+        (cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h) ||
+        Math.hypot(cx - b.cx, cy - b.cy) <= b.sr
+      );
+      if (gHit) nextGalaxy = gHit.galaxy.id;
+    }
+    if (next !== hovered || nextGalaxy !== hoveredGalaxyId) {
+      hovered = next;
+      hoveredGalaxyId = nextGalaxy;
+      requestDraw();
+    }
+    canvas.style.cursor = hit || nextGalaxy ? "pointer" : "grab";
     showTooltip(hit, event);
   });
   canvas.addEventListener("pointerup", (event) => {
@@ -2372,12 +2479,16 @@
     }
     dragging = false; canvas.classList.remove("dragging");
     if (!moved) {
-      const hit = hitTest(event.clientX, event.clientY);
+      const overviewRoots = mapFilter === "roots" && !selected && view.scale < 0.82;
+      const hit = overviewRoots ? null : hitTest(event.clientX, event.clientY);
       if (!hit && !selected && mapFilter === "roots" && galaxyHitBoxes.length) {
         const rect = canvas.getBoundingClientRect();
         const cx = event.clientX - rect.left;
         const cy = event.clientY - rect.top;
-        const gHit = galaxyHitBoxes.find((b) => cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h);
+        const gHit = galaxyHitBoxes.find((b) =>
+          (cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h) ||
+          Math.hypot(cx - b.cx, cy - b.cy) <= b.sr
+        );
         if (gHit) {
           const g = gHit.galaxy;
           const targetScale = clampScale(Math.min(3.2, Math.max(1.35, Math.min(width, height) / (g.radius * 3.1))));
@@ -2412,7 +2523,7 @@
       canvas.classList.remove("dragging");
     }
   });
-  canvas.addEventListener("pointerleave", () => { if (!dragging) { hovered = null; tooltip.classList.add("hidden"); requestDraw(); } });
+  canvas.addEventListener("pointerleave", () => { if (!dragging) { hovered = null; hoveredGalaxyId = null; tooltip.classList.add("hidden"); requestDraw(); } });
   canvas.addEventListener("wheel", (event) => {
     event.preventDefault();
     const before = worldAt(event.clientX, event.clientY);
