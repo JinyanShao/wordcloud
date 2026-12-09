@@ -1,13 +1,12 @@
 # wordcloud — Carte lexicale interactive du français
 
-> **Accès direct en ligne** :
-> - **Français (interface 100 % française)** : https://jinyanshao.github.io/wordcloud/?lang=fr
-> - **Chinois–Français (`中文–法语`, par défaut)** : https://jinyanshao.github.io/wordcloud/
-> - *Liens directs par mot* : [`?lang=fr&word=écrire`](https://jinyanshao.github.io/wordcloud/?lang=fr&word=%C3%A9crire) · [`?lang=fr&word=aller`](https://jinyanshao.github.io/wordcloud/?lang=fr&word=aller) · [`?lang=fr&word=porte`](https://jinyanshao.github.io/wordcloud/?lang=fr&word=porte)
+[![GitHub Pages](https://img.shields.io/website?url=https%3A%2F%2Fjinyanshao.github.io%2Fwordcloud%2F&label=GitHub%20Pages)](https://jinyanshao.github.io/wordcloud/)
+[![CI](https://img.shields.io/github/actions/workflow/status/JinyanShao/wordcloud/pages.yml?branch=main&label=CI)](https://github.com/JinyanShao/wordcloud/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-En tant qu'apprenante de français installée en Suisse romande, j'ai conçu **wordcloud** comme un outil de travail quotidien plutôt qu'un simple dictionnaire alphabétique. Je suis partie d'un constat simple : on mémorise bien mieux un mot lorsqu'on voit comment il rayonne autour d'une famille morphologique, de ses nuances d'usage, de ses antonymes et de ses faux amis.
+> **Démo en ligne** : [Français (`?lang=fr`)](https://jinyanshao.github.io/wordcloud/?lang=fr) · [Chinois–Français (défaut)](https://jinyanshao.github.io/wordcloud/) · [Exemples : *écrire*](https://jinyanshao.github.io/wordcloud/?lang=fr&word=%C3%A9crire) / [*aller*](https://jinyanshao.github.io/wordcloud/?lang=fr&word=aller)
 
-L'application fonctionne entièrement dans le navigateur, sans framework frontend ni serveur applicatif : le rendu Canvas, la recherche par formes fléchies (Lexique 4), les définitions Wiktionnaire chargées à la demande, le lecteur interactif de textes et la répétition espacée locale (FSRS) reposent sur des artefacts statiques reproductibles.
+Conçue en Suisse romande, **wordcloud** relie chaque mot français à sa famille morphologique, ses nuances, antonymes et faux amis. Sans framework ni serveur, elle intègre rendu Canvas, formes fléchies, Wiktionnaire, lecteur de textes et révision FSRS.
 
 ---
 
@@ -37,7 +36,7 @@ Je me suis concentrée sur la traçabilité des données et la légèreté du ru
 - **Séparation stricte des sources et des annotations** : les relations issues de Démonette / DBnary sont marquées `sourced` ; les comparaisons pédagogiques ou aides rédigées sont explicitement étiquetées comme annotées par le projet (`editorial_reviewed` / `ai_reviewed`), sans jamais être présentées comme des preuves lexicographiques externes.
 - **Pipeline déterministe et portes de validation CI** : les coordonnées du graphe, la connectivité (1 seule composante connexe, 0 nœud isolé), la cohérence des fragments, les tests unitaires (`bun test` + `unittest`) et la recette Playwright + `axe-core` multi-écrans sont vérifiés automatiquement dans GitHub Actions avant tout déploiement sur GitHub Pages.
 
-### Lancer en local & vérifier
+## Quick Start
 
 ```bash
 # 1. Démarrer le serveur de prévisualisation statique
