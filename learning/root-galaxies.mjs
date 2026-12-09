@@ -280,12 +280,12 @@ export function buildRootGalaxies(nodes) {
     })
     .filter((g) => g.members.length >= 2);
 
-  // Compute natural celestial radius per galaxy
+  // Compute natural cloud radius per galaxy
   const prepared = activeGalaxies.map((galaxy, idx) => ({
     ...galaxy,
     orderIdx: idx,
-    inkColor: galaxy.origin === 'greek' ? '#3a4652' : '#1f1e1b',
-    radius: Math.min(118, Math.max(54, 40 + Math.sqrt(galaxy.members.length) * 13.5)),
+    inkColor: galaxy.origin === 'greek' ? '#2e6e65' : '#4a4b45',
+    radius: Math.min(115, Math.max(52, 38 + Math.sqrt(galaxy.members.length) * 13)),
   }));
 
   // Sort largest hubs toward inner celestial rings for balanced composition
@@ -370,17 +370,24 @@ export function buildRootGalaxies(nodes) {
 
   const galaxies = placed.map((galaxy) => {
     const positions = new Map();
+    const tilt = galaxy.orderIdx * 0.65;
+    const cosT = Math.cos(tilt);
+    const sinT = Math.sin(tilt);
     galaxy.members.forEach((member, mIdx) => {
       if (mIdx === 0) {
         positions.set(member.id, { x: galaxy.cx, y: galaxy.cy });
         return;
       }
       const norm = (mIdx + 0.5) / galaxy.members.length;
-      const r = 20 + Math.sqrt(norm) * (galaxy.radius - 20);
+      const organicJitter = 1 + 0.18 * Math.sin(mIdx * 2.3 + galaxy.orderIdx * 1.1);
+      const r = (18 + Math.sqrt(norm) * (galaxy.radius - 18)) * organicJitter;
       const angle = mIdx * goldenAngle + galaxy.orderIdx * 0.85;
+      // Subtle organic elliptical silhouette (1.14 : 0.86) rotated per cluster
+      const lx = Math.cos(angle) * r * 1.14;
+      const ly = Math.sin(angle) * r * 0.86;
       positions.set(member.id, {
-        x: galaxy.cx + Math.cos(angle) * r,
-        y: galaxy.cy + Math.sin(angle) * r,
+        x: galaxy.cx + lx * cosT - ly * sinT,
+        y: galaxy.cy + lx * sinT + ly * cosT,
       });
     });
 

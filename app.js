@@ -1375,65 +1375,27 @@
     const filterMine = mapFilter === "mine";
     const isMineNode = (node) => Boolean(node.personal || studyApi?.isTracked?.(node));
     if (filterRoots) {
-      const originPt = screen({ drawX: 0, drawY: 0 });
-      ctx.save();
-      ctx.strokeStyle = "rgba(118, 112, 102, 0.085)";
-      ctx.lineWidth = 0.75;
-      for (const ringR of [220, 440, 660]) {
-        const srRing = ringR * view.scale;
-        if (srRing > 40 && srRing < Math.max(width, height) * 1.6) {
-          ctx.beginPath();
-          ctx.arc(originPt.x, originPt.y, srRing, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-      }
-      const axisSpan = 720 * view.scale;
-      ctx.beginPath();
-      ctx.moveTo(originPt.x - axisSpan, originPt.y);
-      ctx.lineTo(originPt.x + axisSpan, originPt.y);
-      ctx.moveTo(originPt.x, originPt.y - axisSpan * 0.72);
-      ctx.lineTo(originPt.x, originPt.y + axisSpan * 0.72);
-      ctx.stroke();
-      ctx.restore();
-
       for (const g of rootGalaxyState.galaxies) {
         const centerPt = screen({ drawX: g.cx, drawY: g.cy });
         const sr = g.radius * view.scale;
         if (!visible(centerPt, sr + 90)) continue;
         const isHoveredG = hoveredGalaxyId === g.id;
         const isGreek = g.origin === "greek";
-        const baseRgb = isHoveredG ? "214, 50, 34" : (isGreek ? "58, 70, 82" : "31, 30, 27");
+        const washRgb = isHoveredG ? "157, 92, 32" : (isGreek ? "46, 110, 101" : "50, 52, 47");
         ctx.save();
-        const grad = ctx.createRadialGradient(centerPt.x, centerPt.y, sr * 0.05, centerPt.x, centerPt.y, sr * 1.12);
-        grad.addColorStop(0, `rgba(${baseRgb}, ${isHoveredG ? 0.075 : 0.042})`);
-        grad.addColorStop(0.65, `rgba(${baseRgb}, ${isHoveredG ? 0.025 : 0.012})`);
-        grad.addColorStop(1, `rgba(${baseRgb}, 0)`);
+        // Whisper-quiet organic cloud wash (no hard circle border, no radar rings)
+        const grad = ctx.createRadialGradient(centerPt.x, centerPt.y, sr * 0.04, centerPt.x, centerPt.y, sr * 1.25);
+        grad.addColorStop(0, `rgba(${washRgb}, ${isHoveredG ? 0.075 : 0.036})`);
+        grad.addColorStop(0.6, `rgba(${washRgb}, ${isHoveredG ? 0.024 : 0.012})`);
+        grad.addColorStop(1, `rgba(${washRgb}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(centerPt.x, centerPt.y, sr * 1.12, 0, Math.PI * 2);
+        ctx.arc(centerPt.x, centerPt.y, sr * 1.25, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = `rgba(${baseRgb}, ${isHoveredG ? 0.48 : (isGreek ? 0.22 : 0.14)})`;
-        ctx.lineWidth = isHoveredG ? 1.05 : 0.65;
-        if (isGreek) ctx.setLineDash([1.6, 3.4]);
-        ctx.beginPath();
-        ctx.arc(centerPt.x, centerPt.y, sr, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Cardinal astronomical tick marks
-        ctx.strokeStyle = `rgba(${baseRgb}, ${isHoveredG ? 0.55 : 0.24})`;
-        ctx.lineWidth = 0.7;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-          ctx.beginPath();
-          ctx.moveTo(centerPt.x + dx * (sr - 2.5), centerPt.y + dy * (sr - 2.5));
-          ctx.lineTo(centerPt.x + dx * (sr + 2.5), centerPt.y + dy * (sr + 2.5));
-          ctx.stroke();
-        }
-
-        // Minimal constellation spanning tree links
-        ctx.strokeStyle = `rgba(${baseRgb}, ${isHoveredG ? 0.44 : 0.19})`;
-        ctx.lineWidth = isHoveredG ? 1.05 : 0.72;
+        // Delicate semantic hairlines matching Wordcloud's native #8f9089 edge tone
+        ctx.strokeStyle = isHoveredG ? "rgba(157, 92, 32, 0.34)" : "rgba(143, 144, 137, 0.22)";
+        ctx.lineWidth = isHoveredG ? 0.85 : 0.62;
         const links = g.links || [];
         for (const [u, v] of links) {
           const a = g.members[u];
@@ -1444,17 +1406,6 @@
           ctx.beginPath();
           ctx.moveTo(pa.x, pa.y);
           ctx.lineTo(pb.x, pb.y);
-          ctx.stroke();
-        }
-
-        // Core star Swiss vermilion anchor ring
-        const core = g.members[0];
-        if (core) {
-          const cp = screen(core);
-          ctx.strokeStyle = isHoveredG ? "#d63222" : "rgba(214, 50, 34, 0.55)";
-          ctx.lineWidth = isHoveredG ? 1.3 : 0.9;
-          ctx.beginPath();
-          ctx.arc(cp.x, cp.y, Math.max(4.5, nodeRadius(core) * 0.9 + 2.5), 0, Math.PI * 2);
           ctx.stroke();
         }
         ctx.restore();
@@ -1561,10 +1512,12 @@
     }
     if (filterRoots) {
       const compact = view.scale < 0.82;
+      const SERIF_FONT = 'Iowan Old Style, Baskerville, "Times New Roman", serif';
       for (const g of rootGalaxyState.galaxies) {
         const centerPt = screen({ drawX: g.cx, drawY: g.cy });
         const sr = g.radius * view.scale;
-        const pt = { x: centerPt.x, y: centerPt.y - sr - (compact ? 11 : 14) };
+        // Place typographic region label cleanly above the organic cloud's topmost nodes
+        const pt = { x: centerPt.x, y: compact ? centerPt.y - sr * 1.15 - 12 : centerPt.y - sr * 1.22 - 16 };
         if (!visible(pt, 140)) continue;
         const isHoveredG = hoveredGalaxyId === g.id;
         const isGreek = g.origin === "greek";
@@ -1575,47 +1528,33 @@
 
         ctx.save();
         ctx.globalAlpha = 1;
-        const rootFontSize = compact ? (isMobileLayout() ? 10.5 : 11.5) : 13;
+        const rootFontSize = compact ? (isMobileLayout() ? 12.5 : 14) : 17;
         const subFontSize = compact ? 9.5 : 10.5;
-        ctx.font = `650 ${rootFontSize}px ${CANVAS_FONT}`;
+        ctx.font = `italic 500 ${rootFontSize}px ${SERIF_FONT}`;
         const rootW = ctx.measureText(rootText).width;
         ctx.font = `500 ${subFontSize}px ${CANVAS_FONT}`;
         const subW = ctx.measureText(subLabel).width;
-        const boxW = Math.max(rootW + 14, subW) + 12;
+        const boxW = Math.max(rootW, subW) + 14;
         const boxH = rootFontSize + subFontSize + 10;
 
-        // Editorial atlas typography with clean paper halo (zero pill boxes)
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        const rootY = pt.y - subFontSize * 0.52;
-        const subY = pt.y + rootFontSize * 0.62;
+        const rootY = pt.y - subFontSize * 0.55;
+        const subY = pt.y + rootFontSize * 0.6;
 
-        ctx.font = `650 ${rootFontSize}px ${CANVAS_FONT}`;
-        ctx.lineWidth = 3.5;
-        ctx.strokeStyle = "#f6f2ea";
-        ctx.strokeText(rootText, pt.x + 5, rootY);
-        ctx.fillStyle = isHoveredG ? "#d63222" : "#141312";
-        ctx.fillText(rootText, pt.x + 5, rootY);
-
-        // Tiny origin marker dot (filled vermilion for Latin, hollow ring for Greek)
-        const dotX = pt.x + 5 - rootW / 2 - 7;
-        ctx.beginPath();
-        ctx.arc(dotX, rootY, 2.1, 0, Math.PI * 2);
-        if (isGreek) {
-          ctx.strokeStyle = isHoveredG ? "#d63222" : "#3a4652";
-          ctx.lineWidth = 1.15;
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = "#d63222";
-          ctx.fill();
-        }
+        ctx.font = `italic 500 ${rootFontSize}px ${SERIF_FONT}`;
+        ctx.lineWidth = 3.8;
+        ctx.strokeStyle = "#f7f6f2";
+        ctx.strokeText(rootText, pt.x, rootY);
+        ctx.fillStyle = isHoveredG ? "#9d5c20" : (isGreek ? "#2e6e65" : "#222320");
+        ctx.fillText(rootText, pt.x, rootY);
 
         ctx.font = `500 ${subFontSize}px ${CANVAS_FONT}`;
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = "#f6f2ea";
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = "#f7f6f2";
         ctx.strokeText(subLabel, pt.x, subY);
-        ctx.fillStyle = isHoveredG ? "#141312" : "#767066";
+        ctx.fillStyle = isHoveredG ? "#222320" : "#5d5d56";
         ctx.fillText(subLabel, pt.x, subY);
         ctx.restore();
 
