@@ -1,4 +1,4 @@
-const CACHE_NAME = "wordcloud-v1";
+const CACHE_NAME = "wordcloud-v2";
 const SHARD_CACHE_NAME = "wordcloud-shards-v1";
 const MAX_SHARD_ENTRIES = 220;
 
@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   "./learning/study.mjs?v=learning-21",
   "./learning/study-store.mjs",
   "./learning/gist-sync.mjs",
+  "./learning/root-galaxies.mjs",
   "./learning/reader.mjs?v=learning-21",
   "./learning/patterns.mjs?v=learning-21",
   "./learning/vendor/ts-fsrs.mjs",

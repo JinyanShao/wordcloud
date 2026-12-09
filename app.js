@@ -508,6 +508,9 @@
   let patternsMod = null;
   let patternsPromise = null;
   let activePatternRule = null;
+  let rootGalaxyState = null;
+  let rootGalaxyPromise = null;
+  let galaxyHitBoxes = [];
   let mapFilter = "all";
 
   function loadPersonal() {
@@ -703,6 +706,10 @@
       node.targetX = node.homeX; node.targetY = node.homeY;
       node.targetAlpha = node.status === "sample" ? 0 : node.status === "eligible" || node.personal ? 1 : .44;
       node.focusRole = "global"; node.focusColor = null;
+      node.galaxyColor = null; node.galaxyId = null;
+    }
+    if (mapFilter === "roots" && rootGalaxyState) {
+      applyRootGalaxyTargets();
     }
     panel.classList.add("hidden");
     viewport.classList.remove("is-focused", "panel-open");
@@ -717,7 +724,10 @@
       syncUrlState({ word: "" });
     }
     updateStats();
-    if (animate) animateView(homeView, 520); else view = { ...homeView };
+    const targetView = (!selected && mapFilter === "roots" && rootGalaxyState)
+      ? computeFilteredView("roots")
+      : homeView;
+    if (animate) animateView(targetView, 520); else view = { ...targetView };
     requestDraw();
   }
 
@@ -1228,11 +1238,55 @@
   function matchesMapFilter(node) {
     if (!node || mapFilter === "all") return true;
     if (node.status === "sample") return false;
+    if (mapFilter === "roots") return Boolean(rootGalaxyState?.nodePositions.has(node.id));
     if (mapFilter === "mine") return Boolean(node.personal || studyApi?.isTracked?.(node));
     if (mapFilter === "curated") return curatedNodeIds.has(node.id);
     if (mapFilter.startsWith("pattern:")) return Boolean(activePatternRule?.id === mapFilter.slice(8) && activePatternRule.nodeIds.has(node.id));
     if (mapFilter.startsWith("level:")) return node.status !== "support" && node.level === mapFilter.slice(6);
     return true;
+  }
+
+  function ensureRootGalaxies() {
+    if (rootGalaxyState) return Promise.resolve(rootGalaxyState);
+    if (!rootGalaxyPromise) {
+      rootGalaxyPromise = import("./learning/root-galaxies.mjs").then(({ buildRootGalaxies }) => {
+        rootGalaxyState = buildRootGalaxies(officialNodes);
+        return rootGalaxyState;
+      }).catch((err) => {
+        rootGalaxyPromise = null;
+        throw err;
+      });
+    }
+    return rootGalaxyPromise;
+  }
+
+  function applyRootGalaxyTargets() {
+    const isRoots = mapFilter === "roots" && Boolean(rootGalaxyState);
+    for (const node of allNodes) {
+      if (isRoots) {
+        const pos = rootGalaxyState.nodePositions.get(node.id);
+        if (pos) {
+          node.targetX = pos.x;
+          node.targetY = pos.y;
+          node.targetAlpha = 1;
+          node.galaxyColor = pos.color;
+          node.galaxyId = pos.galaxyId;
+        } else {
+          node.targetX = node.homeX;
+          node.targetY = node.homeY;
+          node.targetAlpha = 0;
+          node.galaxyColor = null;
+          node.galaxyId = null;
+        }
+      } else {
+        node.targetX = node.homeX;
+        node.targetY = node.homeY;
+        node.targetAlpha = node.status === "sample" ? 0 : node.status === "eligible" || node.personal ? 1 : .44;
+        node.galaxyColor = null;
+        node.galaxyId = null;
+      }
+    }
+    requestDraw();
   }
 
   function syncFilterButtons() {
@@ -1247,6 +1301,24 @@
 
   function computeFilteredView(filter) {
     if (!filter || filter === "all") return homeView;
+    if (filter === "roots" && rootGalaxyState?.galaxies?.length) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const g of rootGalaxyState.galaxies) {
+        minX = Math.min(minX, g.cx - g.radius);
+        maxX = Math.max(maxX, g.cx + g.radius);
+        minY = Math.min(minY, g.cy - g.radius - 26);
+        maxY = Math.max(maxY, g.cy + g.radius);
+      }
+      const spanX = Math.max(120, maxX - minX);
+      const spanY = Math.max(120, maxY - minY);
+      const topSafe = isMobileLayout() ? 145 : 95;
+      const bottomSafe = isMobileLayout() ? 85 : 65;
+      const availW = Math.max(120, width - (isMobileLayout() ? 40 : 100));
+      const availH = Math.max(120, height - topSafe - bottomSafe);
+      const targetScale = Math.min(2.2, clampScale(Math.min(availW / spanX, availH / spanY)));
+      const yShift = (topSafe - bottomSafe) / 2 / targetScale;
+      return { x: (minX + maxX) / 2, y: (minY + maxY) / 2 - yShift, scale: targetScale };
+    }
     const hits = allNodes.filter((n) => n.status !== "sample" && (filter === "mine" ? matchesMapFilter(n) : (n.status !== "support" && matchesMapFilter(n))));
     if (!hits.length) return homeView;
     const xs = hits.map((n) => n.drawX).sort((a, b) => a - b);
@@ -1275,6 +1347,18 @@
     mapFilter = (target !== "all" && mapFilter === target && !options.force) ? "all" : target;
     syncFilterButtons();
     syncResetButton();
+    if (mapFilter === "roots") {
+      ensureRootGalaxies().then(() => {
+        if (mapFilter !== "roots") return;
+        applyRootGalaxyTargets();
+        if (!selected) updateStats();
+        if (options.draw !== false && !selected) {
+          animateView(computeFilteredView("roots"), 480);
+        }
+      }).catch(() => {});
+      return;
+    }
+    applyRootGalaxyTargets();
     if (!selected) updateStats();
     if (options.draw !== false) {
       if (selected) fitHome();
@@ -1284,24 +1368,64 @@
 
   function drawGlobal(now) {
     ctx.lineCap = "round";
+    galaxyHitBoxes = [];
     const hasFilter = mapFilter !== "all";
+    const filterRoots = mapFilter === "roots" && Boolean(rootGalaxyState);
     const filterMine = mapFilter === "mine";
     const isMineNode = (node) => Boolean(node.personal || studyApi?.isTracked?.(node));
-    for (const edge of baseLinks) {
-      const learningTopology = edge.mask & (1 | 2 | 16);
-      if (!learningTopology || edge.weight < .26) continue;
-      const a = nodeById.get(edge.a), b = nodeById.get(edge.b);
-      if (!a || !b) continue;
-      const aHit = !hasFilter || matchesMapFilter(a);
-      const bHit = !hasFilter || matchesMapFilter(b);
-      if (filterMine && !aHit && !bHit) continue;
-      const pa = screen(a), pb = screen(b);
-      if (!visible(pa, 30) && !visible(pb, 30)) continue;
-      ctx.globalAlpha = hasFilter
-        ? ((aHit && bHit) ? .15 : (aHit || bHit ? .04 : .015))
-        : ((isMobileLayout() ? .032 : .045) + edge.weight * (isMobileLayout() ? .026 : .034));
-      ctx.strokeStyle = "#8f9089"; ctx.lineWidth = isMobileLayout() ? .62 : .68;
-      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+    if (filterRoots) {
+      for (const g of rootGalaxyState.galaxies) {
+        const centerPt = screen({ drawX: g.cx, drawY: g.cy });
+        const sr = g.radius * view.scale;
+        if (!visible(centerPt, sr + 80)) continue;
+        ctx.save();
+        const grad = ctx.createRadialGradient(centerPt.x, centerPt.y, sr * 0.08, centerPt.x, centerPt.y, sr * 1.05);
+        grad.addColorStop(0, `${g.color}1e`);
+        grad.addColorStop(0.7, `${g.color}0d`);
+        grad.addColorStop(1, `${g.color}00`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(centerPt.x, centerPt.y, sr * 1.05, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `${g.color}28`;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath();
+        ctx.arc(centerPt.x, centerPt.y, sr, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const core = g.members[0];
+        if (core) {
+          const cp = screen(core);
+          ctx.strokeStyle = `${g.color}30`;
+          ctx.lineWidth = 0.85;
+          for (let i = 1; i < g.members.length; i += 1) {
+            const mp = screen(g.members[i]);
+            ctx.beginPath();
+            ctx.moveTo(cp.x, cp.y);
+            ctx.lineTo(mp.x, mp.y);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+    } else {
+      for (const edge of baseLinks) {
+        const learningTopology = edge.mask & (1 | 2 | 16);
+        if (!learningTopology || edge.weight < .26) continue;
+        const a = nodeById.get(edge.a), b = nodeById.get(edge.b);
+        if (!a || !b) continue;
+        const aHit = !hasFilter || matchesMapFilter(a);
+        const bHit = !hasFilter || matchesMapFilter(b);
+        if (filterMine && !aHit && !bHit) continue;
+        const pa = screen(a), pb = screen(b);
+        if (!visible(pa, 30) && !visible(pb, 30)) continue;
+        ctx.globalAlpha = hasFilter
+          ? ((aHit && bHit) ? .15 : (aHit || bHit ? .04 : .015))
+          : ((isMobileLayout() ? .032 : .045) + edge.weight * (isMobileLayout() ? .026 : .034));
+        ctx.strokeStyle = "#8f9089"; ctx.lineWidth = isMobileLayout() ? .62 : .68;
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+      }
     }
     for (const edge of personalEdges) {
       const a = nodeById.get(edge.a), b = nodeById.get(edge.b);
@@ -1324,10 +1448,12 @@
       const mineFlag = isMineNode(node);
       const hit = !hasFilter || matchesMapFilter(node);
       const rawRadius = nodeRadius(node);
-      const radius = hasFilter && !filterMine ? Math.max(1.15, Math.min(3.2, rawRadius * .68)) : rawRadius;
+      const radius = filterRoots
+        ? Math.max(1.8, Math.min(4.4, rawRadius * .85))
+        : hasFilter && !filterMine ? Math.max(1.15, Math.min(3.2, rawRadius * .68)) : rawRadius;
       const studyState = studyApi?.mark(node.id) || (filterMine && studyApi?.isTracked?.(node) ? (studyApi.getRecord(node)?.mastery === "known" ? "known" : "learning") : undefined);
-      ctx.globalAlpha = hasFilter ? (hit ? .82 : .11) : node.alpha;
-      ctx.fillStyle = studyState === "known" ? "#2664a8" : node.personal ? RELATION_STYLE.personal.color : (hasFilter && hit ? filterDotColor : "#686963");
+      ctx.globalAlpha = filterRoots ? node.alpha : hasFilter ? (hit ? .82 : .11) : node.alpha;
+      ctx.fillStyle = studyState === "known" ? "#2664a8" : node.personal ? RELATION_STYLE.personal.color : (filterRoots && node.galaxyColor ? node.galaxyColor : (hasFilter && hit ? filterDotColor : "#686963"));
       ctx.beginPath(); ctx.arc(p.x, p.y, studyState === "known" ? Math.max(radius, 2.5) : radius, 0, Math.PI * 2); ctx.fill();
       if (studyState === "learning" && (!hasFilter || hit)) {
         ctx.globalAlpha = Math.min(1, node.alpha * .92);
@@ -1381,6 +1507,37 @@
         ctx.globalAlpha = isHoveredItem ? 1 : .9;
         ctx.fillStyle = item.node.personal ? "#9a5619" : (isHoveredItem ? "#222320" : "#3a3b36");
         ctx.fillText(item.node.word, x, y);
+      }
+    }
+    if (filterRoots) {
+      for (const g of rootGalaxyState.galaxies) {
+        const pt = screen({ drawX: g.cx, drawY: g.cy - g.radius - 12 });
+        if (!visible(pt, 120)) continue;
+        const compact = view.scale < 0.8;
+        const meaning = uiLang === "fr" ? g.meaning_fr : g.meaning_zh;
+        const rootText = compact ? g.root.split(" / ")[0] : g.root;
+        const meaningText = compact ? meaning.split(/[、,]/)[0].trim() : meaning;
+        const label = `${rootText} · ${meaningText} (${g.members.length})`;
+        ctx.font = `600 ${isMobileLayout() || compact ? 10 : 11}px ${CANVAS_FONT}`;
+        const tw = ctx.measureText(label).width;
+        const pw = tw + (compact ? 12 : 16);
+        const ph = compact ? 20 : 22;
+        const px = pt.x - pw / 2;
+        const py = pt.y - ph / 2;
+        ctx.save();
+        ctx.globalAlpha = 0.94;
+        roundedRect(px, py, pw, ph, 11);
+        ctx.fillStyle = "#fbfaf7";
+        ctx.fill();
+        ctx.strokeStyle = g.color;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        ctx.fillStyle = g.color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, pt.x, pt.y + 0.5);
+        ctx.restore();
+        galaxyHitBoxes.push({ galaxy: g, x: px - 4, y: py - 4, w: pw + 8, h: ph + 8 });
       }
     }
     if (hovered && !selected) {
@@ -2077,6 +2234,13 @@
     if (!selected) {
       if (mapFilter !== "all") {
         const count = allNodes.filter((n) => n.status !== "sample" && (mapFilter === "mine" ? matchesMapFilter(n) : (n.status !== "support" && matchesMapFilter(n)))).length;
+        if (mapFilter === "roots" && rootGalaxyState) {
+          const gCount = rootGalaxyState.galaxies.length;
+          $("#stats").textContent = uiMsg?.statsRoots
+            ? uiMsg.statsRoots(gCount, count)
+            : `词根星系 · ${gCount} 个拉丁/希腊词根星云 · ${count} 词`;
+          return;
+        }
         if (mapFilter === "mine") {
           $("#stats").textContent = uiMsg?.statsMine ? uiMsg.statsMine(count) : `我的学习网 · ${count} 个词`;
           return;
@@ -2209,6 +2373,18 @@
     dragging = false; canvas.classList.remove("dragging");
     if (!moved) {
       const hit = hitTest(event.clientX, event.clientY);
+      if (!hit && !selected && mapFilter === "roots" && galaxyHitBoxes.length) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = event.clientX - rect.left;
+        const cy = event.clientY - rect.top;
+        const gHit = galaxyHitBoxes.find((b) => cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h);
+        if (gHit) {
+          const g = gHit.galaxy;
+          const targetScale = clampScale(Math.min(3.2, Math.max(1.35, Math.min(width, height) / (g.radius * 3.1))));
+          animateView({ x: g.cx, y: g.cy, scale: targetScale }, 420);
+          return;
+        }
+      }
       if (!hit && selected) {
         if (isMobileLayout()) {
           if (!panel.classList.contains("hidden") && sheetMode !== "peek") setSheetMode("peek");
