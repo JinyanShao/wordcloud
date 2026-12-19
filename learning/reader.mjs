@@ -1,3 +1,4 @@
+import { chooseCandidate, contextUsage, lexicalCopy, lexemeKey, listSourceSenses } from './lexical-policy.mjs?v=lexical-1';
 import { getMessages, translateFormTag } from './i18n.mjs?v=learning-21';
 
 export function normalizeFrench(word) {
@@ -54,6 +55,7 @@ export const FUNCTION_WORDS = {
   ensuite: ['副词', '接着；随后'],
   enfin: ['副词', '终于；总之'],
   mais: ['连词', '但是；可是'],
+  pourtant: ['副词 / 连词', '然而；可是；不过'],
   ou: ['连词', '或者；还是'],
   et: ['连词', '和；并且'],
   donc: ['连词', '所以；因此'],
@@ -73,6 +75,7 @@ export const FUNCTION_WORDS = {
   ne: ['否定副词', '与 pas / plus / jamais 等搭配构成否定'],
   pas: ['否定副词', '不（ne ... pas）'],
   plus: ['副词', '更；不再（ne ... plus）'],
+  bien: ['副词', '好；很；bien que（尽管）'],
   jamais: ['副词', '从不（ne ... jamais）；曾经'],
   toujours: ['副词', '总是；一直；仍然'],
   souvent: ['副词', '经常；常常'],
@@ -83,6 +86,7 @@ export const FUNCTION_WORDS = {
   très: ['程度副词', '非常；很'],
   trop: ['程度副词', '太；过多'],
   beaucoup: ['数量/程度副词', '很多；非常'],
+  davantage: ['副词', '更多；更久；更进一步'],
   peu: ['数量/程度副词', '少；几乎不（un peu：一点儿）'],
   assez: ['程度副词', '相当；足够'],
   je: ['主语人称代词', '我'],
@@ -131,9 +135,11 @@ export const FUNCTION_WORDS = {
   aucun: ['否定泛指代词 / 形容词', '没有任何（常与 ne 连用，阳性）'],
   aucune: ['否定泛指代词 / 形容词', '没有任何（常与 ne 连用，阴性）'],
   tous: ['泛指代词 / 形容词（复数）', '所有的；大家'],
+  tout: ['泛指代词 / 形容词 / 副词', '全部；一切；非常（tout petit）'],
   toute: ['泛指形容词（阴性单数）', '整个的；所有的'],
   toutes: ['泛指形容词（阴性复数）', '所有的'],
   autres: ['泛指代词 / 形容词（复数）', '其他的；另外的'],
+  même: ['副词 / 形容词', '甚至；连……都；相同的（le / la même）'],
   mêmes: ['形容词 / 代词（复数）', '相同的；自己本身'],
   y: ['副代词', '那里；代替 à + 事物'],
 };
@@ -168,6 +174,7 @@ const FN_ROLE_I18N = {
   '介词 / 副代词': { fr: ['Préposition / pronom adverbial', 'Indique un lieu/moyen ou remplace « de + nom ».'] },
   '副词 / 连词': { fr: ['Adverbe / conjonction', 'Relie les étapes du discours ou précise une circonstance.'] },
   '副词': { fr: ['Adverbe', 'Précise le temps, la manière, la négation ou l’intensité.'] },
+  '副词 / 形容词': { fr: ['Adverbe / adjectif', 'Exprime l’insistance (« même ») ou l’identité après un déterminant (« le même »).'] },
   '连词': { fr: ['Conjonction', 'Relie deux propositions ou groupes de mots.'] },
   '连词 / 副词': { fr: ['Conjonction / adverbe', 'Introduit une comparaison, une condition ou une nuance.'] },
   '连词 / 关系代词': { fr: ['Conjonction / pronom relatif', 'Introduit une subordonnée ou reprend un antécédent.'] },
@@ -200,6 +207,7 @@ const FN_ROLE_I18N = {
   '泛指代词 / 形容词': { fr: ['Déterminant ou pronom indéfini', 'Exprime une pluralité ou une quantité indéterminée.'] },
   '否定泛指代词 / 形容词': { fr: ['Déterminant / pronom indéfini négatif', 'Exprime l’absence totale avec « ne ».'] },
   '泛指代词 / 形容词（复数）': { fr: ['Déterminant / pronom indéfini (pl.)', 'Exprime la totalité ou l’altérité au pluriel.'] },
+  '泛指代词 / 形容词 / 副词': { fr: ['Pronom / déterminant / adverbe', 'Exprime la totalité (« tout le monde », « tout ») ou l’intensité (« tout petit »).'] },
   '泛指形容词（阴性单数）': { fr: ['Déterminant indéfini (fém. sg.)', 'Exprime la totalité au féminin singulier.'] },
   '泛指形容词（阴性复数）': { fr: ['Déterminant indéfini (fém. pl.)', 'Exprime la totalité au féminin pluriel.'] },
   '形容词 / 代词（复数）': { fr: ['Adjectif / pronom (pluriel)', 'Exprime l’identité ou l’insistance au pluriel.'] },
@@ -225,8 +233,8 @@ function describeFnWord(word, lang) {
 const ELISION_RE = /^([cdjlmnst]|qu|jusqu|lorsqu|puisqu|quoiqu)['’](.+)$/iu;
 const TOKEN_RE = /([A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)*)|([^A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)/g;
 
-export function tokenizeFrench(text) {
-  const input = String(text || '');
+export function tokenizeFrench(text, hasCompound = () => false) {
+  const input = String(text || '').normalize('NFC');
   const tokens = [];
   let sentenceIndex = 0;
   for (const match of input.matchAll(TOKEN_RE)) {
@@ -238,7 +246,7 @@ export function tokenizeFrench(text) {
       continue;
     }
     const elision = raw.match(ELISION_RE);
-    if (elision && !/^aujourd['’]hui$/iu.test(raw)) {
+    if (elision && !/^(?:aujourd['’]hui|d['’](?:abord|accord|ailleurs))$/iu.test(raw) && !hasCompound(raw)) {
       tokens.push({ raw: raw.slice(0, elision[1].length + 1), isWord: false, isElision: true, sentenceIndex });
       const stem = elision[2];
       tokens.push({ raw: stem, isWord: true, sentenceIndex });
@@ -295,7 +303,7 @@ export function inferContextPosHint(tokens, tokenIndex) {
   // Check immediate elision prefix attached directly before this word (e.g. l'habitude, j'écris, d'école)
   const immediatePrev = tokens[tokenIndex - 1];
   if (immediatePrev && immediatePrev.isElision && immediatePrev.sentenceIndex === current.sentenceIndex) {
-    const elKey = immediatePrev.raw.toLocaleLowerCase('fr').replace('’', "'");
+    const elKey = immediatePrev.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'").replace('’', "'");
     if (elKey === "j'") return 'VER';
     if (elKey === "l'") {
       // Distinguish article l' + NOM vs object pronoun l' after subject pronoun (e.g. "il l'aime")
@@ -306,7 +314,7 @@ export function inferContextPosHint(tokens, tokenIndex) {
           if (/[,;:()«»"“”]/.test(p.raw)) break;
           continue;
         }
-        const lw = p.raw.toLocaleLowerCase('fr');
+        const lw = p.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
         if (SUBJECT_PRONOUNS.has(lw) || lw === 'ne') return 'VER';
         break;
       }
@@ -322,7 +330,7 @@ export function inferContextPosHint(tokens, tokenIndex) {
     const prev = tokens[i];
     if (prev.sentenceIndex !== current.sentenceIndex) return null;
     if (prev.isElision) {
-      const elKey = prev.raw.toLocaleLowerCase('fr').replace('’', "'");
+      const elKey = prev.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'").replace('’', "'");
       if (elKey === "j'") return 'VER';
       if (elKey === "n'" || elKey === "m'" || elKey === "t'" || elKey === "s'") {
         skippedClitic += 1;
@@ -334,7 +342,7 @@ export function inferContextPosHint(tokens, tokenIndex) {
       if (/[,;:()«»"“”]/.test(prev.raw)) return null;
       continue;
     }
-    const lower = prev.raw.toLocaleLowerCase('fr');
+    const lower = prev.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
     wordSteps += 1;
     if (CORE_AUX_FORMS.has(lower)) return 'VER';
     if (wordSteps === 1 && DETERMINER_WORDS.has(lower)) {
@@ -343,12 +351,12 @@ export function inferContextPosHint(tokens, tokenIndex) {
         for (let k = i - 1; k >= 0; k -= 1) {
           const p = tokens[k];
           if (p.sentenceIndex !== current.sentenceIndex) break;
-          if (p.isElision && p.raw.toLocaleLowerCase('fr').replace('’', "'") === "j'") return 'VER';
+          if (p.isElision && p.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'").replace('’', "'") === "j'") return 'VER';
           if (!p.isWord) {
             if (/[,;:()«»"“”]/.test(p.raw)) break;
             continue;
           }
-          const lw = p.raw.toLocaleLowerCase('fr');
+          const lw = p.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
           if (SUBJECT_PRONOUNS.has(lw) || lw === 'ne') return 'VER';
           break;
         }
@@ -371,6 +379,112 @@ export function inferContextPosHint(tokens, tokenIndex) {
 
 export function isAfterAuxiliary(tokens, tokenIndex) {
   return inferContextPosHint(tokens, tokenIndex) === 'VER';
+}
+
+const normalizeApostrophe = (raw) => String(raw || '').toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
+
+export function resolveTokenDecision(tokens, index, ranked = []) {
+  const token = tokens[index];
+  let posHint = inferContextPosHint(tokens, index);
+  let previous = null;
+  let next = null;
+  let hasNegationBefore = false;
+  const immediatePrev = tokens[index - 1];
+  const previousElision = immediatePrev?.isElision && immediatePrev.sentenceIndex === token?.sentenceIndex
+    ? normalizeApostrophe(immediatePrev.raw)
+    : '';
+  const immediateNext = tokens[index + 1];
+  const nextElision = immediateNext?.isElision && immediateNext.sentenceIndex === token?.sentenceIndex
+    ? normalizeApostrophe(immediateNext.raw)
+    : '';
+
+  for (let j = index - 1; j >= 0; j -= 1) {
+    const candidate = tokens[j];
+    if (candidate.sentenceIndex !== token?.sentenceIndex || /[,;:«»()]/u.test(candidate.raw)) break;
+    if (candidate.isElision) {
+      if (normalizeApostrophe(candidate.raw) === "n'") hasNegationBefore = true;
+      continue;
+    }
+    if (!candidate.isWord) continue;
+    const w = normalizeApostrophe(candidate.raw);
+    if (!previous) previous = candidate;
+    if (w === 'ne') hasNegationBefore = true;
+  }
+  for (let j = index + 1; j < tokens.length; j += 1) {
+    const candidate = tokens[j];
+    if (candidate.sentenceIndex !== token?.sentenceIndex || /[,;:«»()]/u.test(candidate.raw)) break;
+    if (!candidate.isWord) continue;
+    next = candidate;
+    break;
+  }
+
+  const gram = ranked.findIndex((c) => c.grammatical);
+  const tokenWord = normalizeApostrophe(token?.raw);
+  const beforeWord = normalizeApostrophe(previous?.raw);
+  const afterWord = normalizeApostrophe(next?.raw);
+  const hasPos = (pos) => ranked.some((c) => !c.component && c.node?.pos === pos);
+
+  if (gram >= 0 && (
+    (['pendant', 'entre', 'vers', 'contre'].includes(tokenWord) && DETERMINER_WORDS.has(afterWord)) ||
+    (tokenWord === 'puis' && !SUBJECT_PRONOUNS.has(beforeWord) && SUBJECT_PRONOUNS.has(afterWord))
+  )) {
+    return { index: gram, usage: null };
+  }
+
+  if (tokenWord === 'plus') {
+    if (beforeWord === 'un' && hasPos('NOM')) {
+      posHint = 'NOM';
+    } else if (!((beforeWord === 'je' || beforeWord === 'tu') && !hasNegationBefore && !['que', 'de', 'en'].includes(afterWord) && nextElision !== "qu'" && nextElision !== "d'")) {
+      if (gram >= 0) return { index: gram, usage: null };
+      if (hasPos('ADV')) posHint = 'ADV';
+    }
+  } else if (tokenWord === 'bien') {
+    if (afterWord === 'que' || nextElision === "qu'") {
+      if (gram >= 0) return { index: gram, usage: null };
+      if (hasPos('ADV')) posHint = 'ADV';
+    } else if ((DETERMINER_WORDS.has(beforeWord) || previousElision === "l'" || previousElision === "d'") && hasPos('NOM')) {
+      posHint = 'NOM';
+    } else if (gram >= 0) {
+      return { index: gram, usage: null };
+    } else if (hasPos('ADV')) {
+      posHint = 'ADV';
+    }
+  } else if (tokenWord === 'encore') {
+    if (DETERMINER_WORDS.has(beforeWord) && hasPos('NOM')) {
+      posHint = 'NOM';
+    } else if (gram >= 0) {
+      return { index: gram, usage: null };
+    } else if (hasPos('ADV')) {
+      posHint = 'ADV';
+    }
+  } else if (tokenWord === 'même') {
+    if ((DETERMINER_WORDS.has(beforeWord) || previousElision === "l'") && hasPos('ADJ')) {
+      posHint = 'ADJ';
+    } else if (gram >= 0) {
+      return { index: gram, usage: null };
+    } else if (hasPos('ADV')) {
+      posHint = 'ADV';
+    }
+  } else if (tokenWord === 'tout') {
+    if ((beforeWord === 'le' || beforeWord === 'un') && !DETERMINER_WORDS.has(afterWord) && hasPos('NOM')) {
+      posHint = 'NOM';
+    } else if ((DETERMINER_WORDS.has(afterWord) || afterWord === 'autre' || nextElision === "l'") && (hasPos('DET') || hasPos('ADJ'))) {
+      posHint = hasPos('DET') ? 'DET' : 'ADJ';
+    } else if (gram >= 0) {
+      return { index: gram, usage: null };
+    } else if (hasPos('ADV')) {
+      posHint = 'ADV';
+    }
+  }
+
+  const afterEtre = previous && /^(?:suis|es|est|sommes|êtes|sont|était|étais|étaient|sera|seront|soit|être)$/iu.test(previous.raw);
+  if (afterEtre && ranked.some((c) => c.node.pos === 'ADJ')) posHint = null;
+  return chooseCandidate({
+    candidates: ranked,
+    usage: contextUsage(tokens, index),
+    posHint,
+    surface: token?.raw,
+  });
 }
 
 export function rankResolvedCandidates(candidates, lowerToken, options = {}) {
@@ -424,6 +538,7 @@ export function setupReader({
   describeForm,
   loadMeta,
   loadSenses,
+  senseRank,
   gloss,
   posLabel,
   speak,
@@ -507,13 +622,10 @@ export function setupReader({
   renderSampleBar();
 
   async function resolveWord(raw) {
-    const lower = raw.toLocaleLowerCase('fr');
+    const lower = raw.normalize('NFC').toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
     const key = normalizeFrench(lower);
     if (!key) return { fn: null, candidates: [] };
     const fnEntry = Object.hasOwn(FUNCTION_WORDS, lower) ? FUNCTION_WORDS[lower] : null;
-    if (fnEntry) {
-      return { fn: { word: lower, role: fnEntry[0], gloss: fnEntry[1] }, candidates: [] };
-    }
     const exact = lookupExact(key) || [];
     let forms = [];
     const eligible = (key === 'a' || [...key].length >= 2) && !/\s/.test(key);
@@ -537,7 +649,7 @@ export function setupReader({
         candidates.set(node.id, { node, form, detail });
       }
     }
-    if (!candidates.size) {
+    if (!candidates.size && !fnEntry) {
       for (const node of exact) {
         if (!candidates.has(node.id)) candidates.set(node.id, { node, form: raw, detail: '' });
       }
@@ -546,9 +658,19 @@ export function setupReader({
       for (const part of raw.split('-')) {
         const sub = await resolveWord(part);
         for (const item of sub.candidates) {
-          if (!candidates.has(item.node.id)) candidates.set(item.node.id, item);
+          if (!candidates.has(item.node.id)) candidates.set(item.node.id, { ...item, component: true });
         }
       }
+    }
+    if (fnEntry) {
+      const fn = { word: lower, role: fnEntry[0], gloss: fnEntry[1] };
+      const lexical = [...candidates.values()].filter(({ node, form }) =>
+        (form || node.word).normalize('NFC').toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'") === lower &&
+        !(node.word === lower && node.pos === 'ADV' && /^(?:副词|时间副词|程度副词|数量副词|数量\/程度副词)/.test(fn.role)));
+      if (!lexical.length) return { fn, candidates: [] };
+      return { fn, candidates: [...rankResolvedCandidates(lexical, lower), {
+        node: { id: `grammar-${lower}`, word: raw, pos: 'GRAM' }, grammatical: true,
+      }] };
     }
     return { fn: null, candidates: rankResolvedCandidates(candidates.values(), lower) };
   }
@@ -566,9 +688,9 @@ export function setupReader({
   function candidatesForToken(tokenIndex) {
     const token = currentTokens[tokenIndex];
     if (!token || !token.isWord) return [];
-    const lower = token.raw.toLocaleLowerCase('fr');
+    const lower = token.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
     const resolved = resolutions.get(lower);
-    if (!resolved || resolved.fn || !resolved.candidates.length) return [];
+    if (!resolved || !resolved.candidates.length) return [];
     if (resolved.candidates.length <= 1) return resolved.candidates;
     const posHint = inferContextPosHint(currentTokens, tokenIndex);
     if (posHint) {
@@ -577,11 +699,32 @@ export function setupReader({
     return resolved.candidates;
   }
 
+  function decisionFor(index, ranked = candidatesForToken(index)) {
+    return resolveTokenDecision(currentTokens, index, ranked);
+  }
+
+  function chooseEntry(candidates, selected, tokenIndex, { components = false } = {}) {
+    const list = document.createElement('div');
+    list.className = 'reader-candidates';
+    if (components) list.dataset.components = 'true';
+    candidates.forEach((cand, idx) => {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'word-action';
+      pill.setAttribute('aria-pressed', String(idx === selected));
+      if (idx === selected) pill.classList.add('is-active');
+      pill.textContent = `${cand.node.word} (${cand.grammatical ? describeFnWord(cand.node.word.toLocaleLowerCase('fr'), lang())[0] : posLabel(cand.node.pos)})`;
+      pill.onclick = () => selectToken(tokenIndex, idx);
+      list.append(pill);
+    });
+    return list;
+  }
+
   function renderPassage() {
     const frag = document.createDocumentFragment();
     currentTokens.forEach((token, index) => {
       if (token.isElision) {
-        const elKey = token.raw.toLocaleLowerCase('fr').replace('’', "'");
+        const elKey = token.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'").replace('’', "'");
         if (Object.hasOwn(ELISION_PREFIXES, elKey)) {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -597,7 +740,7 @@ export function setupReader({
         frag.append(document.createTextNode(token.raw));
         return;
       }
-      const lower = token.raw.toLocaleLowerCase('fr');
+      const lower = token.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
       const resolved = resolutions.get(lower);
       if (!resolved || (!resolved.fn && !resolved.candidates.length)) {
         const span = document.createElement('span');
@@ -606,15 +749,15 @@ export function setupReader({
         frag.append(span);
         return;
       }
-      const ranked = resolved.fn ? [] : candidatesForToken(index);
-      const primary = ranked[0]?.node;
+      const ranked = candidatesForToken(index);
+      const primary = ranked[decisionFor(index, ranked).index]?.node;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.lang = 'fr';
       btn.className = `reader-token${resolved.fn ? ' is-fn' : ''}${index === activeTokenIndex ? ' active' : ''}${masteryClass(primary)}`;
       btn.textContent = token.raw;
       btn.dataset.tokenIndex = String(index);
-      btn.onclick = () => selectToken(index, 0, { scroll: true });
+      btn.onclick = () => selectToken(index, -1, { scroll: true });
       frag.append(btn);
     });
     passageEl.replaceChildren(frag);
@@ -663,8 +806,11 @@ export function setupReader({
       if (!token.isWord) return;
       const ranked = candidatesForToken(index);
       if (!ranked.length) return;
-      const item = ranked[0];
-      if (!seen.has(item.node.id)) seen.set(item.node.id, item);
+      const decision = decisionFor(index, ranked);
+      const item = ranked[decision.index];
+      if (!item || item.grammatical) return; // Do not encourage bulk-saving guessed homographs.
+      if (!seen.has(item.node.id)) seen.set(item.node.id, { ...item, usages: new Set() });
+      if (decision.usage) seen.get(item.node.id).usages.add(decision.usage[lang()]);
     });
     const study = getStudy?.();
     const items = [...seen.values()].sort((a, b) => {
@@ -696,6 +842,7 @@ export function setupReader({
         for (const { node } of unmarked) study.setQuickFavorite(node, true);
         renderPassage();
         renderVocabSummary();
+        if (activeTokenIndex >= 0) selectToken(activeTokenIndex, -1, { scroll: false });
         redraw?.();
       };
       headRow.append(favAll);
@@ -703,7 +850,7 @@ export function setupReader({
 
     const list = document.createElement('div');
     list.className = 'reader-vocab-grid';
-    for (const { node } of items.slice(0, 24)) {
+    for (const { node, usages } of items.slice(0, 24)) {
       const row = document.createElement('div');
       row.className = 'reader-vocab-item';
       const jump = document.createElement('button');
@@ -715,7 +862,7 @@ export function setupReader({
       const em = document.createElement('em');
       em.textContent = `${posLabel(node.pos)} · ${node.level}`;
       jump.append(strong, em);
-      const g = gloss(node) || t.noGloss;
+      const g = [...usages].join(' · ');
       if (g) {
         const small = document.createElement('small');
         small.textContent = g;
@@ -743,6 +890,9 @@ export function setupReader({
         study.setQuickFavorite(node, !rec?.favorite);
         syncFav();
         renderPassage();
+        renderVocabSummary();
+        if (activeTokenIndex >= 0) selectToken(activeTokenIndex, -1, { scroll: false });
+        redraw?.();
       };
       row.append(jump, favBtn);
       list.append(row);
@@ -750,7 +900,7 @@ export function setupReader({
     vocabEl.replaceChildren(headRow, list);
   }
 
-  async function selectToken(tokenIndex, candidateIndex = 0, opts = {}) {
+  async function selectToken(tokenIndex, candidateIndex = -1, opts = {}) {
     activeTokenIndex = tokenIndex;
     activeCandidateIndex = candidateIndex;
     renderPassage();
@@ -758,11 +908,14 @@ export function setupReader({
     const u = ui();
     const token = currentTokens[tokenIndex];
     if (!token) return;
-    const resolved = resolutions.get(token.raw.toLocaleLowerCase('fr'));
+    const resolved = resolutions.get(token.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'"));
     if (!resolved) return;
     const sentence = sentences.get(token.sentenceIndex) || '';
 
-    if (resolved.fn) {
+    const rankedChoices = candidatesForToken(tokenIndex);
+    const index = candidateIndex >= 0 ? candidateIndex : decisionFor(tokenIndex, rankedChoices).index;
+    const grammaticalChoice = resolved.fn && (!rankedChoices.length || rankedChoices[index]?.grammatical);
+    if (grammaticalChoice) {
       const [fnRole, fnExplain] = describeFnWord(resolved.fn.word, lang());
       const title = document.createElement('h3');
       title.lang = 'fr';
@@ -797,14 +950,32 @@ export function setupReader({
       glossEl.className = 'study-gloss';
       glossEl.textContent = fnExplain;
       cardEl.replaceChildren(header, actions, feedback, glossEl);
+      if (rankedChoices.length) cardEl.append(chooseEntry(rankedChoices, index, tokenIndex));
       if (opts.scroll && window.innerWidth <= 720) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       return;
     }
 
-    const candidates = candidatesForToken(tokenIndex);
-    const chosen = candidates[candidateIndex] || candidates[0];
+    const candidates = rankedChoices;
+    const copy = lexicalCopy(lang());
+    const decision = decisionFor(tokenIndex, candidates);
+    const explicitlySelected = candidateIndex >= 0 && candidates[candidateIndex];
+    const selectedIndex = explicitlySelected ? candidateIndex : decision.index;
+    const chosen = candidates[selectedIndex];
+    if (!chosen && candidates.length) {
+      const title = document.createElement('h3');
+      title.lang = 'fr';
+      title.textContent = token.raw;
+      const note = document.createElement('p');
+      note.className = 'candidate-note';
+      const components = candidates.every(item => item.component);
+      note.textContent = components ? copy.components : copy.choose;
+      cardEl.replaceChildren(title, note, chooseEntry(candidates, -1, tokenIndex, { components }));
+      if (opts.scroll && window.innerWidth <= 720) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
     if (!chosen) return;
-    const { node, form, detail } = chosen;
+    const { node, form, detail, component } = chosen;
+    const usage = decision.usage?.key === lexemeKey(node) ? decision.usage : null;
     const study = getStudy?.();
 
     const header = document.createElement('div');
@@ -817,7 +988,7 @@ export function setupReader({
     meta.textContent = [
       posLabel(node.pos),
       node.level,
-      form && form !== node.word ? t.formLabel(token.raw, detail ? describeForm(node, detail) : '') : '',
+      !component && form && form !== node.word ? t.formLabel(token.raw, detail ? describeForm(node, detail) : '') : '',
     ].filter(Boolean).join(' · ');
     header.append(title, meta);
 
@@ -866,37 +1037,29 @@ export function setupReader({
     openMap.textContent = t.openInMap;
     openMap.onclick = () => {
       dialog.close();
-      go(node.id, { form, detail });
+      go(node.id, { form, detail, passageUsage: usage });
     };
     actions.append(openMap);
 
-    const children = [header];
-    if (candidates.length > 1) {
-      const switcher = document.createElement('div');
-      switcher.className = 'reader-candidates';
-      candidates.slice(0, 5).forEach((cand, idx) => {
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = `word-action${idx === activeCandidateIndex ? ' is-active' : ''}`;
-        pill.textContent = `${cand.node.word} (${posLabel(cand.node.pos)})`;
-        pill.onclick = () => selectToken(tokenIndex, idx);
-        switcher.append(pill);
-      });
-      children.push(switcher);
-    }
+    const notice = document.createElement('p');
+    notice.className = usage ? 'study-gloss' : 'candidate-note';
+    notice.textContent = usage ? `${copy.context} : ${usage[lang()]}`
+      : component ? copy.components : explicitlySelected ? copy.manual : copy.unsolved;
+    if (usage) notice.dataset.contextUsage = usage.key;
+
+    const alternate = document.createElement('p');
+    alternate.className = 'candidate-note';
+    const neutralGloss = usage || component ? '' : gloss(node);
+    if (neutralGloss) alternate.textContent = `${copy.learner} : ${neutralGloss}`;
 
     const metaSlot = document.createElement('p');
     metaSlot.className = 'candidate-note';
-    const gText = gloss(node) || t.noGloss;
-    const glossEl = gText ? document.createElement('p') : null;
-    if (glossEl) {
-      glossEl.className = 'study-gloss';
-      glossEl.textContent = gText;
-    }
     const defsSlot = document.createElement('div');
     defsSlot.innerHTML = `<p class="candidate-note">${t.loadingDefs}</p>`;
+    const children = [header, notice];
+    if (candidates.length > 1) children.push(chooseEntry(candidates, selectedIndex, tokenIndex));
     children.push(actions, feedback, metaSlot);
-    if (glossEl) children.push(glossEl);
+    if (neutralGloss) children.push(alternate);
     children.push(defsSlot);
     cardEl.replaceChildren(...children);
     if (opts.scroll && window.innerWidth <= 720) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -918,26 +1081,41 @@ export function setupReader({
 
     loadSenses?.(node).then((groups) => {
       if (!defsSlot.isConnected) return;
-      const defs = (groups || []).flatMap((g) => g.senses || []).slice(0, 3);
+      const defs = listSourceSenses(groups, usage, sense => senseRank?.(node, sense) ?? 0);
       if (!defs.length) {
-        defsSlot.replaceChildren();
+        defsSlot.textContent = copy.noSource;
         return;
       }
-      const ul = document.createElement('ul');
-      ul.className = 'study-defs';
-      for (const s of defs) {
-        const li = document.createElement('li');
-        li.lang = 'fr';
-        li.textContent = s.definition;
-        ul.append(li);
+      const makeList = (items) => {
+        const ul = document.createElement('ul');
+        ul.className = 'study-defs';
+        for (const sense of items) {
+          const li = document.createElement('li');
+          li.lang = 'fr';
+          li.textContent = sense.definition;
+          ul.append(li);
+        }
+        return ul;
+      };
+      const label = document.createElement('p');
+      label.className = 'candidate-note';
+      label.textContent = copy.source;
+      defsSlot.replaceChildren(label, makeList(defs.slice(0, 3)));
+      if (defs.length > 3) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = copy.seeOther(defs.length - 3);
+        details.append(summary, makeList(defs.slice(3)));
+        defsSlot.append(details);
       }
-      defsSlot.replaceChildren(ul);
     }).catch(() => {
-      if (defsSlot.isConnected) defsSlot.replaceChildren();
+      if (defsSlot.isConnected) defsSlot.textContent = copy.noSource;
     });
   }
 
+  let analysisRevision = 0;
   async function analyze() {
+    const revision = ++analysisRevision;
     const t = rd();
     const text = input.value.trim();
     if (!text) {
@@ -945,26 +1123,37 @@ export function setupReader({
       return;
     }
     statusEl.textContent = t.analyzing;
-    currentTokens = tokenizeFrench(text);
+    currentTokens = tokenizeFrench(text, raw => {
+      const word = raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
+      return (lookupExact(normalizeFrench(word)) || []).some(node => node.word.toLocaleLowerCase('fr') === word);
+    });
     sentences = extractSentences(currentTokens);
     const uniqueRaw = [...new Set(currentTokens.filter((tk) => tk.isWord).map((tk) => tk.raw))];
-    const resolvedEntries = await Promise.all(
-      uniqueRaw.map(async (raw) => [raw.toLocaleLowerCase('fr'), await resolveWord(raw)])
-    );
+    const resolvedEntries = [];
+    const CONCURRENCY = 6;
+    for (let i = 0; i < uniqueRaw.length; i += CONCURRENCY) {
+      const batch = uniqueRaw.slice(i, i + CONCURRENCY);
+      const batchEntries = await Promise.all(
+        batch.map(async (raw) => [raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'"), await resolveWord(raw)])
+      );
+      resolvedEntries.push(...batchEntries);
+      if (revision !== analysisRevision) return;
+    }
+    if (revision !== analysisRevision) return;
     resolutions = new Map(resolvedEntries);
     activeTokenIndex = currentTokens.findIndex((tk) => {
       if (!tk.isWord) return false;
-      const r = resolutions.get(tk.raw.toLocaleLowerCase('fr'));
+      const r = resolutions.get(tk.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'"));
       return r && !r.fn && r.candidates.length > 0;
     });
     if (activeTokenIndex < 0) {
-      activeTokenIndex = currentTokens.findIndex((tk) => tk.isWord && resolutions.has(tk.raw.toLocaleLowerCase('fr')));
+      activeTokenIndex = currentTokens.findIndex((tk) => tk.isWord && resolutions.has(tk.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'")));
     }
     saveHistory(text);
     statusEl.textContent = t.analyzed(currentTokens.filter((tk) => tk.isWord).length);
     renderPassage();
     renderVocabSummary();
-    if (activeTokenIndex >= 0) selectToken(activeTokenIndex, 0);
+    if (activeTokenIndex >= 0) selectToken(activeTokenIndex, -1);
     else cardEl.innerHTML = `<p class="candidate-note">${t.noMatches}</p>`;
   }
 
@@ -985,7 +1174,7 @@ export function setupReader({
       renderVocabSummary();
       if (activeTokenIndex >= 0) {
         const tk = currentTokens[activeTokenIndex];
-        if (tk?.isElision) selectElision(activeTokenIndex, tk.raw.toLocaleLowerCase('fr').replace('’', "'"));
+        if (tk?.isElision) selectElision(activeTokenIndex, tk.raw.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'").replace('’', "'"));
         else selectToken(activeTokenIndex, activeCandidateIndex);
       }
     },

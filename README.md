@@ -21,7 +21,7 @@ Conçue en Suisse romande, **wordcloud** relie chaque mot français à sa famill
 ## Ce que propose l'application
 
 - **Carte globale radiale (`9 067` nœuds) & points d'entrée thématiques** : le rayon reflète le niveau CECR et la fréquence (mots fréquents au centre, lexique plus avancé en périphérie) ; l'angle regroupe les mots par proximité sémantique et dérivationnelle calculée de façon déterministe, avec des accès thématiques directs dès l'ouverture (*lent*, *aller*, *savoir / connaître*, *jour*, *écrire*).
-- **Graphe focalisé & 160 nuances bilingues (`FR / 中文`)** : un clic sur un mot déploie ses relations formelles codées par couleur (dérivation Démonette, synonymie/antonymie DBnary, comparaisons pédagogiques annotées avec explication complète dans le panneau latéral en français et en chinois) tout en gardant les candidats automatiques séparés en pointillés fins.
+- **Graphe focalisé & 291 cartes d’usage bilingues (`FR / 中文`)** : un clic sur un mot déploie ses relations formelles codées par couleur (dérivation Démonette, synonymie/antonymie DBnary, comparaisons pédagogiques annotées avec explication complète dans le panneau latéral en français et en chinois) tout en gardant les candidats automatiques séparés en pointillés fins.
 - **Recherche par formes fléchies (`Lexique 4`)** : saisir `chevaux`, `écrivent` ou `prenaient` renvoie directement au lemme (`cheval`, `écrire`, `prendre`), avec API, genre grammatical et formes courantes cliquables pour écouter la prononciation française (audio natif Wiktionnaire / Lingua Libre avec repli synthèse vocale et préchargement compatible iOS Safari).
 - **Lecteur de textes & révision espacée (`FSRS`)** : collez un texte français pour analyser chaque mot en contexte (y compris les élisions comme `l'`), ajoutez vos propres mots, liens et notes, puis révisez avec `ts-fsrs` (rappel libre ou dictée en contexte) et exportez/fusionnez vos données en JSON entre appareils.
 - **Interface bilingue pure (`Français / 中文`)** : bascule instantanée `FR / 中文` synchronisée avec l'URL (`?lang=`), avec un mode `?lang=fr` 100 % francophone garanti sans sinogrammes.
@@ -62,9 +62,9 @@ Pour la reconstruction complète depuis les sources brutes (`FLELex`, `Lexique 4
 
 **wordcloud** is a zero-framework, static browser French lexical graph I built while learning French in French-speaking Switzerland. Instead of treating vocabulary as an isolated alphabetical list, it organizes `9,046` eligible French words radially by CEFR level and frequency, and expands each selected word into a typed constellation of derivations, synonyms, antonyms, pedagogical nuances, and confusables.
 
-- **Two polished UI modes**: [Pure French (`?lang=fr`)](https://jinyanshao.github.io/wordcloud/?lang=fr) and [Chinese–French (default)](https://jinyanshao.github.io/wordcloud/), with shareable `?word=` deep links, curated entry constellations, and 160 bilingual (`FR / ZH`) core nuance explanations in the side panel.
+- **Two polished UI modes**: [Pure French (`?lang=fr`)](https://jinyanshao.github.io/wordcloud/?lang=fr) and [Chinese–French (default)](https://jinyanshao.github.io/wordcloud/), with shareable `?word=` deep links, curated entry constellations, and 291 bilingual (`FR / ZH`) core nuance explanations in the side panel.
 - **Learning workflow**: inflected-form search (`chevaux → cheval`), native French audio pronunciation with iOS Safari gesture-safe prefetch, an interactive text reader with elision breakdown, personal notes/links, local `ts-fsrs` spaced repetition, and JSON cross-device backup/merge.
-- **Verified engineering**: deterministic graph export (`9,067` rendered nodes, `9,187` formal relations, `45,095` French definitions, single connected component), 64-shard lazy loading, `49/49` automated unit tests (`bun test` + `unittest`), and CI-enforced multi-viewport Playwright + `axe-core` acceptance checks across desktop (`1440×960`), mobile (`360×780`, `390×844`), and tablet (`768×1024`, `820×1180`, `1024×768`).
+- **Verified engineering**: deterministic graph export (`9,067` rendered nodes, `9,174` formal relations, `45,095` French definitions, single connected component), 64-shard lazy loading, `49/49` automated unit tests (`bun test` + `unittest`), and CI-enforced multi-viewport Playwright + `axe-core` acceptance checks across desktop (`1440×960`), mobile (`360×780`, `390×844`), and tablet (`768×1024`, `820×1180`, `1024×768`).
 
 ---
 
@@ -72,7 +72,7 @@ Pour la reconstruction complète depuis les sources brutes (`FLELex`, `Lexique 4
 
 面向中文母语者与法语学习者的交互式法语词汇关系网络（支持 `中文 / Français` 纯净双语实时切换、主题策展入口、160 条中法深度辨析解析与单字深链直达）：
 
-当前规模（见 `data/build-summary.json`）：9,067 个渲染节点 · 9,187 条正式关系 · 21,055 条布局连接 · 45,095 条法语义项定义 · 74.2% 主词至少有一条正式关系 · 全图单连通分量。
+当前规模（见 `data/build-summary.json`）：9,067 个渲染节点 · 9,174 条正式关系 · 21,055 条布局连接 · 45,095 条法语义项定义 · 74.2% 主词至少有一条正式关系 · 全图单连通分量。
 
 ---
 

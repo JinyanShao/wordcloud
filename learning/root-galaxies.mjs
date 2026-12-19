@@ -11,8 +11,8 @@ export const ROOT_GALAXIES = [
     meaning_zh: '写、刻画',
     meaning_fr: 'écrire, tracer',
     color: '#3477b8',
-    patterns: [/^écri/i, /scri(p|b|v|t)/i],
-    exclude: [/^écrin$/i],
+    patterns: [/^(ré)?écri(re|t|ts|te|tes|ture|vain)/i, /^(dé|ré)cri(re|t|ts|te|tes)$/i, /scri(p|b|v|t|re$)/i],
+    exclude: [/^écrin/i, /^écrier/i, /^décrier/i],
   },
   {
     id: 'duc',
@@ -31,7 +31,11 @@ export const ROOT_GALAXIES = [
     meaning_zh: '来、到达',
     meaning_fr: 'venir, arriver',
     color: '#b96d22',
-    patterns: [/^(re|de|con|inter|pré|sou|ad|sur|a)?ven(ir|u|ue|ant|ement|tion|ir)/i, /^(re|de|con|inter|pré|sou)?vien/i, /^avenir$/i, /^événement$/i],
+    patterns: [
+      /^(re|rede|de|con|contre|inter|par|pro|pré|sou|sub|ad|sur|a|bien)?ven(ir|u|us|ue|ues|ant|ement|tion|tionner)$/i,
+      /^(re|rede|de|con|inter|par|pro|pré|sou|sub)?vien/i,
+      /^(avenir|événement|avènement)$/i,
+    ],
     exclude: [/^vent/i, /^vend/i, /^venge/i, /^venin/i],
   },
   {
@@ -41,8 +45,16 @@ export const ROOT_GALAXIES = [
     meaning_zh: '做、制造',
     meaning_fr: 'faire, fabriquer',
     color: '#c7465d',
-    patterns: [/^fai(re|t|s)/i, /^(dé|re|satis|contre)?fai/i, /fac(t|il|ult|on)/i, /^(ef|af|of|suf|con|dé|in|per)?fic(a|i|e)/i],
-    exclude: [/^faible/i, /^faim/i, /^face$/i, /^façade/i, /^fâch/i],
+    patterns: [
+      /^(dé|re|par|satis|contre|bien|mal|mé)?fai(re|ts?|tes?|s(ant|able|abilité|eur)|teur)$/i,
+      /^savoir-faire$/i,
+      /^parfaitement$/i,
+      /^(satis|stupé|putré|tumé|torré|dif)?fac(t|il|ult|on)/i,
+      /^diffic(ile|ilement|ulté)$/i,
+      /^(in)?efficac(e|ité)$/i,
+      /^(ef|af|of|suf|con|dé|in|per|béné|arti|édi|sacri|super)fic(a|i|e)/i,
+    ],
+    exclude: [/^faibl/i, /^faim/i, /^faill/i, /^défaill/i, /^faisc/i, /^face$/i, /^façade/i, /^fâch/i, /^ficell/i],
   },
   {
     id: 'mit',
@@ -51,7 +63,11 @@ export const ROOT_GALAXIES = [
     meaning_zh: '送、放、派',
     meaning_fr: 'envoyer, mettre',
     color: '#7859a6',
-    patterns: [/^(ad|com|é|o|per|pro|re|sou|trans)?met(tre|s|t)/i, /^(ad|com|dé|é|o|per|pro|re|sou|trans)?mis(s|e)/i],
+    patterns: [
+      /^(ad|com|compro|dé|é|o|per|pro|re|retrans|sou|trans)?met(tre|s|t)/i,
+      /^(ad|com|compro|dé|é|o|per|pro|re|ré|retrans|sou|trans)?mis(s|e|$)/i,
+      /^promesse$/i,
+    ],
     exclude: [/^météo/i, /^métier/i, /^métal/i, /^mètre/i, /^misèr/i],
   },
   {
@@ -61,8 +77,13 @@ export const ROOT_GALAXIES = [
     meaning_zh: '携带、运送',
     meaning_fr: 'porter, transporter',
     color: '#2e6e65',
-    patterns: [/^(ap|com|de|em|ex|im|op|rap|re|sup|trans)?port(er|e|é|a|age|atif|eur|able|ance|ation)?$/i, /^port(e|ail|efeuille|emanteau)/i],
-    exclude: [/^portug/i, /^portrait/i],
+    patterns: [
+      /^(ap|com|dé|em|ex|im|insup|rap|re|rem|sup|trans)?port(er|é|ée|a|age|ant|atif|ement|eur|euse|able|ance|ation)$/i,
+      /^(ap|rap|sup|trans)port$/i,
+      /^port(efeuille|emanteau)$/i,
+    ],
+    exclude: [/^portug/i, /^portrait/i, /^portraire/i, /^port$/i, /^porte$/i, /^portail$/i, /^passeport$/i, /^aéroport$/i, /^opportun/i, /^importun/i],
+    excludeWordPos: ['comporte|NOM'],
   },
   {
     id: 'ten',
@@ -71,7 +92,10 @@ export const ROOT_GALAXIES = [
     meaning_zh: '握住、保持',
     meaning_fr: 'tenir, garder',
     color: '#9d5c20',
-    patterns: [/^(ap|con|dé|entre|main|ob|re|sou)?ten(ir|u|ue|ant|tion|able|ance)/i, /^(ap|con|dé|entre|main|ob|re|sou)?tien/i],
+    patterns: [
+      /^(ap|appar|abs|con|dé|entre|main|ob|re|sou)?ten(ir|u|ue|ant|tion|able|ance)/i,
+      /^(ap|appar|con|dé|entre|main|ob|re|sou)?tien/i,
+    ],
     exclude: [/^tente/i, /^tenter/i, /^tendre/i, /^tennis/i],
   },
   {
@@ -81,8 +105,15 @@ export const ROOT_GALAXIES = [
     meaning_zh: '看、视觉',
     meaning_fr: 'voir, regarder',
     color: '#3477b8',
-    patterns: [/^(re|pré|entre|pour)?voi(r|s|t|yant)/i, /^vis(ion|uel|ible|iter|ite|age|er|eur|a)/i, /^évid(ent|ence)/i, /^vidéo/i],
-    exclude: [/^voix/i, /^voie/i, /^voisin/i, /^voile/i, /^voiture/i],
+    patterns: [
+      /^(re|pré|entre|pour)?voi(r|s|t|yant)/i,
+      /^(in|impré|pré|ré|télé|audio)?vis(ion|uel|ible|ibilité|iter|ite|age|er|eur|a)/i,
+      /^envisager$/i,
+      /^(re|entre)?vue$/i,
+      /^évid(ent|ence)/i,
+      /^vidéo/i,
+    ],
+    exclude: [/^voix/i, /^voie/i, /^voisin/i, /^voile/i, /^voiture/i, /^voire$/i, /^divis/i, /^devis/i],
   },
   {
     id: 'dic',
@@ -91,8 +122,12 @@ export const ROOT_GALAXIES = [
     meaning_zh: '说、宣告',
     meaning_fr: 'dire, énoncer',
     color: '#c07a22',
-    patterns: [/^(con|inter|mé|pré|re)?di(re|t|s|sant)/i, /^dic(t|tion|ter|tée|tateur|tionnaire)/i, /^(in|dé|pré|contra)?dic(a|t)/i],
-    exclude: [/^dimanche/i, /^dieu/i, /^dîner/i, /^diff/i, /^dig/i],
+    patterns: [
+      /^(contre|inter|mé|pré|re)?di(re|t|te|tes|ts|sant|sance)$/i,
+      /^dic(t|tion)/i,
+      /^(in|inter|dé|pré|malé|contra)?dic(a(t|tion|teur|tif|tive|ce)|tion|toire)/i,
+    ],
+    exclude: [/^dimanche/i, /^dieu/i, /^dîner/i, /^diff/i, /^dig/i, /^direct/i, /^disc/i, /^disp/i, /^dist/i, /^diss/i, /^médit/i],
   },
   {
     id: 'pos',
@@ -101,8 +136,10 @@ export const ROOT_GALAXIES = [
     meaning_zh: '放置、摆设',
     meaning_fr: 'poser, placer',
     color: '#278867',
-    patterns: [/^(ap|com|dé|dis|ex|im|op|pro|re|sup|trans)?pos(er|é|ition|itif|ant|able)/i, /^pau?se$/i],
-    exclude: [/^possib/i, /^posséd/i, /^poste/i],
+    patterns: [
+      /^(ap|com|dé|décom|dis|ex|im|juxta|op|prédis|pro|re|recom|sup|super|trans)?pos(er|é|ition|iteur|itif|itivement|ant|able)/i,
+    ],
+    exclude: [/^possib/i, /^posséd/i, /^poste/i, /^pause$/i],
   },
   {
     id: 'spect',
@@ -111,7 +148,11 @@ export const ROOT_GALAXIES = [
     meaning_zh: '看、观察',
     meaning_fr: 'regarder, observer',
     color: '#6f647d',
-    patterns: [/spect(acle|ateur|re|er|if|ive)/i, /^(a|in|per|pro|re|retro|su)?spect/i],
+    patterns: [
+      /spect(acle|aculaire|ateur|re|er|if|ive)/i,
+      /^(a|circon|in|per|pro|re|rétro|su|télé)?spect/i,
+      /^perspicac(e|ité)$/i,
+    ],
     exclude: [],
   },
   {
@@ -121,7 +162,7 @@ export const ROOT_GALAXIES = [
     meaning_zh: '呼吸、精神',
     meaning_fr: 'souffler, respirer',
     color: '#3477b8',
-    patterns: [/^(a|con|ex|in|per|re|tran)?spir(er|é|ation|it|ant)/i, /^esprit$/i],
+    patterns: [/^(a|con|ex|in|per|re|tran)?spir(er|é|ation|ateur|atoire|it|ant)/i, /^esprit$/i],
     exclude: [],
   },
   {
@@ -131,18 +172,25 @@ export const ROOT_GALAXIES = [
     meaning_zh: '拉、引出',
     meaning_fr: 'tirer, entraîner',
     color: '#b96d22',
-    patterns: [/^(at|con|dis|ex|re|sou|abs)?tract/i, /^(at|dis|ex|re|sou)?trai(re|t|te|nement)/i],
+    patterns: [
+      /^(at|con|décon|dis|ex|re|ré|sou|sous|abs)?tract/i,
+      /^(at|dis|ex|mal|re|sou|sous)?trai(re|t|te|té|ter|tement|nement)/i,
+      /^portrait$/i,
+    ],
     exclude: [],
   },
   {
     id: 'press',
-    root: 'press-',
+    root: 'press- / prim-',
     origin: 'latin',
     meaning_zh: '压、挤、印',
-    meaning_fr: 'presser, appuyer',
+    meaning_fr: 'presser, imprimer',
     color: '#c7465d',
-    patterns: [/^(com|dé|ex|im|op|re|sup)?press(er|ion|if|ive|é|e)/i],
-    exclude: [],
+    patterns: [
+      /^(com|dé|décom|em|ex|im|op|re|ré|sup)?press(er|ion|if|ive|é|e|ant|ement)/i,
+      /^(com|dé|ex|im|ré|sup)prim(er|é|erie)$/i,
+    ],
+    exclude: [/^pressent/i],
   },
   {
     id: 'grad',
@@ -151,8 +199,12 @@ export const ROOT_GALAXIES = [
     meaning_zh: '步、走、等级',
     meaning_fr: 'marcher, degré',
     color: '#278867',
-    patterns: [/grad(e|uel|uer|uation|in)/i, /^(a|con|dé|di|in|pro|ré|trans)?gress(er|ion|if|ive)/i],
-    exclude: [],
+    patterns: [
+      /grad(e|uel|uer|uation|ation|in)/i,
+      /^degré$/i,
+      /^(a|con|dé|di|in|pro|ré|trans)?gress(er|eur|ion|if|ive|ivité)/i,
+    ],
+    exclude: [/^allégress/i],
   },
   {
     id: 'mov',
@@ -161,8 +213,12 @@ export const ROOT_GALAXIES = [
     meaning_zh: '移动、推动',
     meaning_fr: 'mouvoir, bouger',
     color: '#7859a6',
-    patterns: [/^mouv(oir|ement)/i, /^(im|auto|pro)?mob(il|le)/i, /^(é|pro)?mot(if|ion|eur|rice)/i],
-    exclude: [/^mot$/i, /^motif/i, /^moto/i],
+    patterns: [
+      /^(é|pro)?mouv(oir|ement|ant)/i,
+      /^(im|auto|pro)?mob(il|le)/i,
+      /^(é|pro|loco)?mot(if|iv|ion|eur|rice)/i,
+    ],
+    exclude: [/^mot$/i, /^moto/i],
   },
   {
     id: 'cap',
@@ -171,8 +227,13 @@ export const ROOT_GALAXIES = [
     meaning_zh: '抓取、容纳',
     meaning_fr: 'prendre, saisir',
     color: '#9d5c20',
-    patterns: [/^(ac|con|dé|ex|per|ré|sus)?cept(er|ion|ible|acle|eur)/i, /^(ac|con|dé|per|re)?cev(oir|able)/i, /^cap(able|acité|tur|ital|itaine)/i],
-    exclude: [],
+    patterns: [
+      /^(ac|con|dé|ex|in|ina|per|ré|sus)?c?cept(er|ion|ible|acle|eur|rice|able|ation|$)/i,
+      /^(a|ac|con|dé|incon|per|re)?(per)?cev(oir|able)/i,
+      /^(in)?cap(able|acité)/i,
+      /^capt(ur|if|ive|iv|er|eur)/i,
+    ],
+    exclude: [/^capit/i, /^capuch/i, /^capric/i, /^capot/i],
   },
   {
     id: 'leg',
@@ -181,8 +242,14 @@ export const ROOT_GALAXIES = [
     meaning_zh: '读、选、收集',
     meaning_fr: 'lire, choisir',
     color: '#2e6e65',
-    patterns: [/^(é|re)?li(re|s|t|sible)/i, /^(col|é|intel|sé)?lect(eur|ure|ion|if|uel)/i, /^(né|il)?lég(al|it|ible)/i],
-    exclude: [/^lit$/i, /^légume/i, /^léger/i],
+    patterns: [
+      /^(é|re)?lire$/i,
+      /^élite$/i,
+      /^(il|re)?lisible/i,
+      /^(col|é|intel|prédi|re|sé)?lect(eur|rice|ure|ion|if|ive|uel|ivité|orat|e$|er)/i,
+    ],
+    exclude: [/^lit$/i, /^lis$/i, /^liste/i, /^litre/i, /^liter/i, /^litt[éo]/i, /^lisse/i, /^liser/i, /^légume/i, /^léger/i],
+    excludeWordPos: ['lire|NOM'],
   },
   {
     id: 'graph',
@@ -191,7 +258,7 @@ export const ROOT_GALAXIES = [
     meaning_zh: '写、画、记录',
     meaning_fr: 'écrire, dessiner',
     color: '#3477b8',
-    patterns: [/graph(e|ie|ique|ème)/i, /gramm(e|aire|atique)/i],
+    patterns: [/graph(e|ie|ique|ème)/i, /gramm(e|aire|atique|er|able)/i],
     exclude: [],
   },
   {
@@ -211,7 +278,7 @@ export const ROOT_GALAXIES = [
     meaning_zh: '时间',
     meaning_fr: 'temps',
     color: '#c07a22',
-    patterns: [/chron(o|ique|ologie|omètre)/i],
+    patterns: [/chron(o|ique|ologie|omètre)/i, /^synchronis(er|ation)$/i],
     exclude: [],
   },
   {
@@ -231,7 +298,7 @@ export const ROOT_GALAXIES = [
     meaning_zh: '生命',
     meaning_fr: 'vie',
     color: '#278867',
-    patterns: [/^bio/i, /biolog/i],
+    patterns: [/^bio/i, /biolog/i, /^antibiotique$/i, /^microbe$/i],
     exclude: [],
   },
   {
@@ -246,8 +313,11 @@ export const ROOT_GALAXIES = [
   },
 ];
 
-function matchesRoot(word, entry) {
+function matchesRoot(nodeOrWord, entry) {
+  const word = typeof nodeOrWord === 'string' ? nodeOrWord : nodeOrWord?.word;
+  const pos = typeof nodeOrWord === 'object' && nodeOrWord?.pos ? String(nodeOrWord.pos) : '';
   if (!word) return false;
+  if (pos && entry.excludeWordPos?.includes(`${word.toLocaleLowerCase('fr')}|${pos}`)) return false;
   if (entry.exclude?.some((re) => re.test(word))) return false;
   return entry.patterns.some((re) => re.test(word));
 }
@@ -263,7 +333,7 @@ export function buildRootGalaxies(nodes) {
   for (const node of nodes) {
     if (!node || node.status === 'sample' || node.status === 'support' || node.personal) continue;
     for (const entry of ROOT_GALAXIES) {
-      if (matchesRoot(node.word, entry)) {
+      if (matchesRoot(node, entry)) {
         buckets.get(entry.id).push(node);
         nodeGalaxy.set(node.id, entry.id);
         break;

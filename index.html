@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://fr.wiktionary.org; media-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'">
   <title>wordcloud · 法语词网</title>
   <meta name="description" content="从疏密与连接中探索法语词汇。">
   <meta name="theme-color" content="#fbfaf7">
@@ -11,19 +12,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23171816' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b96d22'/%3E%3C/svg%3E">
-  <script>
-    (function () {
-      try {
-        var q = new URLSearchParams(location.search).get('lang');
-        var l = (q || localStorage.getItem('wordcloud.ui.lang') || 'zh').toLowerCase();
-        if (l === 'fr') {
-          document.documentElement.lang = l;
-          document.documentElement.dataset.i18nPending = '1';
-          setTimeout(function () { delete document.documentElement.dataset.i18nPending; }, 700);
-        }
-      } catch (_) {}
-    })();
-  </script>
+  <script src="lang-init.js"></script>
+  <link rel="preload" as="fetch" href="graph-core.json?v=split-senses-1" crossorigin>
   <link rel="stylesheet" href="styles.css?v=learning-21">
 </head>
 <body>
@@ -33,7 +23,7 @@
       <small>法语词网</small>
     </a>
     <div class="searchbox">
-      <input id="search" type="search" placeholder="搜索法语词或中文 (/)" autocomplete="off" spellcheck="false" aria-label="搜索法语词">
+      <input id="search" type="search" placeholder="搜索法语词或中文 (/)" autocomplete="off" spellcheck="false" aria-label="搜索法语词" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
       <div id="search-results" class="search-results hidden" role="listbox"></div>
     </div>
     <div class="topbar-actions">
@@ -54,7 +44,7 @@
         <div class="map-copy-actions">
           <button id="family-start" class="index-link" type="button">lent</button>
           <button class="index-link" type="button" data-curated-id="406">aller</button>
-          <button class="index-link" type="button" data-curated-id="11753">savoir / connaître</button>
+          <button class="index-link" type="button" data-curated-id="11753" data-comparison-with="2928">savoir / connaître</button>
           <button class="index-link" type="button" data-curated-id="7199">jour</button>
           <button class="index-link" type="button" data-curated-id="13871">écrire</button>
         </div>
@@ -64,8 +54,7 @@
         <button class="filter-chip" type="button" data-map-filter="level:A1" aria-pressed="false">A1</button>
         <button class="filter-chip" type="button" data-map-filter="level:A2" aria-pressed="false">A2</button>
         <button class="filter-chip" type="button" data-map-filter="level:B1" aria-pressed="false">B1</button>
-        <button class="filter-chip" type="button" data-map-filter="curated" aria-pressed="false">精选辨析</button>
-        <button class="filter-chip" type="button" data-map-filter="roots" aria-pressed="false">词根星系</button>
+        <button class="filter-chip" type="button" data-map-filter="level:B2" aria-pressed="false">B2</button>
       </div>
     </div>
     <nav id="focus-bar" class="focus-bar hidden" aria-label="探索路径">
@@ -81,7 +70,7 @@
     <div id="stats" class="stats"></div>
 
     <aside id="legend" class="legend">
-      <button id="legend-toggle" type="button" aria-expanded="false">图的语言</button>
+      <button id="legend-toggle" type="button" aria-expanded="false">图例</button>
       <div id="legend-body" class="legend-body hidden">
         <p><i class="radial-key"></i><span>中心常用 · 外围进阶<br><small>半径由等级与频率决定</small></span></p>
         <p><i class="line layout"></i><span>词群线索<br><small>只影响角度，不等于正式关系</small></span></p>
@@ -227,9 +216,7 @@
     </div>
   </dialog>
 
-  <script src="graph-core.js?v=split-senses-1"></script>
-  <script src="learner-content.js?v=phase-1"></script>
-  <script src="learner-sense-content.js?v=learning-21"></script>
-  <script src="app.js?v=learning-21"></script>
+  <script defer src="learner-sense-content.js?v=learning-21"></script>
+  <script type="module" src="app.js?v=home-2"></script>
 </body>
 </html>

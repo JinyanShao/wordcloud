@@ -2,15 +2,2277 @@
   "version": 1,
   "description": "Curated modern Chinese core glosses filling missing A1/A2 entries and replacing corrupted, profane, or archaic CFDICT hints without altering hash-locked upstream graph artifacts.",
   "overrides": {
+    "3": {
+      "word": "abandon",
+      "zh": "放弃；抛弃；放任"
+    },
+    "5": {
+      "word": "abasourdir",
+      "zh": "使震惊；使目瞪口呆；震耳欲聋"
+    },
+    "7": {
+      "word": "abattoir",
+      "zh": "屠宰场"
+    },
+    "9": {
+      "word": "abbaye",
+      "zh": "修道院"
+    },
+    "13": {
+      "word": "aboiement",
+      "zh": "狗叫声；吠声",
+      "suppressRaw": true
+    },
+    "15": {
+      "word": "abolition",
+      "zh": "废除；废止"
+    },
+    "17": {
+      "word": "abondamment",
+      "zh": "丰富地；大量地；充沛地"
+    },
+    "24": {
+      "word": "abord",
+      "zh": "靠近；入口；态度（d'abord：首先）"
+    },
+    "39": {
+      "word": "absence",
+      "zh": "缺席；不在；缺乏"
+    },
+    "40": {
+      "word": "absent",
+      "zh": "缺席的；不在场的；缺乏的"
+    },
+    "61": {
+      "word": "abîme",
+      "zh": "深渊",
+      "suppressRaw": true
+    },
+    "62": {
+      "word": "abîmer",
+      "zh": "损坏；弄坏；毁坏"
+    },
+    "73": {
+      "word": "accentuer",
+      "zh": "加重；强调；标重音符号"
+    },
+    "75": {
+      "word": "acceptation",
+      "zh": "接受；同意；承兑"
+    },
+    "76": {
+      "word": "accepter",
+      "zh": "接受；同意；认可"
+    },
+    "77": {
+      "word": "acception",
+      "zh": "词义；特定含义"
+    },
+    "78": {
+      "word": "accessible",
+      "zh": "可进入的；易接近的；易懂的"
+    },
+    "79": {
+      "word": "accession",
+      "zh": "加入；获得；登基"
+    },
+    "93": {
+      "word": "accomplissement",
+      "zh": "完成；实现；成就",
+      "suppressRaw": true
+    },
+    "101": {
+      "word": "accourir",
+      "zh": "跑来；赶来"
+    },
+    "106": {
+      "word": "accroire",
+      "zh": "轻信；使误信（faire accroire）"
+    },
+    "111": {
+      "word": "accueil",
+      "zh": "接待；欢迎；前台；首页"
+    },
+    "117": {
+      "word": "accusation",
+      "zh": "指控；控告；指责"
+    },
+    "120": {
+      "word": "accès",
+      "zh": "进入的途径；访问权限；（医学等）发作",
+      "suppressRaw": true
+    },
+    "121": {
+      "word": "accéder",
+      "zh": "进入；访问；应允请求",
+      "suppressRaw": true
+    },
+    "127": {
+      "word": "acharnement",
+      "zh": "顽强；猛烈；穷追不舍"
+    },
+    "128": {
+      "word": "acharner",
+      "zh": "激怒；使拼命；唆使"
+    },
+    "144": {
+      "word": "acquéreur",
+      "zh": "买主；购买者；获得者"
+    },
+    "178": {
+      "word": "adieu",
+      "zh": "告别；永别；再见"
+    },
+    "184": {
+      "word": "adjurer",
+      "zh": "恳求；命令；驱魔"
+    },
+    "193": {
+      "word": "admirateur",
+      "zh": "崇拜者；仰慕者；爱好者"
+    },
+    "198": {
+      "word": "ado",
+      "zh": "青少年（adolescent 缩写）"
+    },
+    "202": {
+      "word": "adonner",
+      "zh": "顺风转向（航海）；沉迷于（s'adonner）"
+    },
+    "204": {
+      "word": "adoptif",
+      "zh": "收养的；领养的",
+      "suppressRaw": true
+    },
+    "209": {
+      "word": "adorer",
+      "zh": "非常喜欢；热爱；崇拜"
+    },
+    "236": {
+      "word": "affectif",
+      "zh": "情感的；感情的"
+    },
+    "266": {
+      "word": "affreusement",
+      "zh": "可怕地；极其糟糕地"
+    },
+    "269": {
+      "word": "affrontement",
+      "zh": "冲突；对峙",
+      "suppressRaw": true
+    },
+    "278": {
+      "word": "agacer",
+      "zh": "使烦躁；惹恼",
+      "suppressRaw": true
+    },
+    "306": {
+      "word": "agricole",
+      "zh": "农业的；农用的"
+    },
+    "310": {
+      "word": "agro-alimentaire",
+      "zh": "农产品加工的；食品工业的"
+    },
+    "318": {
+      "word": "agréer",
+      "zh": "接受；同意；请查收（敬辞）"
+    },
+    "345": {
+      "word": "ailler",
+      "zh": "加蒜；用大蒜擦"
+    },
+    "356": {
+      "word": "aire",
+      "zh": "面积；区域；场地",
+      "suppressRaw": true
+    },
+    "357": {
+      "word": "aisance",
+      "zh": "自在；从容；富裕"
+    },
+    "358": {
+      "word": "aise",
+      "zh": "舒适；自在；安逸（à l’aise）"
+    },
+    "363": {
+      "word": "ajoute",
+      "zh": "补充内容；添加项"
+    },
+    "389": {
+      "word": "algérien",
+      "zh": "阿尔及利亚的"
+    },
+    "390": {
+      "word": "alibi",
+      "zh": "不在场证明；借口"
+    },
+    "391": {
+      "word": "alignement",
+      "zh": "排成一列；对齐；排列",
+      "suppressRaw": true
+    },
+    "394": {
+      "word": "alimentaire",
+      "zh": "食品的；营养的"
+    },
     "405": {
       "word": "aller",
       "zh": "去程；单程票（aller simple）",
       "suppressRaw": true
     },
+    "408": {
+      "word": "allergique",
+      "zh": "过敏的；反感的"
+    },
+    "415": {
+      "word": "allongement",
+      "zh": "延长；拉长；伸长"
+    },
+    "439": {
+      "word": "alpin",
+      "zh": "阿尔卑斯山的；高山的"
+    },
+    "453": {
+      "word": "aléatoire",
+      "zh": "随机的；偶然的",
+      "suppressRaw": true
+    },
+    "466": {
+      "word": "ambiguïté",
+      "zh": "歧义；模棱两可；含糊"
+    },
+    "467": {
+      "word": "ambitieux",
+      "zh": "有雄心的；有野心的",
+      "suppressRaw": true
+    },
+    "477": {
+      "word": "ambulant",
+      "zh": "流动的；巡回的"
+    },
+    "479": {
+      "word": "amener",
+      "zh": "带来；领来（人或动物）；引发"
+    },
+    "494": {
+      "word": "amorcer",
+      "zh": "启动；引发；装引信；放鱼饵"
+    },
+    "509": {
+      "word": "amusement",
+      "zh": "消遣；娱乐；逗乐"
+    },
+    "531": {
+      "word": "analytique",
+      "zh": "分析的；解析的"
+    },
+    "542": {
+      "word": "ancrage",
+      "zh": "锚定；固定；（引申）扎根",
+      "suppressRaw": true
+    },
+    "544": {
+      "word": "ancrer",
+      "zh": "抛锚；固定；扎根"
+    },
+    "558": {
+      "word": "ange",
+      "zh": "天使；（比喻）十分温柔善良的人",
+      "suppressRaw": true
+    },
+    "566": {
+      "word": "anglo-saxon",
+      "zh": "盎格鲁-撒克逊的；英美国家的"
+    },
+    "571": {
+      "word": "angoisser",
+      "zh": "使焦虑；使不安；使痛苦"
+    },
+    "607": {
+      "word": "antan",
+      "zh": "往昔；从前（d'antan）"
+    },
+    "611": {
+      "word": "anthropologie",
+      "zh": "人类学"
+    },
+    "612": {
+      "word": "anthropologique",
+      "zh": "人类学的"
+    },
+    "618": {
+      "word": "antichambre",
+      "zh": "前厅；候客室"
+    },
+    "625": {
+      "word": "antillais",
+      "zh": "安的列斯群岛的"
+    },
+    "634": {
+      "word": "antique",
+      "zh": "古代的；十分古老的；古典风格的",
+      "suppressRaw": true
+    },
+    "644": {
+      "word": "anxieux",
+      "zh": "焦虑的；担心的",
+      "suppressRaw": true
+    },
+    "647": {
+      "word": "août",
+      "zh": "八月"
+    },
+    "663": {
+      "word": "apparaître",
+      "zh": "出现；显现；显得"
+    },
+    "668": {
+      "word": "apparenter",
+      "zh": "使结亲；使有联系"
+    },
+    "673": {
+      "word": "appartenance",
+      "zh": "归属；隶属；所属关系",
+      "suppressRaw": true
+    },
+    "679": {
+      "word": "appelant",
+      "zh": "上诉人；主叫方"
+    },
+    "681": {
+      "word": "appellation",
+      "zh": "名称；称呼；法定产区名称",
+      "suppressRaw": true
+    },
+    "690": {
+      "word": "apposer",
+      "zh": "加盖；贴上；签上",
+      "suppressRaw": true
+    },
+    "692": {
+      "word": "apprendre",
+      "zh": "学习；学会；得知"
+    },
+    "698": {
+      "word": "approcher",
+      "zh": "接近；靠近"
+    },
+    "713": {
+      "word": "apprêter",
+      "zh": "准备；备妥；整理"
+    },
+    "728": {
+      "word": "apéro",
+      "zh": "餐前酒；开胃小酌（apéritif 缩写）"
+    },
+    "749": {
+      "word": "arc-en-ciel",
+      "zh": "彩虹",
+      "suppressRaw": true
+    },
+    "750": {
+      "word": "arcade",
+      "zh": "拱廊；连拱；眼眶"
+    },
+    "751": {
+      "word": "archaïque",
+      "zh": "古老的；过时的；古风的"
+    },
+    "760": {
+      "word": "archéologique",
+      "zh": "考古学的"
+    },
+    "779": {
+      "word": "aristocrate",
+      "zh": "贵族；贵族阶层成员"
+    },
+    "781": {
+      "word": "aristocratique",
+      "zh": "贵族的；高贵的"
+    },
+    "788": {
+      "word": "armé",
+      "zh": "武装的；配备……的"
+    },
+    "801": {
+      "word": "arrivant",
+      "zh": "刚到达的人；新来者"
+    },
+    "803": {
+      "word": "arrivé",
+      "zh": "发迹者；新贵"
+    },
+    "814": {
+      "word": "arrondir",
+      "zh": "使变圆；取整数；绕过"
+    },
+    "815": {
+      "word": "arrondissement",
+      "zh": "区（巴黎等城市的行政区）"
+    },
+    "825": {
+      "word": "art",
+      "zh": "艺术；美术；技艺"
+    },
+    "834": {
+      "word": "artificiellement",
+      "zh": "人工地；人为地"
+    },
+    "836": {
+      "word": "artisanal",
+      "zh": "手工业的；手工制作的"
+    },
+    "843": {
+      "word": "artériel",
+      "zh": "动脉的；交通干线的"
+    },
+    "846": {
+      "word": "as",
+      "zh": "王牌；A牌；高手",
+      "suppressRaw": true
+    },
+    "852": {
+      "word": "asiatique",
+      "zh": "亚洲的；亚洲人的"
+    },
+    "854": {
+      "word": "asile",
+      "zh": "庇护所；避难所；收容所"
+    },
+    "870": {
+      "word": "assaut",
+      "zh": "猛攻；突击；冲击"
+    },
+    "897": {
+      "word": "associatif",
+      "zh": "社团的；协会的；结合律的"
+    },
+    "898": {
+      "word": "association",
+      "zh": "协会；社团；联想"
+    },
+    "909": {
+      "word": "assouvir",
+      "zh": "满足（欲望等）；使饱足"
+    },
+    "920": {
+      "word": "astre",
+      "zh": "星辰；天体"
+    },
+    "925": {
+      "word": "astronome",
+      "zh": "天文学家"
+    },
+    "948": {
+      "word": "atomique",
+      "zh": "原子的；核能的"
+    },
+    "954": {
+      "word": "attabler",
+      "zh": "使入席；使围桌而坐"
+    },
+    "955": {
+      "word": "attachant",
+      "zh": "迷人的；令人喜爱的；有吸引力的"
+    },
+    "956": {
+      "word": "attache",
+      "zh": "夹子；扣件；纽带；联系",
+      "suppressRaw": true
+    },
+    "973": {
+      "word": "attention",
+      "zh": "注意；小心；关注"
+    },
+    "976": {
+      "word": "attentiste",
+      "zh": "观望的；消极等待的"
+    },
+    "982": {
+      "word": "attester",
+      "zh": "证明；证实；作证",
+      "suppressRaw": true
+    },
+    "1008": {
+      "word": "au-devant",
+      "zh": "迎上去；在……前面"
+    },
+    "1027": {
+      "word": "auditoire",
+      "zh": "听众；阶梯教室（比利时用法）"
+    },
+    "1035": {
+      "word": "aune",
+      "zh": "法尺（旧长度单位）；尺度"
+    },
+    "1057": {
+      "word": "auto",
+      "zh": "汽车（automobile 缩写）"
+    },
+    "1075": {
+      "word": "automatisme",
+      "zh": "自动化；机械性动作；自动控制系统"
+    },
+    "1080": {
+      "word": "automobiliste",
+      "zh": "驾车人；司机"
+    },
+    "1086": {
+      "word": "autoritaire",
+      "zh": "专制的；独断的；权威的"
+    },
+    "1106": {
+      "word": "avancer",
+      "zh": "前进；推进；提前；提出"
+    },
+    "1107": {
+      "word": "avancée",
+      "zh": "进展；突破；突出部分"
+    },
+    "1137": {
+      "word": "aveu",
+      "zh": "承认；供认；坦白",
+      "suppressRaw": true
+    },
+    "1141": {
+      "word": "aveugler",
+      "zh": "使失明；使目眩；堵塞",
+      "suppressRaw": true
+    },
+    "1142": {
+      "word": "aviaire",
+      "zh": "禽类的；鸟类的"
+    },
+    "1163": {
+      "word": "avènement",
+      "zh": "到来；出现；即位"
+    },
+    "1167": {
+      "word": "axer",
+      "zh": "以……为中心；围绕"
+    },
+    "1178": {
+      "word": "aîné",
+      "zh": "年长的；长兄的；长姐的"
+    },
+    "1179": {
+      "word": "aîné",
+      "zh": "长兄；长姐；年长者"
+    },
+    "1204": {
+      "word": "baigner",
+      "zh": "洗澡；游泳；浸泡"
+    },
+    "1206": {
+      "word": "bailleur",
+      "zh": "出租人；出资方"
+    },
+    "1215": {
+      "word": "balade",
+      "zh": "散步；郊游；兜风"
+    },
+    "1216": {
+      "word": "balader",
+      "zh": "散步；遛；带……兜风"
+    },
+    "1236": {
+      "word": "bambin",
+      "zh": "幼童；小宝宝"
+    },
+    "1260": {
+      "word": "banquier",
+      "zh": "银行家；庄家"
+    },
+    "1266": {
+      "word": "baraque",
+      "zh": "木棚；简易房；货摊"
+    },
+    "1276": {
+      "word": "barbu",
+      "zh": "留胡子的；有须的"
+    },
+    "1304": {
+      "word": "baser",
+      "zh": "基于；建立在……基础上"
+    },
+    "1308": {
+      "word": "basque",
+      "zh": "巴斯克的；巴斯克人"
+    },
+    "1315": {
+      "word": "bataillon",
+      "zh": "营（军队编制）；大批",
+      "suppressRaw": true
+    },
+    "1318": {
+      "word": "battant",
+      "zh": "门扇；拍打的；精力充沛的",
+      "suppressRaw": true
+    },
+    "1324": {
+      "word": "battre",
+      "zh": "打；击败；跳动；打架（se battre）"
+    },
+    "1345": {
+      "word": "belge",
+      "zh": "比利时的；比利时人的"
+    },
+    "1375": {
+      "word": "biais",
+      "zh": "斜线；方式；途径；角度"
+    },
+    "1380": {
+      "word": "bibliographique",
+      "zh": "书目的；参考书目的"
+    },
+    "1403": {
+      "word": "bienvenu",
+      "zh": "受欢迎的人"
+    },
+    "1421": {
+      "word": "biodiversité",
+      "zh": "生物多样性"
+    },
+    "1427": {
+      "word": "biologiste",
+      "zh": "生物学家"
+    },
+    "1436": {
+      "word": "bis",
+      "zh": "灰褐色的；全麦的（如 pain bis）；附号的（如门牌 12 bis）"
+    },
+    "1437": {
+      "word": "biscotte",
+      "zh": "烤面包干"
+    },
+    "1451": {
+      "word": "bizarrement",
+      "zh": "奇怪地；反常地"
+    },
+    "1486": {
+      "word": "blouse",
+      "zh": "罩衫；工作服；女式衬衫"
+    },
+    "1492": {
+      "word": "bobo",
+      "zh": "小痛；小伤口（儿语）；小波折"
+    },
+    "1497": {
+      "word": "bohémien",
+      "zh": "波希米亚的；流浪风格的"
+    },
+    "1498": {
+      "word": "bohémien",
+      "zh": "波希米亚人；吉卜赛人；放荡不羁者"
+    },
+    "1500": {
+      "word": "bois",
+      "zh": "木头；木材；小树林"
+    },
+    "1524": {
+      "word": "bonhomme",
+      "zh": "老好人；家伙；小人偶"
+    },
+    "1526": {
+      "word": "bonjour",
+      "zh": "你好；您好"
+    },
+    "1535": {
+      "word": "boom",
+      "zh": "繁荣；激增；热潮"
+    },
+    "1538": {
+      "word": "bord",
+      "zh": "边缘；岸边；船上（à bord）"
+    },
+    "1554": {
+      "word": "botte",
+      "zh": "靴子；一捆；一束",
+      "suppressRaw": true
+    },
+    "1569": {
+      "word": "bouclé",
+      "zh": "卷曲的；闭环的",
+      "suppressRaw": true
+    },
+    "1575": {
+      "word": "boudoir",
+      "zh": "女用小客厅；闺房",
+      "suppressRaw": true
+    },
+    "1589": {
+      "word": "bouillabaisse",
+      "zh": "马赛鱼汤；大杂烩"
+    },
+    "1619": {
+      "word": "bourgeois",
+      "zh": "中产阶级的；资产阶级的"
+    },
+    "1620": {
+      "word": "bourgeois",
+      "zh": "资产阶级成员；市民；中产阶级"
+    },
+    "1628": {
+      "word": "bourrer",
+      "zh": "塞满；填满；猛推",
+      "suppressRaw": true
+    },
+    "1635": {
+      "word": "bout",
+      "zh": "末端；尽头；一小块"
+    },
+    "1644": {
+      "word": "boîte",
+      "zh": "盒子；罐头；夜店；公司（口语）"
+    },
+    "1662": {
+      "word": "bras",
+      "zh": "手臂；胳膊"
+    },
+    "1671": {
+      "word": "bravoure",
+      "zh": "英勇；勇敢",
+      "suppressRaw": true
+    },
+    "1672": {
+      "word": "brebis",
+      "zh": "母羊",
+      "suppressRaw": true
+    },
+    "1676": {
+      "word": "breton",
+      "zh": "布列塔尼的；布列塔尼语的"
+    },
+    "1680": {
+      "word": "bricolage",
+      "zh": "手工制作；修修补补"
+    },
+    "1703": {
+      "word": "brocante",
+      "zh": "旧货买卖；旧货市场"
+    },
+    "1704": {
+      "word": "broche",
+      "zh": "胸针；烤肉叉；插销",
+      "suppressRaw": true
+    },
+    "1724": {
+      "word": "bruir",
+      "zh": "蒸汽熨软（布料）"
+    },
+    "1725": {
+      "word": "bruire",
+      "zh": "沙沙作响；喧嚣"
+    },
+    "1726": {
+      "word": "bruit",
+      "zh": "声音；噪音；传闻"
+    },
+    "1743": {
+      "word": "bruyère",
+      "zh": "欧石楠；石楠丛"
+    },
+    "1745": {
+      "word": "brève",
+      "zh": "短音节；简讯"
+    },
+    "1746": {
+      "word": "brésilien",
+      "zh": "巴西的"
+    },
+    "1747": {
+      "word": "brûlant",
+      "zh": "滚烫的；炙热的；迫切的"
+    },
+    "1755": {
+      "word": "buisson",
+      "zh": "灌木丛"
+    },
+    "1757": {
+      "word": "bulbe",
+      "zh": "球茎；延髓"
+    },
+    "1808": {
+      "word": "béret",
+      "zh": "贝雷帽"
+    },
+    "1816": {
+      "word": "bûcheron",
+      "zh": "伐木工"
+    },
+    "1840": {
+      "word": "cadet",
+      "zh": "年幼的弟弟（或妹妹）；老小；军校学员",
+      "suppressRaw": true
+    },
+    "1844": {
+      "word": "cadrer",
+      "zh": "相符；取景；框定"
+    },
+    "1862": {
+      "word": "calcaire",
+      "zh": "石灰质的；含钙的"
+    },
+    "1869": {
+      "word": "calembour",
+      "zh": "双关语；谐音笑话"
+    },
+    "1885": {
+      "word": "cambriolage",
+      "zh": "入室盗窃"
+    },
+    "1890": {
+      "word": "camionnette",
+      "zh": "小型厢式货车"
+    },
+    "1905": {
+      "word": "canadien",
+      "zh": "加拿大的"
+    },
+    "1919": {
+      "word": "candidature",
+      "zh": "求职申请；候选人资格"
+    },
+    "1931": {
+      "word": "cantatrice",
+      "zh": "女歌唱家（尤指歌剧）"
+    },
+    "1965": {
+      "word": "captivité",
+      "zh": "监禁；囚禁；俘虏状态"
+    },
+    "1977": {
+      "word": "caractériser",
+      "zh": "具有……特征；刻画……特点"
+    },
+    "1980": {
+      "word": "carafe",
+      "zh": "玻璃水瓶；大肚水壶"
+    },
+    "1989": {
+      "word": "carbonique",
+      "zh": "碳的；碳酸的"
+    },
+    "1992": {
+      "word": "carburer",
+      "zh": "混入燃料；拼命干（口语）"
+    },
+    "1996": {
+      "word": "cardiaque",
+      "zh": "心脏的"
+    },
+    "1998": {
+      "word": "cardinal",
+      "zh": "红衣主教；基数词"
+    },
+    "2008": {
+      "word": "caritatif",
+      "zh": "慈善的；救济的"
+    },
+    "2020": {
+      "word": "carrer",
+      "zh": "使成方形；求……面积"
+    },
+    "2028": {
+      "word": "carte",
+      "zh": "卡片；地图；菜单；银行卡"
+    },
+    "2047": {
+      "word": "casquette",
+      "zh": "鸭舌帽；职责；身份"
+    },
+    "2053": {
+      "word": "casse-tête",
+      "zh": "棘手难题；脑筋急转弯；棒槌"
+    },
+    "2072": {
+      "word": "catalan",
+      "zh": "加泰罗尼亚的"
+    },
+    "2076": {
+      "word": "catastrophique",
+      "zh": "灾难性的；极糟糕的"
+    },
+    "2079": {
+      "word": "cathodique",
+      "zh": "阴极的；显像管电视的"
+    },
+    "2081": {
+      "word": "catholique",
+      "zh": "天主教的"
+    },
+    "2089": {
+      "word": "cause",
+      "zh": "原因（à cause de）；事业；案件"
+    },
+    "2102": {
+      "word": "caviar",
+      "zh": "鱼子酱"
+    },
+    "2109": {
+      "word": "celer",
+      "zh": "隐瞒；掩藏（文学用语）"
+    },
+    "2112": {
+      "word": "celte",
+      "zh": "凯尔特的；凯尔特人的"
+    },
+    "2113": {
+      "word": "celtique",
+      "zh": "凯尔特的"
+    },
+    "2120": {
+      "word": "censé",
+      "zh": "被认为……的；应该……的"
+    },
+    "2122": {
+      "word": "centaine",
+      "zh": "约一百；百来个",
+      "suppressRaw": true
+    },
+    "2123": {
+      "word": "centenaire",
+      "zh": "百岁老人；百周年纪念"
+    },
+    "2124": {
+      "word": "centenaire",
+      "zh": "百年的；百岁的"
+    },
+    "2125": {
+      "word": "centime",
+      "zh": "生丁（法郎或欧元的百分之一）"
+    },
+    "2134": {
+      "word": "centrer",
+      "zh": "使居中；集中；传中（足球）"
+    },
+    "2156": {
+      "word": "cervelle",
+      "zh": "脑；脑髓；头脑",
+      "suppressRaw": true
+    },
+    "2160": {
+      "word": "cesse",
+      "zh": "停止；间断（sans cesse：不停地）"
+    },
+    "2170": {
+      "word": "chaleureusement",
+      "zh": "热情地；热烈地"
+    },
+    "2181": {
+      "word": "championnat",
+      "zh": "锦标赛；联赛"
+    },
+    "2183": {
+      "word": "chance",
+      "zh": "运气；机会；可能性"
+    },
+    "2190": {
+      "word": "change",
+      "zh": "兑换；汇率；找零"
+    },
+    "2213": {
+      "word": "chapelle",
+      "zh": "小教堂；礼拜堂"
+    },
+    "2221": {
+      "word": "charcuterie",
+      "zh": "熟肉制品；火腿香肠店"
+    },
+    "2234": {
+      "word": "charnel",
+      "zh": "肉体的；肉欲的"
+    },
+    "2238": {
+      "word": "charrette",
+      "zh": "两轮大车；手推车"
+    },
+    "2241": {
+      "word": "charte",
+      "zh": "宪章；公约；特许状"
+    },
+    "2275": {
+      "word": "chemin",
+      "zh": "道路；小路；途径"
+    },
+    "2305": {
+      "word": "chien",
+      "zh": "狗；小狗"
+    },
+    "2313": {
+      "word": "chimique",
+      "zh": "化学的；人工合成的"
+    },
+    "2320": {
+      "word": "chiper",
+      "zh": "偷拿；顺手牵羊（口语）",
+      "suppressRaw": true
+    },
+    "2323": {
+      "word": "chirurgien",
+      "zh": "外科医生"
+    },
+    "2344": {
+      "word": "chouette",
+      "zh": "极好的；棒的（口语）",
+      "suppressRaw": true
+    },
+    "2365": {
+      "word": "chut",
+      "zh": "嘘声；请安静",
+      "suppressRaw": true
+    },
+    "2373": {
+      "word": "châtain",
+      "zh": "栗色的（常形容头发）"
+    },
+    "2398": {
+      "word": "cibler",
+      "zh": "瞄准；针对；选定目标"
+    },
+    "2401": {
+      "word": "cidre",
+      "zh": "苹果酒；西打酒"
+    },
+    "2422": {
+      "word": "ciné",
+      "zh": "电影；电影院（口语缩写）"
+    },
+    "2424": {
+      "word": "cinéma",
+      "zh": "电影；电影院"
+    },
+    "2426": {
+      "word": "cinématographique",
+      "zh": "电影的"
+    },
+    "2456": {
+      "word": "civique",
+      "zh": "公民的；市民的"
+    },
+    "2474": {
+      "word": "classe",
+      "zh": "班级；课堂；年级；阶层"
+    },
+    "2489": {
+      "word": "clic",
+      "zh": "咔哒声；鼠标点击"
+    },
+    "2491": {
+      "word": "client",
+      "zh": "客户；顾客"
+    },
+    "2494": {
+      "word": "cligner",
+      "zh": "眨眼；眯眼",
+      "suppressRaw": true
+    },
+    "2495": {
+      "word": "clignotant",
+      "zh": "转向灯；警示灯"
+    },
+    "2504": {
+      "word": "clin",
+      "zh": "眨眼；一瞬间（clin d'œil）"
+    },
+    "2509": {
+      "word": "clip",
+      "zh": "音乐短片（MV）；夹子",
+      "suppressRaw": true
+    },
+    "2512": {
+      "word": "clivage",
+      "zh": "分歧；对立；解理"
+    },
+    "2542": {
+      "word": "coauteur",
+      "zh": "合著者；共同作者"
+    },
+    "2545": {
+      "word": "cocarde",
+      "zh": "帽章；圆徽章"
+    },
+    "2565": {
+      "word": "coffret",
+      "zh": "小匣子；礼盒；配电箱",
+      "suppressRaw": true
+    },
+    "2567": {
+      "word": "cognac",
+      "zh": "干邑白兰地"
+    },
+    "2569": {
+      "word": "cognitif",
+      "zh": "认知的"
+    },
+    "2572": {
+      "word": "cohabitation",
+      "zh": "同居；共处；左右共治（政治）"
+    },
+    "2573": {
+      "word": "cohabiter",
+      "zh": "同居；共处"
+    },
+    "2579": {
+      "word": "coiffer",
+      "zh": "梳头；做发型"
+    },
+    "2618": {
+      "word": "collégien",
+      "zh": "初中生"
+    },
+    "2622": {
+      "word": "colonel",
+      "zh": "上校"
+    },
+    "2623": {
+      "word": "colonial",
+      "zh": "殖民的；殖民地的"
+    },
+    "2680": {
+      "word": "commissariat",
+      "zh": "警察局；派出所"
+    },
+    "2688": {
+      "word": "communautaire",
+      "zh": "社区的；共同体的；欧盟的"
+    },
+    "2698": {
+      "word": "communion",
+      "zh": "圣餐；融洽；精神共鸣"
+    },
+    "2715": {
+      "word": "comparaison",
+      "zh": "比较；对比"
+    },
+    "2727": {
+      "word": "complainte",
+      "zh": "哀歌；民谣；抱怨"
+    },
+    "2740": {
+      "word": "compliment",
+      "zh": "赞美；祝贺；问候"
+    },
+    "2742": {
+      "word": "compliquer",
+      "zh": "使复杂化；弄复杂"
+    },
+    "2748": {
+      "word": "complément",
+      "zh": "补充；补足；补语"
+    },
+    "2753": {
+      "word": "comporte",
+      "zh": "木桶（采摘葡萄用）"
+    },
+    "2785": {
+      "word": "compter",
+      "zh": "数数；计算；打算；依靠"
+    },
+    "2789": {
+      "word": "compère",
+      "zh": "伙伴；同伙；教父"
+    },
+    "2796": {
+      "word": "comté",
+      "zh": "郡；伯爵领地；孔泰奶酪",
+      "suppressRaw": true
+    },
+    "2799": {
+      "word": "comédien",
+      "zh": "演员；喜剧演员",
+      "suppressRaw": true
+    },
+    "2855": {
+      "word": "conditionner",
+      "zh": "制约；影响；包装"
+    },
+    "2856": {
+      "word": "conditionné",
+      "zh": "有条件的；受制约的；包装好的"
+    },
+    "2860": {
+      "word": "conduire",
+      "zh": "驾驶；开车；带领；导致"
+    },
+    "2863": {
+      "word": "confection",
+      "zh": "制作；成衣业"
+    },
+    "2884": {
+      "word": "confiture",
+      "zh": "果酱"
+    },
+    "2885": {
+      "word": "conflictuel",
+      "zh": "冲突的；易引起冲突的"
+    },
+    "2890": {
+      "word": "conformer",
+      "zh": "使符合；使一致"
+    },
+    "2892": {
+      "word": "conformiste",
+      "zh": "循规蹈矩的；墨守成规的"
+    },
+    "2893": {
+      "word": "confort",
+      "zh": "舒适；安逸；安慰"
+    },
+    "2900": {
+      "word": "confrérie",
+      "zh": "兄弟会；同业公会"
+    },
+    "2924": {
+      "word": "conjugal",
+      "zh": "夫妻的；婚姻的"
+    },
+    "2926": {
+      "word": "conjuguer",
+      "zh": "变位（动词）；结合；联合"
+    },
+    "2954": {
+      "word": "conservatoire",
+      "zh": "音乐学院；戏剧学院；保存所"
+    },
+    "2961": {
+      "word": "considérer",
+      "zh": "认为；把……看作；考虑"
+    },
+    "2965": {
+      "word": "consister",
+      "zh": "在于；由……组成（consister à / en）"
+    },
+    "2967": {
+      "word": "console",
+      "zh": "游戏机；控制台；壁桌"
+    },
+    "2983": {
+      "word": "constatation",
+      "zh": "发现；认定；证实"
+    },
+    "2991": {
+      "word": "constitutionnel",
+      "zh": "宪法的；立宪的；体质的"
+    },
+    "3003": {
+      "word": "consultatif",
+      "zh": "咨询的；顾问的"
+    },
+    "3006": {
+      "word": "consumériste",
+      "zh": "消费主义的"
+    },
+    "3007": {
+      "word": "consécration",
+      "zh": "祝圣；献身；公认的成就"
+    },
+    "3008": {
+      "word": "consécutif",
+      "zh": "连续的；接连的"
+    },
+    "3016": {
+      "word": "container",
+      "zh": "集装箱；容器",
+      "suppressRaw": true
+    },
+    "3029": {
+      "word": "contenter",
+      "zh": "使满足；将就（se contenter de）"
+    },
+    "3041": {
+      "word": "continental",
+      "zh": "大陆的；欧陆的"
+    },
+    "3042": {
+      "word": "contingence",
+      "zh": "偶然性；可能性；应急情况"
+    },
+    "3058": {
+      "word": "contraction",
+      "zh": "收缩；紧缩"
+    },
+    "3065": {
+      "word": "contraignant",
+      "zh": "强制性的；有约束力的；繁琐的"
+    },
+    "3071": {
+      "word": "contrarier",
+      "zh": "阻碍；使不快；违背"
+    },
+    "3073": {
+      "word": "contraster",
+      "zh": "形成对比；对照"
+    },
+    "3080": {
+      "word": "contre-culture",
+      "zh": "反主流文化"
+    },
+    "3087": {
+      "word": "contrebandier",
+      "zh": "走私者",
+      "suppressRaw": true
+    },
+    "3094": {
+      "word": "contrepartie",
+      "zh": "回报；对价；代价"
+    },
+    "3126": {
+      "word": "convier",
+      "zh": "邀请；敦促"
+    },
+    "3127": {
+      "word": "convive",
+      "zh": "同席者；宾客"
+    },
+    "3129": {
+      "word": "convivialité",
+      "zh": "友好气氛；融洽；易用性"
+    },
+    "3130": {
+      "word": "convocation",
+      "zh": "召集；传唤；通知书"
+    },
+    "3194": {
+      "word": "cortex",
+      "zh": "皮层；大脑皮层"
+    },
+    "3198": {
+      "word": "cosigner",
+      "zh": "共同签署；联署"
+    },
+    "3200": {
+      "word": "cosmopolite",
+      "zh": "世界性的；国际化的"
+    },
+    "3207": {
+      "word": "costumer",
+      "zh": "给……穿上戏服"
+    },
+    "3224": {
+      "word": "coucher",
+      "zh": "睡觉（se coucher）；躺下；日落"
+    },
+    "3231": {
+      "word": "couleur",
+      "zh": "颜色；色彩"
+    },
+    "3248": {
+      "word": "coupole",
+      "zh": "穹顶；圆屋顶"
+    },
+    "3253": {
+      "word": "courageusement",
+      "zh": "勇敢地"
+    },
+    "3263": {
+      "word": "coureur",
+      "zh": "赛跑者；骑手；风流男子"
+    },
+    "3265": {
+      "word": "courir",
+      "zh": "跑；奔跑；赶忙"
+    },
+    "3268": {
+      "word": "couronner",
+      "zh": "加冕；授予荣誉；使圆满",
+      "suppressRaw": true
+    },
+    "3271": {
+      "word": "course",
+      "zh": "购物（faire les courses）；跑步；比赛"
+    },
+    "3280": {
+      "word": "courtiser",
+      "zh": "追求；献殷勤；巴结"
+    },
+    "3283": {
+      "word": "couscous",
+      "zh": "北非小米饭（库斯库斯）"
+    },
+    "3284": {
+      "word": "cousin",
+      "zh": "堂/表兄弟"
+    },
+    "3294": {
+      "word": "couturière",
+      "zh": "女裁缝；女服装设计师"
+    },
+    "3295": {
+      "word": "couvent",
+      "zh": "修道院",
+      "suppressRaw": true
+    },
+    "3302": {
+      "word": "couvrir",
+      "zh": "盖；覆盖；遮住",
+      "suppressRaw": true
+    },
+    "3308": {
+      "word": "coûter",
+      "zh": "花费；值（多少钱）；付出代价"
+    },
+    "3339": {
+      "word": "cri",
+      "zh": "喊叫；哭喊；叫声"
+    },
+    "3348": {
+      "word": "criminalité",
+      "zh": "犯罪率；犯罪活动"
+    },
+    "3352": {
+      "word": "criminologue",
+      "zh": "犯罪学家"
+    },
+    "3363": {
+      "word": "critique",
+      "zh": "危急的；关键的；（数学）临界的；批判性的",
+      "suppressRaw": true
+    },
+    "3364": {
+      "word": "critique",
+      "zh": "评论；批评；评论文章；评论家",
+      "suppressRaw": true
+    },
+    "3365": {
+      "word": "critiquer",
+      "zh": "评论；批评；评析",
+      "suppressRaw": true
+    },
+    "3383": {
+      "word": "croquer",
+      "zh": "咯吱咬碎；速写；画草图",
+      "suppressRaw": true
+    },
+    "3386": {
+      "word": "crotte",
+      "zh": "（动物）粪便；泥点",
+      "suppressRaw": true
+    },
+    "3395": {
+      "word": "croître",
+      "zh": "生长；增长；增加"
+    },
+    "3400": {
+      "word": "crudité",
+      "zh": "生冷；生吃蔬菜（复数）"
+    },
+    "3419": {
+      "word": "crédibilité",
+      "zh": "可信度；公信力"
+    },
+    "3427": {
+      "word": "créole",
+      "zh": "克里奥尔的"
+    },
+    "3428": {
+      "word": "créole",
+      "zh": "克里奥尔语；克里奥尔人"
+    },
+    "3461": {
+      "word": "culinaire",
+      "zh": "烹饪的；美食的"
+    },
+    "3462": {
+      "word": "culminer",
+      "zh": "达到顶点；达到最高点"
+    },
+    "3486": {
+      "word": "curé",
+      "zh": "本堂神父"
+    },
+    "3491": {
+      "word": "cybernétique",
+      "zh": "控制论"
+    },
+    "3506": {
+      "word": "coeur",
+      "zh": "心脏；内心；中心"
+    },
+    "3520": {
+      "word": "célébration",
+      "zh": "庆祝；庆典；举行仪式",
+      "suppressRaw": true
+    },
+    "3527": {
+      "word": "cérébral",
+      "zh": "大脑的；脑力的"
+    },
+    "3535": {
+      "word": "côté",
+      "pos": "NOM",
+      "zh": "边；侧面；一旁（à côté de：在……旁边）",
+      "suppressRaw": true
+    },
+    "3549": {
+      "word": "dam",
+      "zh": "损害；地狱惩罚（au dam de）"
+    },
+    "3586": {
+      "word": "demande",
+      "zh": "请求；申请；需求"
+    },
+    "3596": {
+      "word": "demi-douzaine",
+      "zh": "半打（六个左右）"
+    },
+    "3604": {
+      "word": "demi-siècle",
+      "zh": "半个世纪（五十年）"
+    },
+    "3614": {
+      "word": "dentaire",
+      "zh": "牙齿的；牙科的"
+    },
+    "3624": {
+      "word": "dernier",
+      "zh": "最后一人；末尾",
+      "suppressRaw": true
+    },
+    "3640": {
+      "word": "desservir",
+      "zh": "撤去餐具；通车至；损害"
+    },
+    "3642": {
+      "word": "dessinateur",
+      "zh": "绘图员；插画师；漫画家"
+    },
+    "3652": {
+      "word": "destiner",
+      "zh": "把……用于；打算使……成为"
+    },
+    "3669": {
+      "word": "devis",
+      "zh": "工程报价单；预算书"
+    },
+    "3674": {
+      "word": "deçà",
+      "zh": "这一边（en deçà de）"
+    },
+    "3678": {
+      "word": "diabète",
+      "zh": "糖尿病"
+    },
+    "3701": {
+      "word": "difficilement",
+      "zh": "困难地；好不容易地"
+    },
+    "3708": {
+      "word": "différemment",
+      "zh": "不同地；以不同方式"
+    },
+    "3716": {
+      "word": "digestion",
+      "zh": "消化；消化过程"
+    },
+    "3743": {
+      "word": "diplomatique",
+      "zh": "外交的；古文书学的"
+    },
+    "3745": {
+      "word": "diplômer",
+      "zh": "授予文凭"
+    },
+    "3777": {
+      "word": "discrétion",
+      "zh": "谨慎；保密；酌情（à discrétion）"
+    },
+    "3782": {
+      "word": "disparaître",
+      "zh": "消失；不见"
+    },
+    "3810": {
+      "word": "disséminer",
+      "zh": "散布；传播；散播",
+      "suppressRaw": true
+    },
+    "3818": {
+      "word": "distinctement",
+      "zh": "清楚地；清晰地"
+    },
+    "3825": {
+      "word": "distraction",
+      "zh": "消遣；娱乐；分心",
+      "suppressRaw": true
+    },
+    "3835": {
+      "word": "dit",
+      "zh": "被称为……的；所谓的；上述的"
+    },
+    "3838": {
+      "word": "diva",
+      "zh": "著名女高音；大牌女星"
+    },
+    "3842": {
+      "word": "divergent",
+      "zh": "有分歧的；发散的",
+      "suppressRaw": true
+    },
+    "3845": {
+      "word": "diversifier",
+      "zh": "使多样化；使多元化"
+    },
+    "3850": {
+      "word": "divin",
+      "zh": "神的；神圣的；极好的"
+    },
+    "3857": {
+      "word": "divorcer",
+      "zh": "离婚"
+    },
+    "3864": {
+      "word": "dizaine",
+      "zh": "十来个；大约十个"
+    },
+    "3882": {
+      "word": "dollar",
+      "zh": "美元",
+      "suppressRaw": true
+    },
+    "3891": {
+      "word": "domination",
+      "zh": "统治；支配；主导地位"
+    },
+    "3893": {
+      "word": "dominical",
+      "zh": "星期日的；主日的"
+    },
+    "3894": {
+      "word": "domino",
+      "zh": "多米诺骨牌",
+      "suppressRaw": true
+    },
+    "3920": {
+      "word": "doter",
+      "zh": "配备；赋予；给予嫁妆"
+    },
+    "3929": {
+      "word": "douer",
+      "zh": "赋予才能（常用被动 être doué pour）"
+    },
+    "3947": {
+      "word": "dramatique",
+      "zh": "戏剧的；悲剧性的；严峻的"
+    },
+    "3951": {
+      "word": "dramaturge",
+      "zh": "剧作家"
+    },
+    "3966": {
+      "word": "drogué",
+      "zh": "吸毒者；上瘾者"
+    },
+    "3991": {
+      "word": "durablement",
+      "zh": "持久地；可持续地"
+    },
+    "4014": {
+      "word": "débarrasser",
+      "zh": "清除；摆脱（se débarrasser de）"
+    },
+    "4037": {
+      "word": "débrouiller",
+      "zh": "理清；自己想办法应付（se débrouiller）"
+    },
+    "4038": {
+      "word": "début",
+      "zh": "开始；开端；初期"
+    },
+    "4044": {
+      "word": "décalage",
+      "zh": "时差；错位；差距"
+    },
+    "4059": {
+      "word": "décharge",
+      "zh": "卸货；垃圾场；免责声明"
+    },
+    "4062": {
+      "word": "déchaîner",
+      "zh": "解开锁链；引发；激起"
+    },
+    "4072": {
+      "word": "décidément",
+      "zh": "确实；果真；坚决地"
+    },
+    "4081": {
+      "word": "déclassement",
+      "zh": "降级；社会地位下降；退役"
+    },
+    "4100": {
+      "word": "déconnecter",
+      "zh": "断开连接；切断；脱离现实"
+    },
+    "4113": {
+      "word": "décortiquer",
+      "zh": "剥壳；仔细剖析",
+      "suppressRaw": true
+    },
+    "4118": {
+      "word": "découvert",
+      "zh": "敞开的；无遮盖的；透支的",
+      "suppressRaw": true
+    },
+    "4119": {
+      "word": "découverte",
+      "zh": "发现；探索；新知"
+    },
+    "4125": {
+      "word": "décrocher",
+      "zh": "摘下；接起电话；赢得"
+    },
+    "4136": {
+      "word": "dédier",
+      "zh": "奉献；题献；专门用于",
+      "suppressRaw": true
+    },
+    "4146": {
+      "word": "défaillir",
+      "zh": "晕倒；衰弱；失灵"
+    },
+    "4148": {
+      "word": "défaite",
+      "zh": "失败；战败",
+      "suppressRaw": true
+    },
+    "4152": {
+      "word": "défavoriser",
+      "zh": "使处于不利地位；歧视"
+    },
+    "4166": {
+      "word": "défiler",
+      "zh": "拆线；列队行进；滚动浏览"
+    },
+    "4169": {
+      "word": "définitif",
+      "zh": "最终的；决定性的；永久的"
+    },
+    "4174": {
+      "word": "déforestation",
+      "zh": "毁林；森林砍伐"
+    },
+    "4175": {
+      "word": "déformation",
+      "zh": "变形；畸变；歪曲"
+    },
+    "4189": {
+      "word": "dégoûter",
+      "zh": "使厌恶；使反胃"
+    },
+    "4192": {
+      "word": "dégrader",
+      "zh": "降级；贬低；破坏；使恶化",
+      "suppressRaw": true
+    },
+    "4199": {
+      "word": "déjection",
+      "zh": "排泄物；喷出物"
+    },
+    "4216": {
+      "word": "délinquance",
+      "zh": "犯罪；违法行为"
+    },
+    "4244": {
+      "word": "démener",
+      "zh": "折腾；竭力活动（se démener）"
+    },
+    "4258": {
+      "word": "démographique",
+      "zh": "人口学的；人口的"
+    },
+    "4262": {
+      "word": "démonstration",
+      "zh": "证明；论证；演示"
+    },
+    "4272": {
+      "word": "démunir",
+      "zh": "剥夺；使匮乏"
+    },
+    "4284": {
+      "word": "dénomination",
+      "zh": "名称；命名；教派"
+    },
+    "4292": {
+      "word": "dénuer",
+      "zh": "剥夺；使缺乏"
+    },
+    "4298": {
+      "word": "départemental",
+      "zh": "省的；部门的"
+    },
+    "4304": {
+      "word": "dépendant",
+      "zh": "依赖的；从属的",
+      "suppressRaw": true
+    },
+    "4309": {
+      "word": "dépensier",
+      "zh": "挥霍的；大手大脚的"
+    },
+    "4314": {
+      "word": "dépit",
+      "zh": "懊恼；怨恨；尽管（en dépit de）"
+    },
+    "4319": {
+      "word": "déplaire",
+      "zh": "使不快；令人讨厌"
+    },
+    "4340": {
+      "word": "déprimer",
+      "zh": "使沮丧；压低"
+    },
+    "4342": {
+      "word": "députer",
+      "zh": "派遣为代表"
+    },
+    "4345": {
+      "word": "dépêcher",
+      "zh": "赶快（se dépêcher）；派遣",
+      "suppressRaw": true
+    },
+    "4351": {
+      "word": "dérisoire",
+      "zh": "微不足道的；可笑的"
+    },
+    "4357": {
+      "word": "dérogation",
+      "zh": "破例；例外；豁免"
+    },
+    "4378": {
+      "word": "désarroi",
+      "zh": "惊慌失措；茫然；混乱"
+    },
+    "4386": {
+      "word": "déserter",
+      "zh": "逃离；开小差；使荒废"
+    },
+    "4391": {
+      "word": "désespérant",
+      "zh": "令人绝望的"
+    },
+    "4417": {
+      "word": "désoler",
+      "zh": "使遗憾；使抱歉；使难过"
+    },
+    "4455": {
+      "word": "détriment",
+      "zh": "损害；不利（au détriment de）"
+    },
+    "4473": {
+      "word": "dévolu",
+      "zh": "归属的；分配给……的"
+    },
+    "4477": {
+      "word": "dévouement",
+      "zh": "奉献；忠诚；献身精神"
+    },
+    "4482": {
+      "word": "dîner",
+      "zh": "吃晚饭；共进晚餐"
+    },
+    "4483": {
+      "word": "dîner",
+      "zh": "晚餐；晚宴"
+    },
+    "4492": {
+      "word": "effectuer",
+      "zh": "执行；进行；完成",
+      "suppressRaw": true
+    },
+    "4494": {
+      "word": "effervescent",
+      "zh": "泡腾的；沸腾的；情绪激动的"
+    },
+    "4507": {
+      "word": "effraie",
+      "zh": "仓鸮（猫头鹰的一种）"
+    },
+    "4514": {
+      "word": "ego",
+      "zh": "自我；自负"
+    },
+    "4530": {
+      "word": "embauche",
+      "zh": "雇用；招聘"
+    },
+    "4536": {
+      "word": "emblématique",
+      "zh": "象征性的；标志性的"
+    },
+    "4542": {
+      "word": "emboîter",
+      "zh": "嵌套；拼合；紧跟（emboîter le pas）"
+    },
+    "4543": {
+      "word": "embraser",
+      "zh": "点燃；使燃烧；使激动",
+      "suppressRaw": true
+    },
+    "4545": {
+      "word": "embrasse",
+      "zh": "窗帘束带"
+    },
+    "4554": {
+      "word": "emmener",
+      "zh": "带走；领走（人或动物）"
+    },
+    "4586": {
+      "word": "emprise",
+      "zh": "控制；影响；征用"
+    },
     "4590": {
       "word": "emprunter",
       "zh": "借；借用；走（某条路）",
       "suppressRaw": true
+    },
+    "4600": {
+      "word": "encadrement",
+      "zh": "管理层；指导；边框"
+    },
+    "4601": {
+      "word": "encadrer",
+      "zh": "装框；指导；管理；包围"
+    },
+    "4613": {
+      "word": "enchaîner",
+      "zh": "锁住；连续；衔接"
+    },
+    "4619": {
+      "word": "enclin",
+      "zh": "倾向于……的"
+    },
+    "4644": {
+      "word": "endroit",
+      "zh": "地方；地点；正面"
+    },
+    "4667": {
+      "word": "engin",
+      "zh": "机器；器械；装置"
+    },
+    "4704": {
+      "word": "enrichissant",
+      "zh": "使人丰富的；有益的；有收获的"
+    },
+    "4717": {
+      "word": "ensoleiller",
+      "zh": "洒满阳光；照耀"
+    },
+    "4735": {
+      "word": "entonner",
+      "zh": "起唱；高唱；灌入"
+    },
+    "4739": {
+      "word": "entraide",
+      "zh": "互助"
+    },
+    "4745": {
+      "word": "entraînement",
+      "zh": "训练；带动；练习"
+    },
+    "4747": {
+      "word": "entraîneur",
+      "zh": "教练；驯兽师"
+    },
+    "4768": {
+      "word": "entrouvrir",
+      "zh": "微开；半开"
+    },
+    "4781": {
+      "word": "envie",
+      "zh": "想要（avoir envie de）；渴望；羡慕"
+    },
+    "4805": {
+      "word": "escale",
+      "zh": "停靠港；中途停留；经停"
+    },
+    "4819": {
+      "word": "espace",
+      "zh": "空间；太空；空格"
+    },
+    "4832": {
+      "word": "espérer",
+      "zh": "希望；期盼"
+    },
+    "4849": {
+      "word": "essuie-glace",
+      "zh": "雨刷；刮水器"
+    },
+    "4867": {
+      "word": "ethnie",
+      "zh": "族群；民族",
+      "suppressRaw": true
+    },
+    "4868": {
+      "word": "ethnique",
+      "zh": "族群的；民族的"
+    },
+    "4876": {
+      "word": "euphorie",
+      "zh": "欣快感；极度兴奋",
+      "suppressRaw": true
+    },
+    "4901": {
+      "word": "excellence",
+      "zh": "卓越；优秀；阁下（尊称）"
+    },
+    "4902": {
+      "word": "excellent",
+      "zh": "优秀的；极好的；出色的",
+      "suppressRaw": true
+    },
+    "4903": {
+      "word": "exceller",
+      "zh": "擅长；出类拔萃",
+      "suppressRaw": true
+    },
+    "4904": {
+      "word": "excepter",
+      "zh": "把……除外"
+    },
+    "4907": {
+      "word": "exceptionnellement",
+      "zh": "破例地；特别地；罕见地"
+    },
+    "4919": {
+      "word": "exclusion",
+      "zh": "排除；开除；社会排斥"
+    },
+    "4923": {
+      "word": "excursion",
+      "zh": "远足；短途游览"
+    },
+    "4938": {
+      "word": "exhiber",
+      "zh": "出示；展示；炫耀"
+    },
+    "4939": {
+      "word": "exhibition",
+      "zh": "展示；出示；公开暴露"
+    },
+    "4954": {
+      "word": "exode",
+      "zh": "大批逃离；外流；出埃及记"
+    },
+    "4958": {
+      "word": "exotisme",
+      "zh": "异域风情；异国情调"
+    },
+    "4961": {
+      "word": "expatriation",
+      "zh": "移居国外；外派"
+    },
+    "4962": {
+      "word": "expatrier",
+      "zh": "使移居国外；外派"
+    },
+    "4977": {
+      "word": "exploration",
+      "zh": "探索；考察；勘探"
+    },
+    "5010": {
+      "word": "expérimentation",
+      "zh": "实验；试验"
+    },
+    "5049": {
+      "word": "fabrication",
+      "zh": "制造；生产；捏造"
+    },
+    "5050": {
+      "word": "fabrique",
+      "zh": "工厂；制造厂",
+      "suppressRaw": true
+    },
+    "5052": {
+      "word": "fabuleux",
+      "zh": "绝妙的；神奇的；神话般的"
+    },
+    "5053": {
+      "word": "fac",
+      "zh": "大学；学院（faculté 口语缩写）"
+    },
+    "5054": {
+      "word": "face",
+      "zh": "正面；脸；对面（en face）"
+    },
+    "5056": {
+      "word": "facette",
+      "zh": "小面；侧面；方面"
+    },
+    "5072": {
+      "word": "faiblement",
+      "zh": "微弱地；软弱地"
+    },
+    "5093": {
+      "word": "familiariser",
+      "zh": "使熟悉；使习惯"
+    },
+    "5122": {
+      "word": "fascination",
+      "zh": "迷恋；魅力；入迷"
+    },
+    "5126": {
+      "word": "fast-food",
+      "zh": "快餐；快餐店"
+    },
+    "5141": {
+      "word": "faufiler",
+      "zh": "悄然穿行；钻入；疏缝",
+      "suppressRaw": true
+    },
+    "5143": {
+      "word": "faussement",
+      "zh": "错误地；虚假地；假装地"
+    },
+    "5148": {
+      "word": "fauteuil",
+      "zh": "扶手椅；单人沙发",
+      "suppressRaw": true
+    },
+    "5160": {
+      "word": "favorite",
+      "zh": "受宠爱的女子；夺冠热门",
+      "suppressRaw": true
+    },
+    "5165": {
+      "word": "faïence",
+      "zh": "彩釉陶器",
+      "suppressRaw": true
+    },
+    "5183": {
+      "word": "ferment",
+      "zh": "酵母；发酵剂",
+      "suppressRaw": true
+    },
+    "5185": {
+      "word": "fermer",
+      "zh": "关闭；关上；打烊"
+    },
+    "5190": {
+      "word": "ferraille",
+      "zh": "废铁；零钱（俗语）"
+    },
+    "5192": {
+      "word": "ferroviaire",
+      "zh": "铁路的"
+    },
+    "5203": {
+      "word": "feu",
+      "zh": "火；火灾；红绿灯"
+    },
+    "5204": {
+      "word": "feuillage",
+      "zh": "树叶；枝叶"
+    },
+    "5222": {
+      "word": "fichier",
+      "zh": "文件；档案",
+      "suppressRaw": true
+    },
+    "5229": {
+      "word": "fidéliser",
+      "zh": "培养忠诚度；留住（客户）"
+    },
+    "5252": {
+      "word": "filiation",
+      "zh": "亲子关系；世系；传承"
+    },
+    "5275": {
+      "word": "financièrement",
+      "zh": "在财务上；在财政上"
+    },
+    "5277": {
+      "word": "finement",
+      "zh": "精细地；敏锐地；巧妙地"
+    },
+    "5287": {
+      "word": "fiscal",
+      "zh": "税收的；财政的"
+    },
+    "5292": {
+      "word": "fixement",
+      "zh": "目不转睛地；固定地"
+    },
+    "5297": {
+      "word": "flacon",
+      "zh": "小瓶；香水瓶",
+      "suppressRaw": true
+    },
+    "5300": {
+      "word": "flamand",
+      "zh": "佛兰德的；弗拉芒语的"
+    },
+    "5309": {
+      "word": "flash-back",
+      "zh": "倒叙；闪回"
+    },
+    "5314": {
+      "word": "fleur",
+      "zh": "花；花朵"
+    },
+    "5326": {
+      "word": "floraison",
+      "zh": "开花；花期；繁荣期"
+    },
+    "5337": {
+      "word": "fluctuation",
+      "zh": "波动；起伏；变动"
+    },
+    "5350": {
+      "word": "flûte",
+      "zh": "长笛；细长面包（或香槟杯）"
+    },
+    "5361": {
+      "word": "follement",
+      "zh": "疯狂地；极其"
+    },
+    "5362": {
+      "word": "foncer",
+      "zh": "猛冲；加深颜色；垫底"
+    },
+    "5363": {
+      "word": "foncier",
+      "zh": "不动产的；土地的；根本的"
+    },
+    "5365": {
+      "word": "fonction",
+      "zh": "作用；职能；（数学／编程）函数",
+      "suppressRaw": true
+    },
+    "5369": {
+      "word": "fonctionnel",
+      "zh": "功能的；实用的"
+    },
+    "5388": {
+      "word": "foot",
+      "zh": "足球（口语缩写）"
+    },
+    "5391": {
+      "word": "footing",
+      "zh": "慢跑；健身跑"
+    },
+    "5392": {
+      "word": "for",
+      "zh": "内心（for intérieur）；管辖区"
+    },
+    "5398": {
+      "word": "forestier",
+      "zh": "森林的；林业的"
+    },
+    "5400": {
+      "word": "forfaitaire",
+      "zh": "包干的；固定金额的"
+    },
+    "5407": {
+      "word": "forme",
+      "zh": "形状；形式；状态（en forme）"
+    },
+    "5409": {
+      "word": "formellement",
+      "zh": "正式地；明确地；断然地"
+    },
+    "5431": {
+      "word": "forêt",
+      "zh": "森林"
     },
     "5437": {
       "word": "fou",
@@ -22,6 +2284,413 @@
       "zh": "疯狂的；痴迷的；极多的",
       "suppressRaw": true
     },
+    "5445": {
+      "word": "fouille",
+      "zh": "挖掘；考古发掘；搜查"
+    },
+    "5491": {
+      "word": "francophone",
+      "zh": "讲法语的；以法语为通用语言的",
+      "suppressRaw": true
+    },
+    "5492": {
+      "word": "francophone",
+      "zh": "说法语的人",
+      "suppressRaw": true
+    },
+    "5504": {
+      "word": "frapper",
+      "zh": "敲（门）；击打；给……深刻印象"
+    },
+    "5511": {
+      "word": "fraîchement",
+      "zh": "凉爽地；刚；冷淡地"
+    },
+    "5512": {
+      "word": "fraîcheur",
+      "zh": "清凉；新鲜；生机"
+    },
+    "5522": {
+      "word": "fric",
+      "zh": "钱（口语）"
+    },
+    "5523": {
+      "word": "friche",
+      "zh": "荒地；未开垦地"
+    },
+    "5543": {
+      "word": "froidement",
+      "zh": "寒冷地；冷淡地；冷静地"
+    },
+    "5550": {
+      "word": "froncer",
+      "zh": "皱（眉）；打褶"
+    },
+    "5567": {
+      "word": "frustration",
+      "zh": "挫败感；沮丧"
+    },
+    "5568": {
+      "word": "frustrer",
+      "zh": "使受挫；剥夺"
+    },
+    "5569": {
+      "word": "frère",
+      "zh": "兄弟；哥哥；弟弟"
+    },
+    "5591": {
+      "word": "fumeur",
+      "zh": "吸烟者"
+    },
+    "5604": {
+      "word": "fuseau",
+      "zh": "纺锤；时区（fuseau horaire）",
+      "suppressRaw": true
+    },
+    "5614": {
+      "word": "futuriste",
+      "zh": "未来派的；具有未来感的"
+    },
+    "5629": {
+      "word": "fédéral",
+      "zh": "联邦的"
+    },
+    "5633": {
+      "word": "fédérer",
+      "zh": "联合；结成联盟"
+    },
+    "5642": {
+      "word": "féminisme",
+      "zh": "女性主义；女权运动"
+    },
+    "5643": {
+      "word": "féministe",
+      "zh": "女权主义者；女性主义者"
+    },
+    "5644": {
+      "word": "féministe",
+      "zh": "女性主义的；女权主义的"
+    },
+    "5647": {
+      "word": "férié",
+      "zh": "法定假日的（jour férié）"
+    },
+    "5654": {
+      "word": "fêtard",
+      "zh": "爱聚会狂欢的人"
+    },
+    "5657": {
+      "word": "fût",
+      "zh": "木桶；枪托；柱身"
+    },
+    "5668": {
+      "word": "gaieté",
+      "zh": "愉快；开朗；欢乐"
+    },
+    "5671": {
+      "word": "gala",
+      "zh": "盛会；晚会；加拉苹果"
+    },
+    "5679": {
+      "word": "gallo-romain",
+      "zh": "高卢-罗马时期的"
+    },
+    "5682": {
+      "word": "galop",
+      "zh": "疾驰；飞奔（马步）"
+    },
+    "5686": {
+      "word": "galère",
+      "zh": "划桨帆船；苦差事；困境（口语）"
+    },
+    "5691": {
+      "word": "gamme",
+      "zh": "音阶；系列；范围"
+    },
+    "5702": {
+      "word": "garder",
+      "zh": "保存；保留；看管；保持"
+    },
+    "5715": {
+      "word": "garou",
+      "zh": "狼人（loup-garou）"
+    },
+    "5720": {
+      "word": "gaspard",
+      "zh": "大老鼠（俚语）"
+    },
+    "5725": {
+      "word": "gastronomique",
+      "zh": "美食的；烹饪艺术的"
+    },
+    "5729": {
+      "word": "gaulois",
+      "zh": "高卢的；古高卢语的"
+    },
+    "5746": {
+      "word": "gelée",
+      "zh": "霜冻；果冻；肉冻",
+      "suppressRaw": true
+    },
+    "5750": {
+      "word": "gendarmerie",
+      "zh": "宪兵队；宪兵局"
+    },
+    "5762": {
+      "word": "germanique",
+      "zh": "日耳曼的；德国的"
+    },
+    "5780": {
+      "word": "gisement",
+      "zh": "矿床；油田；藏量",
+      "suppressRaw": true
+    },
+    "5783": {
+      "word": "glacer",
+      "zh": "使结冰；使冰冷；吓呆"
+    },
+    "5787": {
+      "word": "glacé",
+      "zh": "冰冷的；结冰的；冷漠的；糖霜的"
+    },
+    "5796": {
+      "word": "glissement",
+      "zh": "滑动；滑坡；演变"
+    },
+    "5800": {
+      "word": "globalisation",
+      "zh": "全球化；整体化"
+    },
+    "5814": {
+      "word": "golfe",
+      "zh": "海湾",
+      "suppressRaw": true
+    },
+    "5816": {
+      "word": "gommer",
+      "zh": "擦除；消除；减弱"
+    },
+    "5833": {
+      "word": "gourmet",
+      "zh": "美食家；品酒行家"
+    },
+    "5842": {
+      "word": "gouvernemental",
+      "zh": "政府的"
+    },
+    "5845": {
+      "word": "goût",
+      "zh": "味道；味觉；品味；爱好"
+    },
+    "5846": {
+      "word": "goûter",
+      "zh": "下午茶点；点心"
+    },
+    "5847": {
+      "word": "goûter",
+      "zh": "品尝；尝；吃下午茶点"
+    },
+    "5849": {
+      "word": "gracieusement",
+      "zh": "优雅地；免费地",
+      "suppressRaw": true
+    },
+    "5869": {
+      "word": "grandissant",
+      "zh": "日益增长的；不断扩大的"
+    },
+    "5870": {
+      "word": "grands-parents",
+      "zh": "祖父母；外祖父母"
+    },
+    "5889": {
+      "word": "gravement",
+      "zh": "严重地；严肃地；沉重地"
+    },
+    "5893": {
+      "word": "gravir",
+      "zh": "攀登；爬上",
+      "suppressRaw": true
+    },
+    "5899": {
+      "word": "grec",
+      "zh": "希腊的；希腊语的；东正教的"
+    },
+    "5918": {
+      "word": "grillé",
+      "zh": "烤焦的；烧烤的；暴露的"
+    },
+    "5924": {
+      "word": "grinçant",
+      "zh": "刺耳的；尖酸刻薄的",
+      "suppressRaw": true
+    },
+    "5929": {
+      "word": "grisaille",
+      "zh": "单色灰画；阴沉单调的景象"
+    },
+    "5949": {
+      "word": "grotesque",
+      "zh": "怪诞的；荒唐可笑的"
+    },
+    "5952": {
+      "word": "groupe",
+      "zh": "小组；群体；集团；乐队"
+    },
+    "5954": {
+      "word": "grouper",
+      "zh": "聚集；分组；集中",
+      "suppressRaw": true
+    },
+    "5956": {
+      "word": "grâce",
+      "zh": "多亏（grâce à）；优雅；恩典"
+    },
+    "5958": {
+      "word": "gré",
+      "zh": "意愿；心意（de son plein gré）"
+    },
+    "5965": {
+      "word": "guerre",
+      "zh": "战争；冲突"
+    },
+    "5970": {
+      "word": "gueule",
+      "zh": "（动物的）嘴；脸（粗俗语）"
+    },
+    "5979": {
+      "word": "guillotine",
+      "zh": "断头台；切纸机"
+    },
+    "5983": {
+      "word": "guise",
+      "zh": "方式；样子（à sa guise：随心所欲）"
+    },
+    "5996": {
+      "word": "gym",
+      "zh": "体操；体育课；健身房"
+    },
+    "6004": {
+      "word": "gémissement",
+      "zh": "呻吟；哀鸣",
+      "suppressRaw": true
+    },
+    "6025": {
+      "word": "généticien",
+      "zh": "遗传学家"
+    },
+    "6031": {
+      "word": "géographique",
+      "zh": "地理的；地理学的"
+    },
+    "6034": {
+      "word": "géologique",
+      "zh": "地质的；地质学的"
+    },
+    "6047": {
+      "word": "gîte",
+      "zh": "民宿；乡村度假屋；栖身处"
+    },
+    "6053": {
+      "word": "habiller",
+      "zh": "穿衣服（s'habiller）；打扮"
+    },
+    "6064": {
+      "word": "habituer",
+      "zh": "使习惯；适应（s’habituer）",
+      "suppressRaw": true
+    },
+    "6077": {
+      "word": "halle",
+      "zh": "集市大厅；大厅"
+    },
+    "6086": {
+      "word": "hanche",
+      "zh": "臀部；髋部",
+      "suppressRaw": true
+    },
+    "6088": {
+      "word": "handicap",
+      "zh": "残疾；障碍；不利条件"
+    },
+    "6089": {
+      "word": "handicaper",
+      "zh": "使受障碍；使处于劣势"
+    },
+    "6117": {
+      "word": "hasardeux",
+      "zh": "冒险的；靠运气的；不确定的"
+    },
+    "6130": {
+      "word": "heaume",
+      "zh": "（中世纪）头盔"
+    },
+    "6171": {
+      "word": "hispanique",
+      "zh": "西班牙的；拉美西语区的"
+    },
+    "6230": {
+      "word": "horreur",
+      "zh": "恐惧；恐怖；厌恶",
+      "suppressRaw": true
+    },
+    "6232": {
+      "word": "horriblement",
+      "zh": "可怕地；非常；极其"
+    },
+    "6243": {
+      "word": "hospitaliser",
+      "zh": "送入医院治疗；收治住院"
+    },
+    "6265": {
+      "word": "humaniste",
+      "zh": "人文主义的；人道主义的"
+    },
+    "6266": {
+      "word": "humanitaire",
+      "zh": "人道主义的"
+    },
+    "6274": {
+      "word": "humilier",
+      "zh": "羞辱；使丢脸",
+      "suppressRaw": true
+    },
+    "6286": {
+      "word": "huître",
+      "zh": "牡蛎；生蚝"
+    },
+    "6289": {
+      "word": "hydratation",
+      "zh": "水合；补水；保湿"
+    },
+    "6296": {
+      "word": "hydroélectrique",
+      "zh": "水力发电的"
+    },
+    "6300": {
+      "word": "hymne",
+      "zh": "赞歌；国歌；圣歌"
+    },
+    "6350": {
+      "word": "hôtel",
+      "zh": "酒店；旅馆"
+    },
+    "6351": {
+      "word": "hôtelier",
+      "zh": "旅馆老板；酒店经营者"
+    },
+    "6374": {
+      "word": "idéaliser",
+      "zh": "使理想化"
+    },
+    "6382": {
+      "word": "ignorance",
+      "zh": "无知；不知情"
+    },
+    "6400": {
+      "word": "image",
+      "zh": "图像；图片；形象"
+    },
     "6410": {
       "word": "imbécile",
       "zh": "愚蠢的；糊涂的",
@@ -32,733 +2701,510 @@
       "zh": "蠢人；糊涂虫",
       "suppressRaw": true
     },
-    "12565": {
-      "word": "soeur",
-      "zh": "姐妹；姐姐；妹妹"
+    "6467": {
+      "word": "implacable",
+      "zh": "冷酷无情的；毫不妥协的"
     },
-    "13598": {
-      "word": "visite",
-      "zh": "拜访；参观；探视"
+    "6490": {
+      "word": "imposition",
+      "zh": "征税；强加；按手礼"
     },
-    "11996": {
-      "word": "situer",
-      "zh": "位于；定位；放置"
+    "6491": {
+      "word": "impossibilité",
+      "zh": "不可能；不可能的事"
     },
-    "10147": {
-      "word": "promener",
-      "zh": "散步；遛；带……逛"
+    "6499": {
+      "word": "impressionner",
+      "zh": "给……留下深刻印象；打动；感光"
     },
-    "5845": {
-      "word": "goût",
-      "zh": "味道；味觉；品味；爱好"
+    "6506": {
+      "word": "imprimeur",
+      "zh": "印刷工；印刷商"
     },
-    "14233": {
-      "word": "île",
-      "zh": "岛；岛屿"
+    "6532": {
+      "word": "impérativement",
+      "zh": "必须地；强制地；迫切地"
     },
-    "11027": {
-      "word": "reposer",
-      "zh": "休息；放回；基于"
+    "6536": {
+      "word": "in",
+      "zh": "时髦的；流行的（口语）"
     },
-    "1644": {
-      "word": "boîte",
-      "zh": "盒子；罐头；夜店；公司（口语）"
-    },
-    "4119": {
-      "word": "découverte",
-      "zh": "发现；探索；新知"
-    },
-    "4482": {
-      "word": "dîner",
-      "zh": "吃晚饭；共进晚餐"
-    },
-    "3308": {
-      "word": "coûter",
-      "zh": "花费；值（多少钱）；付出代价"
-    },
-    "4483": {
-      "word": "dîner",
-      "zh": "晚餐；晚宴"
-    },
-    "7714": {
-      "word": "mairie",
-      "zh": "市政厅；市政府"
-    },
-    "9319": {
-      "word": "passionner",
-      "zh": "使着迷；激起热情"
-    },
-    "647": {
-      "word": "août",
-      "zh": "八月"
-    },
-    "3284": {
-      "word": "cousin",
-      "zh": "堂/表兄弟"
-    },
-    "111": {
-      "word": "accueil",
-      "zh": "接待；欢迎；前台；首页"
-    },
-    "4417": {
-      "word": "désoler",
-      "zh": "使遗憾；使抱歉；使难过"
-    },
-    "10146": {
-      "word": "promenade",
-      "zh": "散步；漫步；林荫道"
-    },
-    "10097": {
-      "word": "prof",
-      "zh": "老师（口语缩写）"
-    },
-    "7931": {
-      "word": "maths",
-      "zh": "数学（口语缩写）"
-    },
-    "2742": {
-      "word": "compliquer",
-      "zh": "使复杂化；弄复杂"
-    },
-    "5870": {
-      "word": "grands-parents",
-      "zh": "祖父母；外祖父母"
-    },
-    "9240": {
-      "word": "parisien",
-      "zh": "巴黎人"
-    },
-    "815": {
-      "word": "arrondissement",
-      "zh": "区（巴黎等城市的行政区）"
-    },
-    "1345": {
-      "word": "belge",
-      "zh": "比利时的；比利时人的"
-    },
-    "12317": {
-      "word": "studio",
-      "zh": "单间公寓；工作室；演播室"
-    },
-    "9622": {
-      "word": "pire",
-      "zh": "更糟的；最坏的"
-    },
-    "12877": {
-      "word": "toilette",
-      "zh": "梳洗；打扮；洗手间（常用复数）"
-    },
-    "1204": {
-      "word": "baigner",
-      "zh": "洗澡；游泳；浸泡"
-    },
-    "5847": {
-      "word": "goûter",
-      "zh": "品尝；尝；吃下午茶点"
-    },
-    "2884": {
-      "word": "confiture",
-      "zh": "果酱"
-    },
-    "1215": {
-      "word": "balade",
-      "zh": "散步；郊游；兜风"
-    },
-    "10458": {
-      "word": "pâté",
-      "zh": "肉酱；肉派；街区"
-    },
-    "13766": {
-      "word": "zoé",
-      "zh": "佐伊（法语常见女性人名）"
-    },
-    "6749": {
-      "word": "informaticien",
-      "zh": "计算机工程师；IT 人员"
-    },
-    "5388": {
-      "word": "foot",
-      "zh": "足球（口语缩写）"
-    },
-    "1436": {
-      "word": "bis",
-      "zh": "再来一次；附号（如门牌 12 bis）"
-    },
-    "3857": {
-      "word": "divorcer",
-      "zh": "离婚"
+    "6548": {
+      "word": "inaltéré",
+      "zh": "未改变的；未受损的"
     },
     "6554": {
       "word": "inauguration",
       "zh": "开幕式；落成典礼；就职典礼"
     },
-    "9455": {
-      "word": "pers",
-      "zh": "蓝绿色的（书面语）"
-    },
-    "12695": {
-      "word": "tartine",
-      "zh": "抹酱面包片"
-    },
-    "12896": {
-      "word": "tommy",
-      "zh": "汤米（常见人名）"
-    },
-    "7298": {
-      "word": "laboratoire",
-      "zh": "实验室；化验室"
-    },
-    "10242": {
-      "word": "proximité",
-      "zh": "邻近；附近；亲近"
-    },
-    "2680": {
-      "word": "commissariat",
-      "zh": "警察局；派出所"
-    },
-    "13252": {
-      "word": "téléviser",
-      "zh": "电视转播；播映"
-    },
-    "5053": {
-      "word": "fac",
-      "zh": "大学；学院（faculté 口语缩写）"
-    },
-    "7928": {
-      "word": "maternel",
-      "zh": "母亲的；母语的；幼儿园的"
-    },
-    "11226": {
-      "word": "romain",
-      "zh": "古罗马的；罗马的"
-    },
-    "10689": {
-      "word": "randonnée",
-      "zh": "徒步旅行；远足"
-    },
-    "7934": {
-      "word": "mathématique",
-      "zh": "数学（常用复数）"
-    },
-    "9818": {
-      "word": "polonais",
-      "zh": "波兰的；波兰语的"
-    },
-    "10990": {
-      "word": "renseigner",
-      "zh": "告知；打听（se renseigner）"
-    },
-    "3461": {
-      "word": "culinaire",
-      "zh": "烹饪的；美食的"
-    },
-    "1619": {
-      "word": "bourgeois",
-      "zh": "中产阶级的；资产阶级的"
-    },
-    "10794": {
-      "word": "recomposer",
-      "zh": "重组；重新组合；重拨"
-    },
-    "7883": {
-      "word": "marocain",
-      "zh": "摩洛哥的"
-    },
-    "1905": {
-      "word": "canadien",
-      "zh": "加拿大的"
-    },
-    "11088": {
-      "word": "resto",
-      "zh": "餐馆；餐厅（口语缩写）"
-    },
-    "8486": {
-      "word": "médiéval",
-      "zh": "中世纪的"
-    },
-    "3642": {
-      "word": "dessinateur",
-      "zh": "绘图员；插画师；漫画家"
-    },
-    "12693": {
-      "word": "tarte",
-      "zh": "果馅饼；挞"
-    },
-    "5918": {
-      "word": "grillé",
-      "zh": "烤焦的；烧烤的；暴露的"
-    },
-    "2579": {
-      "word": "coiffer",
-      "zh": "梳头；做发型"
-    },
-    "10590": {
-      "word": "québécois",
-      "zh": "魁北克的"
-    },
-    "3428": {
-      "word": "créole",
-      "zh": "克里奥尔语；克里奥尔人"
-    },
-    "5750": {
-      "word": "gendarmerie",
-      "zh": "宪兵队；宪兵局"
-    },
-    "2221": {
-      "word": "charcuterie",
-      "zh": "熟肉制品；火腿香肠店"
-    },
-    "1746": {
-      "word": "brésilien",
-      "zh": "巴西的"
-    },
-    "2967": {
-      "word": "console",
-      "zh": "游戏机；控制台；壁桌"
-    },
-    "2422": {
-      "word": "ciné",
-      "zh": "电影；电影院（口语缩写）"
-    },
-    "12681": {
-      "word": "tapisserie",
-      "zh": "挂毯；壁纸"
-    },
-    "11261": {
-      "word": "rosier",
-      "zh": "玫瑰丛；月季树"
-    },
-    "10331": {
-      "word": "présentateur",
-      "zh": "主持人；播音员"
-    },
-    "11731": {
-      "word": "saumon",
-      "zh": "三文鱼；鲑鱼"
-    },
-    "363": {
-      "word": "ajoute",
-      "zh": "补充内容；添加项"
-    },
-    "14048": {
-      "word": "épicer",
-      "zh": "加香料调味"
-    },
-    "7861": {
-      "word": "margot",
-      "zh": "玛戈（女性人名）；喜鹊（方言）"
-    },
-    "8403": {
-      "word": "muser",
-      "zh": "闲逛；消磨时间（书面语）"
-    },
-    "5647": {
-      "word": "férié",
-      "zh": "法定假日的（jour férié）"
-    },
-    "11498": {
-      "word": "répondeur",
-      "zh": "电话语音信箱；自动答录机"
-    },
-    "8278": {
-      "word": "monumental",
-      "zh": "宏伟的；纪念碑式的；巨大的"
-    },
-    "8390": {
-      "word": "mural",
-      "zh": "墙上的；壁画的"
-    },
-    "3427": {
-      "word": "créole",
-      "zh": "克里奥尔的"
-    },
-    "11152": {
-      "word": "rhum",
-      "zh": "朗姆酒"
-    },
-    "11340": {
-      "word": "ré",
-      "zh": "D 音（音乐唱名 Re）"
-    },
-    "8052": {
-      "word": "mi",
-      "zh": "E 音（音乐唱名 Mi）；一半"
-    },
-    "2401": {
-      "word": "cidre",
-      "zh": "苹果酒；西打酒"
-    },
-    "13877": {
-      "word": "écu",
-      "zh": "盾徽；法国古银币"
-    },
-    "4717": {
-      "word": "ensoleiller",
-      "zh": "洒满阳光；照耀"
-    },
-    "7314": {
-      "word": "laitier",
-      "zh": "乳制品的；奶业的"
-    },
-    "3283": {
-      "word": "couscous",
-      "zh": "北非小米饭（库斯库斯）"
-    },
-    "11078": {
-      "word": "restau",
-      "zh": "餐馆；餐厅（口语缩写）"
-    },
-    "2373": {
-      "word": "châtain",
-      "zh": "栗色的（常形容头发）"
-    },
-    "14039": {
-      "word": "épeler",
-      "zh": "拼读；逐字母拼写"
-    },
-    "13764": {
-      "word": "zoo",
-      "zh": "动物园"
-    },
-    "692": {
-      "word": "apprendre",
-      "zh": "学习；学会；得知"
-    },
-    "10045": {
-      "word": "prise",
-      "zh": "拿取；插座；服用；拍摄镜头"
-    },
-    "11032": {
-      "word": "reprise",
-      "zh": "恢复；重新开始；翻唱；次数"
-    },
-    "13771": {
-      "word": "oeil",
-      "zh": "眼睛；目光"
-    },
-    "11173": {
-      "word": "rien",
-      "zh": "什么也没有；没什么；小事"
-    },
-    "5956": {
-      "word": "grâce",
-      "zh": "多亏（grâce à）；优雅；恩典"
-    },
-    "1726": {
-      "word": "bruit",
-      "zh": "声音；噪音；传闻"
-    },
-    "1526": {
-      "word": "bonjour",
-      "zh": "你好；您好"
-    },
-    "4781": {
-      "word": "envie",
-      "zh": "想要（avoir envie de）；渴望；羡慕"
-    },
-    "7395": {
-      "word": "lettre",
-      "zh": "信；书信；字母"
-    },
-    "11437": {
-      "word": "région",
-      "zh": "地区；区域；大区"
-    },
-    "10057": {
-      "word": "prix",
-      "zh": "价格；代价；奖项"
-    },
-    "3231": {
-      "word": "couleur",
-      "zh": "颜色；色彩"
-    },
-    "5952": {
-      "word": "groupe",
-      "zh": "小组；群体；集团；乐队"
-    },
-    "7474": {
-      "word": "lit",
-      "zh": "床；河床"
-    },
-    "5054": {
-      "word": "face",
-      "zh": "正面；脸；对面（en face）"
-    },
-    "2028": {
-      "word": "carte",
-      "zh": "卡片；地图；菜单；银行卡"
-    },
-    "3506": {
-      "word": "coeur",
-      "zh": "心脏；内心；中心"
-    },
-    "3586": {
-      "word": "demande",
-      "zh": "请求；申请；需求"
-    },
-    "973": {
-      "word": "attention",
-      "zh": "注意；小心；关注"
+    "6573": {
+      "word": "incidence",
+      "zh": "影响；后果；入射角"
+    },
+    "6609": {
+      "word": "incontournable",
+      "zh": "不可回避的；必不可少的"
+    },
+    "6620": {
+      "word": "incrédule",
+      "zh": "怀疑的；不轻信的"
+    },
+    "6623": {
+      "word": "indemne",
+      "zh": "安然无恙的；未受损的"
+    },
+    "6637": {
+      "word": "indifférence",
+      "zh": "冷漠；漠不关心"
+    },
+    "6643": {
+      "word": "indignation",
+      "zh": "愤慨；义愤",
+      "suppressRaw": true
+    },
+    "6667": {
+      "word": "individualisme",
+      "zh": "个人主义"
+    },
+    "6668": {
+      "word": "individualiste",
+      "zh": "个人主义的"
+    },
+    "6669": {
+      "word": "individualisé",
+      "zh": "个性化的；个别化的"
+    },
+    "6689": {
+      "word": "indéfiniment",
+      "zh": "无限期地；不确定地"
+    },
+    "6709": {
+      "word": "inexorablement",
+      "zh": "无情地；不可阻挡地"
+    },
+    "6717": {
+      "word": "infantile",
+      "zh": "儿童的；幼稚的"
+    },
+    "6722": {
+      "word": "infectieux",
+      "zh": "传染性的；感染性的"
+    },
+    "6728": {
+      "word": "infiltration",
+      "zh": "渗透；渗入"
+    },
+    "6733": {
+      "word": "infiniment",
+      "zh": "无限地；非常；极其"
+    },
+    "6749": {
+      "word": "informaticien",
+      "zh": "计算机工程师；信息技术人员"
     },
     "6751": {
       "word": "information",
       "zh": "信息；消息；新闻"
     },
-    "2089": {
-      "word": "cause",
-      "zh": "原因（à cause de）；事业；案件"
+    "6759": {
+      "word": "infraction",
+      "zh": "违法行为；违规"
     },
-    "5407": {
-      "word": "forme",
-      "zh": "形状；形式；状态（en forme）"
+    "6782": {
+      "word": "inhibition",
+      "zh": "抑制；压抑"
     },
-    "2785": {
-      "word": "compter",
-      "zh": "数数；计算；打算；依靠"
+    "6793": {
+      "word": "initiatique",
+      "zh": "启蒙的；入会仪式的"
     },
-    "1635": {
-      "word": "bout",
-      "zh": "末端；尽头；一小块"
+    "6799": {
+      "word": "injonction",
+      "zh": "禁令；强制令；命令"
     },
-    "3265": {
-      "word": "courir",
-      "zh": "跑；奔跑；赶忙"
+    "6803": {
+      "word": "injuste",
+      "zh": "不公正的；不公平的",
+      "suppressRaw": true
     },
-    "1662": {
-      "word": "bras",
-      "zh": "手臂；胳膊"
+    "6823": {
+      "word": "inopérant",
+      "zh": "无效的；不起作用的"
     },
-    "9020": {
-      "word": "origine",
-      "zh": "起源；来源；出身"
+    "6839": {
+      "word": "insertion",
+      "zh": "插入；融入；社会融入"
     },
-    "6350": {
-      "word": "hôtel",
-      "zh": "酒店；旅馆"
-    },
-    "4038": {
-      "word": "début",
-      "zh": "开始；开端；初期"
-    },
-    "3782": {
-      "word": "disparaître",
-      "zh": "消失；不见"
-    },
-    "4644": {
-      "word": "endroit",
-      "zh": "地方；地点；正面"
-    },
-    "7866": {
-      "word": "marier",
-      "zh": "结婚（se marier）；嫁娶；搭配"
-    },
-    "2275": {
-      "word": "chemin",
-      "zh": "道路；小路；途径"
-    },
-    "11287": {
-      "word": "route",
-      "zh": "公路；路线；路途"
-    },
-    "1324": {
-      "word": "battre",
-      "zh": "打；击败；跳动；打架（se battre）"
-    },
-    "12374": {
-      "word": "succès",
-      "zh": "成功；成就"
-    },
-    "898": {
-      "word": "association",
-      "zh": "协会；社团；联想"
-    },
-    "11894": {
-      "word": "service",
-      "zh": "服务；部门；帮忙（rendre service）"
-    },
-    "5203": {
-      "word": "feu",
-      "zh": "火；火灾；红绿灯"
-    },
-    "8991": {
-      "word": "ordre",
-      "zh": "顺序；秩序；命令"
-    },
-    "12049": {
-      "word": "soleil",
-      "zh": "太阳；阳光"
-    },
-    "9668": {
-      "word": "plaisir",
-      "zh": "快乐；乐趣；高兴"
+    "6859": {
+      "word": "instabilité",
+      "zh": "不稳定；易变性"
     },
     "6862": {
       "word": "installer",
       "zh": "安装；安置；定居（s'installer）"
     },
+    "6863": {
+      "word": "instance",
+      "zh": "机构；审级；请求（en instance）"
+    },
+    "6869": {
+      "word": "instar",
+      "zh": "仿效（à l'instar de：如同……）"
+    },
+    "6882": {
+      "word": "institutionnel",
+      "zh": "制度的；机构的"
+    },
+    "6893": {
+      "word": "insultant",
+      "zh": "侮辱性的"
+    },
+    "6894": {
+      "word": "insulte",
+      "zh": "侮辱；辱骂",
+      "suppressRaw": true
+    },
+    "6900": {
+      "word": "insécurité",
+      "zh": "不安全感；治安隐患"
+    },
+    "6906": {
+      "word": "intellectuellement",
+      "zh": "在智力上；在精神上"
+    },
+    "6909": {
+      "word": "intelligent",
+      "zh": "聪明的；有理解力的；（设备）智能的",
+      "suppressRaw": true
+    },
+    "6920": {
+      "word": "intenter",
+      "zh": "提起（诉讼）"
+    },
+    "6943": {
+      "word": "interlocuteur",
+      "zh": "对话者；交谈对象"
+    },
+    "6957": {
+      "word": "interpeller",
+      "zh": "质问；喊住；盘查"
+    },
+    "6960": {
+      "word": "interprofessionnel",
+      "zh": "跨行业的"
+    },
+    "6980": {
+      "word": "intimement",
+      "zh": "密切地；深切地；私密地"
+    },
+    "6983": {
+      "word": "intituler",
+      "zh": "给……取标题；名为"
+    },
+    "7021": {
+      "word": "intérim",
+      "zh": "临时代理；暂代"
+    },
+    "7022": {
+      "word": "intérimaire",
+      "zh": "临时的；代理的"
+    },
+    "7029": {
+      "word": "invariablement",
+      "zh": "不变地；始终如一地"
+    },
+    "7044": {
+      "word": "investigation",
+      "zh": "调查；探究"
+    },
+    "7052": {
+      "word": "invite",
+      "zh": "邀请；暗示（口语）"
+    },
+    "7053": {
+      "word": "inviter",
+      "zh": "邀请；请客"
+    },
+    "7056": {
+      "word": "involontaire",
+      "zh": "非自愿的；无意的"
+    },
+    "7058": {
+      "word": "invraisemblable",
+      "zh": "难以置信的；荒谬的"
+    },
+    "7061": {
+      "word": "inédit",
+      "zh": "未发表的；前所未有的"
+    },
+    "7074": {
+      "word": "iris",
+      "zh": "虹膜；鸢尾花"
+    },
+    "7075": {
+      "word": "irlandais",
+      "zh": "爱尔兰的"
+    },
+    "7078": {
+      "word": "ironique",
+      "zh": "讽刺的；反讽的"
+    },
+    "7094": {
+      "word": "irruption",
+      "zh": "闯入；突然发生"
+    },
+    "7106": {
+      "word": "irréversible",
+      "zh": "不可逆的"
+    },
     "7143": {
       "word": "jardin",
       "zh": "花园；院子"
     },
-    "11571": {
-      "word": "réussir",
-      "zh": "成功；做到；考试及格"
+    "7164": {
+      "word": "jetée",
+      "zh": "防波堤；码头",
+      "suppressRaw": true
     },
-    "5185": {
-      "word": "fermer",
-      "zh": "关闭；关上；打烊"
+    "7176": {
+      "word": "joaillier",
+      "zh": "珠宝商"
     },
-    "9384": {
-      "word": "peine",
-      "zh": "痛苦；困难；几乎不（à peine）；刑罚"
+    "7177": {
+      "word": "job",
+      "zh": "工作；零工（口语）"
     },
-    "10101": {
-      "word": "professeur",
-      "zh": "老师；教授"
-    },
-    "13429": {
-      "word": "vendre",
-      "zh": "卖；出售"
-    },
-    "13254": {
-      "word": "télévision",
-      "zh": "电视；电视机"
-    },
-    "5569": {
-      "word": "frère",
-      "zh": "兄弟；哥哥；弟弟"
-    },
-    "5702": {
-      "word": "garder",
-      "zh": "保存；保留；看管；保持"
-    },
-    "12163": {
-      "word": "sourire",
-      "zh": "微笑"
-    },
-    "698": {
-      "word": "approcher",
-      "zh": "接近；靠近"
-    },
-    "11995": {
-      "word": "situation",
-      "zh": "情况；处境；地理位置"
-    },
-    "2491": {
-      "word": "client",
-      "zh": "客户；顾客"
-    },
-    "2424": {
-      "word": "cinéma",
-      "zh": "电影；电影院"
-    },
-    "11106": {
-      "word": "retour",
-      "zh": "返回；回来；反馈"
-    },
-    "14071": {
-      "word": "époque",
-      "zh": "时代；时期"
-    },
-    "10869": {
-      "word": "refuser",
-      "zh": "拒绝；谢绝"
-    },
-    "663": {
-      "word": "apparaître",
-      "zh": "出现；显现；显得"
-    },
-    "8677": {
-      "word": "nombre",
-      "zh": "数量；数字"
-    },
-    "8359": {
-      "word": "moyen",
-      "zh": "方法；手段；方式；中等的"
-    },
-    "11079": {
-      "word": "restaurant",
-      "zh": "餐厅；饭店"
-    },
-    "13739": {
-      "word": "vêtement",
-      "zh": "衣服；服装"
-    },
-    "2183": {
-      "word": "chance",
-      "zh": "运气；机会；可能性"
+    "7189": {
+      "word": "jongleur",
+      "zh": "杂耍艺人；吟游诗人"
     },
     "7204": {
       "word": "journaliste",
       "zh": "记者"
     },
-    "10096": {
-      "word": "produit",
-      "zh": "产品；产物；乘积"
+    "7207": {
+      "word": "jouteur",
+      "zh": "角斗者；辩论者"
     },
-    "825": {
-      "word": "art",
-      "zh": "艺术；美术；技艺"
+    "7217": {
+      "word": "judiciaire",
+      "zh": "司法的；法院的"
     },
-    "5314": {
-      "word": "fleur",
-      "zh": "花；花朵"
+    "7245": {
+      "word": "juriste",
+      "zh": "法学家；法律工作者"
     },
-    "6400": {
-      "word": "image",
-      "zh": "图像；图片；形象"
+    "7247": {
+      "word": "juré",
+      "zh": "陪审员"
     },
-    "3224": {
-      "word": "coucher",
-      "zh": "睡觉（se coucher）；躺下；日落"
+    "7254": {
+      "word": "justesse",
+      "zh": "准确；恰当；勉强（de justesse）"
     },
-    "11356": {
-      "word": "réaliser",
-      "zh": "实现；完成；意识到；执导"
+    "7281": {
+      "word": "kiosque",
+      "zh": "报亭；凉亭；售货亭",
+      "suppressRaw": true
     },
-    "5504": {
-      "word": "frapper",
-      "zh": "敲（门）；击打；给……深刻印象"
+    "7296": {
+      "word": "label",
+      "zh": "认证标签；唱片公司"
     },
-    "8013": {
-      "word": "mer",
-      "zh": "海；大海"
+    "7298": {
+      "word": "laboratoire",
+      "zh": "实验室；化验室"
     },
-    "76": {
-      "word": "accepter",
-      "zh": "接受；同意；认可"
+    "7305": {
+      "word": "laguiole",
+      "zh": "拉吉奥勒折刀（法国传统折叠刀）"
     },
-    "2474": {
-      "word": "classe",
-      "zh": "班级；课堂；年级；阶层"
+    "7309": {
+      "word": "laisse",
+      "zh": "牵狗绳；皮带",
+      "suppressRaw": true
     },
-    "12966": {
-      "word": "tout",
-      "zh": "全部；一切；整体"
+    "7314": {
+      "word": "laitier",
+      "zh": "乳制品的；奶业的"
     },
-    "2860": {
-      "word": "conduire",
-      "zh": "驾驶；开车；带领；导致"
+    "7350": {
+      "word": "largement",
+      "zh": "大大地；充裕地；广泛地"
     },
-    "10885": {
-      "word": "reine",
-      "zh": "女王；王后"
+    "7362": {
+      "word": "latitude",
+      "zh": "纬度；自由度；回旋余地",
+      "suppressRaw": true
     },
-    "11041": {
-      "word": "représenter",
-      "zh": "代表；表现；象征；演出"
+    "7368": {
+      "word": "lavandière",
+      "zh": "洗衣妇；鹡鸰（鸟）"
     },
-    "209": {
-      "word": "adorer",
-      "zh": "非常喜欢；热爱；崇拜"
+    "7384": {
+      "word": "lectorat",
+      "zh": "读者群"
     },
-    "13559": {
-      "word": "vin",
-      "zh": "葡萄酒；红酒"
+    "7391": {
+      "word": "lentille",
+      "zh": "小扁豆；透镜；雀斑"
     },
-    "7053": {
-      "word": "inviter",
-      "zh": "邀请；请客"
+    "7395": {
+      "word": "lettre",
+      "zh": "信；书信；字母"
+    },
+    "7433": {
+      "word": "lieue",
+      "zh": "里厄（旧长度单位，约四公里）；遥远距离"
+    },
+    "7448": {
+      "word": "linge",
+      "zh": "衣物；内衣；布草"
+    },
+    "7450": {
+      "word": "linguiste",
+      "zh": "语言学家"
+    },
+    "7462": {
+      "word": "lire",
+      "zh": "里拉（意大利旧货币、土耳其货币）",
+      "suppressRaw": true
+    },
+    "7474": {
+      "word": "lit",
+      "zh": "床；河床"
+    },
+    "7481": {
+      "word": "littéralement",
+      "zh": "字面地；简直"
+    },
+    "7507": {
+      "word": "locuteur",
+      "zh": "说话者；母语使用者"
+    },
+    "7509": {
+      "word": "loft",
+      "zh": "阁楼式开放住宅；Loft 公寓"
+    },
+    "7527": {
+      "word": "long",
+      "zh": "长度；沿着……（le long de）",
+      "suppressRaw": true
+    },
+    "7530": {
+      "word": "longer",
+      "zh": "沿着……走；紧靠",
+      "suppressRaw": true
+    },
+    "7537": {
+      "word": "longuement",
+      "zh": "长久地；详尽地"
+    },
+    "7552": {
+      "word": "loto",
+      "zh": "乐透彩票；数字宾果游戏"
+    },
+    "7558": {
+      "word": "loueur",
+      "zh": "出租人；赞美者"
+    },
+    "7564": {
+      "word": "lourdement",
+      "zh": "沉重地；笨拙地"
+    },
+    "7574": {
+      "word": "lucidité",
+      "zh": "清醒；洞察力；明晰"
+    },
+    "7575": {
+      "word": "lucratif",
+      "zh": "营利的；赚钱的；有利可图的"
+    },
+    "7576": {
+      "word": "ludique",
+      "zh": "游戏的；寓教于乐的；有趣的"
+    },
+    "7595": {
+      "word": "lut",
+      "zh": "密封泥；封口胶"
+    },
+    "7615": {
+      "word": "là-dedans",
+      "zh": "在那里面；在其中"
+    },
+    "7616": {
+      "word": "là-dessus",
+      "zh": "在上面；关于这一点；随即"
+    },
+    "7628": {
+      "word": "légaliser",
+      "zh": "使合法化；公证认证"
+    },
+    "7634": {
+      "word": "légion",
+      "zh": "军团；大批"
+    },
+    "7636": {
+      "word": "législatif",
+      "zh": "立法的"
+    },
+    "7644": {
+      "word": "légitimer",
+      "zh": "使合法；证明……合理"
+    },
+    "7650": {
+      "word": "légèreté",
+      "zh": "轻盈；轻率；轻浮"
+    },
+    "7666": {
+      "word": "machiniste",
+      "zh": "舞台机械师；摄影机推车师"
+    },
+    "7671": {
+      "word": "madeleine",
+      "zh": "玛德莲娜贝壳小蛋糕"
+    },
+    "7679": {
+      "word": "maghrébin",
+      "zh": "马格里布人（北非人）"
+    },
+    "7680": {
+      "word": "maghrébin",
+      "zh": "马格里布（北非）的"
+    },
+    "7693": {
+      "word": "magnésium",
+      "zh": "镁",
+      "suppressRaw": true
+    },
+    "7694": {
+      "word": "magnétique",
+      "zh": "磁性的；有吸引力的"
+    },
+    "7714": {
+      "word": "mairie",
+      "zh": "市政厅；市政府"
+    },
+    "7756": {
+      "word": "malice",
+      "zh": "淘气；恶作剧；恶意"
+    },
+    "7767": {
+      "word": "malsain",
+      "zh": "不健康的；有害健康的；不正常的"
+    },
+    "7783": {
+      "word": "manchette",
+      "zh": "袖口；报纸头版大字标题"
+    },
+    "7792": {
+      "word": "mangeur",
+      "zh": "食客；……消耗者"
+    },
+    "7796": {
+      "word": "manie",
+      "zh": "癖好；狂热；躁狂",
+      "suppressRaw": true
     },
     "7809": {
       "word": "manière",
@@ -768,973 +3214,2688 @@
       "word": "manquer",
       "zh": "缺少；错过；想念（manquer à）"
     },
-    "11746": {
-      "word": "sauver",
-      "zh": "拯救；挽救；保存"
+    "7821": {
+      "word": "mantille",
+      "zh": "西班牙蕾丝头纱"
     },
-    "8388": {
-      "word": "mur",
-      "zh": "墙；墙壁"
+    "7836": {
+      "word": "maquiller",
+      "zh": "化妆；伪装；篡改"
     },
-    "13775": {
-      "word": "oeuvre",
-      "zh": "作品；著作；工程"
+    "7859": {
+      "word": "marginaliser",
+      "zh": "使边缘化"
     },
-    "13074": {
-      "word": "traverser",
-      "zh": "穿过；横渡；经历"
+    "7861": {
+      "word": "margot",
+      "zh": "玛戈（女性人名）；喜鹊（方言）"
     },
-    "11994": {
-      "word": "site",
-      "zh": "网站；地点；遗址"
+    "7866": {
+      "word": "marier",
+      "zh": "结婚（se marier）；嫁娶；搭配"
     },
-    "11703": {
-      "word": "santé",
-      "zh": "健康；干杯（à votre santé）"
+    "7876": {
+      "word": "marketing",
+      "zh": "市场营销"
     },
-    "1106": {
-      "word": "avancer",
-      "zh": "前进；推进；提前；提出"
+    "7883": {
+      "word": "marocain",
+      "zh": "摩洛哥的"
     },
-    "13599": {
-      "word": "visiter",
-      "zh": "参观；游览；探访"
+    "7893": {
+      "word": "marrer",
+      "zh": "逗笑（faire marrer）；开怀大笑（se marrer）"
     },
-    "2305": {
-      "word": "chien",
-      "zh": "狗；小狗"
-    },
-    "1538": {
-      "word": "bord",
-      "zh": "边缘；岸边；船上（à bord）"
-    },
-    "5965": {
-      "word": "guerre",
-      "zh": "战争；冲突"
-    },
-    "1500": {
-      "word": "bois",
-      "zh": "木头；木材；小树林"
-    },
-    "8441": {
-      "word": "mètre",
-      "zh": "米（长度单位）"
-    },
-    "2961": {
-      "word": "considérer",
-      "zh": "认为；把……看作；考虑"
-    },
-    "12135": {
-      "word": "souhaiter",
-      "zh": "希望；祝愿"
-    },
-    "6053": {
-      "word": "habiller",
-      "zh": "穿衣服（s'habiller）；打扮"
-    },
-    "12829": {
-      "word": "théâtre",
-      "zh": "剧院；戏剧"
-    },
-    "9462": {
-      "word": "personnage",
-      "zh": "人物；角色"
-    },
-    "10534": {
-      "word": "qualité",
-      "zh": "质量；品质；优点"
-    },
-    "3271": {
-      "word": "course",
-      "zh": "购物（faire les courses）；跑步；比赛"
-    },
-    "10123": {
-      "word": "programme",
-      "zh": "程序；计划；课程表；节目"
-    },
-    "3339": {
-      "word": "cri",
-      "zh": "喊叫；哭喊；叫声"
-    },
-    "11602": {
-      "word": "rêver",
-      "zh": "做梦；梦想"
-    },
-    "9301": {
-      "word": "passage",
-      "zh": "经过；通道；段落"
-    },
-    "11500": {
-      "word": "réponse",
-      "zh": "回答；回复；答案"
-    },
-    "13970": {
-      "word": "élève",
-      "zh": "学生（中小学生）"
-    },
-    "9856": {
-      "word": "population",
-      "zh": "人口；居民；群体"
-    },
-    "4832": {
-      "word": "espérer",
-      "zh": "希望；期盼"
-    },
-    "4819": {
-      "word": "espace",
-      "zh": "空间；太空；空格"
-    },
-    "5431": {
-      "word": "forêt",
-      "zh": "森林"
-    },
-    "8554": {
-      "word": "même",
-      "zh": "相同的；同一个；甚至"
-    },
-    "3535": {
-      "word": "côté",
-      "pos": "NOM",
-      "zh": "边；侧面；一旁（à côté de：在……旁边）",
+    "7905": {
+      "word": "marécageux",
+      "zh": "沼泽的；多沼泽的",
       "suppressRaw": true
     },
-    "13072": {
-      "word": "travers",
-      "zh": "横向；宽；毛病（à travers 穿过）"
+    "7921": {
+      "word": "massivement",
+      "zh": "大规模地；大量地"
     },
-    "14228": {
-      "word": "événement",
-      "zh": "事件；大事；活动"
+    "7928": {
+      "word": "maternel",
+      "zh": "母亲的；母语的；幼儿园的"
     },
-    "3864": {
-      "word": "dizaine",
-      "zh": "十来个；大约十个"
+    "7931": {
+      "word": "maths",
+      "zh": "数学（口语缩写）"
     },
-    "8097": {
-      "word": "millier",
-      "zh": "上千；数以千计"
+    "7933": {
+      "word": "mathématique",
+      "zh": "数学的；精确的"
     },
-    "39": {
-      "word": "absence",
-      "zh": "缺席；不在；缺乏"
+    "7934": {
+      "word": "mathématique",
+      "zh": "数学（常用复数）"
     },
-    "11124": {
-      "word": "revanche",
-      "zh": "报复；反败为胜；相对而言（en revanche）"
+    "7943": {
+      "word": "matrimonial",
+      "zh": "婚姻的；夫妻的"
     },
-    "3652": {
-      "word": "destiner",
-      "zh": "把……用于；打算使……成为"
-    },
-    "10911": {
-      "word": "religieux",
-      "zh": "宗教的；虔诚的"
-    },
-    "2965": {
-      "word": "consister",
-      "zh": "在于；由……组成（consister à / en）"
-    },
-    "7350": {
-      "word": "largement",
-      "zh": "大大地；充裕地；广泛地"
-    },
-    "13309": {
-      "word": "urbain",
-      "zh": "城市的；都市的"
-    },
-    "11351": {
-      "word": "réagir",
-      "zh": "作出反应；起化学反应"
-    },
-    "394": {
-      "word": "alimentaire",
-      "zh": "食品的；营养的"
-    },
-    "13097": {
-      "word": "trentaine",
-      "zh": "三十左右；大约三十"
-    },
-    "3029": {
-      "word": "contenter",
-      "zh": "使满足；将就（se contenter de）"
-    },
-    "10834": {
-      "word": "redescendre",
-      "zh": "再下来；再次下降"
-    },
-    "13251": {
-      "word": "téléspectateur",
-      "zh": "电视观众"
-    },
-    "11294": {
-      "word": "roux",
-      "zh": "红褐色的；棕红色的（尤指头发）"
-    },
-    "12722": {
-      "word": "technologique",
-      "zh": "技术的；科技的"
-    },
-    "3947": {
-      "word": "dramatique",
-      "zh": "戏剧的；悲剧性的；严峻的"
-    },
-    "13562": {
-      "word": "vingtaine",
-      "zh": "二十来个；大约二十"
-    },
-    "7448": {
-      "word": "linge",
-      "zh": "衣物；内衣；布草"
-    },
-    "13630": {
-      "word": "vocation",
-      "zh": "天职；志向；召唤"
+    "7963": {
+      "word": "maximal",
+      "zh": "最大的；最高限度的"
     },
     "7976": {
       "word": "maîtrise",
       "zh": "掌握；精通；硕士学位（旧制）"
     },
-    "10838": {
-      "word": "redevenir",
-      "zh": "重新成为；变回"
-    },
-    "7537": {
-      "word": "longuement",
-      "zh": "长久地；详尽地"
-    },
-    "9838": {
-      "word": "pompier",
-      "zh": "消防员"
-    },
-    "5591": {
-      "word": "fumeur",
-      "zh": "吸烟者"
-    },
-    "3486": {
-      "word": "curé",
-      "zh": "本堂神父"
-    },
-    "2081": {
-      "word": "catholique",
-      "zh": "天主教的；天主教徒"
-    },
-    "4014": {
-      "word": "débarrasser",
-      "zh": "清除；摆脱（se débarrasser de）"
-    },
-    "4868": {
-      "word": "ethnique",
-      "zh": "族群的；民族的"
-    },
-    "178": {
-      "word": "adieu",
-      "zh": "告别；永别；再见"
-    },
-    "12674": {
-      "word": "tantôt",
-      "zh": "一会儿后；刚才；有时（tantôt… tantôt…）"
-    },
-    "10997": {
-      "word": "rentrée",
-      "zh": "开学；复工；返回"
-    },
-    "2109": {
-      "word": "celer",
-      "zh": "隐瞒；掩藏（文学用语）"
-    },
-    "6983": {
-      "word": "intituler",
-      "zh": "给……取标题；名为"
-    },
-    "13895": {
-      "word": "éducatif",
-      "zh": "教育的；有教育意义的"
-    },
-    "3129": {
-      "word": "convivialité",
-      "zh": "友好气氛；融洽；易用性"
-    },
-    "4262": {
-      "word": "démonstration",
-      "zh": "证明；论证；演示"
-    },
-    "10035": {
-      "word": "principalement",
-      "zh": "主要地；首要地"
-    },
-    "10591": {
-      "word": "quête",
-      "zh": "寻找；追求；募捐"
-    },
-    "1725": {
-      "word": "bruire",
-      "zh": "沙沙作响；喧嚣"
-    },
-    "13662": {
-      "word": "volet",
-      "zh": "百叶窗；板块；部分"
-    },
-    "1308": {
-      "word": "basque",
-      "zh": "巴斯克的；巴斯克人"
-    },
-    "1919": {
-      "word": "candidature",
-      "zh": "求职申请；候选人资格"
-    },
-    "13990": {
-      "word": "émerveiller",
-      "zh": "使惊叹；使着迷"
-    },
-    "3701": {
-      "word": "difficilement",
-      "zh": "困难地；好不容易地"
-    },
-    "11719": {
-      "word": "satisfaction",
-      "zh": "满意；满足感"
-    },
-    "10912": {
-      "word": "religieux",
-      "zh": "修道士；神职人员"
-    },
-    "2893": {
-      "word": "confort",
-      "zh": "舒适；安逸；安慰"
-    },
-    "345": {
-      "word": "ailler",
-      "zh": "加蒜；用大蒜擦"
-    },
-    "11802": {
-      "word": "sculpteur",
-      "zh": "雕塑家"
-    },
-    "5729": {
-      "word": "gaulois",
-      "zh": "高卢的；古高卢语的"
-    },
-    "9992": {
-      "word": "pratiquement",
-      "zh": "实际上；几乎"
-    },
-    "11290": {
-      "word": "routier",
-      "zh": "公路的；道路运输的"
-    },
-    "306": {
-      "word": "agricole",
-      "zh": "农业的；农用的"
-    },
-    "13248": {
-      "word": "téléphonique",
-      "zh": "电话的"
-    },
-    "10578": {
-      "word": "quinzaine",
-      "zh": "约十五个；两周左右"
-    },
-    "11109": {
-      "word": "retracer",
-      "zh": "追溯；重述；重绘"
-    },
-    "7680": {
-      "word": "maghrébin",
-      "zh": "马格里布（北非）的"
-    },
-    "4125": {
-      "word": "décrocher",
-      "zh": "摘下；接起电话；赢得"
-    },
-    "11339": {
-      "word": "règne",
-      "zh": "统治时期；王朝；领域"
-    },
-    "1179": {
-      "word": "aîné",
-      "zh": "长兄；长姐；年长者"
-    },
-    "358": {
-      "word": "aise",
-      "zh": "舒适；自在；安逸（à l’aise）"
-    },
-    "6266": {
-      "word": "humanitaire",
-      "zh": "人道主义的"
-    },
-    "318": {
-      "word": "agréer",
-      "zh": "接受；同意；请查收（敬辞）"
-    },
-    "10989": {
-      "word": "renseignement",
-      "zh": "信息；情报；咨询"
-    },
-    "12601": {
-      "word": "sénéchal",
-      "zh": "王室管家；封建司法官（历史）"
-    },
-    "6957": {
-      "word": "interpeller",
-      "zh": "质问；喊住；盘查"
-    },
-    "13622": {
-      "word": "vivement",
-      "zh": "热烈地；迫切地；猛烈地"
-    },
-    "12112": {
-      "word": "sou",
-      "zh": "苏（旧法币小额硬币）；零钱"
-    },
-    "4958": {
-      "word": "exotisme",
-      "zh": "异域风情；异国情调"
-    },
-    "5783": {
-      "word": "glacer",
-      "zh": "使结冰；使冰冷；吓呆"
-    },
-    "1816": {
-      "word": "bûcheron",
-      "zh": "伐木工"
-    },
-    "7177": {
-      "word": "job",
-      "zh": "工作；零工（口语）"
-    },
-    "10548": {
-      "word": "quasiment",
-      "zh": "几乎；差不多"
-    },
-    "11685": {
-      "word": "sandwich",
-      "zh": "三明治"
-    },
-    "7615": {
-      "word": "là-dedans",
-      "zh": "在那里面；在其中"
-    },
-    "5842": {
-      "word": "gouvernemental",
-      "zh": "政府的"
-    },
-    "5052": {
-      "word": "fabuleux",
-      "zh": "绝妙的；神奇的；神话般的"
-    },
-    "1057": {
-      "word": "auto",
-      "zh": "汽车（automobile 缩写）"
-    },
-    "9": {
-      "word": "abbaye",
-      "zh": "修道院"
-    },
-    "2572": {
-      "word": "cohabitation",
-      "zh": "同居；共处；左右共治（政治）"
-    },
-    "4977": {
-      "word": "exploration",
-      "zh": "探索；考察；勘探"
-    },
-    "3929": {
-      "word": "douer",
-      "zh": "赋予才能（常用被动 être doué pour）"
-    },
-    "12994": {
-      "word": "trafic",
-      "zh": "交通；走私；非法交易"
-    },
-    "9102": {
-      "word": "pair",
-      "zh": "同辈；同行；贵族议员；偶数"
-    },
-    "11588": {
-      "word": "révolutionner",
-      "zh": "彻底变革；使……革命化"
-    },
-    "389": {
-      "word": "algérien",
-      "zh": "阿尔及利亚的"
-    },
-    "2426": {
-      "word": "cinématographique",
-      "zh": "电影的"
-    },
-    "8453": {
-      "word": "mécher",
-      "zh": "用硫磺熏桶（酿酒）"
-    },
-    "2715": {
-      "word": "comparaison",
-      "zh": "比较；对比"
-    },
-    "12724": {
-      "word": "tee-shirt",
-      "zh": "T恤衫"
-    },
-    "6900": {
-      "word": "insécurité",
-      "zh": "不安全感；治安隐患"
-    },
-    "9335": {
-      "word": "paternité",
-      "zh": "父亲身份；创作权；归属"
-    },
-    "10738": {
-      "word": "rattacher",
-      "zh": "重新连接；使隶属于"
-    },
-    "8267": {
-      "word": "monte",
-      "zh": "配种；上升（少用）"
-    },
-    "7078": {
-      "word": "ironique",
-      "zh": "讽刺的；反讽的"
-    },
-    "1680": {
-      "word": "bricolage",
-      "zh": "DIY；手工修补"
-    },
-    "8903": {
-      "word": "ogre",
-      "zh": "食人魔（童话）"
-    },
-    "1676": {
-      "word": "breton",
-      "zh": "布列塔尼的；布列塔尼语的"
-    },
-    "11245": {
-      "word": "ronde",
-      "zh": "巡逻；圆圈舞；环法赛事路段"
-    },
-    "4386": {
-      "word": "déserter",
-      "zh": "逃离；开小差；使荒废"
-    },
-    "2181": {
-      "word": "championnat",
-      "zh": "锦标赛；联赛"
-    },
-    "10231": {
-      "word": "provincial",
-      "zh": "外省人；地方居民"
-    },
-    "11021": {
-      "word": "replier",
-      "zh": "重新折起；撤回"
-    },
-    "11362": {
-      "word": "réapparaître",
-      "zh": "再次出现"
-    },
-    "1486": {
-      "word": "blouse",
-      "zh": "罩衫；工作服；女式衬衫"
-    },
-    "11016": {
-      "word": "repenser",
-      "zh": "重新思考；再想"
-    },
-    "5362": {
-      "word": "foncer",
-      "zh": "猛冲；加深颜色；垫底"
-    },
-    "7052": {
-      "word": "invite",
-      "zh": "邀请；暗示（口语）"
-    },
-    "3951": {
-      "word": "dramaturge",
-      "zh": "剧作家"
-    },
-    "3708": {
-      "word": "différemment",
-      "zh": "不同地；以不同方式"
-    },
-    "10994": {
-      "word": "rentraire",
-      "zh": "织补（无缝缝合布料）"
-    },
-    "8468": {
-      "word": "médiathèque",
-      "zh": "多媒体图书馆"
-    },
-    "12489": {
-      "word": "sursauter",
-      "zh": "吓一跳；猛地惊起"
-    },
-    "9339": {
-      "word": "patiemment",
-      "zh": "耐心地"
-    },
-    "8222": {
-      "word": "monarchie",
-      "zh": "君主制；王国政体"
-    },
-    "7552": {
-      "word": "loto",
-      "zh": "乐透彩票；数字宾果游戏"
-    },
-    "5204": {
-      "word": "feuillage",
-      "zh": "树叶；枝叶"
-    },
-    "4923": {
-      "word": "excursion",
-      "zh": "远足；短途游览"
-    },
-    "12960": {
-      "word": "tournée",
-      "zh": "巡回演出；巡视；一轮敬酒"
-    },
-    "11210": {
-      "word": "robotique",
-      "zh": "机器人技术"
-    },
-    "5657": {
-      "word": "fût",
-      "zh": "木桶；枪托；柱身"
-    },
-    "7481": {
-      "word": "littéralement",
-      "zh": "字面地；简直"
-    },
-    "8174": {
-      "word": "mobylette",
-      "zh": "轻便摩托车"
-    },
-    "5846": {
-      "word": "goûter",
-      "zh": "下午茶点；点心"
-    },
-    "7564": {
-      "word": "lourdement",
-      "zh": "沉重地；笨拙地"
-    },
-    "4037": {
-      "word": "débrouiller",
-      "zh": "理清；自己想办法应付（se débrouiller）"
+    "7994": {
+      "word": "menotte",
+      "zh": "小手（儿语）；手铐（常用复数 menottes）"
+    },
+    "8013": {
+      "word": "mer",
+      "zh": "海；大海"
     },
     "8026": {
       "word": "mesdemoiselles",
       "zh": "小姐们（mademoiselle 复数）"
     },
-    "10501": {
-      "word": "périple",
-      "zh": "长途旅程；环游"
+    "8030": {
+      "word": "messagerie",
+      "zh": "快递服务；电子邮箱；即时通讯"
     },
-    "2698": {
-      "word": "communion",
-      "zh": "圣餐；融洽；精神共鸣"
+    "8038": {
+      "word": "metteur",
+      "zh": "放置者；导演（metteur en scène）"
     },
-    "1524": {
-      "word": "bonhomme",
-      "zh": "老好人；家伙；小人偶"
+    "8043": {
+      "word": "meubler",
+      "zh": "给……配备家具；填补（时间等）"
     },
-    "10184": {
-      "word": "propreté",
-      "zh": "整洁；干净"
+    "8052": {
+      "word": "mi",
+      "zh": "E 音（音乐唱名 Mi）；一半"
     },
-    "9617": {
-      "word": "pique-niquer",
-      "zh": "野餐"
+    "8079": {
+      "word": "migrant",
+      "zh": "迁徙的；移民的"
     },
-    "12893": {
-      "word": "tombée",
-      "zh": "降临；落下（à la tombée de la nuit 夜幕降临）"
+    "8081": {
+      "word": "migrateur",
+      "zh": "迁徙的；候鸟的"
     },
-    "10210": {
-      "word": "protestant",
-      "zh": "新教徒"
+    "8090": {
+      "word": "militantisme",
+      "zh": "积极行动主义；激进运动"
     },
-    "12749": {
-      "word": "tendrement",
-      "zh": "温柔地；深情地"
+    "8091": {
+      "word": "militer",
+      "zh": "积极参与运动；斗争；主张"
     },
-    "5512": {
-      "word": "fraîcheur",
-      "zh": "清凉；新鲜；生机"
+    "8097": {
+      "word": "millier",
+      "zh": "上千；数以千计"
     },
-    "12379": {
-      "word": "sucrer",
-      "zh": "加糖；使变甜"
+    "8121": {
+      "word": "minier",
+      "zh": "矿业的；采矿的"
     },
-    "8511": {
-      "word": "ménestrel",
-      "zh": "中世纪游吟艺人"
+    "8164": {
+      "word": "mixte",
+      "zh": "混合的；男女合校的",
+      "suppressRaw": true
     },
-    "1451": {
-      "word": "bizarrement",
-      "zh": "奇怪地；反常地"
+    "8169": {
+      "word": "mobilier",
+      "zh": "动产的；家具的"
     },
-    "5642": {
-      "word": "féminisme",
-      "zh": "女性主义；女权运动"
+    "8170": {
+      "word": "mobilier",
+      "zh": "家具；市政设施（mobilier urbain）"
     },
-    "8527": {
-      "word": "métallique",
-      "zh": "金属的；金属般的"
+    "8171": {
+      "word": "mobilisation",
+      "zh": "动员；调动"
     },
-    "1498": {
-      "word": "bohémien",
-      "zh": "波希米亚人；吉卜赛人；放荡不羁者"
+    "8173": {
+      "word": "mobilité",
+      "zh": "流动性；机动性；灵活性"
     },
-    "1747": {
-      "word": "brûlant",
-      "zh": "滚烫的；炙热的；迫切的"
+    "8174": {
+      "word": "mobylette",
+      "zh": "轻便摩托车"
     },
-    "4059": {
-      "word": "décharge",
-      "zh": "卸货；垃圾场；免责声明"
+    "8182": {
+      "word": "moderniser",
+      "zh": "使现代化"
     },
-    "5644": {
-      "word": "féministe",
-      "zh": "女性主义的；女权主义的"
+    "8185": {
+      "word": "modernité",
+      "zh": "现代性；现代风格"
     },
-    "9343": {
-      "word": "patienter",
-      "zh": "耐心等待"
+    "8191": {
+      "word": "modique",
+      "zh": "微薄的；低廉的；适度的"
     },
-    "12248": {
-      "word": "square",
-      "zh": "街心小花园；广场绿地"
+    "8222": {
+      "word": "monarchie",
+      "zh": "君主制；王国政体"
     },
-    "10339": {
-      "word": "présidence",
-      "zh": "主席职位；总统任期"
+    "8241": {
+      "word": "monoparental",
+      "zh": "单亲的"
     },
-    "5979": {
-      "word": "guillotine",
-      "zh": "断头台；切纸机"
+    "8256": {
+      "word": "monstrueux",
+      "zh": "畸形的；骇人听闻的；巨大的",
+      "suppressRaw": true
     },
-    "11486": {
-      "word": "réparation",
-      "zh": "修理；赔偿"
+    "8258": {
+      "word": "mont",
+      "zh": "山；山峰"
     },
-    "5072": {
-      "word": "faiblement",
-      "zh": "微弱地；软弱地"
+    "8267": {
+      "word": "monte",
+      "zh": "配种；上升（少用）"
     },
-    "4340": {
-      "word": "déprimer",
-      "zh": "使沮丧；压低"
+    "8275": {
+      "word": "monté",
+      "zh": "装好的；抽薹的；骑马的"
     },
-    "10844": {
-      "word": "redonner",
-      "zh": "再给；归还"
+    "8276": {
+      "word": "montée",
+      "zh": "上升；上坡；上涨"
     },
-    "4545": {
-      "word": "embrasse",
-      "zh": "窗帘束带"
+    "8278": {
+      "word": "monumental",
+      "zh": "宏伟的；纪念碑式的；巨大的"
     },
-    "1992": {
-      "word": "carburer",
-      "zh": "混入燃料；拼命干（口语）"
+    "8285": {
+      "word": "moqueur",
+      "zh": "嘲笑的；讽刺的；戏谑的"
     },
-    "10926": {
-      "word": "remarier",
-      "zh": "再婚"
+    "8308": {
+      "word": "mortalité",
+      "zh": "死亡率；必死性"
     },
-    "6623": {
-      "word": "indemne",
-      "zh": "安然无恙的；未受损的"
+    "8328": {
+      "word": "moucher",
+      "zh": "擤鼻涕；剪烛花"
     },
-    "10665": {
-      "word": "rallumer",
-      "zh": "重新点燃；再打开"
+    "8342": {
+      "word": "mousquetaire",
+      "zh": "火枪手"
     },
-    "2113": {
-      "word": "celtique",
-      "zh": "凯尔特的"
+    "8359": {
+      "word": "moyen",
+      "zh": "方法；手段；方式；途径"
     },
-    "12465": {
-      "word": "surgeler",
-      "zh": "速冻；深冷保鲜"
+    "8362": {
+      "word": "moyenner",
+      "zh": "调解；促成；设法解决"
     },
-    "1980": {
-      "word": "carafe",
-      "zh": "玻璃水瓶；大肚水壶"
+    "8367": {
+      "word": "muguet",
+      "zh": "铃兰（花）"
     },
-    "1080": {
-      "word": "automobiliste",
-      "zh": "驾车人；司机"
+    "8388": {
+      "word": "mur",
+      "zh": "墙；墙壁"
     },
-    "803": {
-      "word": "arrivé",
-      "zh": "发迹者；新贵"
-    },
-    "1403": {
-      "word": "bienvenu",
-      "zh": "受欢迎的人"
-    },
-    "12664": {
-      "word": "tambourin",
-      "zh": "小手鼓；长鼓"
-    },
-    "6637": {
-      "word": "indifférence",
-      "zh": "冷漠；漠不关心"
-    },
-    "6047": {
-      "word": "gîte",
-      "zh": "民宿；乡村度假屋；栖身处"
-    },
-    "12005": {
-      "word": "smoking",
-      "zh": "无尾礼服；晚礼服"
-    },
-    "5679": {
-      "word": "gallo-romain",
-      "zh": "高卢-罗马时期的"
-    },
-    "9623": {
-      "word": "pirogue",
-      "zh": "独木舟"
-    },
-    "11507": {
-      "word": "républicain",
-      "zh": "共和的；共和国的"
-    },
-    "9392": {
-      "word": "pelote",
-      "zh": "毛线团；小球；巴斯克回力球"
-    },
-    "1890": {
-      "word": "camionnette",
-      "zh": "小型厢式货车"
-    },
-    "4747": {
-      "word": "entraîneur",
-      "zh": "教练；驯兽师"
+    "8390": {
+      "word": "mural",
+      "zh": "墙上的；壁画的"
     },
     "8396": {
       "word": "muscler",
       "zh": "锻炼肌肉；加强"
     },
-    "1497": {
-      "word": "bohémien",
-      "zh": "波希米亚的；流浪风格的"
+    "8398": {
+      "word": "musculaire",
+      "zh": "肌肉的"
     },
-    "11115": {
-      "word": "retraiter",
-      "zh": "使退休；再处理"
+    "8403": {
+      "word": "muser",
+      "zh": "闲逛；消磨时间（书面语）"
     },
-    "9157": {
-      "word": "papi",
-      "zh": "爷爷；外公（口语，同 papy）"
+    "8417": {
+      "word": "mutiler",
+      "zh": "使残废；毁坏；删节"
     },
-    "1844": {
-      "word": "cadrer",
-      "zh": "相符；取景；框定"
+    "8441": {
+      "word": "mètre",
+      "zh": "米（长度单位）"
     },
-    "7634": {
-      "word": "légion",
-      "zh": "军团；大批"
+    "8450": {
+      "word": "méchanceté",
+      "zh": "恶意；刻薄；坏心眼"
     },
-    "2622": {
-      "word": "colonel",
-      "zh": "上校"
+    "8453": {
+      "word": "mécher",
+      "zh": "用硫磺熏桶（酿酒）"
     },
-    "2112": {
-      "word": "celte",
-      "zh": "凯尔特的；凯尔特人的"
+    "8456": {
+      "word": "méconnaître",
+      "zh": "不认识；低估；忽视"
     },
-    "5363": {
-      "word": "foncier",
-      "zh": "不动产的；土地的；根本的"
+    "8468": {
+      "word": "médiathèque",
+      "zh": "多媒体图书馆"
     },
-    "10874": {
-      "word": "reggae",
-      "zh": "雷鬼音乐"
+    "8470": {
+      "word": "médiatique",
+      "zh": "媒体的；传媒的"
     },
-    "13225": {
-      "word": "typiquement",
-      "zh": "典型地；特有地"
+    "8472": {
+      "word": "médiatiser",
+      "zh": "通过媒体报道；使受到媒体关注"
     },
-    "2190": {
-      "word": "change",
-      "zh": "兑换；汇率；找零"
+    "8485": {
+      "word": "méditerranéen",
+      "zh": "地中海的"
     },
-    "5122": {
-      "word": "fascination",
-      "zh": "迷恋；魅力；入迷"
+    "8486": {
+      "word": "médiéval",
+      "zh": "中世纪的"
     },
-    "3253": {
-      "word": "courageusement",
-      "zh": "勇敢地"
+    "8511": {
+      "word": "ménestrel",
+      "zh": "中世纪游吟艺人"
     },
-    "3893": {
-      "word": "dominical",
-      "zh": "星期日的；主日的"
+    "8516": {
+      "word": "mépris",
+      "zh": "轻蔑；蔑视；鄙视"
     },
-    "9787": {
-      "word": "poisson",
-      "zh": "鱼；鱼肉",
+    "8527": {
+      "word": "métallique",
+      "zh": "金属的；金属般的"
+    },
+    "8530": {
+      "word": "métamorphoser",
+      "zh": "使变形；使蜕变；使彻底改变"
+    },
+    "8545": {
+      "word": "métropolitain",
+      "zh": "大都市的；法国本土的"
+    },
+    "8550": {
+      "word": "météorologique",
+      "zh": "气象的；气象学的"
+    },
+    "8554": {
+      "word": "même",
+      "zh": "相同的；同一个；甚至"
+    },
+    "8578": {
+      "word": "narrateur",
+      "zh": "叙述者；讲述者"
+    },
+    "8584": {
+      "word": "natalité",
+      "zh": "出生率"
+    },
+    "8603": {
+      "word": "nautique",
+      "zh": "航海的；水上运动的"
+    },
+    "8636": {
+      "word": "neuronal",
+      "zh": "神经元的"
+    },
+    "8637": {
+      "word": "neurone",
+      "zh": "神经元；神经细胞"
+    },
+    "8667": {
+      "word": "nocif",
+      "zh": "有害的；有毒的"
+    },
+    "8671": {
+      "word": "noircir",
+      "zh": "涂黑；变黑；抹黑",
       "suppressRaw": true
     },
-    "11068": {
-      "word": "ressembler",
-      "zh": "像；相似；看起来像（ressembler à）",
+    "8677": {
+      "word": "nombre",
+      "zh": "数量；数字"
+    },
+    "8681": {
+      "word": "nomination",
+      "zh": "任命；提名",
       "suppressRaw": true
     },
-    "7527": {
-      "word": "long",
-      "zh": "长度；沿着……（le long de）",
+    "8710": {
+      "word": "normand",
+      "zh": "诺曼底的；诺曼语的"
+    },
+    "8746": {
+      "word": "nouvellement",
+      "zh": "新近；最近",
       "suppressRaw": true
+    },
+    "8747": {
+      "word": "novateur",
+      "zh": "创新者；改革者"
+    },
+    "8760": {
+      "word": "nue",
+      "zh": "云；云霄（文学用语）"
+    },
+    "8762": {
+      "word": "nuire",
+      "zh": "损害；危害；妨碍",
+      "suppressRaw": true
+    },
+    "8767": {
+      "word": "nul",
+      "zh": "无效的；毫无……的；差劲的",
+      "suppressRaw": true
+    },
+    "8768": {
+      "word": "nullement",
+      "zh": "绝不；丝毫不"
+    },
+    "8782": {
+      "word": "nègre",
+      "zh": "（旧称，含贬义）黑人；代笔人（旧指）"
+    },
+    "8783": {
+      "word": "nègre",
+      "zh": "（旧/方言）黑色的"
+    },
+    "8784": {
+      "word": "néanmoins",
+      "zh": "然而；不过；尽管如此"
+    },
+    "8825": {
+      "word": "obligé",
+      "zh": "必需的；感激的；受惠的"
+    },
+    "8837": {
+      "word": "obsessionnel",
+      "zh": "强迫症的；执念的"
+    },
+    "8838": {
+      "word": "obsolète",
+      "zh": "过时的；废弃不用的"
+    },
+    "8845": {
+      "word": "obséder",
+      "zh": "缠绕；使痴迷；困扰"
+    },
+    "8846": {
+      "word": "obtenir",
+      "zh": "获得；取得；得出结果",
+      "suppressRaw": true
+    },
+    "8847": {
+      "word": "obtention",
+      "zh": "获得；取得"
+    },
+    "8855": {
+      "word": "obésité",
+      "zh": "肥胖症"
+    },
+    "8858": {
+      "word": "occasionnel",
+      "zh": "偶尔的；临时的"
+    },
+    "8860": {
+      "word": "occasionner",
+      "zh": "引起；导致；造成"
+    },
+    "8866": {
+      "word": "occupant",
+      "zh": "占用者；占领者；居住者"
+    },
+    "8869": {
+      "word": "occurrence",
+      "zh": "出现；发生；情况（en l'occurrence：在本案中）"
+    },
+    "8880": {
+      "word": "océanique",
+      "zh": "海洋的；大洋的"
+    },
+    "8895": {
+      "word": "officiellement",
+      "zh": "正式地；官方地"
+    },
+    "8903": {
+      "word": "ogre",
+      "zh": "食人魔（童话）"
+    },
+    "8952": {
+      "word": "optimisme",
+      "zh": "乐观；乐观主义"
+    },
+    "8991": {
+      "word": "ordre",
+      "zh": "顺序；秩序；命令"
+    },
+    "9000": {
+      "word": "organigramme",
+      "zh": "组织结构图；流程图"
+    },
+    "9020": {
+      "word": "origine",
+      "zh": "起源；来源；出身"
+    },
+    "9060": {
+      "word": "outrage",
+      "zh": "侮辱；冒犯；暴行",
+      "suppressRaw": true
+    },
+    "9071": {
+      "word": "ouvre-boîte",
+      "zh": "开罐器"
     },
     "9093": {
       "word": "page",
       "zh": "页；书页；网页",
       "suppressRaw": true
     },
-    "4902": {
-      "word": "excellent",
-      "zh": "优秀的；极好的；出色的",
+    "9102": {
+      "word": "pair",
+      "zh": "同辈；同行；贵族议员；偶数"
+    },
+    "9106": {
+      "word": "paisiblement",
+      "zh": "平静地；安宁地"
+    },
+    "9116": {
+      "word": "palier",
+      "zh": "楼梯平台；阶段；轴承"
+    },
+    "9142": {
+      "word": "paniquer",
+      "zh": "惊慌；恐慌"
+    },
+    "9147": {
+      "word": "panoplie",
+      "zh": "全套装备；全套盔甲；一系列"
+    },
+    "9157": {
+      "word": "papi",
+      "zh": "爷爷；外公（口语，同 papy）"
+    },
+    "9166": {
+      "word": "par-ci",
+      "zh": "这边（par-ci par-là：到处，零星地）"
+    },
+    "9171": {
+      "word": "parachute",
+      "zh": "降落伞"
+    },
+    "9173": {
+      "word": "parachutisme",
+      "zh": "跳伞运动"
+    },
+    "9174": {
+      "word": "parade",
+      "zh": "游行；阅兵；展示；格挡"
+    },
+    "9179": {
+      "word": "paradoxal",
+      "zh": "矛盾的；悖论的；似非而是的"
+    },
+    "9180": {
+      "word": "paradoxalement",
+      "zh": "矛盾地；反常地"
+    },
+    "9181": {
+      "word": "paradoxe",
+      "zh": "悖论；自相矛盾",
       "suppressRaw": true
+    },
+    "9185": {
+      "word": "parallèlement",
+      "zh": "平行地；同时地"
+    },
+    "9186": {
+      "word": "paralyser",
+      "zh": "使瘫痪；使麻痹；阻碍"
+    },
+    "9219": {
+      "word": "parental",
+      "zh": "父母的；亲代的"
+    },
+    "9227": {
+      "word": "parfaire",
+      "zh": "完善；完成；补足"
+    },
+    "9232": {
+      "word": "parfumer",
+      "zh": "使芳香；喷香水；调味"
+    },
+    "9234": {
+      "word": "parfumeur",
+      "zh": "调香师；香水制造商"
+    },
+    "9240": {
+      "word": "parisien",
+      "zh": "巴黎人"
+    },
+    "9263": {
+      "word": "partage",
+      "zh": "分享；分配；分担"
+    },
+    "9274": {
+      "word": "participatif",
+      "zh": "参与式的；共享的"
+    },
+    "9276": {
+      "word": "participe",
+      "zh": "分词（语法）"
+    },
+    "9278": {
+      "word": "particularisme",
+      "zh": "地方特殊性；特殊主义"
+    },
+    "9286": {
+      "word": "partiellement",
+      "zh": "部分地；局部地"
+    },
+    "9296": {
+      "word": "parvis",
+      "zh": "（教堂或公共建筑）正门前的广场",
+      "suppressRaw": true
+    },
+    "9301": {
+      "word": "passage",
+      "zh": "经过；通道；段落"
+    },
+    "9318": {
+      "word": "passionnel",
+      "zh": "激情的；情欲的"
+    },
+    "9319": {
+      "word": "passionner",
+      "zh": "使着迷；激起热情"
+    },
+    "9334": {
+      "word": "paternel",
+      "zh": "父亲的；父系的"
+    },
+    "9335": {
+      "word": "paternité",
+      "zh": "父亲身份；创作权；归属"
+    },
+    "9339": {
+      "word": "patiemment",
+      "zh": "耐心地"
+    },
+    "9343": {
+      "word": "patienter",
+      "zh": "耐心等待"
+    },
+    "9366": {
+      "word": "pavaner",
+      "zh": "昂首阔步；炫耀（se pavaner）"
+    },
+    "9367": {
+      "word": "paver",
+      "zh": "铺路；铺砌",
+      "suppressRaw": true
+    },
+    "9384": {
+      "word": "peine",
+      "zh": "痛苦；困难；几乎不（à peine）；刑罚"
+    },
+    "9392": {
+      "word": "pelote",
+      "zh": "毛线团；小球；巴斯克回力球"
+    },
+    "9420": {
+      "word": "percher",
+      "zh": "栖息；在高处待着"
+    },
+    "9429": {
+      "word": "perdurer",
+      "zh": "持续；延续；长存"
+    },
+    "9436": {
+      "word": "performant",
+      "zh": "高性能的；高效的；有竞争力的"
+    },
+    "9440": {
+      "word": "permanence",
+      "zh": "持久性；常设值班；值班室"
+    },
+    "9450": {
+      "word": "perpétuer",
+      "zh": "使永存；使延续"
+    },
+    "9455": {
+      "word": "pers",
+      "zh": "蓝绿色的（书面语）"
+    },
+    "9457": {
+      "word": "persan",
+      "zh": "波斯人；波斯语"
+    },
+    "9462": {
+      "word": "personnage",
+      "zh": "人物；角色"
+    },
+    "9481": {
+      "word": "pertinence",
+      "zh": "切题；恰当；相关性"
+    },
+    "9499": {
+      "word": "petit-déjeuner",
+      "zh": "早餐"
+    },
+    "9505": {
+      "word": "petits-enfants",
+      "zh": "孙辈；孙子孙女",
+      "suppressRaw": true
+    },
+    "9508": {
+      "word": "peul",
+      "zh": "富拉尼人；富拉尼语"
+    },
+    "9511": {
+      "word": "peupler",
+      "zh": "使居住；使繁殖；聚居"
+    },
+    "9520": {
+      "word": "pharmaceutique",
+      "zh": "制药的；药学的"
+    },
+    "9538": {
+      "word": "phonétique",
+      "zh": "语音的；（拼写或转写）按发音标写的",
+      "suppressRaw": true
+    },
+    "9539": {
+      "word": "phoque",
+      "zh": "海豹"
+    },
+    "9556": {
+      "word": "physiologique",
+      "zh": "生理的；生理学的"
+    },
+    "9566": {
+      "word": "pianiste",
+      "zh": "钢琴家；钢琴演奏者"
+    },
+    "9615": {
+      "word": "pique",
+      "zh": "长矛；黑桃（扑克牌）；尖酸的话",
+      "suppressRaw": true
+    },
+    "9617": {
+      "word": "pique-niquer",
+      "zh": "野餐"
+    },
+    "9620": {
+      "word": "piqûre",
+      "zh": "叮咬；注射；打针"
+    },
+    "9622": {
+      "word": "pire",
+      "zh": "更糟的；最坏的"
+    },
+    "9623": {
+      "word": "pirogue",
+      "zh": "独木舟"
+    },
+    "9643": {
+      "word": "piéger",
+      "zh": "设陷阱捕捉；设置陷阱；诱骗"
+    },
+    "9651": {
+      "word": "placement",
+      "zh": "放置；投资；安置"
+    },
+    "9661": {
+      "word": "plaindre",
+      "zh": "同情；怜悯；抱怨（se plaindre）",
+      "suppressRaw": true
+    },
+    "9668": {
+      "word": "plaisir",
+      "zh": "快乐；乐趣；高兴"
+    },
+    "9686": {
+      "word": "planétaire",
+      "zh": "行星的；全球的"
+    },
+    "9734": {
+      "word": "pluriel",
+      "zh": "复数的；多元的"
+    },
+    "9769": {
+      "word": "poindre",
+      "zh": "出现；破晓；萌发"
+    },
+    "9787": {
+      "word": "poisson",
+      "zh": "鱼；鱼肉",
+      "suppressRaw": true
+    },
+    "9801": {
+      "word": "poliment",
+      "zh": "礼貌地；客气地"
+    },
+    "9808": {
+      "word": "politiquement",
+      "zh": "在政治上；圆滑地"
+    },
+    "9818": {
+      "word": "polonais",
+      "zh": "波兰的；波兰语的"
+    },
+    "9838": {
+      "word": "pompier",
+      "zh": "消防员"
+    },
+    "9839": {
+      "word": "pompier",
+      "zh": "学院派陈腐的；浮夸的"
+    },
+    "9856": {
+      "word": "population",
+      "zh": "人口；居民；群体"
+    },
+    "9873": {
+      "word": "porte-bonheur",
+      "zh": "护身符；吉祥物"
+    },
+    "9885": {
+      "word": "portraire",
+      "zh": "描绘；刻画（旧词）"
+    },
+    "9898": {
+      "word": "positivement",
+      "zh": "积极地；肯定地；确实地"
+    },
+    "9907": {
+      "word": "postal",
+      "zh": "邮政的；邮寄的",
+      "suppressRaw": true
+    },
+    "9913": {
+      "word": "postier",
+      "zh": "邮政职员；邮递员"
+    },
+    "9923": {
+      "word": "potable",
+      "zh": "可饮用的；还过得去的（口语）"
+    },
+    "9932": {
+      "word": "potier",
+      "zh": "陶工；制陶工人",
+      "suppressRaw": true
+    },
+    "9940": {
+      "word": "poudrer",
+      "zh": "扑粉；撒粉",
+      "suppressRaw": true
+    },
+    "9963": {
+      "word": "pourtour",
+      "zh": "周边；周围；圆周",
+      "suppressRaw": true
+    },
+    "9983": {
+      "word": "poétique",
+      "zh": "诗歌的；富有诗意的"
+    },
+    "9989": {
+      "word": "pratiquant",
+      "zh": "信徒；践行者；参与者"
+    },
+    "9992": {
+      "word": "pratiquement",
+      "zh": "实际上；几乎"
+    },
+    "9998": {
+      "word": "preneur",
+      "zh": "接手人；受让人"
+    },
+    "10007": {
+      "word": "pressentiment",
+      "zh": "预感；直觉"
+    },
+    "10015": {
+      "word": "prestation",
+      "zh": "服务；演出；补贴；给付"
     },
     "10033": {
       "word": "principal",
       "zh": "主要的；首要的",
       "suppressRaw": true
     },
-    "976": {
-      "word": "attentiste",
-      "zh": "观望的；消极等待的"
+    "10035": {
+      "word": "principalement",
+      "zh": "主要地；首要地"
     },
-    "4304": {
-      "word": "dépendant",
-      "zh": "依赖的；从属的",
+    "10041": {
+      "word": "prioritaire",
+      "zh": "优先的；享有优先权的"
+    },
+    "10045": {
+      "word": "prise",
+      "zh": "拿取；插座；服用；拍摄镜头"
+    },
+    "10057": {
+      "word": "prix",
+      "zh": "价格；代价；奖项"
+    },
+    "10059": {
+      "word": "pro",
+      "zh": "专业人士；老手（professionnel 缩写）"
+    },
+    "10068": {
+      "word": "processeur",
+      "zh": "处理器"
+    },
+    "10069": {
+      "word": "procession",
+      "zh": "游行队伍；宗教巡游"
+    },
+    "10082": {
+      "word": "procéder",
+      "zh": "着手进行；采取步骤；源于"
+    },
+    "10096": {
+      "word": "produit",
+      "zh": "产品；产物；乘积"
+    },
+    "10097": {
+      "word": "prof",
+      "zh": "老师（口语缩写）"
+    },
+    "10101": {
+      "word": "professeur",
+      "zh": "老师；教授"
+    },
+    "10123": {
+      "word": "programme",
+      "zh": "程序；计划；课程表；节目"
+    },
+    "10130": {
+      "word": "prohiber",
+      "zh": "禁止；严禁"
+    },
+    "10142": {
+      "word": "prolongement",
+      "zh": "延长；延伸；延续"
+    },
+    "10146": {
+      "word": "promenade",
+      "zh": "散步；漫步；林荫道"
+    },
+    "10147": {
+      "word": "promener",
+      "zh": "散步；遛；带……逛"
+    },
+    "10148": {
+      "word": "promeneur",
+      "zh": "散步者"
+    },
+    "10153": {
+      "word": "promis",
+      "zh": "未婚夫；已许配的人"
+    },
+    "10157": {
+      "word": "promoteur",
+      "zh": "发起人；推广者；房地产开发商"
+    },
+    "10177": {
+      "word": "proportionnel",
+      "zh": "成比例的；比例制的"
+    },
+    "10183": {
+      "word": "proprement",
+      "zh": "真正地；干净地；严格地"
+    },
+    "10184": {
+      "word": "propreté",
+      "zh": "整洁；干净"
+    },
+    "10209": {
+      "word": "protestant",
+      "zh": "新教的；新教徒的"
+    },
+    "10210": {
+      "word": "protestant",
+      "zh": "新教徒"
+    },
+    "10212": {
+      "word": "protestation",
+      "zh": "抗议；声明；反对"
+    },
+    "10227": {
+      "word": "provençal",
+      "zh": "普罗旺斯的"
+    },
+    "10231": {
+      "word": "provincial",
+      "zh": "外省人；地方居民"
+    },
+    "10237": {
+      "word": "provisoirement",
+      "zh": "暂时地；临时地"
+    },
+    "10242": {
+      "word": "proximité",
+      "zh": "邻近；附近；亲近"
+    },
+    "10244": {
+      "word": "prudemment",
+      "zh": "谨慎地；小心地"
+    },
+    "10245": {
+      "word": "prudence",
+      "zh": "谨慎；小心；审慎"
+    },
+    "10254": {
+      "word": "préalable",
+      "zh": "先决条件；前提"
+    },
+    "10255": {
+      "word": "préalable",
+      "zh": "事先的；先决的"
+    },
+    "10260": {
+      "word": "précarité",
+      "zh": "不稳定；贫困；朝不保夕"
+    },
+    "10268": {
+      "word": "précipiter",
+      "zh": "使急坠；加速；匆忙（se précipiter）",
       "suppressRaw": true
     },
-    "6803": {
-      "word": "injuste",
-      "zh": "不公正的；不公平的",
+    "10281": {
+      "word": "précéder",
+      "zh": "领先；先于；在……之前"
+    },
+    "10300": {
+      "word": "préférable",
+      "zh": "更可取的；更好的",
       "suppressRaw": true
     },
-    "8038": {
-      "word": "metteur",
-      "zh": "放置者；导演（metteur en scène）"
+    "10307": {
+      "word": "préjudice",
+      "zh": "损害；伤害；损失"
     },
-    "9998": {
-      "word": "preneur",
-      "zh": "接手人；受让人"
+    "10312": {
+      "word": "prélèvement",
+      "zh": "提取；扣款；采样"
     },
-    "12576": {
-      "word": "sécuriser",
-      "zh": "保障安全；使稳固"
+    "10313": {
+      "word": "prématurément",
+      "zh": "过早地；早产地"
     },
-    "3302": {
-      "word": "couvrir",
-      "zh": "盖；覆盖；遮住",
+    "10318": {
+      "word": "préoccupation",
+      "zh": "忧虑；关注；牵挂的事"
+    },
+    "10321": {
+      "word": "préparatif",
+      "zh": "准备；筹备（常用复数）"
+    },
+    "10331": {
+      "word": "présentateur",
+      "zh": "主持人；播音员"
+    },
+    "10339": {
+      "word": "présidence",
+      "zh": "主席职位；总统任期"
+    },
+    "10342": {
+      "word": "présidentiel",
+      "zh": "总统的；主席的"
+    },
+    "10347": {
+      "word": "prétendant",
+      "zh": "追求者；王位觊觎者；竞争者"
+    },
+    "10352": {
+      "word": "prétention",
+      "zh": "自负；奢望；主张；要求"
+    },
+    "10356": {
+      "word": "prévaloir",
+      "zh": "占优势；占上风；盛行"
+    },
+    "10370": {
+      "word": "prêter",
+      "zh": "借出；出借；赋予"
+    },
+    "10380": {
+      "word": "psychanalyste",
+      "zh": "精神分析学家"
+    },
+    "10411": {
+      "word": "pudique",
+      "zh": "害羞的；端庄的；含蓄的",
       "suppressRaw": true
+    },
+    "10437": {
+      "word": "puriste",
+      "zh": "纯粹主义者；语言纯洁派"
+    },
+    "10447": {
+      "word": "pyrénéen",
+      "zh": "比利牛斯山的"
+    },
+    "10457": {
+      "word": "pâture",
+      "zh": "牧草；饲料；牧场"
+    },
+    "10458": {
+      "word": "pâté",
+      "zh": "肉酱；肉派；街区"
+    },
+    "10463": {
+      "word": "pédagogique",
+      "zh": "教学的；教育学的"
+    },
+    "10467": {
+      "word": "pédaler",
+      "zh": "踩踏板；骑自行车",
+      "suppressRaw": true
+    },
+    "10501": {
+      "word": "périple",
+      "zh": "长途旅程；环游"
+    },
+    "10511": {
+      "word": "pétition",
+      "zh": "请愿书；联名信",
+      "suppressRaw": true
+    },
+    "10515": {
+      "word": "pétrolier",
+      "zh": "石油的"
+    },
+    "10534": {
+      "word": "qualité",
+      "zh": "质量；品质；优点"
+    },
+    "10538": {
+      "word": "quantifier",
+      "zh": "量化；定量"
     },
     "10543": {
       "word": "quart",
       "zh": "四分之一；一刻钟",
       "suppressRaw": true
+    },
+    "10547": {
+      "word": "quasi",
+      "zh": "几乎；差不多；准"
+    },
+    "10548": {
+      "word": "quasiment",
+      "zh": "几乎；差不多"
+    },
+    "10570": {
+      "word": "quiche",
+      "zh": "洛林咸派；法式咸蛋挞"
+    },
+    "10576": {
+      "word": "quinquagénaire",
+      "zh": "五十多岁的人"
+    },
+    "10578": {
+      "word": "quinzaine",
+      "zh": "约十五个；两周左右"
+    },
+    "10590": {
+      "word": "québécois",
+      "zh": "魁北克的"
+    },
+    "10591": {
+      "word": "quête",
+      "zh": "寻找；追求；募捐"
+    },
+    "10606": {
+      "word": "racial",
+      "zh": "种族的"
+    },
+    "10608": {
+      "word": "racisme",
+      "zh": "种族主义"
+    },
+    "10609": {
+      "word": "raciste",
+      "zh": "种族主义的"
+    },
+    "10610": {
+      "word": "racket",
+      "zh": "敲诈；勒索；保护费"
+    },
+    "10617": {
+      "word": "radiation",
+      "zh": "辐射；除名；注销"
+    },
+    "10659": {
+      "word": "rajouter",
+      "zh": "再添加；补充"
+    },
+    "10665": {
+      "word": "rallumer",
+      "zh": "重新点燃；再打开"
+    },
+    "10689": {
+      "word": "randonnée",
+      "zh": "徒步旅行；远足"
+    },
+    "10709": {
+      "word": "rapporteur",
+      "zh": "报告人；告密者；量角器"
+    },
+    "10716": {
+      "word": "ras",
+      "zh": "齐平的；短毛的；平的"
+    },
+    "10719": {
+      "word": "rasoir",
+      "zh": "剃须刀；无聊透顶的人（口语）"
+    },
+    "10721": {
+      "word": "rassemblement",
+      "zh": "集会；聚集；集合",
+      "suppressRaw": true
+    },
+    "10724": {
+      "word": "rassurant",
+      "zh": "令人安心的；令人放心的"
+    },
+    "10738": {
+      "word": "rattacher",
+      "zh": "重新连接；使隶属于"
+    },
+    "10743": {
+      "word": "ravage",
+      "zh": "破坏；蹂躏；摧残"
+    },
+    "10744": {
+      "word": "ravager",
+      "zh": "蹂躏；破坏；毁坏"
+    },
+    "10776": {
+      "word": "recenser",
+      "zh": "统计；普查；列举"
+    },
+    "10794": {
+      "word": "recomposer",
+      "zh": "重组；重新组合；重拨"
+    },
+    "10798": {
+      "word": "reconduire",
+      "zh": "送回；续签；连任",
+      "suppressRaw": true
+    },
+    "10801": {
+      "word": "reconnaissant",
+      "zh": "感激的；感恩的"
+    },
+    "10821": {
+      "word": "recruteur",
+      "zh": "招聘人员；招募者"
+    },
+    "10822": {
+      "word": "recréer",
+      "zh": "重新创造；重现"
+    },
+    "10829": {
+      "word": "recul",
+      "zh": "后退；退步；距离；反思余地"
+    },
+    "10834": {
+      "word": "redescendre",
+      "zh": "再下来；再次下降"
+    },
+    "10838": {
+      "word": "redevenir",
+      "zh": "重新成为；变回"
+    },
+    "10844": {
+      "word": "redonner",
+      "zh": "再给；归还"
+    },
+    "10849": {
+      "word": "redouter",
+      "zh": "畏惧；害怕；担心",
+      "suppressRaw": true
+    },
+    "10852": {
+      "word": "redécouvrir",
+      "zh": "重新发现"
+    },
+    "10861": {
+      "word": "refouler",
+      "zh": "压抑；击退；遣返"
+    },
+    "10864": {
+      "word": "refrain",
+      "zh": "副歌；叠句；老生常谈"
+    },
+    "10866": {
+      "word": "refroidissement",
+      "zh": "冷却；降温；着凉"
+    },
+    "10869": {
+      "word": "refuser",
+      "zh": "拒绝；谢绝"
+    },
+    "10872": {
+      "word": "regardant",
+      "zh": "斤斤计较的；吝啬的"
+    },
+    "10874": {
+      "word": "reggae",
+      "zh": "雷鬼音乐"
+    },
+    "10878": {
+      "word": "regrettable",
+      "zh": "令人遗憾的；可惜的"
+    },
+    "10880": {
+      "word": "regroupement",
+      "zh": "聚集；重组；合并"
+    },
+    "10885": {
+      "word": "reine",
+      "zh": "女王；王后"
+    },
+    "10887": {
+      "word": "rejaillir",
+      "zh": "溅出；喷出；波及",
+      "suppressRaw": true
+    },
+    "10893": {
+      "word": "relancer",
+      "zh": "重振；重启；再次催促；回抛"
+    },
+    "10911": {
+      "word": "religieux",
+      "zh": "宗教的；虔诚的"
+    },
+    "10912": {
+      "word": "religieux",
+      "zh": "修道士；神职人员"
+    },
+    "10915": {
+      "word": "relire",
+      "zh": "重读；校读"
+    },
+    "10923": {
+      "word": "reléguer",
+      "zh": "贬谪；降级；把……置于次要地位"
+    },
+    "10925": {
+      "word": "remariage",
+      "zh": "再婚"
+    },
+    "10926": {
+      "word": "remarier",
+      "zh": "再婚"
+    },
+    "10951": {
+      "word": "remporter",
+      "zh": "赢得；带回",
+      "suppressRaw": true
+    },
+    "10956": {
+      "word": "remédier",
+      "zh": "补救；纠正；解决"
+    },
+    "10962": {
+      "word": "renchérir",
+      "zh": "涨价；加价；变本加厉"
+    },
+    "10971": {
+      "word": "renforcement",
+      "zh": "加强；加固；增强"
+    },
+    "10988": {
+      "word": "renouvellement",
+      "zh": "更新；续期；换届"
+    },
+    "10989": {
+      "word": "renseignement",
+      "zh": "信息；情报；咨询"
+    },
+    "10990": {
+      "word": "renseigner",
+      "zh": "告知；打听（se renseigner）"
+    },
+    "10994": {
+      "word": "rentraire",
+      "zh": "织补（无缝缝合布料）"
+    },
+    "10997": {
+      "word": "rentrée",
+      "zh": "开学；复工；返回"
+    },
+    "11006": {
+      "word": "reparaître",
+      "zh": "重新出现；再版"
+    },
+    "11016": {
+      "word": "repenser",
+      "zh": "重新思考；再想"
+    },
+    "11018": {
+      "word": "replacer",
+      "zh": "放回原处；重新安置"
+    },
+    "11020": {
+      "word": "repli",
+      "zh": "褶皱；折叠处；退却",
+      "suppressRaw": true
+    },
+    "11021": {
+      "word": "replier",
+      "zh": "重新折起；撤回"
+    },
+    "11027": {
+      "word": "reposer",
+      "zh": "休息；放回；基于"
+    },
+    "11032": {
+      "word": "reprise",
+      "zh": "恢复；重新开始；翻唱；次数"
+    },
+    "11041": {
+      "word": "représenter",
+      "zh": "代表；表现；象征；演出"
+    },
+    "11056": {
+      "word": "respectif",
+      "zh": "各自的；分别的"
+    },
+    "11059": {
+      "word": "respiration",
+      "zh": "呼吸",
+      "suppressRaw": true
+    },
+    "11060": {
+      "word": "respiratoire",
+      "zh": "呼吸的"
+    },
+    "11068": {
+      "word": "ressembler",
+      "zh": "像；相似；看起来像（ressembler à）",
+      "suppressRaw": true
+    },
+    "11071": {
+      "word": "ressentir",
+      "zh": "感受到；体会到"
+    },
+    "11078": {
+      "word": "restau",
+      "zh": "餐馆；餐厅（口语缩写）"
+    },
+    "11079": {
+      "word": "restaurant",
+      "zh": "餐厅；饭店"
+    },
+    "11088": {
+      "word": "resto",
+      "zh": "餐馆；餐厅（口语缩写）"
+    },
+    "11095": {
+      "word": "retardataire",
+      "zh": "迟到者；落后者"
+    },
+    "11104": {
+      "word": "retombée",
+      "zh": "后果；影响；放射性尘埃"
+    },
+    "11106": {
+      "word": "retour",
+      "zh": "返回；回来；反馈"
+    },
+    "11109": {
+      "word": "retracer",
+      "zh": "追溯；重述；重绘"
+    },
+    "11115": {
+      "word": "retraiter",
+      "zh": "使退休；再处理"
+    },
+    "11124": {
+      "word": "revanche",
+      "zh": "报复；反败为胜；相对而言（en revanche）"
+    },
+    "11127": {
+      "word": "revendication",
+      "zh": "诉求；要求；索赔"
+    },
+    "11142": {
+      "word": "revolver",
+      "zh": "左轮手枪"
+    },
+    "11152": {
+      "word": "rhum",
+      "zh": "朗姆酒"
+    },
+    "11173": {
+      "word": "rien",
+      "zh": "什么也没有；没什么；小事"
+    },
+    "11178": {
+      "word": "rigolo",
+      "zh": "滑稽的；好玩的；古怪的"
+    },
+    "11182": {
+      "word": "rigueur",
+      "zh": "严格；严厉；严寒"
+    },
+    "11194": {
+      "word": "rite",
+      "zh": "仪式；礼仪；习俗",
+      "suppressRaw": true
+    },
+    "11203": {
+      "word": "riverain",
+      "zh": "河岸居民；邻近居民"
+    },
+    "11210": {
+      "word": "robotique",
+      "zh": "机器人技术"
+    },
+    "11226": {
+      "word": "romain",
+      "zh": "古罗马的；罗马的"
+    },
+    "11245": {
+      "word": "ronde",
+      "zh": "巡逻；圆圈舞；环法赛事路段"
+    },
+    "11259": {
+      "word": "roser",
+      "zh": "使呈玫瑰色；染红"
+    },
+    "11261": {
+      "word": "rosier",
+      "zh": "玫瑰丛；月季树"
+    },
+    "11273": {
+      "word": "rougeâtre",
+      "zh": "微红的；带红色的",
+      "suppressRaw": true
+    },
+    "11283": {
+      "word": "roumain",
+      "zh": "罗马尼亚的"
+    },
+    "11287": {
+      "word": "route",
+      "zh": "公路；路线；路途"
+    },
+    "11290": {
+      "word": "routier",
+      "zh": "公路的；道路运输的"
+    },
+    "11294": {
+      "word": "roux",
+      "zh": "红褐色的；棕红色的（尤指头发）"
+    },
+    "11322": {
+      "word": "ruser",
+      "zh": "耍花招；使用计谋",
+      "suppressRaw": true
+    },
+    "11328": {
+      "word": "ruée",
+      "zh": "蜂拥；抢购；淘金热",
+      "suppressRaw": true
+    },
+    "11339": {
+      "word": "règne",
+      "zh": "统治时期；王朝；领域"
+    },
+    "11340": {
+      "word": "ré",
+      "zh": "D 音（音乐唱名 Re）"
+    },
+    "11348": {
+      "word": "réadaptation",
+      "zh": "康复；重新适应"
+    },
+    "11351": {
+      "word": "réagir",
+      "zh": "作出反应；起化学反应"
+    },
+    "11356": {
+      "word": "réaliser",
+      "zh": "实现；完成；意识到；执导"
+    },
+    "11360": {
+      "word": "réaménager",
+      "zh": "重新装修；重新规划；重组"
+    },
+    "11362": {
+      "word": "réapparaître",
+      "zh": "再次出现"
+    },
+    "11363": {
+      "word": "réapprendre",
+      "zh": "重新学习"
+    },
+    "11399": {
+      "word": "récurrent",
+      "zh": "反复出现的；周期性的；复发的"
+    },
+    "11409": {
+      "word": "réduit",
+      "zh": "缩小的；减少的；有限的"
+    },
+    "11415": {
+      "word": "réflexe",
+      "zh": "反射；条件反射；本能反应"
+    },
+    "11437": {
+      "word": "région",
+      "zh": "地区；区域；大区"
+    },
+    "11439": {
+      "word": "régir",
+      "zh": "支配；管理；统治"
+    },
+    "11442": {
+      "word": "réglementation",
+      "zh": "法规；规章制度；管制"
+    },
+    "11443": {
+      "word": "réglementer",
+      "zh": "制定规章；管制；规范",
+      "suppressRaw": true
+    },
+    "11466": {
+      "word": "réintroduire",
+      "zh": "重新引入；重新放归"
+    },
+    "11470": {
+      "word": "réjouir",
+      "zh": "使高兴；感到欣喜（se réjouir）",
+      "suppressRaw": true
+    },
+    "11485": {
+      "word": "réparateur",
+      "zh": "修复的；恢复精力的"
+    },
+    "11486": {
+      "word": "réparation",
+      "zh": "修理；赔偿"
+    },
+    "11493": {
+      "word": "répertorier",
+      "zh": "编目；登记；收录"
+    },
+    "11498": {
+      "word": "répondeur",
+      "zh": "电话语音信箱；自动答录机"
+    },
+    "11500": {
+      "word": "réponse",
+      "zh": "回答；回复；答案"
+    },
+    "11507": {
+      "word": "républicain",
+      "zh": "共和的；共和国的"
+    },
+    "11512": {
+      "word": "réputer",
+      "zh": "认为；公认为；被视作"
+    },
+    "11546": {
+      "word": "résulter",
+      "zh": "由……引起；产生……结果"
+    },
+    "11560": {
+      "word": "rétif",
+      "zh": "倔强的；不驯服的；抗拒的",
+      "suppressRaw": true
+    },
+    "11571": {
+      "word": "réussir",
+      "zh": "成功；做到；考试及格"
+    },
+    "11588": {
+      "word": "révolutionner",
+      "zh": "彻底变革；使……革命化"
+    },
+    "11589": {
+      "word": "révélateur",
+      "zh": "揭示性的；说明问题的"
+    },
+    "11602": {
+      "word": "rêver",
+      "zh": "做梦；梦想"
+    },
+    "11611": {
+      "word": "sabbatique",
+      "zh": "学术休假的；安息日的"
+    },
+    "11627": {
+      "word": "sacrement",
+      "zh": "圣礼（基督教）"
+    },
+    "11662": {
+      "word": "salarier",
+      "zh": "雇佣并付薪",
+      "suppressRaw": true
+    },
+    "11674": {
+      "word": "salsa",
+      "zh": "萨尔萨舞（或音乐）；墨西哥辣酱"
+    },
+    "11682": {
+      "word": "sanction",
+      "zh": "制裁；处罚；批准"
+    },
+    "11685": {
+      "word": "sandwich",
+      "zh": "三明治"
+    },
+    "11691": {
+      "word": "sanguin",
+      "zh": "血液的；血缘的；多血质的"
+    },
+    "11703": {
+      "word": "santé",
+      "zh": "健康；干杯（à votre santé）"
+    },
+    "11708": {
+      "word": "sapin",
+      "zh": "冷杉；圣诞树",
+      "suppressRaw": true
+    },
+    "11712": {
+      "word": "sardine",
+      "zh": "沙丁鱼",
+      "suppressRaw": true
+    },
+    "11718": {
+      "word": "satirique",
+      "zh": "讽刺的；讽刺文学的"
+    },
+    "11719": {
+      "word": "satisfaction",
+      "zh": "满意；满足感"
+    },
+    "11731": {
+      "word": "saumon",
+      "zh": "三文鱼；鲑鱼"
+    },
+    "11735": {
+      "word": "saurer",
+      "zh": "熏制（鱼等）"
+    },
+    "11746": {
+      "word": "sauver",
+      "zh": "拯救；挽救；保存"
+    },
+    "11754": {
+      "word": "savoir",
+      "zh": "知识；学问",
+      "suppressRaw": true
+    },
+    "11767": {
+      "word": "scander",
+      "zh": "有节奏地朗诵；高呼口号"
+    },
+    "11768": {
+      "word": "scandinave",
+      "zh": "斯堪的纳维亚的；北欧的"
+    },
+    "11784": {
+      "word": "scientifiquement",
+      "zh": "科学地"
+    },
+    "11793": {
+      "word": "scolarité",
+      "zh": "学业；就学期间；学费"
+    },
+    "11794": {
+      "word": "scoop",
+      "zh": "独家新闻"
+    },
+    "11802": {
+      "word": "sculpteur",
+      "zh": "雕塑家"
+    },
+    "11814": {
+      "word": "seconder",
+      "zh": "协助；支持；辅助",
+      "suppressRaw": true
+    },
+    "11855": {
+      "word": "sensibiliser",
+      "zh": "使敏感；提高……的意识"
+    },
+    "11858": {
+      "word": "sensiblement",
+      "zh": "明显地；大致；感人地"
+    },
+    "11862": {
+      "word": "sensuel",
+      "zh": "感官的；性感的；肉欲的"
+    },
+    "11894": {
+      "word": "service",
+      "zh": "服务；部门；帮忙（rendre service）"
+    },
+    "11895": {
+      "word": "serviette",
+      "zh": "餐巾；毛巾；公文包",
+      "suppressRaw": true
+    },
+    "11898": {
+      "word": "session",
+      "zh": "会议；届；会期；考试季",
+      "suppressRaw": true
+    },
+    "11911": {
+      "word": "sexualité",
+      "zh": "性；性行为；性取向",
+      "suppressRaw": true
+    },
+    "11951": {
+      "word": "silence",
+      "zh": "沉默；寂静；安静",
+      "suppressRaw": true
+    },
+    "11972": {
+      "word": "simulation",
+      "zh": "模拟；仿真；假装"
+    },
+    "11983": {
+      "word": "singulièrement",
+      "zh": "特别地；异常地；奇特的是"
+    },
+    "11994": {
+      "word": "site",
+      "zh": "网站；地点；遗址"
+    },
+    "11995": {
+      "word": "situation",
+      "zh": "情况；处境；地理位置"
+    },
+    "11996": {
+      "word": "situer",
+      "zh": "位于；定位；放置"
+    },
+    "12005": {
+      "word": "smoking",
+      "zh": "无尾礼服；晚礼服"
+    },
+    "12010": {
+      "word": "sociabilité",
+      "zh": "合群性；社交能力"
+    },
+    "12013": {
+      "word": "socialement",
+      "zh": "在社会上"
+    },
+    "12017": {
+      "word": "socialiste",
+      "zh": "社会主义的；社会党的"
+    },
+    "12021": {
+      "word": "socioculturel",
+      "zh": "社会文化的"
+    },
+    "12023": {
+      "word": "sociologique",
+      "zh": "社会学的"
+    },
+    "12041": {
+      "word": "soixantaine",
+      "zh": "六十左右；六十岁左右"
+    },
+    "12049": {
+      "word": "soleil",
+      "zh": "太阳；阳光"
+    },
+    "12051": {
+      "word": "solennellement",
+      "zh": "庄严地；隆重地；正式地"
+    },
+    "12053": {
+      "word": "solidaire",
+      "zh": "团结互助的；连带的"
+    },
+    "12058": {
+      "word": "solidité",
+      "zh": "坚固；稳固；可靠"
+    },
+    "12087": {
+      "word": "songer",
+      "zh": "考虑；想到；梦见",
+      "suppressRaw": true
+    },
+    "12096": {
+      "word": "sophistiqué",
+      "zh": "精密复杂的；精致考究的；矫揉造作的"
+    },
+    "12101": {
+      "word": "sors",
+      "zh": "未换羽的幼鹰（驯鹰术语）"
+    },
+    "12112": {
+      "word": "sou",
+      "zh": "苏（旧法币小额硬币）；零钱"
+    },
+    "12117": {
+      "word": "soucier",
+      "zh": "使担忧；关心（se soucier）"
+    },
+    "12135": {
+      "word": "souhaiter",
+      "zh": "希望；祝愿"
+    },
+    "12163": {
+      "word": "sourire",
+      "zh": "微笑"
+    },
+    "12187": {
+      "word": "soustraction",
+      "zh": "减法；减去；窃取"
+    },
+    "12198": {
+      "word": "soviétique",
+      "zh": "苏联的；苏维埃的",
+      "suppressRaw": true
+    },
+    "12225": {
+      "word": "spontanément",
+      "zh": "自发地；自然而然地"
+    },
+    "12235": {
+      "word": "spécialiser",
+      "zh": "使专业化；专门从事（se spécialiser）"
+    },
+    "12238": {
+      "word": "spécificité",
+      "zh": "特性；独特性；特异度"
+    },
+    "12241": {
+      "word": "spécifiquement",
+      "zh": "专门地；具体地；特定地"
+    },
+    "12248": {
+      "word": "square",
+      "zh": "街心小花园；广场绿地"
+    },
+    "12298": {
+      "word": "store",
+      "zh": "百叶窗；卷帘；遮阳篷"
+    },
+    "12309": {
+      "word": "stresser",
+      "zh": "使感到压力；紧张"
+    },
+    "12311": {
+      "word": "strictement",
+      "zh": "严格地；绝对地"
+    },
+    "12315": {
+      "word": "structurer",
+      "zh": "使结构化；组织；构建"
+    },
+    "12317": {
+      "word": "studio",
+      "zh": "单间公寓；工作室；演播室"
+    },
+    "12323": {
+      "word": "stupéfaire",
+      "zh": "使惊呆；使目瞪口呆"
+    },
+    "12341": {
+      "word": "subjectivité",
+      "zh": "主观性"
+    },
+    "12345": {
+      "word": "sublimer",
+      "zh": "升华；使崇高化"
+    },
+    "12370": {
+      "word": "succomber",
+      "zh": "屈服；抵挡不住；因……而死"
+    },
+    "12374": {
+      "word": "succès",
+      "zh": "成功；成就"
+    },
+    "12379": {
+      "word": "sucrer",
+      "zh": "加糖；使变甜"
+    },
+    "12391": {
+      "word": "suffisamment",
+      "zh": "足够地；充分地",
+      "suppressRaw": true
+    },
+    "12399": {
+      "word": "suicider",
+      "zh": "自杀（se suicider）"
+    },
+    "12411": {
+      "word": "sultan",
+      "zh": "苏丹（伊斯兰君主称号）"
+    },
+    "12430": {
+      "word": "supplice",
+      "zh": "酷刑；折磨"
+    },
+    "12457": {
+      "word": "surcoût",
+      "zh": "额外费用；超支"
+    },
+    "12458": {
+      "word": "surcroît",
+      "zh": "增加；额外（de surcroît：此外）"
+    },
+    "12464": {
+      "word": "surfer",
+      "zh": "冲浪；网上冲浪"
+    },
+    "12465": {
+      "word": "surgeler",
+      "zh": "速冻；深冷保鲜"
+    },
+    "12477": {
+      "word": "surnommer",
+      "zh": "给……起绰号；被称为"
+    },
+    "12489": {
+      "word": "sursauter",
+      "zh": "吓一跳；猛地惊起"
+    },
+    "12519": {
+      "word": "suédois",
+      "zh": "瑞典的"
+    },
+    "12535": {
+      "word": "sympathiser",
+      "zh": "投缘；产生好感；同情"
+    },
+    "12545": {
+      "word": "synchroniser",
+      "zh": "使同步"
+    },
+    "12548": {
+      "word": "syndical",
+      "zh": "工会的"
+    },
+    "12558": {
+      "word": "synthèse",
+      "zh": "综合；合成；概要"
+    },
+    "12564": {
+      "word": "systématiquement",
+      "zh": "系统地；一贯地；总是"
+    },
+    "12565": {
+      "word": "sœur",
+      "zh": "姐妹；姐姐；妹妹"
+    },
+    "12576": {
+      "word": "sécuriser",
+      "zh": "保障安全；使稳固"
+    },
+    "12581": {
+      "word": "sédentarité",
+      "zh": "久坐不动；定居生活"
+    },
+    "12601": {
+      "word": "sénéchal",
+      "zh": "王室管家；封建司法官（历史）"
+    },
+    "12615": {
+      "word": "sérieusement",
+      "zh": "严肃地；认真地；严重地",
+      "suppressRaw": true
+    },
+    "12664": {
+      "word": "tambourin",
+      "zh": "小手鼓；长鼓"
+    },
+    "12674": {
+      "word": "tantôt",
+      "zh": "一会儿后；刚才；有时（tantôt… tantôt…）"
+    },
+    "12681": {
+      "word": "tapisserie",
+      "zh": "挂毯；壁纸"
+    },
+    "12693": {
+      "word": "tarte",
+      "zh": "果馅饼；挞"
+    },
+    "12695": {
+      "word": "tartine",
+      "zh": "抹酱面包片"
+    },
+    "12703": {
+      "word": "tauromachie",
+      "zh": "斗牛；斗牛术"
+    },
+    "12707": {
+      "word": "taxer",
+      "zh": "征税；指责（taxer de）"
+    },
+    "12722": {
+      "word": "technologique",
+      "zh": "技术的；科技的"
+    },
+    "12724": {
+      "word": "tee-shirt",
+      "zh": "T恤衫"
+    },
+    "12735": {
+      "word": "tempo",
+      "zh": "节奏；速度（音乐）"
+    },
+    "12738": {
+      "word": "temporel",
+      "zh": "时间的；世俗的；暂时的"
+    },
+    "12744": {
+      "word": "tenant",
+      "zh": "卫冕者；相关方（les tenants et aboutissants）"
+    },
+    "12749": {
+      "word": "tendrement",
+      "zh": "温柔地；深情地"
+    },
+    "12761": {
+      "word": "tentative",
+      "zh": "尝试；企图"
+    },
+    "12787": {
+      "word": "terrifier",
+      "zh": "使惊恐；吓坏"
+    },
+    "12789": {
+      "word": "territorial",
+      "zh": "领土的；地方的"
+    },
+    "12791": {
+      "word": "terroriser",
+      "zh": "恐吓；使处于恐怖之中"
+    },
+    "12795": {
+      "word": "tertiaire",
+      "zh": "第三产业的；第三纪的"
+    },
+    "12815": {
+      "word": "thématique",
+      "zh": "主题集合；专题"
+    },
+    "12816": {
+      "word": "thématique",
+      "zh": "主题的；专题的"
+    },
+    "12820": {
+      "word": "théorique",
+      "zh": "理论的；空想的"
+    },
+    "12825": {
+      "word": "thérapeutique",
+      "zh": "治疗的；疗法的"
+    },
+    "12828": {
+      "word": "théâtral",
+      "zh": "戏剧的；夸张做作的"
+    },
+    "12829": {
+      "word": "théâtre",
+      "zh": "剧院；戏剧"
+    },
+    "12839": {
+      "word": "tilleul",
+      "zh": "椴树；椴花茶",
+      "suppressRaw": true
+    },
+    "12843": {
+      "word": "timidement",
+      "zh": "胆怯地；羞怯地"
+    },
+    "12853": {
+      "word": "tire-bouchon",
+      "zh": "开瓶器；螺旋状物"
+    },
+    "12869": {
+      "word": "toast",
+      "zh": "烤面包片；祝酒词"
+    },
+    "12877": {
+      "word": "toilette",
+      "zh": "梳洗；打扮；洗手间（常用复数）"
+    },
+    "12893": {
+      "word": "tombée",
+      "zh": "降临；落下（à la tombée de la nuit 夜幕降临）"
+    },
+    "12896": {
+      "word": "tommy",
+      "zh": "汤米（常见人名）"
+    },
+    "12903": {
+      "word": "tonka",
+      "zh": "零陵香豆（fève tonka）"
+    },
+    "12919": {
+      "word": "torero",
+      "zh": "斗牛士"
+    },
+    "12954": {
+      "word": "tourne",
+      "zh": "翻页；接续页"
+    },
+    "12960": {
+      "word": "tournée",
+      "zh": "巡回演出；巡视；一轮敬酒"
+    },
+    "12966": {
+      "word": "tout",
+      "zh": "全部；一切；整体"
+    },
+    "12994": {
+      "word": "trafic",
+      "zh": "交通；走私；非法交易"
+    },
+    "13010": {
+      "word": "trajectoire",
+      "zh": "轨迹；弹道；人生历程"
+    },
+    "13017": {
+      "word": "tramway",
+      "zh": "有轨电车"
+    },
+    "13019": {
+      "word": "tranche",
+      "zh": "切片；一薄片；部分；阶段",
+      "suppressRaw": true
+    },
+    "13030": {
+      "word": "transcrire",
+      "zh": "抄写；转录；转写",
+      "suppressRaw": true
+    },
+    "13046": {
+      "word": "transmissible",
+      "zh": "可传播的；可转让的；可遗传的"
+    },
+    "13060": {
+      "word": "transversal",
+      "zh": "横向的；横切的",
+      "suppressRaw": true
+    },
+    "13072": {
+      "word": "travers",
+      "zh": "横向；宽；毛病（à travers 穿过）"
+    },
+    "13074": {
+      "word": "traverser",
+      "zh": "穿过；横渡；经历"
+    },
+    "13082": {
+      "word": "traîne",
+      "zh": "裙摆；拖曳（en traîne）"
+    },
+    "13083": {
+      "word": "traîneau",
+      "zh": "雪橇"
+    },
+    "13085": {
+      "word": "traître",
+      "zh": "叛徒；背叛者",
+      "suppressRaw": true
+    },
+    "13086": {
+      "word": "traître",
+      "zh": "背叛的；阴险的",
+      "suppressRaw": true
+    },
+    "13097": {
+      "word": "trentaine",
+      "zh": "三十左右；大约三十"
+    },
+    "13099": {
+      "word": "trentenaire",
+      "zh": "三十年的；三十周年纪念的"
+    },
+    "13111": {
+      "word": "tricolore",
+      "zh": "三色的；法国三色旗的"
+    },
+    "13121": {
+      "word": "triomphant",
+      "zh": "胜利的；洋洋得意的",
+      "suppressRaw": true
+    },
+    "13122": {
+      "word": "triomphe",
+      "zh": "胜利；凯旋",
+      "suppressRaw": true
+    },
+    "13126": {
+      "word": "tripler",
+      "zh": "增加到三倍；增至三倍"
+    },
+    "13159": {
+      "word": "tropical",
+      "zh": "热带的"
+    },
+    "13161": {
+      "word": "trotter",
+      "zh": "小跑；快步走；萦绕心头"
+    },
+    "13165": {
+      "word": "troublant",
+      "zh": "令人不安的；令人心神不宁的"
+    },
+    "13170": {
+      "word": "troupe",
+      "zh": "军队；剧团；一群人",
+      "suppressRaw": true
+    },
+    "13171": {
+      "word": "troupeau",
+      "zh": "兽群；畜群",
+      "suppressRaw": true
+    },
+    "13177": {
+      "word": "truffe",
+      "zh": "松露；狗鼻子"
+    },
+    "13178": {
+      "word": "truffer",
+      "zh": "加松露；塞满；充满"
+    },
+    "13179": {
+      "word": "truite",
+      "zh": "鳟鱼",
+      "suppressRaw": true
+    },
+    "13188": {
+      "word": "tsar",
+      "zh": "沙皇"
+    },
+    "13201": {
+      "word": "tuilerie",
+      "zh": "瓦厂；砖瓦厂"
+    },
+    "13206": {
+      "word": "tunisien",
+      "zh": "突尼斯的"
+    },
+    "13210": {
+      "word": "turbulent",
+      "zh": "调皮的；喧闹的；湍急的",
+      "suppressRaw": true
+    },
+    "13222": {
+      "word": "typer",
+      "zh": "使具有典型特征；定型"
+    },
+    "13225": {
+      "word": "typiquement",
+      "zh": "典型地；特有地"
+    },
+    "13239": {
+      "word": "télécommunication",
+      "zh": "电信；远程通信"
+    },
+    "13247": {
+      "word": "téléphonie",
+      "zh": "电话通信；电话系统"
+    },
+    "13248": {
+      "word": "téléphonique",
+      "zh": "电话的"
+    },
+    "13251": {
+      "word": "téléspectateur",
+      "zh": "电视观众"
+    },
+    "13252": {
+      "word": "téléviser",
+      "zh": "电视转播；播映"
+    },
+    "13254": {
+      "word": "télévision",
+      "zh": "电视；电视机"
+    },
+    "13255": {
+      "word": "télévisuel",
+      "zh": "电视的"
+    },
+    "13262": {
+      "word": "ténèbre",
+      "zh": "黑暗；幽暗（常用复数 ténèbres）"
+    },
+    "13288": {
+      "word": "unanimité",
+      "zh": "全体一致；一致同意"
+    },
+    "13309": {
+      "word": "urbain",
+      "zh": "城市的；都市的"
+    },
+    "13332": {
+      "word": "ut",
+      "zh": "C音（音乐唱名 do 的旧称）"
+    },
+    "13352": {
+      "word": "vaccination",
+      "zh": "接种疫苗"
+    },
+    "13372": {
+      "word": "val",
+      "zh": "山谷；溪谷（文学用语）"
+    },
+    "13392": {
+      "word": "vanillé",
+      "zh": "香草味的"
+    },
+    "13393": {
+      "word": "vaniteux",
+      "zh": "虚荣的；爱慕虚荣的"
+    },
+    "13429": {
+      "word": "vendre",
+      "zh": "卖；出售"
+    },
+    "13434": {
+      "word": "venger",
+      "zh": "为……报仇；复仇",
+      "suppressRaw": true
+    },
+    "13451": {
+      "word": "verdure",
+      "zh": "绿意；绿色植物"
+    },
+    "13499": {
+      "word": "vestimentaire",
+      "zh": "服装的；衣着的"
+    },
+    "13500": {
+      "word": "veuf",
+      "zh": "丧偶的；鳏夫（或寡妇）",
+      "suppressRaw": true
+    },
+    "13501": {
+      "word": "vexer",
+      "zh": "惹恼；使不快；伤自尊",
+      "suppressRaw": true
+    },
+    "13513": {
+      "word": "vicomte",
+      "zh": "子爵"
+    },
+    "13532": {
+      "word": "vieillissant",
+      "zh": "日渐衰老的；老化的"
+    },
+    "13548": {
+      "word": "vignoble",
+      "zh": "葡萄园；葡萄产区"
+    },
+    "13559": {
+      "word": "vin",
+      "zh": "葡萄酒；红酒"
+    },
+    "13562": {
+      "word": "vingtaine",
+      "zh": "二十来个；大约二十"
+    },
+    "13579": {
+      "word": "viril",
+      "zh": "男性的；有男子气概的；阳刚的",
+      "suppressRaw": true
+    },
+    "13593": {
+      "word": "visiblement",
+      "zh": "明显地；显然地"
+    },
+    "13598": {
+      "word": "visite",
+      "zh": "拜访；参观；探视"
+    },
+    "13599": {
+      "word": "visiter",
+      "zh": "参观；游览；探访"
+    },
+    "13603": {
+      "word": "visuel",
+      "zh": "视觉的"
+    },
+    "13604": {
+      "word": "visée",
+      "zh": "瞄准；意图；目标"
+    },
+    "13605": {
+      "word": "vit",
+      "zh": "阴茎（旧称）"
+    },
+    "13617": {
+      "word": "vitro",
+      "zh": "体外；玻璃器皿内（in vitro）"
+    },
+    "13622": {
+      "word": "vivement",
+      "zh": "热烈地；迫切地；猛烈地"
+    },
+    "13630": {
+      "word": "vocation",
+      "zh": "天职；志向；召唤"
+    },
+    "13633": {
+      "word": "vogue",
+      "zh": "流行；风靡；时尚",
+      "suppressRaw": true
+    },
+    "13648": {
+      "word": "voiturer",
+      "zh": "用车运送；运载"
+    },
+    "13660": {
+      "word": "volcanique",
+      "zh": "火山的"
+    },
+    "13662": {
+      "word": "volet",
+      "zh": "百叶窗；板块；部分"
+    },
+    "13677": {
+      "word": "volupté",
+      "zh": "肉体欢愉；极度愉悦"
+    },
+    "13688": {
+      "word": "vouvoyer",
+      "zh": "对……使用敬称 vous"
+    },
+    "13716": {
+      "word": "végétal",
+      "zh": "植物的；植物性的",
+      "suppressRaw": true
+    },
+    "13717": {
+      "word": "végétal",
+      "zh": "植物",
+      "suppressRaw": true
+    },
+    "13739": {
+      "word": "vêtement",
+      "zh": "衣服；服装"
+    },
+    "13740": {
+      "word": "vêtir",
+      "zh": "给……穿衣；穿着",
+      "suppressRaw": true
+    },
+    "13751": {
+      "word": "xénophobe",
+      "zh": "仇外的；排外的"
+    },
+    "13764": {
+      "word": "zoo",
+      "zh": "动物园"
+    },
+    "13766": {
+      "word": "zoé",
+      "zh": "佐伊（法语常见女性人名）"
+    },
+    "13771": {
+      "word": "œil",
+      "zh": "眼睛；目光"
+    },
+    "13775": {
+      "word": "oeuvre",
+      "zh": "作品；著作；工程"
+    },
+    "13776": {
+      "word": "oeuvrer",
+      "zh": "致力于；努力工作"
+    },
+    "13800": {
+      "word": "écarquiller",
+      "zh": "睁大（眼睛）",
+      "suppressRaw": true
+    },
+    "13844": {
+      "word": "écologiste",
+      "zh": "生态主义的；环保主义的"
+    },
+    "13860": {
+      "word": "écoutant",
+      "zh": "听众；倾听者"
+    },
+    "13877": {
+      "word": "écu",
+      "zh": "盾徽；法国古银币"
+    },
+    "13887": {
+      "word": "édit",
+      "zh": "法令；敕令",
+      "suppressRaw": true
+    },
+    "13895": {
+      "word": "éducatif",
+      "zh": "教育的；有教育意义的"
+    },
+    "13903": {
+      "word": "égalitaire",
+      "zh": "平等主义的；追求平等的"
+    },
+    "13917": {
+      "word": "égyptien",
+      "zh": "埃及的"
+    },
+    "13925": {
+      "word": "élancer",
+      "zh": "猛冲；刺痛",
+      "suppressRaw": true
+    },
+    "13933": {
+      "word": "électoral",
+      "zh": "选举的；选民的"
+    },
+    "13942": {
+      "word": "électromagnétique",
+      "zh": "电磁的"
+    },
+    "13966": {
+      "word": "élu",
+      "zh": "当选者；民选代表；天选之人"
+    },
+    "13970": {
+      "word": "élève",
+      "zh": "学生（中小学生）"
+    },
+    "13987": {
+      "word": "émergent",
+      "zh": "新兴的；显露的；出射的"
+    },
+    "13989": {
+      "word": "émerveillement",
+      "zh": "惊叹；赞叹"
+    },
+    "13990": {
+      "word": "émerveiller",
+      "zh": "使惊叹；使着迷"
+    },
+    "13995": {
+      "word": "émigration",
+      "zh": "移居国外；移民出境"
+    },
+    "14019": {
+      "word": "énoncer",
+      "zh": "阐述；陈述；表达"
+    },
+    "14024": {
+      "word": "éolien",
+      "zh": "风力的；风能的"
+    },
+    "14038": {
+      "word": "épauler",
+      "zh": "支持；协助；把枪托抵肩",
+      "suppressRaw": true
+    },
+    "14039": {
+      "word": "épeler",
+      "zh": "拼读；逐字母拼写"
+    },
+    "14048": {
+      "word": "épicer",
+      "zh": "加香料调味"
+    },
+    "14050": {
+      "word": "épicier",
+      "zh": "杂货店老板；市侩小气的人"
+    },
+    "14053": {
+      "word": "épidémiologique",
+      "zh": "流行病学的"
+    },
+    "14071": {
+      "word": "époque",
+      "zh": "时代；时期"
+    },
+    "14077": {
+      "word": "épouvanter",
+      "zh": "使惊骇；吓坏"
+    },
+    "14094": {
+      "word": "équatorial",
+      "zh": "赤道的"
+    },
+    "14153": {
+      "word": "étoffe",
+      "zh": "布料；衣料；素质",
+      "suppressRaw": true
+    },
+    "14178": {
+      "word": "étrenne",
+      "zh": "新年礼物（常用复数）；首次使用"
+    },
+    "14208": {
+      "word": "éveil",
+      "zh": "苏醒；觉醒；启蒙"
+    },
+    "14212": {
+      "word": "éventuel",
+      "zh": "可能的；也许会发生的"
+    },
+    "14213": {
+      "word": "éventuel",
+      "zh": "条件式（语法）"
+    },
+    "14228": {
+      "word": "événement",
+      "zh": "事件；大事；活动"
+    },
+    "14233": {
+      "word": "île",
+      "zh": "岛；岛屿"
     }
   }
 }

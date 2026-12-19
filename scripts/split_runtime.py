@@ -9,7 +9,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from runtime_graph import RUNTIME_PATH
+from runtime_graph import RUNTIME_PATH, extract_const
 
 BUCKETS = 64
 
@@ -45,6 +45,20 @@ def browser_assets(runtime_path: Path = RUNTIME_PATH) -> dict[Path, bytes]:
         f"{updated}\nconst GRAPH_SENSE_BUCKETS={BUCKETS};\n"
         f"const GRAPH_SENSE_FILES={manifest};\nconst GRAPH_SENSE_MASK={bitset};\n"
     ).encode("utf-8")
+    core_payload = {
+        "meta": extract_const(core, "GRAPH_META", "GRAPH_NODES"),
+        "nodes": extract_const(core, "GRAPH_NODES", "GRAPH_LINKS"),
+        "links": extract_const(core, "GRAPH_LINKS", "GRAPH_OFFICIAL_EDGES"),
+        "official_edges": json.loads(
+            core.partition("\nconst GRAPH_OFFICIAL_EDGES=")[2].strip().removesuffix(";")
+        ),
+        "sense_buckets": BUCKETS,
+        "sense_files": {str(k): v for k, v in lookup.items()},
+        "sense_mask": base64.b64encode(mask).decode("ascii"),
+    }
+    assets[Path("graph-core.json")] = json.dumps(
+        core_payload, ensure_ascii=False, separators=(",", ":")
+    ).encode("utf-8")
     return assets
 
 
@@ -69,7 +83,8 @@ def main() -> None:
         target = RUNTIME_PATH.parent / relative
         if not target.is_file() or target.read_bytes() != expected:
             raise SystemExit(f"browser data missing or stale: {relative}")
-    print(json.dumps({"ok": True, "sense_buckets": len(assets)-1}))
+    sense_buckets = sum(1 for relative in assets if relative.parent.name == "graph-senses")
+    print(json.dumps({"ok": True, "sense_buckets": sense_buckets}))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,133 @@
+{
+  "verified_at": "2026-12-10",
+  "category_count": 6,
+  "rule_count": 17,
+  "linguistic_constraints_enforced": [
+    "Strict VER->NOM POS guard on suffix:-ion, suffix:-ment-nom, suffix:-age",
+    "Strict VER->ADJ POS guard on suffix:-able; excluded suppletive/shifted pairs (faute|coupable, toucher|tangible, compter|comptable, aimer|aimable)",
+    "Strict ADJ->NOM POS guard on suffix:-ité and suffix:-esse; excluded suppletive/shifted pairs (aveugle|cécité, vide|vacuité, égal|équité, publier|publicité, parent|parenté)",
+    "Excluded 12 semantic-drift -ment adverbs (actuellement, justement, carrément, forcément, décidément, sensiblement, pratiquement, proprement, singulièrement, présentement, dernièrement, chèrement) from transparent manner-adverb synthesis",
+    "Removed hardcoded pitfall count so UI dynamically reflects familyInsights shifted/opaque entries"
+  ],
+  "rules": [
+    {
+      "id": "suffix:-ion",
+      "badge": "-tion / -ion",
+      "zh": "动词变“做这件事的动作或结果”",
+      "fr": "Verbe → nom d’action ou de résultat",
+      "highlighted_node_count": 708
+    },
+    {
+      "id": "suffix:-ment-nom",
+      "badge": "动词 + -ment",
+      "zh": "动词 + -ment 变阳性名词（易与副词混淆）",
+      "fr": "Verbe + -ment → nom masculin",
+      "highlighted_node_count": 262
+    },
+    {
+      "id": "suffix:-age",
+      "badge": "-age",
+      "zh": "动词变具体操作、过程或结果",
+      "fr": "Verbe → opération ou résultat (-age)",
+      "highlighted_node_count": 86
+    },
+    {
+      "id": "suffix:-eur",
+      "badge": "-eur / -euse",
+      "zh": "表示“做这件事的人或机器/工具”",
+      "fr": "Celui qui agit ou l’appareil (-eur)",
+      "highlighted_node_count": 231
+    },
+    {
+      "id": "suffix:-ier-iste",
+      "badge": "-ier / -iste",
+      "zh": "行业从业者、专才或容器",
+      "fr": "Métier, spécialiste ou contenant (-ier / -iste)",
+      "highlighted_node_count": 235
+    },
+    {
+      "id": "suffix:-able",
+      "badge": "-able / -ible",
+      "zh": "动词 + -able =“可以被……的 / 值得……的”",
+      "fr": "Verbe → « qui peut être … » (-able)",
+      "highlighted_node_count": 86
+    },
+    {
+      "id": "suffix:-eux",
+      "badge": "-eux / -euse",
+      "zh": "充满某种事物或特质的形容词",
+      "fr": "Plein de, caractérisé par (-eux)",
+      "highlighted_node_count": 92
+    },
+    {
+      "id": "suffix:-rel",
+      "badge": "-ique / -al / -el",
+      "zh": "“与……相关的 / 属于……领域的”",
+      "fr": "Adjectifs relationnels (-ique / -al / -el)",
+      "highlighted_node_count": 454
+    },
+    {
+      "id": "suffix:-ité",
+      "badge": "-ité / -té",
+      "zh": "把“……的”形容词抽成“……性 / 这件事”",
+      "fr": "Adjectif → nom féminin de qualité (-ité)",
+      "highlighted_node_count": 287
+    },
+    {
+      "id": "suffix:-esse",
+      "badge": "-esse / -eur",
+      "zh": "另一组形容词变性质名词的常用词尾",
+      "fr": "Autres noms de qualité (-esse / -eur)",
+      "highlighted_node_count": 60
+    },
+    {
+      "id": "conversion:-er",
+      "badge": "名词 ↔ -er 动词",
+      "zh": "共用同一词干的“事物 ↔ 动作”词性转换",
+      "fr": "Conversion directe nom ↔ verbe (-er)",
+      "highlighted_node_count": 989
+    },
+    {
+      "id": "suffix:-iser",
+      "badge": "-iser / -ifier",
+      "zh": "把名词/形容词变成“使成为…… / ……化”动词",
+      "fr": "Rendre … / transformer en … (-iser)",
+      "highlighted_node_count": 105
+    },
+    {
+      "id": "suffix:-ment-adv",
+      "badge": "形容词 + -ment",
+      "zh": "形容词变“……地”方式副词",
+      "fr": "Adjectif féminin + -ment → adverbe",
+      "highlighted_node_count": 356
+    },
+    {
+      "id": "prefix:re-",
+      "badge": "re-",
+      "zh": "再一次、重新或回到原状",
+      "fr": "Répétition ou retour (re- / r-)",
+      "highlighted_node_count": 228
+    },
+    {
+      "id": "prefix:dé-",
+      "badge": "dé- / dés-",
+      "zh": "撤销、去掉或向反方向做",
+      "fr": "Annulation ou mouvement inverse (dé-)",
+      "highlighted_node_count": 110
+    },
+    {
+      "id": "prefix:in-",
+      "badge": "in- / im-",
+      "zh": "形容词前加前缀变否定反义",
+      "fr": "Négation d’adjectif (in- / im- / il- / ir-)",
+      "highlighted_node_count": 84
+    },
+    {
+      "id": "pitfalls",
+      "badge": "⚠ 防猜错",
+      "zh": "长相很像但意思已经跑偏（不可硬套）",
+      "fr": "Même famille, sens glissé ou opaque",
+      "highlighted_node_count": 24
+    }
+  ]
+}

@@ -74,7 +74,7 @@ html[data-i18n-pending="1"] .topbar, html[data-i18n-pending="1"] #viewport { opa
 #viewport { position: fixed; inset: 58px 0 0; }
 #stage { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 #stage.dragging { cursor: grabbing; }
-.map-copy { position: absolute; left: 24px; top: 22px; pointer-events: none; transition: opacity 260ms ease; text-shadow: 0 0 12px var(--paper), 0 0 6px var(--paper); }
+.map-copy { position: absolute; left: 24px; top: 22px; pointer-events: none; transition: opacity 260ms ease; text-shadow: 0 0 12px var(--paper), 0 0 6px var(--paper); background: rgba(246, 243, 236, .74); backdrop-filter: blur(4px); border-radius: 10px; padding: 6px 10px; }
 .map-copy p { margin: 0; color: var(--muted); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
 .map-copy.quiet { opacity: .16; }
 .is-focused .map-copy { opacity: 0; pointer-events: none; }
@@ -477,6 +477,12 @@ html[data-i18n-pending="1"] .topbar, html[data-i18n-pending="1"] #viewport { opa
   .reader-split { grid-template-columns: 1fr; }
 }
 
+.cloze-accents { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.cloze-accent-btn {
+  min-width: 32px; min-height: 32px; padding: 0 7px; border: 1px solid var(--hairline); border-radius: 7px;
+  background: rgba(255,255,255,.78); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
+}
+.cloze-accent-btn:hover { background: #fff; border-color: rgba(23,24,22,.28); }
 @media (max-width: 720px) {
   .topbar {
     height: auto; min-height: 92px;
@@ -551,9 +557,9 @@ html[data-i18n-pending="1"] .topbar, html[data-i18n-pending="1"] #viewport { opa
   .map-copy { left: 14px; top: 12px; max-width: calc(100vw - 28px); }
   .map-copy-lead { gap: 4px 10px; }
   .map-copy-actions { max-width: calc(100vw - 28px); gap: 2px 12px; }
-  .index-link { min-height: 30px; padding: 4px 0; font-size: 13px; }
-  .map-filter-strip { max-width: calc(100vw - 28px); gap: 0 12px; margin-top: 4px; }
-  .filter-chip { min-height: 32px; height: auto; padding: 4px 1px 6px; font-size: 11.5px; }
+  .index-link { min-height: 44px; padding: 8px 4px; font-size: 13px; display: inline-flex; align-items: center; }
+  .map-filter-strip { max-width: calc(100vw - 28px); gap: 0 10px; margin-top: 2px; }
+  .filter-chip { min-height: 44px; height: auto; padding: 8px 5px; font-size: 12px; }
   .focus-bar { top: 8px; left: 10px; right: 10px; max-width: none; }
   #focus-back { width: 36px; height: 36px; flex: 0 0 auto; }
   .trail-chip { min-height: 36px; max-width: 104px; font-size: 11.5px; }
@@ -566,9 +572,9 @@ html[data-i18n-pending="1"] .topbar, html[data-i18n-pending="1"] #viewport { opa
   .mobile-focus-legend::-webkit-scrollbar { display: none; }
   .mobile-focus-legend span { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
   .mobile-focus-legend i { width: 12px; height: 2.5px; border-radius: 2px; background: var(--c); }
-  .stats { left: 14px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100vw - 140px); }
-  .zoom-controls { left: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 28px); }
-  .zoom-controls button { width: 40px; height: 38px; font-size: 16px; }
+  .stats { left: 14px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100vw - 175px); line-height: 1.35; }
+  .zoom-controls { left: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 34px); }
+  .zoom-controls button { width: 44px; height: 44px; font-size: 16px; }
   #viewport.panel-open .stats, #viewport.panel-open .zoom-controls { display: none; }
   .legend { display: block; right: 68px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 15; }
   .legend > button {

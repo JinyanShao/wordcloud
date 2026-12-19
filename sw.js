@@ -1,26 +1,29 @@
-const CACHE_NAME = "wordcloud-v2";
+const CACHE_NAME = "wordcloud-v6-home";
 const SHARD_CACHE_NAME = "wordcloud-shards-v1";
 const MAX_SHARD_ENTRIES = 220;
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./lang-init.js",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./styles.css?v=learning-21",
-  "./app.js?v=learning-21",
-  "./graph-core.js?v=split-senses-1",
-  "./learner-content.js?v=phase-1",
+  "./app.js?v=home-2",
+  "./graph-core.json?v=split-senses-1",
   "./learner-sense-content.js?v=learning-21",
   "./learning/i18n.mjs?v=learning-21",
-  "./learning/study.mjs?v=learning-21",
+  "./learning/study.mjs?v=lexical-1",
   "./learning/study-store.mjs",
   "./learning/gist-sync.mjs",
   "./learning/root-galaxies.mjs",
-  "./learning/reader.mjs?v=learning-21",
+  "./learning/reader.mjs?v=lexical-1",
   "./learning/patterns.mjs?v=learning-21",
   "./learning/vendor/ts-fsrs.mjs",
   "./learning/contexts.json",
+  "./learning/lexical-policy.mjs?v=lexical-1",
+  "./learning/core-relations.json?v=lexical-1",
+  "./learning/gloss-overrides.json?v=lexical-1",
 ];
 
 function isShardRequest(url) {
@@ -61,6 +64,11 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function offlineFallback(contentType = "text/plain; charset=utf-8", body = "") {
+  if (typeof Response !== "function") return undefined;
+  return new Response(body, { status: 503, statusText: "Offline", headers: { "Content-Type": contentType } });
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
@@ -77,7 +85,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(async () => (await caches.match("./index.html")) || (await caches.match("./")) || offlineFallback("text/html; charset=utf-8"))
     );
     return;
   }
@@ -87,27 +95,42 @@ self.addEventListener("fetch", (event) => {
       caches.open(SHARD_CACHE_NAME).then(async (cache) => {
         const cached = await cache.match(request);
         if (cached) return cached;
-        const response = await fetch(request);
-        if (response.ok) {
-          await cache.put(request, response.clone());
-          trimCache(cache, MAX_SHARD_ENTRIES);
+        try {
+          const response = await fetch(request);
+          if (response.ok) {
+            await cache.put(request, response.clone());
+            await trimCache(cache, MAX_SHARD_ENTRIES);
+          }
+          return response;
+        } catch (_) {
+          return offlineFallback("application/json; charset=utf-8", "{}");
         }
-        return response;
       })
     );
     return;
   }
 
+  const isVersioned = url.searchParams.has("v");
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      const networkFetch = fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached || offlineFallback());
+
+      if (cached) {
+        if (!isVersioned) {
+          // Stale-while-revalidate for unversioned assets so updates propagate without blocking.
+          void networkFetch;
         }
-        return response;
-      });
+        return cached;
+      }
+      return networkFetch;
     })
   );
 });

@@ -1,5 +1,21 @@
+import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./learning/lexical-policy.mjs?v=lexical-1";
+
 (() => {
   "use strict";
+
+  const graphCorePromise = fetch("graph-core.json?v=split-senses-1").then((res) => {
+    if (!res.ok) throw new Error(`graph-core.json ${res.status}`);
+    return res.json();
+  });
+  const coreRelationsPromise = fetch("learning/core-relations.json?v=lexical-1")
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
+  const i18nPromise = import("./learning/i18n.mjs?v=learning-21").catch(() => null);
+  const glossOverridesPromise = fetch("learning/gloss-overrides.json?v=lexical-1")
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
+
+  return (async () => {
 
   const $ = (selector) => document.querySelector(selector);
   const canvas = $("#stage");
@@ -47,7 +63,23 @@
     };
   }
 
+  const {
+    meta: GRAPH_META,
+    nodes: GRAPH_NODES,
+    links: GRAPH_LINKS,
+    official_edges: GRAPH_OFFICIAL_EDGES,
+    sense_buckets: GRAPH_SENSE_BUCKETS,
+    sense_files: GRAPH_SENSE_FILES,
+    sense_mask: GRAPH_SENSE_MASK,
+  } = await graphCorePromise;
+
   const officialNodes = GRAPH_NODES.map(runtimeNode);
+  const officialBySpelling = new Map();
+  for (const node of officialNodes) {
+    const key = node.word.toLocaleLowerCase("fr");
+    if (!officialBySpelling.has(key)) officialBySpelling.set(key, []);
+    officialBySpelling.get(key).push(node);
+  }
   const familyWords = {
     lent: ["形容词 · 阳性", "描述人或事物是慢的。", "Le bus est lent.", "公交车很慢。"],
     lente: ["形容词 · 阴性", "lent 加 -e 变为 lente，配合阴性名词；这是同一个形容词的变化。", "La voiture est lente.", "这辆车很慢。"],
@@ -65,6 +97,13 @@
   ];
   const nodeById = new Map(officialNodes.map((node) => [node.id, node]));
   const baseLinks = GRAPH_LINKS.map((row) => ({ a: String(row[0]), b: String(row[1]), mask: row[2], weight: row[3] }));
+  const globalDrawableLinks = [];
+  for (const edge of baseLinks) {
+    if (!(edge.mask & (1 | 2 | 16)) || edge.weight < .26) continue;
+    const a = nodeById.get(edge.a);
+    const b = nodeById.get(edge.b);
+    if (a && b) globalDrawableLinks.push({ a, b, weight: edge.weight });
+  }
   const officialEdges = GRAPH_OFFICIAL_EDGES.map((row) => ({
     a: String(row[0]), b: String(row[1]), relation: row[2], dimension: row[3], subtype: row[4], direction: row[5],
     label: row[6], explanation: row[7], confidence: row[8], review: row[9], kind: "official",
@@ -75,15 +114,43 @@
   const familyInsightsByPair = new Map();
   let familyInsightsList = [];
   let coreCuratedEdges = [];
+  const comparisonCardsByNode = new Map();
+  const comparisonCardByRelation = new Map();
+  const comparisonKey = (a, b, relation) => `${pairKey(String(a), String(b))}|${relation}`;
   let glossOverrides = {};
+  const BLOCKED_WORDS = new Set(["con", "connerie", "merde", "putain", "salaud", "cul", "anus"]);
   let suppressedEdgePairs = new Set();
+  let suppressedTypedEdges = new Set();
+  function isEdgeSuppressed(idA, idB, relation) {
+    if (suppressedEdgePairs.has(pairKey(idA, idB))) return true;
+    return relation ? suppressedTypedEdges.has(`${pairKey(idA, idB)}|${relation}`) : false;
+  }
   function mergeCoreRelations(payload) {
     if (!payload || typeof payload !== "object") return;
     if (Array.isArray(payload.suppressEdges)) {
       suppressedEdgePairs = new Set(payload.suppressEdges.map(([a, b]) => pairKey(String(a), String(b))));
+    }
+    if (Array.isArray(payload.suppressTypedEdges)) {
+      suppressedTypedEdges = new Set(payload.suppressTypedEdges.map(([a, b, rel]) => `${pairKey(String(a), String(b))}|${rel}`));
+    }
+    if (suppressedEdgePairs.size || suppressedTypedEdges.size) {
       for (const [id, list] of officialAdj) {
-        const filtered = list.filter((edge) => !suppressedEdgePairs.has(pairKey(id, edge.other)));
+        const filtered = list.filter((edge) => !isEdgeSuppressed(id, edge.other, edge.relation));
         if (filtered.length !== list.length) officialAdj.set(id, filtered);
+      }
+    }
+    if (Array.isArray(payload.comparisonCards?.records)) {
+      comparisonCardsByNode.clear();
+      comparisonCardByRelation.clear();
+      for (const card of payload.comparisonCards.records) {
+        const ids = [String(card.a), String(card.b)];
+        if (!ids.every(id => nodeById.has(id) && !BLOCKED_WORDS.has(nodeById.get(id).word))) continue;
+        if (isEdgeSuppressed(ids[0], ids[1], card.relation)) continue;
+        for (const id of ids) {
+          if (!comparisonCardsByNode.has(id)) comparisonCardsByNode.set(id, []);
+          comparisonCardsByNode.get(id).push(card);
+        }
+        comparisonCardByRelation.set(comparisonKey(card.a, card.b, card.relation), card);
       }
     }
     if (Array.isArray(payload.familyInsights)) {
@@ -97,7 +164,7 @@
       coreCuratedEdges = [];
       for (const rel of payload.relations) {
         const a = String(rel.a), b = String(rel.b);
-        if (!nodeById.has(a) || !nodeById.has(b) || a === b) continue;
+        if (!nodeById.has(a) || !nodeById.has(b) || a === b || isEdgeSuppressed(a, b, rel.relation)) continue;
         curatedNodeIds.add(a);
         curatedNodeIds.add(b);
         const edgeObj = {
@@ -123,10 +190,7 @@
       requestDraw();
     }
   }
-  fetch("learning/core-relations.json?v=learning-21")
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => mergeCoreRelations(data))
-    .catch(() => {});
+  coreRelationsPromise.then((data) => mergeCoreRelations(data));
   let uiLang = "zh";
   let i18nMod = null;
   let uiMsg = null;
@@ -178,7 +242,7 @@
     if (isMobileLayout()) return tr("navResetMobile", "全图");
     return selected ? tr("navResetBack", "返回全图") : tr("navResetHome", "全图");
   }
-  function syncUrlState({ lang, word } = {}) {
+  function syncUrlState({ lang, word, pos } = {}) {
     try {
       const url = new URL(window.location.href);
       if (lang !== undefined) {
@@ -188,6 +252,8 @@
       if (word !== undefined) {
         if (word) url.searchParams.set("word", word);
         else url.searchParams.delete("word");
+        if (pos) url.searchParams.set("pos", pos);
+        else url.searchParams.delete("pos");
       }
       history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + url.hash);
     } catch (_) {
@@ -196,12 +262,17 @@
   }
   function openInitialWordFromUrl() {
     try {
-      const targetWord = (new URLSearchParams(window.location.search).get("word") || "").trim().toLocaleLowerCase("fr");
+      const params = new URLSearchParams(window.location.search);
+      const targetWord = (params.get("word") || "").trim().toLocaleLowerCase("fr");
       if (!targetWord) return;
-      const matches = officialNodes.filter((n) => n.word.toLocaleLowerCase("fr") === targetWord);
-      if (!matches.length) return;
-      matches.sort((a, b) => (b.freq || 0) - (a.freq || 0));
-      enterFocus(matches[0].id, { resetTrail: true });
+      const matches = BLOCKED_WORDS.has(targetWord) ? [] : officialBySpelling.get(targetWord) || [];
+      const pos = params.get("pos");
+      const target = pos ? matches.find(n => n.pos === pos) : matches.length === 1 ? matches[0] : null;
+      if (target) enterFocus(target.id, { resetTrail: true });
+      else if (matches.length) {
+        search.value = targetWord;
+        doSearch();
+      }
     } catch (_) {
       // Ignore invalid query
     }
@@ -334,8 +405,9 @@
     delete document.documentElement.dataset.i18nPending;
     requestDraw();
   }
-  import("./learning/i18n.mjs?v=learning-21")
+  i18nPromise
     .then((mod) => {
+      if (!mod) throw new Error("i18n unavailable");
       i18nMod = mod;
       const initial = mod.resolveInitialLang(window.location.search, mod.loadSavedLang());
       applyUiLanguage(initial);
@@ -352,8 +424,7 @@
       delete document.documentElement.dataset.i18nPending;
     });
 
-  fetch("learning/gloss-overrides.json?v=learning-11")
-    .then((res) => (res.ok ? res.json() : null))
+  glossOverridesPromise
     .then((data) => {
       if (!data || typeof data.overrides !== "object") return;
       glossOverrides = data.overrides;
@@ -361,13 +432,50 @@
         const current = nodeById.get(selected);
         if (current) renderPanel(current, { preserveScroll: true });
       }
-    })
-    .catch(() => {});
-  const learnerPatterns = LEARNER_CONTENT.observed_patterns;
-  for (const relation of Object.values(LEARNER_CONTENT.relations)) {
-    const key = [relation.a_id, relation.b_id].sort((a, b) => a - b).join("|");
-    if (!learnerRelationsByPair.has(key)) learnerRelationsByPair.set(key, []);
-    learnerRelationsByPair.get(key).push(relation);
+    });
+  let learnerContentData = typeof LEARNER_CONTENT !== "undefined" ? LEARNER_CONTENT : null;
+  let learnerPatterns = learnerContentData?.observed_patterns || {};
+  let learnerContentPromise = null;
+  function indexLearnerContent(data) {
+    if (!data) return;
+    learnerContentData = data;
+    learnerPatterns = data.observed_patterns || {};
+    learnerRelationsByPair.clear();
+    for (const relation of Object.values(data.relations || {})) {
+      const key = [relation.a_id, relation.b_id].sort((a, b) => a - b).join("|");
+      if (!learnerRelationsByPair.has(key)) learnerRelationsByPair.set(key, []);
+      learnerRelationsByPair.get(key).push(relation);
+    }
+  }
+  if (learnerContentData) indexLearnerContent(learnerContentData);
+
+  function ensureLearnerContent() {
+    if (learnerContentData) return Promise.resolve(learnerContentData);
+    if (typeof LEARNER_CONTENT !== "undefined") {
+      indexLearnerContent(LEARNER_CONTENT);
+      return Promise.resolve(learnerContentData);
+    }
+    if (!learnerContentPromise) {
+      learnerContentPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "learner-content.js?v=phase-1";
+        script.async = true;
+        script.onload = () => {
+          if (typeof LEARNER_CONTENT !== "undefined") {
+            indexLearnerContent(LEARNER_CONTENT);
+            resolve(learnerContentData);
+          } else {
+            reject(new Error("LEARNER_CONTENT unavailable"));
+          }
+        };
+        script.onerror = () => {
+          learnerContentPromise = null;
+          reject(new Error("Failed to load learner-content.js"));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return learnerContentPromise;
   }
   const layoutAdj = new Map();
   const officialAdj = new Map();
@@ -438,12 +546,19 @@
       return `<div class="family-row-item"><button class="relation-item official" style="--relation-color:#3477b8" data-node="${escapeHtml(other.id)}"><strong>${escapeHtml(other.word)}</strong><em>${escapeHtml(posNames[other.pos] || other.pos)}</em><small>${escapeHtml(direct.has(other.id) ? morphologyCaption(direct.get(other.id)) : tr("familyIndirect", "经其他成员相连 · 同词族"))}</small>${alignHtml}${glossPreview(other)}${noteHtml}</button><button class="family-spk-btn" type="button" lang="fr" data-speak-text="${escapeHtml(other.word)}" title="${escapeHtml(speakTitle)}" aria-label="${escapeHtml(other.word)}">▷</button></div>`;
     }).join("");
     const blockedPatternWords = new Set(["con", "connerie", "merde", "putain", "salaud", "cul"]);
-    const patterns = [...new Map(edges.map((edge) => {
+    if (!learnerContentData) {
+      ensureLearnerContent()
+        .then(() => {
+          if (selected === node.id) renderPanel(node, { preserveScroll: true });
+        })
+        .catch(() => {});
+    }
+    const patterns = learnerContentData ? [...new Map(edges.map((edge) => {
       const relation = learnerRelationFor(edge);
       const pattern = relation?.observed_pattern_key && learnerPatterns[relation.observed_pattern_key];
       return pattern?.teaching_status === "deterministic" ? [pattern.pattern_key, { edge, pattern }] : null;
     }).filter(Boolean)).values()].map(({ edge, pattern }, idx) => {
-      const examples = pattern.example_relation_keys.map(key => LEARNER_CONTENT.relations[key]).filter((other) => {
+      const examples = pattern.example_relation_keys.map(key => learnerContentData.relations[key]).filter((other) => {
         if (!other || memberIds.includes(String(other.a_id)) || memberIds.includes(String(other.b_id))) return false;
         const w1 = nodeById.get(String(other.a_id))?.word;
         const w2 = nodeById.get(String(other.b_id))?.word;
@@ -463,7 +578,7 @@
         const glossLine = (gf || gt) ? `${gf || "—"} ${other.direction.known ? "→" : "↔"} ${gt || "—"}` : tr("familyPatternOpen", "打开这个词族");
         return `<button class="relation-item" data-node="${escapeHtml(from)}"><strong>${escapeHtml(fn.word)} ${other.direction.known ? "→" : "↔"} ${escapeHtml(tn.word)}</strong><small>${escapeHtml(glossLine)}</small></button>`;
       }).join("")}</div></details>`;
-    }).join("");
+    }).join("") : "";
     const heading = uiMsg?.familyHeading ? uiMsg.familyHeading(memberIds.length) : `一起认识 · ${memberIds.length} 个词`;
     const allFamilyTracked = Boolean(studyApi && [node, ...others].every((m) => studyApi.isTracked?.(m)));
     const studyAllLabel = allFamilyTracked
@@ -477,8 +592,8 @@
   let personalEdges = [];
   let allNodes = [];
   let searchIndex = [];
-  const normalizeSearch = word => word.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const officialSearchIndex = officialNodes.map(node => ({ node, key: normalizeSearch(node.word) }));
+  const normalizeSearch = word => word.toLocaleLowerCase("fr").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const officialSearchIndex = officialNodes.filter(node => !BLOCKED_WORDS.has(node.word)).map(node => ({ node, key: normalizeSearch(node.word) }));
   let selected = null;
   let hovered = null;
   let focusConnections = [];
@@ -528,7 +643,11 @@
   }
 
   function savePersonal() {
-    localStorage.setItem(PERSONAL_KEY, JSON.stringify(personal));
+    try {
+      localStorage.setItem(PERSONAL_KEY, JSON.stringify(personal));
+    } catch (_) {
+      // Ignore storage quota or private browsing write failures.
+    }
   }
 
   function personalKeyFor(node) {
@@ -619,9 +738,8 @@
   const globalLandmarkIds = (() => {
     const picked = new Set();
     const sectors = new Map();
-    const skipWords = new Set(["con", "connerie", "merde", "putain", "salaud", "cul"]);
     for (const node of officialNodes) {
-      if (node.status !== "eligible" || node.word.length > 12 || node.word.includes(" ") || skipWords.has(node.word)) continue;
+      if (node.status !== "eligible" || node.word.length > 12 || node.word.includes(" ") || BLOCKED_WORDS.has(node.word)) continue;
       const dx = node.x - mapCenterX;
       const dy = node.y - mapCenterY;
       const rNorm = Math.hypot(dx, dy) / maxMapRadius;
@@ -667,11 +785,20 @@
     return Math.max(1, Math.min(deviceDpr, maxDpr, budgetDpr));
   }
 
+  let lastResizeWidth = 0;
+  let lastResizeHeight = 0;
   function resize() {
     syncViewportTop();
     const rect = viewport.getBoundingClientRect();
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
+    const nextWidth = Math.max(1, rect.width);
+    const nextHeight = Math.max(1, rect.height);
+    const widthChanged = Math.abs(nextWidth - lastResizeWidth) > 1;
+    const heightJump = Math.abs(nextHeight - lastResizeHeight) > 140;
+    const keyboardOpen = document.documentElement.classList.contains("keyboard-open");
+    width = nextWidth;
+    height = nextHeight;
+    lastResizeWidth = nextWidth;
+    lastResizeHeight = nextHeight;
     const resetEl = $("#reset");
     if (resetEl) resetEl.textContent = resetLabel();
     dpr = canvasDpr(width, height);
@@ -679,8 +806,10 @@
     canvas.height = Math.round(height * dpr);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
-    if (selected) enterFocus(selected, { addTrail: false, preserveCenter: true });
-    else fitHome(false);
+    if (!keyboardOpen && (widthChanged || heightJump || !lastResizeWidth)) {
+      if (selected) enterFocus(selected, { addTrail: false, preserveCenter: true });
+      else fitHome(false);
+    }
     requestDraw();
   }
 
@@ -806,7 +935,8 @@
     const byNeighbor = new Map();
     const officialByNeighbor = new Map();
     for (const edge of officialAdj.get(id) || []) {
-      if (suppressedEdgePairs.has(pairKey(id, edge.other))) continue;
+      if (isEdgeSuppressed(id, edge.other, edge.relation)) continue;
+      if (BLOCKED_WORDS.has(nodeById.get(edge.other)?.word)) continue;
       if (!officialByNeighbor.has(edge.other)) officialByNeighbor.set(edge.other, []);
       officialByNeighbor.get(edge.other).push({ ...edge, kind: "official" });
     }
@@ -818,6 +948,7 @@
     const priority = { official: 4, personal: 3, form: 2, structural: 1 };
     for (const edge of candidates) {
       if (!nodeById.has(edge.other) || edge.other === id) continue;
+      if (BLOCKED_WORDS.has(nodeById.get(edge.other)?.word)) continue;
       const existing = byNeighbor.get(edge.other);
       if (!existing || priority[edge.kind] > priority[existing.kind]) byNeighbor.set(edge.other, edge);
     }
@@ -914,6 +1045,11 @@
   function enterFocus(id, options = {}) {
     const node = nodeById.get(String(id));
     if (!node) return;
+    hovered = null;
+    hoveredGalaxyId = null;
+    tooltip.classList.add("hidden");
+    $("#legend-body")?.classList.add("hidden");
+    $("#legend-toggle")?.setAttribute("aria-expanded", "false");
     if (options.resetTrail) trail = [];
     const previousSelected = selected;
     const center = options.preserveCenter && focusCenter
@@ -1015,7 +1151,7 @@
     searchResults.classList.add("hidden");
     search.blur();
     updateStats();
-    if (!node.personal && node.status !== "sample") syncUrlState({ word: node.word });
+    if (!node.personal && node.status !== "sample") syncUrlState({ word: node.word, pos: officialBySpelling.get(node.word.toLocaleLowerCase("fr"))?.length > 1 ? node.pos : "" });
     animateView(focusViewTarget(center, focusScale, true), 560);
     requestDraw();
   }
@@ -1058,7 +1194,12 @@
     }
     const rawExplanation = uiLang === "fr" ? (edge.explanation_fr || "") : (edge.explanation || "");
     const explanation = rawExplanation && (uiLang === "zh" || !hasCjkText(rawExplanation)) ? rawExplanation : "";
-    return { ...style, alpha: .95, label: chipLabel, fullLabel: relationName, note, explanation };
+    const audited = isProjectReviewed(edge) ? comparisonCardByRelation.get(comparisonKey(edge.a, edge.b, edge.relation)) : null;
+    if (audited?.kind === "related") {
+      const label = uiLang === "zh" ? "相关" : "Lié";
+      return { ...style, alpha: .95, label, fullLabel: lexicalCopy(uiLang).adjacent, note: "", explanation: audited[uiLang] };
+    }
+    return { ...style, alpha: .95, label: chipLabel, fullLabel: relationName, note, explanation: audited?.[uiLang] || explanation };
   }
 
   function updateAnimations(now) {
@@ -1344,21 +1485,10 @@
   }
 
   function setMapFilter(nextFilter, options = {}) {
-    const target = nextFilter || "all";
+    const target = nextFilter === "curated" || nextFilter === "roots" ? "all" : (nextFilter || "all");
     mapFilter = (target !== "all" && mapFilter === target && !options.force) ? "all" : target;
     syncFilterButtons();
     syncResetButton();
-    if (mapFilter === "roots") {
-      ensureRootGalaxies().then(() => {
-        if (mapFilter !== "roots") return;
-        applyRootGalaxyTargets();
-        if (!selected) updateStats();
-        if (options.draw !== false && !selected) {
-          animateView(computeFilteredView("roots"), 480);
-        }
-      }).catch(() => {});
-      return;
-    }
     applyRootGalaxyTargets();
     if (!selected) updateStats();
     if (options.draw !== false) {
@@ -1370,6 +1500,7 @@
   function drawGlobal(now) {
     ctx.lineCap = "round";
     galaxyHitBoxes = [];
+    const mobile = isMobileLayout();
     const hasFilter = mapFilter !== "all";
     const filterRoots = mapFilter === "roots" && Boolean(rootGalaxyState);
     const filterMine = mapFilter === "mine";
@@ -1411,11 +1542,12 @@
         ctx.restore();
       }
     } else {
-      for (const edge of baseLinks) {
-        const learningTopology = edge.mask & (1 | 2 | 16);
-        if (!learningTopology || edge.weight < .26) continue;
-        const a = nodeById.get(edge.a), b = nodeById.get(edge.b);
-        if (!a || !b) continue;
+      ctx.strokeStyle = "#8f9089";
+      ctx.lineWidth = mobile ? .62 : .68;
+      const baseAlpha = mobile ? .032 : .045;
+      const weightAlpha = mobile ? .026 : .034;
+      for (const edge of globalDrawableLinks) {
+        const a = edge.a, b = edge.b;
         const aHit = !hasFilter || matchesMapFilter(a);
         const bHit = !hasFilter || matchesMapFilter(b);
         if (filterMine && !aHit && !bHit) continue;
@@ -1423,8 +1555,7 @@
         if (!visible(pa, 30) && !visible(pb, 30)) continue;
         ctx.globalAlpha = hasFilter
           ? ((aHit && bHit) ? .15 : (aHit || bHit ? .04 : .015))
-          : ((isMobileLayout() ? .032 : .045) + edge.weight * (isMobileLayout() ? .026 : .034));
-        ctx.strokeStyle = "#8f9089"; ctx.lineWidth = isMobileLayout() ? .62 : .68;
+          : (baseAlpha + edge.weight * weightAlpha);
         ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
       }
     }
@@ -1649,14 +1780,18 @@
       if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) return nodeById.get(id);
     }
     const coarse = isCoarsePointer();
+    const mobile = isMobileLayout();
     const hasFilter = !selected && mapFilter !== "all";
     let best = null, bestDistance = selected ? (coarse ? 10 : 5) : (coarse ? 19 : 12);
     const coarseLimit = coarse ? 25 : 13;
+    const wx = view.x + (x - width / 2) / view.scale;
+    const wy = view.y + (y - height / 2) / view.scale;
+    const worldCoarseLimit = coarseLimit / view.scale;
     for (const node of allNodes) {
-      if (selected && isMobileLayout() && node.focusRole === "background") continue;
+      if (selected && mobile && node.focusRole === "background") continue;
       if (hasFilter && !matchesMapFilter(node)) continue;
+      if (Math.abs(node.drawX - wx) > worldCoarseLimit || Math.abs(node.drawY - wy) > worldCoarseLimit) continue;
       const p = screen(node);
-      if (Math.abs(p.x - x) > coarseLimit || Math.abs(p.y - y) > coarseLimit) continue;
       const hitRadius = selected && node.focusRole === "background" ? Math.max(2, nodeRadius(node) * .68) : nodeRadius(node);
       const distance = Math.hypot(p.x - x, p.y - y) - hitRadius;
       if (distance < bestDistance) { bestDistance = distance; best = node; }
@@ -1673,14 +1808,21 @@
     return String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
   }
 
-  function previewGloss(node) {
+  function lexicalPreview(node, includeUnaligned = false) {
     const id = String(node.id);
-    if (uiLang === "fr") {
-      if (node.personal && node.gloss && !hasCjkText(node.gloss)) return node.gloss;
-      return "";
-    }
-    return learnerSenseByLexeme.get(id)?.gloss_zh_short || glossOverrides[id]?.zh || node.gloss;
+    const learner = learnerSenseByLexeme.get(id);
+    const curated = glossOverrides[id];
+    if (!learner?.gloss_zh_short && curated?.pending && !node.personal) return null;
+    const sharesRawAcrossPOS = includeUnaligned && !node.personal && (officialBySpelling
+      .get(node.word.toLocaleLowerCase("fr")) || [])
+      .some(other => other.pos !== node.pos && other.gloss && other.gloss === node.gloss);
+    return previewMeaning(node, {
+      language: uiLang, learner, curated,
+      includeUnaligned: includeUnaligned && !sharesRawAcrossPOS,
+    });
   }
+
+  function previewGloss(node) { return lexicalPreview(node)?.text || ""; }
 
   function glossPreview(node) {
     const gloss = previewGloss(node);
@@ -1690,14 +1832,38 @@
   function relationButton(node, edge) {
     const visual = visualFor(edge);
     const baseLabel = visual.fullLabel || visual.label;
-    const caption = visual.note ? `${baseLabel} · ${visual.note}` : baseLabel;
+    const caption = visual.note && visual.note !== baseLabel ? `${baseLabel} · ${visual.note}` : baseLabel;
     const explainHtml = visual.explanation ? `<span class="relation-explain">${escapeHtml(visual.explanation)}</span>` : "";
-    return `<button class="relation-item ${edge.kind}" style="--relation-color:${visual.color}" data-node="${escapeHtml(node.id)}"><strong>${escapeHtml(node.word)}</strong><em>${escapeHtml(posNames[node.pos] || node.pos)}</em><small>${escapeHtml(caption)}</small>${glossPreview(node)}${explainHtml}</button>`;
+    return `<button class="relation-item ${edge.kind}" style="--relation-color:${visual.color}" data-node="${escapeHtml(node.id)}"><strong>${escapeHtml(node.word)}</strong><em>${escapeHtml(posNames[node.pos] || node.pos)}</em><small>${escapeHtml(caption)}</small>${edge.review === "sourced" ? "" : glossPreview(node)}${explainHtml}</button>`;
+  }
+
+  function createLruCache(maxEntries) {
+    const map = new Map();
+    return {
+      has(key) { return map.has(key); },
+      get(key) {
+        if (!map.has(key)) return undefined;
+        const val = map.get(key);
+        map.delete(key);
+        map.set(key, val);
+        return val;
+      },
+      set(key, val) {
+        if (map.has(key)) map.delete(key);
+        map.set(key, val);
+        while (map.size > maxEntries) {
+          map.delete(map.keys().next().value);
+        }
+        return this;
+      },
+      delete(key) { return map.delete(key); },
+      get size() { return map.size; },
+    };
   }
 
   const senseMask = atob(GRAPH_SENSE_MASK);
-  const senseCache = new Map();
-  const metaBuckets = new Map();
+  const senseCache = createLruCache(16);
+  const metaBuckets = createLruCache(20);
 
   function formatGender(genre) {
     const g = uiMsg?.gender;
@@ -1828,8 +1994,8 @@
         ${noteLine}
         <p lang="fr"><q>${escapeHtml(String(row.example || "").replace(/^[\s•]+|[\s•]+$/g, ""))}</q></p>
         <p class="candidate-note">${escapeHtml(tr("panelContextCorpus", "真实语料摘录"))} · ${escapeHtml(sourceLabel || tr("panelContextSourceFallback", "书目信息见 BEL-RL-fr"))}</p>
-        <p class="candidate-note"><a class="sense-source" href="https://doi.org/10.82270/lexical-system-fr/v3.2" target="_blank" rel="noopener noreferrer">RL-fr ${row.rl}${row.lex ? " · " + escapeHtml(row.lex) : ""} ↗</a>
-        <a class="sense-source" href="https://doi.org/10.82270/examples-ls-fr/v3.2" target="_blank" rel="noopener noreferrer">BEL-RL-fr ${row.bel} · CC BY 4.0 ↗</a></p>
+        <p class="candidate-note"><a class="sense-source" href="https://doi.org/10.82270/lexical-system-fr/v3.2" target="_blank" rel="noopener noreferrer">RL-fr ${escapeHtml(row.rl)}${row.lex ? " · " + escapeHtml(row.lex) : ""} ↗</a>
+        <a class="sense-source" href="https://doi.org/10.82270/examples-ls-fr/v3.2" target="_blank" rel="noopener noreferrer">BEL-RL-fr ${escapeHtml(row.bel)} · CC BY 4.0 ↗</a></p>
       </details>`);
     }
     const details = [...container.querySelectorAll(".context-example")];
@@ -1874,10 +2040,46 @@
     return `<details class="sense-usage"><summary>${escapeHtml(sum)}</summary>${examples.map((ex) => `<p lang="fr"><q>${escapeHtml(ex)}</q><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(ex)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></p>`).join("")}</details>`;
   }
 
+  const SENSE_ARCHAIC_TAG_RE = /^(?:vieilli|désuet|archaïque|rare|très rare|plus rare|peu usité)(?:\b|\s+ou\s+)/i;
+  const SENSE_DOMAIN_TAG_RE = /^(?:droit(?:\s+(?:féodal|canon|romain|civil|pénal|international))?|militaire|histoire militaire|histoire des techniques|religion|théologie|liturgie|histoire|héraldique|féodalité|marine|armement|antiquité|mythologie|chasse|fauconnerie|hippologie|sylviculture|gynécologie|botanique|zoologie|anatomie|minéralogie|géologie|chimie|biochimie|musique|phonation|informatique|télécommunications|logique|christianisme|catholicisme|islam|judaïsme)$/i;
+
+  function senseDisplayRank(sense, group, learner) {
+    if (learner && Number(group?.entry) === Number(learner.entry_rank) && String(sense.number) === String(learner.sense_number)) {
+      return -1;
+    }
+    const prefix = String(sense?.definition || "").match(/^\s*(?:\([^)]+\)\s*)+/);
+    if (!prefix) return 0;
+    let rank = 0;
+    const tagGroups = prefix[0].match(/\(([^)]+)\)/g) || [];
+    for (const raw of tagGroups) {
+      const inner = raw.slice(1, -1);
+      for (const part of inner.split(/[,;/]/)) {
+        const tag = part.trim();
+        if (!tag) continue;
+        if (SENSE_ARCHAIC_TAG_RE.test(tag)) return 2;
+        if (SENSE_DOMAIN_TAG_RE.test(tag)) rank = Math.max(rank, 1);
+      }
+    }
+    return rank;
+  }
+
+  function flattenAndSortSenses(node, groups = []) {
+    const learner = learnerSenseByLexeme.get(String(node?.id));
+    return groups
+      .flatMap((group, groupIndex) => (group.senses || []).map((sense, senseIndex) => ({
+        ...sense,
+        groupIndex,
+        sourceUrl: group.sourceUrl,
+        _rank: senseDisplayRank(sense, group, learner),
+        _order: groupIndex * 10000 + senseIndex,
+      })))
+      .sort((a, b) => a._rank - b._rank || a._order - b._order);
+  }
+
   function renderSenseGroups(node, groups = []) {
     const learner = learnerSenseByLexeme.get(String(node.id));
     if (!groups.length) return `<p class="candidate-note">${escapeHtml(tr("panelSensesEmpty", "暂缺法语义项；构词关系不能代替词义解释。"))}</p>`;
-    const flattened = groups.flatMap((group, groupIndex) => group.senses.map((sense) => ({ ...sense, groupIndex, sourceUrl: group.sourceUrl })));
+    const flattened = flattenAndSortSenses(node, groups);
     const matchTag = tr("panelLearnerMatch", "学习提示对应此义项");
     const renderItems = (items) => items.map((sense) => {
       const matching = learner && Number(groups[sense.groupIndex]?.entry) === Number(learner.entry_rank) && String(sense.number) === String(learner.sense_number);
@@ -1996,21 +2198,59 @@
 
   let lastRenderedNodeId = null;
   let activeFormContext = null;
+  let activePassageUsage = null;
+  let activeComparisonWith = null;
+  function renderComparisonCards(node, preferred) {
+    const cards = comparisonCardsByNode.get(node.id);
+    if (!cards?.length) return "";
+    const copy = lexicalCopy(uiLang);
+    const otherId = card => String(String(card.a) === node.id ? card.b : card.a);
+    const ordered = [...cards].sort((a, b) =>
+      Number(otherId(b) === preferred) - Number(otherId(a) === preferred)
+      || (a.priority || 99) - (b.priority || 99)
+      || Number(a.kind === "related") - Number(b.kind === "related")
+      || Number(!["compare", "trap"].includes(a.relation)) - Number(!["compare", "trap"].includes(b.relation))
+      || nodeById.get(otherId(a)).word.localeCompare(nodeById.get(otherId(b)).word, "fr"));
+    const render = (card) => {
+      const counterpart = nodeById.get(otherId(card));
+      const sameWord = counterpart.word === node.word;
+      const title = item => `${escapeHtml(item.word)}${sameWord ? ` (${escapeHtml(posNames[item.pos] || item.pos)})` : ""}`;
+      const sources = (card.sources || []).filter(([, href]) => href.startsWith("https://"))
+        .map(([label, href]) => `<a class="sense-source" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`).join(" · ");
+      return `<article class="study-answer" data-comparison-with="${escapeHtml(counterpart.id)}">
+        <h3><span lang="fr">${title(node)}</span> / <button class="word-action" type="button" data-compare-with="${escapeHtml(counterpart.id)}" lang="fr">${title(counterpart)}</button></h3>
+        ${card.kind === "related" ? `<p class="candidate-note">${escapeHtml(copy.adjacent)}</p>` : ""}
+        <p class="relation-explain">${escapeHtml(card[uiLang])}</p>
+        <p class="candidate-note">${escapeHtml(copy.examples)}</p>
+        <ol class="study-defs">${card.examples.map((example, idx) => `<li lang="fr">${escapeHtml(example)}${uiLang === "zh" && card.examplesZh?.[idx] ? ` <span lang="zh">（${escapeHtml(card.examplesZh[idx])}）</span>` : ""}</li>`).join("")}</ol>
+        ${sources ? `<p>${sources}</p>` : ""}
+      </article>`;
+    };
+    const more = uiLang === "zh" ? "查看其余用法" : "Voir les autres emplois";
+    return `<section class="panel-section" data-comparisons><h2>${escapeHtml(copy.review)} · ${ordered.length}</h2>
+      ${render(ordered[0])}${ordered.length > 1 ? `<details class="forms-fold"><summary>${more} · ${ordered.length - 1}</summary>${ordered.slice(1).map(render).join("")}</details>` : ""}
+    </section>`;
+  }
 
   function renderPanel(node, options = {}) {
     activeSpeech?.stop();
     const isSameNode = lastRenderedNodeId === node.id;
+    if (options.comparisonWith) activeComparisonWith = String(options.comparisonWith);
+    else if (!isSameNode) activeComparisonWith = null;
     if (options.form && options.form !== node.word) {
       activeFormContext = { id: node.id, form: options.form, detail: options.detail || "" };
     } else if (!isSameNode) {
       activeFormContext = null;
     }
+    if (Object.hasOwn(options, "passageUsage")) activePassageUsage = options.passageUsage;
+    else if (!isSameNode || !options.preserveScroll) activePassageUsage = null;
+    const passage = activePassageUsage?.key === lexemeKey(node) ? activePassageUsage : null;
     lastRenderedNodeId = node.id;
     if (node.status === "sample") {
       const sf = uiMsg?.sampleFamily;
       const [pos, rule, example, translation] = (sf?.words || familyWords)[node.word];
       const speakBtnHtml = `<button class="word-action" type="button" data-speak aria-label="${escapeHtml(tr("speakBtnAria", "听法语发音"))}">${escapeHtml(tr("speakBtn", "▷ 发音"))}</button>`;
-      panelContent.innerHTML = `<h1 class="word-title" lang="fr">${node.word}</h1><div class="word-meta">${escapeHtml(pos)}${speakBtnHtml}</div><p class="candidate-note speech-status" data-speech-status role="status"></p><p class="word-gloss">${escapeHtml(rule)}</p><section class="panel-section"><h2>${escapeHtml(sf?.inSentence || "放进句子里")}</h2><p class="family-example" lang="fr">${escapeHtml(example)}</p>${translation ? `<p>${escapeHtml(translation)}</p>` : ""}</section><section class="panel-section"><h2>${escapeHtml(sf?.sameFamily || "同一个词族")}</h2><div class="relation-list">${familyNodes.filter(n => n.id !== node.id).map(n => `<button class="relation-item" data-family="${n.word}" style="--relation-color:#3477b8"><strong>${n.word}</strong><small>${escapeHtml((sf?.words || familyWords)[n.word][0])}</small></button>`).join("")}</div></section><details class="panel-section"><summary>${escapeHtml(sf?.patternTitle || "发现相同规律")}</summary><p lang="fr">heureux → heureuse → heureusement</p><p>${escapeHtml(sf?.patternDesc || "同样先取形容词阴性形式，再加 -ment。副词的意思还可能延伸为“幸好”。")}</p><p lang="fr">Heureusement, le bus est arrivé.${sf?.patternExTrans ? `<br>${escapeHtml(sf.patternExTrans)}` : ""}</p></details><details class="panel-section"><summary>${escapeHtml(sf?.sourceTitle || "说明与来源")}</summary><p>${escapeHtml(sf?.sourceDesc1 || "阴性变化是同一个词的不同形式；副词和名词是派生词。后缀有适用条件，不能任意套用。")}</p><p>${escapeHtml(sf?.sourceDesc2 || "本词族为教学样例。中文解释为改写，例句为本站编写。构词参照 Wiktionnaire（CC BY-SA）。")}</p>${["lent","lentement","lenteur","heureusement"].map(w=>`<a class="sense-source" target="_blank" rel="noopener noreferrer" href="https://fr.wiktionary.org/wiki/${w}">${w} ↗</a>`).join(" · ")}</details>`;
+      panelContent.innerHTML = `<h1 class="word-title" lang="fr">${escapeHtml(node.word)}</h1><div class="word-meta">${escapeHtml(pos)}${speakBtnHtml}</div><p class="candidate-note speech-status" data-speech-status role="status"></p><p class="word-gloss">${escapeHtml(rule)}</p><section class="panel-section"><h2>${escapeHtml(sf?.inSentence || "放进句子里")}</h2><p class="family-example" lang="fr">${escapeHtml(example)}</p>${translation ? `<p>${escapeHtml(translation)}</p>` : ""}</section><section class="panel-section"><h2>${escapeHtml(sf?.sameFamily || "同一个词族")}</h2><div class="relation-list">${familyNodes.filter(n => n.id !== node.id).map(n => `<button class="relation-item" data-family="${escapeHtml(n.word)}" style="--relation-color:#3477b8"><strong>${escapeHtml(n.word)}</strong><small>${escapeHtml((sf?.words || familyWords)[n.word][0])}</small></button>`).join("")}</div></section><details class="panel-section"><summary>${escapeHtml(sf?.patternTitle || "发现相同规律")}</summary><p lang="fr">heureux → heureuse → heureusement</p><p>${escapeHtml(sf?.patternDesc || "同样先取形容词阴性形式，再加 -ment。副词的意思还可能延伸为“幸好”。")}</p><p lang="fr">Heureusement, le bus est arrivé.${sf?.patternExTrans ? `<br>${escapeHtml(sf.patternExTrans)}` : ""}</p></details><details class="panel-section"><summary>${escapeHtml(sf?.sourceTitle || "说明与来源")}</summary><p>${escapeHtml(sf?.sourceDesc1 || "阴性变化是同一个词的不同形式；副词和名词是派生词。后缀有适用条件，不能任意套用。")}</p><p>${escapeHtml(sf?.sourceDesc2 || "本词族为教学样例。中文解释为改写，例句为本站编写。构词参照 Wiktionnaire（CC BY-SA）。")}</p>${["lent","lentement","lenteur","heureusement"].map(w=>`<a class="sense-source" target="_blank" rel="noopener noreferrer" href="https://fr.wiktionary.org/wiki/${w}">${w} ↗</a>`).join(" · ")}</details>`;
       bindPronunciation(node);
       panelContent.querySelectorAll("[data-family]").forEach(b=>b.addEventListener("click",()=>enterFocus(`family-${b.dataset.family}`)));
       panel.classList.remove("hidden");
@@ -2023,7 +2263,6 @@
       .sort((a, b) => relationRank(a.edge) - relationRank(b.edge)
         || Number(isProjectReviewed(b.edge)) - Number(isProjectReviewed(a.edge))
         || a.node.word.localeCompare(b.node.word, "fr"));
-    const reviewed = official.filter((item) => isProjectReviewed(item.edge));
     const sourced = official.filter((item) => !isProjectReviewed(item.edge) && !(item.edge.relation === "fam" && item.edge.dimension === "derivational_morphology"));
     const mine = personalFor(node.id).map((edge) => ({ edge, node: nodeById.get(edge.other) })).filter((item) => item.node);
     const officialIds = new Set(official.map((item) => item.node.id));
@@ -2042,26 +2281,20 @@
     const formNote = formMeta
       ? `<p class="candidate-note">${escapeHtml(tr("panelFromForm", "来自词形检索："))}<strong lang="fr">${escapeHtml(formMeta.form)}</strong>${formMeta.detail ? (uiLang === "zh" ? `（${escapeHtml(describeForm(node, formMeta.detail))}）` : ` (${escapeHtml(describeForm(node, formMeta.detail))})`) : ""}</p>`
       : "";
-    const learner = learnerSenseByLexeme.get(String(node.id));
-    const curated = glossOverrides[String(node.id)];
+    const meaning = lexicalPreview(node);
+    const rawMeaning = lexicalPreview(node, true);
+    const copy = lexicalCopy(uiLang);
+    const alternatives = (officialBySpelling.get(node.word.toLocaleLowerCase("fr")) || []).filter(other => other.id !== node.id);
     const speakBtnHtml = `<button class="word-action" type="button" data-speak aria-label="${escapeHtml(tr("speakBtnAria", "听法语发音"))}">${escapeHtml(tr("speakBtn", "▷ 发音"))}</button>`;
-    let primaryGlossHtml = "";
-    if (uiLang === "zh") {
-      if (learner?.gloss_zh_short) {
-        const showSecondary = node.gloss && node.gloss !== learner.gloss_zh_short && !curated?.suppressRaw;
-        const coreLabel = learner.content_status === "reviewed"
-          ? tr("panelCoreGlossReviewed", "核心学习释义 · 已审核")
-          : tr("panelCoreGloss", "核心学习释义");
-        primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(coreLabel)}</span>${escapeHtml(learner.gloss_zh_short)}${showSecondary ? `<small class="word-gloss-secondary">${escapeHtml(tr("panelSecondaryGloss", "词典扩展提示（CFDICT）："))}${escapeHtml(node.gloss)}</small>` : ""}</p>`;
-      } else if (curated?.zh) {
-        const showSecondary = node.gloss && node.gloss !== curated.zh && !curated.suppressRaw;
-        primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelCuratedGloss", "常用核心释义 · 已校对"))}</span>${escapeHtml(curated.zh)}${showSecondary ? `<small class="word-gloss-secondary">${escapeHtml(tr("panelSecondaryGloss", "词典扩展提示（CFDICT）："))}${escapeHtml(node.gloss)}</small>` : ""}</p>`;
-      } else {
-        primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelRawGloss", "中文提示 · 可能不完整"))}</span>${escapeHtml(node.gloss || "—")}</p>`;
-      }
-    } else if (node.personal && node.gloss && !hasCjkText(node.gloss)) {
-      primaryGlossHtml = `<p class="word-gloss"><span>${escapeHtml(tr("panelRawGloss", "Note"))}</span>${escapeHtml(node.gloss)}</p>`;
-    }
+    const passageHtml = passage ? `<p class="word-gloss" data-context-usage><span>${escapeHtml(copy.context)}</span>${escapeHtml(passage[uiLang])}</p>` : "";
+    const sameSpellingHtml = alternatives.length ? `<div class="reader-candidates"><span>${escapeHtml(copy.also)}</span> ${alternatives.map(other => `<button class="word-action" type="button" data-node="${escapeHtml(other.id)}">${escapeHtml(posNames[other.pos] || other.pos)}</button>`).join("")}</div>` : "";
+    const primaryGlossHtml = meaning
+      ? `<p class="word-gloss"><span>${escapeHtml(copy[meaning.kind === "sense" ? "learner" : meaning.kind] || tr("panelRawGloss", "Note"))}</span>${escapeHtml(meaning.text)}</p>`
+      : uiLang === "zh" && !node.personal && !rawMeaning
+        ? `<p class="word-gloss"><span>${escapeHtml(tr("panelPendingGloss", "中文释义待复核"))}</span>—</p>` : "";
+    const rawMeaningHtml = rawMeaning?.kind === "unaligned"
+      ? `<details class="forms-fold"><summary>${escapeHtml(copy.unaligned)}</summary><p class="candidate-note">${escapeHtml(rawMeaning.text)}</p></details>`
+      : "";
     const mobileLegendTypes = [...new Set(focusConnections.map((e) => (e.kind === "personal" ? "personal" : e.relation)).filter((r) => RELATION_STYLE[r] && (r === "personal" || uiMsg?.relShort?.[r] || RELATION_NAMES[r])))];
     const mobileLegendHtml = mobileLegendTypes.length
       ? `<div class="mobile-focus-legend" aria-label="${escapeHtml(tr("focusLegendAria", "关系颜色图例"))}">${mobileLegendTypes.map((r) => {
@@ -2084,17 +2317,20 @@
       ${mobileLegendHtml}
       <p class="candidate-note speech-status" data-speech-status role="status"></p>
       ${formNote}
+      ${passageHtml}
+      ${sameSpellingHtml}
       ${primaryGlossHtml}
       ${safeNodeNote}
+      ${renderComparisonCards(node, activeComparisonWith)}
       ${renderFamily(node)}
       ${renderLearnerSense(node)}
       <div data-sense-slot></div>
+      ${rawMeaningHtml}
       <details class="forms-fold hidden" data-forms-fold>
         <summary data-forms-summary>${escapeHtml(uiMsg?.panelFormsToggle ? uiMsg.panelFormsToggle(0) : "查看常见词形变化")}</summary>
         <div class="forms-chip-row" data-forms-slot></div>
       </details>
-      ${reviewed.length ? `<section class="panel-section"><h2>${escapeHtml(tr("panelReviewedRel", "项目审校关系"))} · ${reviewed.length}</h2><div class="relation-list">${reviewed.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
-      ${sourced.length ? `<section class="panel-section"><h2>${escapeHtml(tr("panelSourcedRel", "来源确认关系"))} · ${sourced.length}</h2><div class="relation-list">${sourced.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
+      ${sourced.length ? `<section class="panel-section"><h2>${escapeHtml(tr("panelSourcedRel", "来源确认关系"))} · ${sourced.length}</h2><p class="candidate-note">${uiLang === "zh" ? "词典关系只对应部分用法，不能套在词的每个中文释义上。" : "La relation de dictionnaire vaut pour certains emplois, pas pour tous les sens du mot."}</p><div class="relation-list">${sourced.map(({ edge, node: other }) => relationButton(other, edge)).join("")}</div></section>` : ""}
       <details class="panel-more-fold" data-panel-more${hasPersonalTools ? " open" : ""}>
         <summary data-panel-more-summary>${escapeHtml(moreToolsSummary)}</summary>
         <section class="panel-section">
@@ -2246,6 +2482,8 @@
     });
 
     panelContent.querySelectorAll("[data-node]").forEach((button) => button.addEventListener("click", () => enterFocus(button.dataset.node)));
+    panelContent.querySelectorAll("[data-compare-with]").forEach((button) => button.addEventListener("click",
+      () => enterFocus(button.dataset.compareWith, { comparisonWith: node.id })));
   }
 
   function renderTrail() {
@@ -2475,10 +2713,10 @@
   function openFamily(word = "lent") { enterFocus(`family-${word}`, { resetTrail: true }); }
   $("#family-start").addEventListener("click", () => openFamily());
   document.querySelectorAll("[data-curated-id]").forEach((btn) => {
-    btn.addEventListener("click", () => enterFocus(btn.dataset.curatedId, { resetTrail: true }));
+    btn.addEventListener("click", () => enterFocus(btn.dataset.curatedId, { resetTrail: true, comparisonWith: btn.dataset.comparisonWith }));
   });
 
-  const formBuckets = new Map();
+  const formBuckets = createLruCache(20);
   let searchRevision = 0;
   let searchPending = false;
 
@@ -2513,24 +2751,28 @@
     const isCjkQuery = uiLang === "zh" && hasCjkText(query);
     if (!q && !isCjkQuery) { searchResults.classList.add("hidden"); return; }
     const family = Object.hasOwn(familyWords, query);
-    const rank = key => key === q ? 0 : key.startsWith(q) ? 1 : 2;
+    const rank = (key, word) => {
+      if (key === q) return word.toLocaleLowerCase("fr") === query ? 0 : 1;
+      return key.startsWith(q) ? 2 : 3;
+    };
     let direct = [];
     if (isCjkQuery) {
       const zhHits = [];
       for (const node of allNodes) {
         if (node.status === "sample") continue;
-        const g = previewGloss(node);
+        const gloss = lexicalPreview(node, true);
+        const g = gloss?.text;
         if (!g || !g.includes(query)) continue;
         const parts = g.split(/[；，;,（）()]/).map((s) => s.trim()).filter(Boolean);
         const zhScore = parts.includes(query) ? 0 : parts.some((p) => p.startsWith(query)) ? 1 : 2;
-        zhHits.push({ node, zhScore });
+        zhHits.push({ node, zhScore: zhScore + (gloss.kind === "unaligned" ? 3 : 0) });
       }
-      zhHits.sort((a, b) => a.zhScore - b.zhScore || Number(familyGroups.has(b.node.id)) - Number(familyGroups.has(a.node.id)) || (b.node.freq || 0) - (a.node.freq || 0));
+      zhHits.sort((a, b) => a.zhScore - b.zhScore || (b.node.freq || 0) - (a.node.freq || 0) || Number(familyGroups.has(b.node.id)) - Number(familyGroups.has(a.node.id)));
       direct = zhHits.slice(0, 12).map(({ node }) => ({ node, key: query }));
     } else {
       direct = searchIndex.filter(({ key }) => key.includes(q))
-        .sort((a,b)=>rank(a.key)-rank(b.key) || Number(familyGroups.has(b.node.id))-Number(familyGroups.has(a.node.id)) || (b.node.freq||0)-(a.node.freq||0) || a.node.word.localeCompare(b.node.word,"fr"))
-        .slice(0,12);
+        .sort((a, b) => rank(a.key, a.node.word) - rank(b.key, b.node.word) || (b.node.freq || 0) - (a.node.freq || 0) || Number(familyGroups.has(b.node.id)) - Number(familyGroups.has(a.node.id)) || a.node.word.localeCompare(b.node.word, "fr"))
+        .slice(0, 12);
     }
     const exact = isCjkQuery ? direct : direct.filter(({key}) => key === q);
     function render(forms = [], status = "") {
@@ -2542,23 +2784,28 @@
         const node = nodeById.get(String(id));
         if (node && !candidates.has(node.id)) candidates.set(node.id, {node,form,detail});
       }
-      const possible = candidates.size + Number(family);
+      const formOnlyMatch = !isCjkQuery && !exact.length && orderedForms.length > 0 && !direct.length;
+      const possible = (candidates.size || direct.length) + Number(family);
       for (const {node} of direct) if (!candidates.has(node.id)) candidates.set(node.id, {node});
       const results = [...candidates.values()].slice(0,12);
-      searchResults.dataset.ambiguous = String(possible > 1);
+      searchResults.dataset.ambiguous = String(possible > 1 || formOnlyMatch);
       searchResults.setAttribute("aria-busy", String(searchPending));
       searchResults.innerHTML = family
         ? `<button class="search-result" data-family-result="${escapeHtml(query)}" role="option"><strong>${escapeHtml(query)}</strong><small>${escapeHtml(tr("searchFamilyHint", "学习 lent 词族 · 词形、例句与构词规律"))}</small></button>`
         : "";
       searchResults.insertAdjacentHTML("beforeend", results.map(({node, form, detail}) => {
+        const resultGloss = lexicalPreview(node, isCjkQuery);
         const sub = [
           form ? `${describeForm(node, detail)} · Lexique 4` : "",
-          previewGloss(node) || (node.personal ? tr("badgePersonal", "我的词") : (uiMsg?.badgeEligible && node.status === "eligible" ? uiMsg.badgeEligible(node.level) : node.level)),
+          resultGloss?.kind === "unaligned" ? lexicalCopy(uiLang).unaligned : resultGloss?.text || (node.personal ? tr("badgePersonal", "我的词") : (uiMsg?.badgeEligible && node.status === "eligible" ? uiMsg.badgeEligible(node.level) : node.level)),
         ].filter(Boolean).join(" · ");
         return `<button class="search-result" data-node="${escapeHtml(node.id)}" data-form="${escapeHtml(form || "")}" data-detail="${escapeHtml(detail || "")}" role="option"><strong>${escapeHtml(form ? form + " → " + node.word : node.word)}</strong><em>${escapeHtml(posNames[node.pos] || node.pos)}</em><small>${escapeHtml(sub)}</small></button>`;
       }).join(""));
-      if (status || (!results.length && !family) || (forms.length && possible > 1)) {
-        searchResults.insertAdjacentHTML("beforeend", `<div class="search-result" role="status"><small>${escapeHtml(status || (possible > 1 ? tr("searchAmbiguous", "有多个原形或词性。请选择一项。") : tr("searchNotFound", "没有找到；你可以用右下角的 + 添加它。")))}</small></div>`);
+      const formOnlyHint = uiLang === "fr"
+        ? "Forme fléchie uniquement (mot-outil ou absent du graphe) ; utilisez + pour l’ajouter."
+        : "仅匹配到词形/动词变位（未收录为独立词条）；可用右下角 + 添加";
+      if (status || (!results.length && !family) || possible > 1 || formOnlyMatch) {
+        searchResults.insertAdjacentHTML("beforeend", `<div class="search-result" role="status"><small>${escapeHtml(status || (possible > 1 ? tr("searchAmbiguous", "有多个原形或词性。请选择一项。") : formOnlyMatch ? formOnlyHint : tr("searchNotFound", "没有找到；你可以用右下角的 + 添加它。")))}</small></div>`);
       }
       searchResults.classList.remove("hidden");
     }
@@ -2599,6 +2846,9 @@
     }
   });
   search.addEventListener("input", doSearch);
+  search.addEventListener("focus", () => {
+    if (search.value.trim() && searchResults.classList.contains("hidden")) doSearch();
+  });
   search.addEventListener("keydown", event => {
     if (event.isComposing || searchResults.classList.contains("hidden")) return;
     if (event.key === "Escape") {
@@ -2651,7 +2901,7 @@
   function getStudy() {
     if (studyApi) return Promise.resolve(studyApi);
     if (!studyPromise) {
-      studyPromise = import("./learning/study.mjs?v=learning-21").then(({ setupStudy }) => {
+      studyPromise = import("./learning/study.mjs?v=lexical-1").then(({ setupStudy }) => {
         studyApi = setupStudy({
           nodes: allNodes,
           neighbors: (id) => connectionsFor(String(id), 16).map((edge) => edge.other),
@@ -2663,17 +2913,17 @@
           getUi: () => uiMsg,
           answer: async (node) => {
             const groups = await fetchSensesFor(node);
-            const definitions = groups.flatMap((group) => group.senses.map((sense) => sense.definition));
             const learner = learnerSenseByLexeme.get(String(node.id));
-            let fallbackExample = "";
-            if (!learner?.example_fr) {
-              const allEx = groups.flatMap((g) => g.senses.flatMap((s) => s.examples || [])).filter((ex) => ex && ex.length <= 140);
-              allEx.sort((a, b) => a.length - b.length);
-              fallbackExample = allEx[0] || "";
-            }
+            const definitions = listSourceSenses(groups, learner && { entry: learner.entry_rank, sense: learner.sense_number },
+              sense => senseDisplayRank(sense, { entry: sense.entry }, learner));
+            const exampleSense = definitions.find(sense => (sense.examples || []).some(ex => ex && ex.length <= 140));
+            const fallbackExample = exampleSense?.examples.find(ex => ex && ex.length <= 140) || "";
+            // Keep a sourced example beside its specific definition, not the first unrelated definition.
+            const aligned = !learner?.example_fr && exampleSense ? [exampleSense, ...definitions.filter(s => s !== exampleSense)] : definitions;
             return {
-              gloss: previewGloss(node),
-              definitions,
+              gloss: !learner?.example_fr && fallbackExample ? "" : previewGloss(node),
+              glossLabel: lexicalCopy(uiLang).learner,
+              definitions: aligned.map(s => s.definition),
               exampleFr: learner?.example_fr || fallbackExample,
               exampleZh: uiLang === "zh" ? (learner?.example_zh || "") : "",
               exampleSourceKey: learner?.example_fr ? "learner" : fallbackExample ? "wikt" : "",
@@ -2734,13 +2984,14 @@
   function getReader() {
     if (readerApi) return Promise.resolve(readerApi);
     if (!readerPromise) {
-      readerPromise = import("./learning/reader.mjs?v=learning-21").then(({ setupReader }) => {
+      readerPromise = import("./learning/reader.mjs?v=lexical-1").then(({ setupReader }) => {
         readerApi = setupReader({
           lookupExact: (key, id) => (id ? nodeById.get(id) : searchIndex.filter((item) => item.key === key).map((item) => item.node)),
           lookupForms,
           describeForm,
           loadMeta,
           loadSenses: fetchSensesFor,
+          senseRank: (node, sense) => senseDisplayRank(sense, { entry: sense.entry }, learnerSenseByLexeme.get(String(node.id))),
           gloss: (node) => previewGloss(node),
           posLabel: (pos) => posNames[pos] || pos,
           speak: (text, btn, feedbackEl) => speakText(text, btn, feedbackEl),
@@ -2793,15 +3044,22 @@
     return patternsPromise;
   }
 
+  function hideLegendPopover() {
+    $("#legend-body")?.classList.add("hidden");
+    $("#legend-toggle")?.setAttribute("aria-expanded", "false");
+  }
   $("#patterns-open")?.addEventListener("click", () => {
-    getPatterns().then((p) => p.open());
+    hideLegendPopover();
+    getPatterns().then((p) => p.open()).catch(() => {});
   });
   $("#study-open").addEventListener("click", () => {
-    getStudy().then((study) => study.open());
+    hideLegendPopover();
+    getStudy().then((study) => study.open()).catch(() => {});
   });
   $("#reader-open").addEventListener("click", async () => {
+    hideLegendPopover();
     await getStudy().catch(() => null);
-    const reader = await getReader();
+    const reader = await getReader().catch(() => null);
     reader?.open();
   });
 
@@ -2895,8 +3153,14 @@
   let pickedAddTarget = null;
   bindTargetAutocomplete($("#add-target"), $("#add-target-results"), (picked) => { pickedAddTarget = picked; });
 
-  function closeDialog() { $("#add-dialog").classList.add("hidden"); $("#add-error").textContent = ""; $("#add-target-results")?.classList.add("hidden"); }
-  $("#add-open").addEventListener("click", () => { pickedAddTarget = null; $("#add-dialog").classList.remove("hidden"); $("#add-word").focus(); });
+  function closeDialog() {
+    const wasOpen = !$("#add-dialog").classList.contains("hidden");
+    $("#add-dialog").classList.add("hidden");
+    $("#add-error").textContent = "";
+    $("#add-target-results")?.classList.add("hidden");
+    if (wasOpen) $("#add-open")?.focus();
+  }
+  $("#add-open").addEventListener("click", () => { hideLegendPopover(); pickedAddTarget = null; $("#add-dialog").classList.remove("hidden"); $("#add-word").focus(); });
   $("#add-cancel").addEventListener("click", closeDialog);
   $("#add-close")?.addEventListener("click", closeDialog);
   $("#add-mask").addEventListener("click", closeDialog);
@@ -2973,8 +3237,11 @@
   syncVisualViewport();
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    window.addEventListener("load", () => {
+    const registerSw = () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
+    };
+    if (document.readyState === "complete") registerSw();
+    else window.addEventListener("load", registerSw);
   }
+  })();
 })();

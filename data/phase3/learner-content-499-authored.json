@@ -1476,7 +1476,7 @@
         "actual_model": "GPT-5.6 Sol",
         "packaging_builder": "phase3-final-v2"
       },
-      "usage_note_fr": "Très courant dans l’expression « coûter cher » (rester invariable)."
+      "usage_note_fr": "Très courant dans l’expression « coûter cher » (reste invariable)."
     },
     {
       "stable_lexeme_key": "aussitôt|ADV",
@@ -8238,7 +8238,7 @@
       "sense_id": "__ws_5_article__nom__1",
       "entry_rank": 1,
       "sense_number": "5",
-      "gloss_zh_short": "文章；报道；论文文章",
+      "gloss_zh_short": "文章；报道；论文",
       "usage_note_zh": null,
       "example_fr": "Elle a publié un article dans une revue scientifique.",
       "example_zh": "她在一本科学期刊上发表了一篇文章。",
@@ -10313,7 +10313,7 @@
       "sense_id": "__ws_1_accomplir__verb__1",
       "entry_rank": 1,
       "sense_number": "1",
-      "gloss_zh_short": "完成；完成到底",
+      "gloss_zh_short": "完成；彻底完成",
       "usage_note_zh": null,
       "example_fr": "Elle a accompli sa mission avec succès.",
       "example_zh": "她成功完成了任务。",

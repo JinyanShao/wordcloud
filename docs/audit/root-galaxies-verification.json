@@ -1,0 +1,3885 @@
+{
+  "verified_at": "2026-12-10",
+  "galaxy_count": 24,
+  "total_assigned_nodes": 578,
+  "galaxies": [
+    {
+      "id": "fac",
+      "root": "fac- / fai- / fic-",
+      "origin": "latin",
+      "meaning_zh": "做、制造",
+      "meaning_fr": "faire, fabriquer",
+      "member_count": 50,
+      "members": [
+        {
+          "id": "5081",
+          "word": "faire",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "5087",
+          "word": "fait",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "3700",
+          "word": "difficile",
+          "pos": "ADJ",
+          "level": "A1"
+        },
+        {
+          "id": "5057",
+          "word": "facile",
+          "pos": "ADJ",
+          "level": "A1"
+        },
+        {
+          "id": "3702",
+          "word": "difficulté",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "5058",
+          "word": "facilement",
+          "pos": "ADV",
+          "level": "A1"
+        },
+        {
+          "id": "9229",
+          "word": "parfaitement",
+          "pos": "ADV",
+          "level": "B1"
+        },
+        {
+          "id": "8894",
+          "word": "officiel",
+          "pos": "ADJ",
+          "level": "A1"
+        },
+        {
+          "id": "9228",
+          "word": "parfait",
+          "pos": "ADJ",
+          "level": "A1"
+        },
+        {
+          "id": "4497",
+          "word": "efficace",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "11720",
+          "word": "satisfaire",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "1802",
+          "word": "bénéficier",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10853",
+          "word": "refaire",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "5061",
+          "word": "facteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "5059",
+          "word": "faciliter",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "13885",
+          "word": "édifice",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8896",
+          "word": "officier",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "8892",
+          "word": "office",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "833",
+          "word": "artificiel",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "3701",
+          "word": "difficilement",
+          "pos": "ADV",
+          "level": "B1"
+        },
+        {
+          "id": "11719",
+          "word": "satisfaction",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "4499",
+          "word": "efficacité",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "1799",
+          "word": "bénéfice",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "5060",
+          "word": "facilité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "832",
+          "word": "artifice",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "9227",
+          "word": "parfaire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "11755",
+          "word": "savoir-faire",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "5066",
+          "word": "facture",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "5067",
+          "word": "faculté",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8895",
+          "word": "officiellement",
+          "pos": "ADV",
+          "level": "B2"
+        },
+        {
+          "id": "12417",
+          "word": "superficiel",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "1395",
+          "word": "bienfait",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4147",
+          "word": "défaire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "11721",
+          "word": "satisfaisant",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "4148",
+          "word": "défaite",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "834",
+          "word": "artificiellement",
+          "pos": "ADV",
+          "level": "B2"
+        },
+        {
+          "id": "12322",
+          "word": "stupéfaction",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "8488",
+          "word": "méfait",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12416",
+          "word": "superficie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8897",
+          "word": "officier",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "5086",
+          "word": "fait",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "11629",
+          "word": "sacrifice",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4161",
+          "word": "déficit",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "5083",
+          "word": "faisabilité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "5063",
+          "word": "faction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "7746",
+          "word": "malfaiteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "1800",
+          "word": "bénéficiaire",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "3091",
+          "word": "contrefait",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "6700",
+          "word": "inefficace",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "1396",
+          "word": "bienfaiteur",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^faibl/i",
+        "/^faim/i",
+        "/^faill/i",
+        "/^d\\u00E9faill/i",
+        "/^faisc/i",
+        "/^face$/i",
+        "/^fa\\u00E7ade/i",
+        "/^f\\u00E2ch/i",
+        "/^ficell/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "log",
+      "root": "log-",
+      "origin": "greek",
+      "meaning_zh": "言语、学科、逻辑",
+      "meaning_fr": "parole, science",
+      "member_count": 43,
+      "members": [
+        {
+          "id": "12721",
+          "word": "technologie",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "12024",
+          "word": "sociologue",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10386",
+          "word": "psychologique",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "13843",
+          "word": "écologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "12722",
+          "word": "technologique",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "3684",
+          "word": "dialogue",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "1425",
+          "word": "biologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "10388",
+          "word": "psychologue",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "7513",
+          "word": "logiciel",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "7515",
+          "word": "logique",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "13842",
+          "word": "écologie",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "3685",
+          "word": "dialoguer",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "760",
+          "word": "archéologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "6378",
+          "word": "idéologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "7514",
+          "word": "logique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "1424",
+          "word": "biologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8537",
+          "word": "méthodologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "612",
+          "word": "anthropologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "10385",
+          "word": "psychologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "13844",
+          "word": "écologiste",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "1427",
+          "word": "biologiste",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9336",
+          "word": "pathologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12023",
+          "word": "sociologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "759",
+          "word": "archéologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2073",
+          "word": "catalogue",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12022",
+          "word": "sociologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8550",
+          "word": "météorologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "3352",
+          "word": "criminologue",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9556",
+          "word": "physiologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "761",
+          "word": "archéologue",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "6034",
+          "word": "géologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "8431",
+          "word": "mythologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "611",
+          "word": "anthropologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "14053",
+          "word": "épidémiologique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "1433",
+          "word": "biotechnologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "923",
+          "word": "astrologue",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9555",
+          "word": "physiologie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10387",
+          "word": "psychologiquement",
+          "pos": "ADV",
+          "level": "B2"
+        },
+        {
+          "id": "526",
+          "word": "analogique",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "922",
+          "word": "astrologie",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "6380",
+          "word": "idéologiquement",
+          "pos": "ADV",
+          "level": "C1"
+        },
+        {
+          "id": "8549",
+          "word": "météorologie",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "6033",
+          "word": "géologie",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^log(er|ement|is)/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "pos",
+      "root": "pos-",
+      "origin": "latin",
+      "meaning_zh": "放置、摆设",
+      "meaning_fr": "poser, placer",
+      "member_count": 38,
+      "members": [
+        {
+          "id": "10180",
+          "word": "proposer",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "9892",
+          "word": "poser",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "4988",
+          "word": "exposition",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "11027",
+          "word": "reposer",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "2760",
+          "word": "composer",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "6489",
+          "word": "imposer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "8947",
+          "word": "opposer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "3789",
+          "word": "disposer",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "10181",
+          "word": "proposition",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "12441",
+          "word": "supposer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "4330",
+          "word": "déposer",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "4987",
+          "word": "exposer",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "3791",
+          "word": "disposition",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "9895",
+          "word": "positif",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "9896",
+          "word": "position",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "3790",
+          "word": "dispositif",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2764",
+          "word": "composition",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10794",
+          "word": "recomposer",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "2763",
+          "word": "compositeur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6488",
+          "word": "imposant",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "8948",
+          "word": "opposition",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "4989",
+          "word": "exposé",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12421",
+          "word": "superposer",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "9898",
+          "word": "positivement",
+          "pos": "ADV",
+          "level": "B2"
+        },
+        {
+          "id": "6490",
+          "word": "imposition",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8946",
+          "word": "opposant",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10288",
+          "word": "prédisposition",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4094",
+          "word": "décomposition",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9897",
+          "word": "positionner",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "2757",
+          "word": "composant",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "7260",
+          "word": "juxtaposer",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "690",
+          "word": "apposer",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "12442",
+          "word": "supposition",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9919",
+          "word": "posé",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "13059",
+          "word": "transposer",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "10287",
+          "word": "prédisposer",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "9894",
+          "word": "positif",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "4986",
+          "word": "exposant",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^possib/i",
+        "/^poss\\u00E9d/i",
+        "/^poste/i",
+        "/^pause$/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "mit",
+      "root": "mit- / met- / mis-",
+      "origin": "latin",
+      "meaning_zh": "送、放、派",
+      "meaning_fr": "envoyer, mettre",
+      "member_count": 37,
+      "members": [
+        {
+          "id": "8039",
+          "word": "mettre",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "9442",
+          "word": "permettre",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "2679",
+          "word": "commissaire",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "10936",
+          "word": "remettre",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10152",
+          "word": "promettre",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "14000",
+          "word": "émission",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "8146",
+          "word": "mise",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13045",
+          "word": "transmettre",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "8151",
+          "word": "mission",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "12144",
+          "word": "soumettre",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "186",
+          "word": "admettre",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "2680",
+          "word": "commissariat",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "10149",
+          "word": "promesse",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2681",
+          "word": "commission",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2678",
+          "word": "commettre",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "13047",
+          "word": "transmission",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "9443",
+          "word": "permis",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13992",
+          "word": "émettre",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "2774",
+          "word": "compromis",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9444",
+          "word": "permission",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "4250",
+          "word": "démissionner",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "8037",
+          "word": "mets",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "10937",
+          "word": "remise",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8147",
+          "word": "miser",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "8038",
+          "word": "metteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10153",
+          "word": "promis",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "13046",
+          "word": "transmissible",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "13991",
+          "word": "émetteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12145",
+          "word": "soumission",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10151",
+          "word": "prometteur",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "2773",
+          "word": "compromettre",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "8926",
+          "word": "omettre",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "8152",
+          "word": "missionnaire",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "11119",
+          "word": "retransmettre",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "197",
+          "word": "admission",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "8150",
+          "word": "missile",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "11474",
+          "word": "rémission",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^m\\u00E9t\\u00E9o/i",
+        "/^m\\u00E9tier/i",
+        "/^m\\u00E9tal/i",
+        "/^m\\u00E8tre/i",
+        "/^mis\\u00E8r/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "vid",
+      "root": "vid- / vis- / voi-",
+      "origin": "latin",
+      "meaning_zh": "看、视觉",
+      "meaning_fr": "voir, regarder",
+      "member_count": 34,
+      "members": [
+        {
+          "id": "13641",
+          "word": "voir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "13588",
+          "word": "visage",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "13254",
+          "word": "télévision",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "11141",
+          "word": "revoir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "13599",
+          "word": "visiter",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "13598",
+          "word": "visite",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "13707",
+          "word": "vue",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "10364",
+          "word": "prévoir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "13600",
+          "word": "visiteur",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "11143",
+          "word": "revue",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13594",
+          "word": "vision",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "4790",
+          "word": "envisager",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "14217",
+          "word": "évidence",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13590",
+          "word": "viser",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "13592",
+          "word": "visible",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "14218",
+          "word": "évident",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "13252",
+          "word": "téléviser",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "13526",
+          "word": "vidéo",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "7050",
+          "word": "invisible",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "13525",
+          "word": "vidéo",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "13593",
+          "word": "visiblement",
+          "pos": "ADV",
+          "level": "B2"
+        },
+        {
+          "id": "1021",
+          "word": "audiovisuel",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "10362",
+          "word": "prévision",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13255",
+          "word": "télévisuel",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "13603",
+          "word": "visuel",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "11580",
+          "word": "réviser",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "13591",
+          "word": "visibilité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "13253",
+          "word": "téléviseur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "1022",
+          "word": "audiovisuel",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11581",
+          "word": "révision",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "13587",
+          "word": "visa",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4767",
+          "word": "entrevue",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6518",
+          "word": "imprévisible",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "4766",
+          "word": "entrevoir",
+          "pos": "VER",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^voix/i",
+        "/^voie/i",
+        "/^voisin/i",
+        "/^voile/i",
+        "/^voiture/i",
+        "/^voire$/i",
+        "/^divis/i",
+        "/^devis/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "duc",
+      "root": "duc- / dui-",
+      "origin": "latin",
+      "meaning_zh": "引导、带来",
+      "meaning_fr": "conduire, mener",
+      "member_count": 33,
+      "members": [
+        {
+          "id": "10096",
+          "word": "produit",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "2860",
+          "word": "conduire",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "10095",
+          "word": "produire",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "11408",
+          "word": "réduire",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10092",
+          "word": "production",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "13896",
+          "word": "éducation",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "12586",
+          "word": "séduire",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "12993",
+          "word": "traduire",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "6997",
+          "word": "introduire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "11407",
+          "word": "réduction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10089",
+          "word": "producteur",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "2858",
+          "word": "conducteur",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "13895",
+          "word": "éducatif",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "11036",
+          "word": "reproduction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11037",
+          "word": "reproduire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "2862",
+          "word": "conduite",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "12992",
+          "word": "traduction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12587",
+          "word": "séduisant",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "6996",
+          "word": "introduction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10094",
+          "word": "productivité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10798",
+          "word": "reconduire",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "11409",
+          "word": "réduit",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "4141",
+          "word": "déduction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11466",
+          "word": "réintroduire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "6679",
+          "word": "induire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "12585",
+          "word": "séduction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2861",
+          "word": "conduit",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10090",
+          "word": "producteur",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "2859",
+          "word": "conducteur",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "7097",
+          "word": "irréductible",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "13894",
+          "word": "éducateur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4142",
+          "word": "déduire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "12991",
+          "word": "traducteur",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^enduit$/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "cap",
+      "root": "cap- / cept- / cev-",
+      "origin": "latin",
+      "meaning_zh": "抓取、容纳",
+      "meaning_fr": "prendre, saisir",
+      "member_count": 31,
+      "members": [
+        {
+          "id": "10781",
+          "word": "recevoir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "652",
+          "word": "apercevoir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "76",
+          "word": "accepter",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "1942",
+          "word": "capable",
+          "pos": "ADJ",
+          "level": "A2"
+        },
+        {
+          "id": "1943",
+          "word": "capacité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4905",
+          "word": "exception",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9418",
+          "word": "percevoir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "2816",
+          "word": "concevoir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "4906",
+          "word": "exceptionnel",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "12509",
+          "word": "susceptible",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "2807",
+          "word": "concept",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6561",
+          "word": "incapable",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "11373",
+          "word": "réception",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "2808",
+          "word": "conception",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4058",
+          "word": "décevoir",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "75",
+          "word": "acceptation",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4055",
+          "word": "déception",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "1962",
+          "word": "capteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "1961",
+          "word": "capter",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "4904",
+          "word": "excepter",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "1967",
+          "word": "capturer",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "9416",
+          "word": "perception",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6538",
+          "word": "inacceptable",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "77",
+          "word": "acception",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4907",
+          "word": "exceptionnellement",
+          "pos": "ADV",
+          "level": "B2"
+        },
+        {
+          "id": "1966",
+          "word": "capture",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "1965",
+          "word": "captivité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "74",
+          "word": "acceptable",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "11371",
+          "word": "récepteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6597",
+          "word": "inconcevable",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "1963",
+          "word": "captif",
+          "pos": "ADJ",
+          "level": "B2"
+        }
+      ],
+      "exclude_patterns": [
+        "/^capit/i",
+        "/^capuch/i",
+        "/^capric/i",
+        "/^capot/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "port",
+      "root": "port-",
+      "origin": "latin",
+      "meaning_zh": "携带、运送",
+      "meaning_fr": "porter, transporter",
+      "member_count": 30,
+      "members": [
+        {
+          "id": "9882",
+          "word": "porter",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "6482",
+          "word": "important",
+          "pos": "ADJ",
+          "level": "A1"
+        },
+        {
+          "id": "689",
+          "word": "apporter",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "10707",
+          "word": "rapport",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "9866",
+          "word": "portable",
+          "pos": "ADJ",
+          "level": "A1"
+        },
+        {
+          "id": "6484",
+          "word": "importer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "2754",
+          "word": "comportement",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13056",
+          "word": "transport",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "4581",
+          "word": "emporter",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10708",
+          "word": "rapporter",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "6481",
+          "word": "importance",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "2756",
+          "word": "comporter",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "12440",
+          "word": "supporter",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "13057",
+          "word": "transporter",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "9884",
+          "word": "porteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10951",
+          "word": "remporter",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "9890",
+          "word": "portée",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "11025",
+          "word": "reporter",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6896",
+          "word": "insupportable",
+          "pos": "ADJ",
+          "level": "A2"
+        },
+        {
+          "id": "11024",
+          "word": "reporter",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "12437",
+          "word": "support",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "9881",
+          "word": "portefeuille",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12439",
+          "word": "supporter",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11023",
+          "word": "reportage",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "688",
+          "word": "apport",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4984",
+          "word": "exportation",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4985",
+          "word": "exporter",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "10709",
+          "word": "rapporteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6483",
+          "word": "importation",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "13058",
+          "word": "transporteur",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^portug/i",
+        "/^portrait/i",
+        "/^portraire/i",
+        "/^port$/i",
+        "/^porte$/i",
+        "/^portail$/i",
+        "/^passeport$/i",
+        "/^a\\u00E9roport$/i",
+        "/^opportun/i",
+        "/^importun/i"
+      ],
+      "exclude_word_pos": [
+        "comporte|NOM"
+      ],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "mov",
+      "root": "mov- / mob- / mot-",
+      "origin": "latin",
+      "meaning_zh": "移动、推动",
+      "meaning_fr": "mouvoir, bouger",
+      "member_count": 29,
+      "members": [
+        {
+          "id": "8354",
+          "word": "mouvement",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "14003",
+          "word": "émotion",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "8167",
+          "word": "mobile",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "14007",
+          "word": "émouvoir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "6432",
+          "word": "immobile",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "8317",
+          "word": "moteur",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "8320",
+          "word": "motivation",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "8172",
+          "word": "mobiliser",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "1079",
+          "word": "automobile",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "1078",
+          "word": "automobile",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "10158",
+          "word": "promotion",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "8319",
+          "word": "motif",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "10160",
+          "word": "promouvoir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "8168",
+          "word": "mobile",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8171",
+          "word": "mobilisation",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8321",
+          "word": "motiver",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "8173",
+          "word": "mobilité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8170",
+          "word": "mobilier",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6434",
+          "word": "immobilier",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6433",
+          "word": "immobilier",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "10157",
+          "word": "promoteur",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "1080",
+          "word": "automobiliste",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "14006",
+          "word": "émouvant",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "8357",
+          "word": "mouvoir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "8169",
+          "word": "mobilier",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "14004",
+          "word": "émotionnel",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "7506",
+          "word": "locomotive",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "14002",
+          "word": "émotif",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "8318",
+          "word": "moteur",
+          "pos": "ADJ",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^mot$/i",
+        "/^moto/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "ven",
+      "root": "ven- / vien-",
+      "origin": "latin",
+      "meaning_zh": "来、到达",
+      "meaning_fr": "venir, arriver",
+      "member_count": 27,
+      "members": [
+        {
+          "id": "13435",
+          "word": "venir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "3665",
+          "word": "devenir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "11130",
+          "word": "revenir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "12193",
+          "word": "souvenir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "1126",
+          "word": "avenir",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "12194",
+          "word": "souvenir",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "14228",
+          "word": "événement",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "9295",
+          "word": "parvenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10357",
+          "word": "prévenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "11132",
+          "word": "revenu",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "6973",
+          "word": "intervenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10225",
+          "word": "provenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "3115",
+          "word": "convention",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "6974",
+          "word": "intervention",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "10838",
+          "word": "redevenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "1133",
+          "word": "avenue",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "3114",
+          "word": "convenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "12499",
+          "word": "survenir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "10359",
+          "word": "prévention",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "222",
+          "word": "advenir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "1163",
+          "word": "avènement",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12363",
+          "word": "subventionner",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "1403",
+          "word": "bienvenu",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "12362",
+          "word": "subvention",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12361",
+          "word": "subvenir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "3099",
+          "word": "contrevenir",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "3118",
+          "word": "convenu",
+          "pos": "ADJ",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^vent/i",
+        "/^vend/i",
+        "/^venge/i",
+        "/^venin/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "tract",
+      "root": "tract- / trai-",
+      "origin": "latin",
+      "meaning_zh": "拉、引出",
+      "meaning_fr": "tirer, entraîner",
+      "member_count": 25,
+      "members": [
+        {
+          "id": "11113",
+          "word": "retraite",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "13007",
+          "word": "traiter",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "5021",
+          "word": "extraire",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "13006",
+          "word": "traitement",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9886",
+          "word": "portrait",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "11116",
+          "word": "retraité",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13003",
+          "word": "trait",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "3826",
+          "word": "distraire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "989",
+          "word": "attractif",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "7769",
+          "word": "maltraiter",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "13009",
+          "word": "traité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "990",
+          "word": "attraction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "3825",
+          "word": "distraction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4103",
+          "word": "décontracter",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "3057",
+          "word": "contracter",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "5022",
+          "word": "extrait",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11115",
+          "word": "retraiter",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "12187",
+          "word": "soustraction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "5020",
+          "word": "extraction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "3058",
+          "word": "contraction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12188",
+          "word": "soustraire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "11117",
+          "word": "retraité",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "991",
+          "word": "attrait",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11111",
+          "word": "retrait",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11562",
+          "word": "rétracter",
+          "pos": "VER",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "press",
+      "root": "press- / prim-",
+      "origin": "latin",
+      "meaning_zh": "压、挤、印",
+      "meaning_fr": "presser, imprimer",
+      "member_count": 25,
+      "members": [
+        {
+          "id": "10006",
+          "word": "presse",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "6497",
+          "word": "impression",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "4993",
+          "word": "expression",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "4996",
+          "word": "exprimer",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "10009",
+          "word": "presser",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "12444",
+          "word": "supprimer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10011",
+          "word": "pression",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6498",
+          "word": "impressionnant",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "6504",
+          "word": "imprimer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "11503",
+          "word": "réprimer",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "12443",
+          "word": "suppression",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4340",
+          "word": "déprimer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10013",
+          "word": "pressé",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "10005",
+          "word": "pressant",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "6505",
+          "word": "imprimerie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4336",
+          "word": "dépression",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4585",
+          "word": "empresser",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "6499",
+          "word": "impressionner",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "4584",
+          "word": "empressement",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4095",
+          "word": "décompresser",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "11501",
+          "word": "répression",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4992",
+          "word": "expressif",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "2771",
+          "word": "comprimé",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8949",
+          "word": "oppression",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4995",
+          "word": "expressément",
+          "pos": "ADV",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^pressent/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "leg",
+      "root": "leg- / lect- / li-",
+      "origin": "latin",
+      "meaning_zh": "读、选、收集",
+      "meaning_fr": "lire, choisir",
+      "member_count": 25,
+      "members": [
+        {
+          "id": "7463",
+          "word": "lire",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "7385",
+          "word": "lecture",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "7383",
+          "word": "lecteur",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "2601",
+          "word": "collectif",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "2602",
+          "word": "collection",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "6905",
+          "word": "intellectuel",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "13932",
+          "word": "élection",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13957",
+          "word": "élire",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "12594",
+          "word": "sélectionner",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "12593",
+          "word": "sélection",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12592",
+          "word": "sélectif",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "6904",
+          "word": "intellectuel",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13958",
+          "word": "élite",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2607",
+          "word": "collectivité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10915",
+          "word": "relire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "7384",
+          "word": "lectorat",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2604",
+          "word": "collectionneur",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "13930",
+          "word": "électeur",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "10285",
+          "word": "prédilection",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2603",
+          "word": "collectionner",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "6906",
+          "word": "intellectuellement",
+          "pos": "ADV",
+          "level": "B2"
+        },
+        {
+          "id": "2600",
+          "word": "collectif",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2598",
+          "word": "collecte",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "2599",
+          "word": "collecter",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "10903",
+          "word": "relecture",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^lit$/i",
+        "/^lis$/i",
+        "/^liste/i",
+        "/^litre/i",
+        "/^liter/i",
+        "/^litt[\\u00E9o]/i",
+        "/^lisse/i",
+        "/^liser/i",
+        "/^l\\u00E9gume/i",
+        "/^l\\u00E9ger/i"
+      ],
+      "exclude_word_pos": [
+        "lire|NOM"
+      ],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "dic",
+      "root": "dic- / di-",
+      "origin": "latin",
+      "meaning_zh": "说、宣告",
+      "meaning_fr": "dire, énoncer",
+      "member_count": 23,
+      "members": [
+        {
+          "id": "3749",
+          "word": "dire",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "6933",
+          "word": "interdire",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "6932",
+          "word": "interdiction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "3748",
+          "word": "dire",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "3064",
+          "word": "contradictoire",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "10286",
+          "word": "prédire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "3063",
+          "word": "contradiction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "3692",
+          "word": "dictionnaire",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6936",
+          "word": "interdit",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "7773",
+          "word": "malédiction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6631",
+          "word": "indication",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "3835",
+          "word": "dit",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "3690",
+          "word": "dictature",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10284",
+          "word": "prédiction",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "3693",
+          "word": "dicton",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8482",
+          "word": "médire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "3694",
+          "word": "dictée",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10840",
+          "word": "redire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "3090",
+          "word": "contredire",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "6935",
+          "word": "interdit",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "6630",
+          "word": "indicateur",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "6629",
+          "word": "indicateur",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "3691",
+          "word": "dicter",
+          "pos": "VER",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^dimanche/i",
+        "/^dieu/i",
+        "/^d\\u00EEner/i",
+        "/^diff/i",
+        "/^dig/i",
+        "/^direct/i",
+        "/^disc/i",
+        "/^disp/i",
+        "/^dist/i",
+        "/^diss/i",
+        "/^m\\u00E9dit/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "spect",
+      "root": "spect- / spic-",
+      "origin": "latin",
+      "meaning_zh": "看、观察",
+      "meaning_fr": "regarder, observer",
+      "member_count": 23,
+      "members": [
+        {
+          "id": "12205",
+          "word": "spectacle",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "11055",
+          "word": "respecter",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "12207",
+          "word": "spectateur",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "856",
+          "word": "aspect",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "11053",
+          "word": "respect",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "6856",
+          "word": "inspecteur",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "13251",
+          "word": "téléspectateur",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "12206",
+          "word": "spectaculaire",
+          "pos": "ADJ",
+          "level": "A2"
+        },
+        {
+          "id": "9471",
+          "word": "perspective",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11058",
+          "word": "respectueux",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "12511",
+          "word": "suspect",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "11056",
+          "word": "respectif",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "11057",
+          "word": "respectivement",
+          "pos": "ADV",
+          "level": "B2"
+        },
+        {
+          "id": "11054",
+          "word": "respectable",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "10196",
+          "word": "prospection",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12512",
+          "word": "suspect",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9473",
+          "word": "perspicacité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6855",
+          "word": "inspecter",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "12209",
+          "word": "spectre",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "10197",
+          "word": "prospectus",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "2430",
+          "word": "circonspect",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "9472",
+          "word": "perspicace",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "12513",
+          "word": "suspecter",
+          "pos": "VER",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "graph",
+      "root": "graph- / gram-",
+      "origin": "greek",
+      "meaning_zh": "写、画、记录",
+      "meaning_fr": "écrire, dessiner",
+      "member_count": 23,
+      "members": [
+        {
+          "id": "10123",
+          "word": "programme",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "9545",
+          "word": "photographe",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "9547",
+          "word": "photographier",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "4258",
+          "word": "démographique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "9546",
+          "word": "photographie",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "10124",
+          "word": "programmer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "2426",
+          "word": "cinématographique",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "6031",
+          "word": "géographique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "6030",
+          "word": "géographie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "5858",
+          "word": "gramme",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "9030",
+          "word": "orthographe",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "5857",
+          "word": "grammaire",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9182",
+          "word": "paragraphe",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9000",
+          "word": "organigramme",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "1380",
+          "word": "bibliographique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "5872",
+          "word": "graphique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "10121",
+          "word": "programmable",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "13242",
+          "word": "télégraphe",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8881",
+          "word": "océanographe",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "1060",
+          "word": "autobiographie",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "9535",
+          "word": "phonographe",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "7276",
+          "word": "kilogramme",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "1069",
+          "word": "autographe",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "ten",
+      "root": "ten- / tien-",
+      "origin": "latin",
+      "meaning_zh": "握住、保持",
+      "meaning_fr": "tenir, garder",
+      "member_count": 19,
+      "members": [
+        {
+          "id": "12752",
+          "word": "tenir",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "8846",
+          "word": "obtenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "675",
+          "word": "appartenir",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "3027",
+          "word": "contenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "11097",
+          "word": "retenir",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "12189",
+          "word": "soutenir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "4765",
+          "word": "entretien",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "12192",
+          "word": "soutien",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "7710",
+          "word": "maintenir",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "3031",
+          "word": "contenu",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "4764",
+          "word": "entretenir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "673",
+          "word": "appartenance",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12766",
+          "word": "tenue",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "4438",
+          "word": "détenir",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "7711",
+          "word": "maintien",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12744",
+          "word": "tenant",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "4441",
+          "word": "détention",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11100",
+          "word": "retenue",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "8847",
+          "word": "obtention",
+          "pos": "NOM",
+          "level": "B2"
+        }
+      ],
+      "exclude_patterns": [
+        "/^tente/i",
+        "/^tenter/i",
+        "/^tendre/i",
+        "/^tennis/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "scrib",
+      "root": "scrib- / écri-",
+      "origin": "latin",
+      "meaning_zh": "写、刻画",
+      "meaning_fr": "écrire, tracer",
+      "member_count": 17,
+      "members": [
+        {
+          "id": "13871",
+          "word": "écrire",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "13874",
+          "word": "écrivain",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "13873",
+          "word": "écriture",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "4124",
+          "word": "décrire",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "6833",
+          "word": "inscrire",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "6832",
+          "word": "inscription",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "3635",
+          "word": "description",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "13872",
+          "word": "écrit",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "7825",
+          "word": "manuscrit",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10002",
+          "word": "prescription",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "12185",
+          "word": "souscrire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "2943",
+          "word": "conscrit",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6627",
+          "word": "indescriptible",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "2429",
+          "word": "circonscrire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "13030",
+          "word": "transcrire",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "10003",
+          "word": "prescrire",
+          "pos": "VER",
+          "level": "C1"
+        },
+        {
+          "id": "11594",
+          "word": "réécrire",
+          "pos": "VER",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^\\u00E9crin/i",
+        "/^\\u00E9crier/i",
+        "/^d\\u00E9crier/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "grad",
+      "root": "grad- / gress-",
+      "origin": "latin",
+      "meaning_zh": "步、走、等级",
+      "meaning_fr": "marcher, degré",
+      "member_count": 13,
+      "members": [
+        {
+          "id": "3577",
+          "word": "degré",
+          "pos": "NOM",
+          "level": "A2"
+        },
+        {
+          "id": "10125",
+          "word": "progresser",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "10128",
+          "word": "progressivement",
+          "pos": "ADV",
+          "level": "B1"
+        },
+        {
+          "id": "4192",
+          "word": "dégrader",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "10127",
+          "word": "progression",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "10126",
+          "word": "progressif",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "4191",
+          "word": "dégradation",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "303",
+          "word": "agressif",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "304",
+          "word": "agression",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "301",
+          "word": "agresser",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "5852",
+          "word": "graduellement",
+          "pos": "ADV",
+          "level": "C1"
+        },
+        {
+          "id": "305",
+          "word": "agressivité",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "302",
+          "word": "agresseur",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [
+        "/^all\\u00E9gress/i"
+      ],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "spir",
+      "root": "spir-",
+      "origin": "latin",
+      "meaning_zh": "呼吸、精神",
+      "meaning_fr": "souffler, respirer",
+      "member_count": 11,
+      "members": [
+        {
+          "id": "4829",
+          "word": "esprit",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "6858",
+          "word": "inspirer",
+          "pos": "VER",
+          "level": "A2"
+        },
+        {
+          "id": "11061",
+          "word": "respirer",
+          "pos": "VER",
+          "level": "B1"
+        },
+        {
+          "id": "861",
+          "word": "aspirer",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "860",
+          "word": "aspiration",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11059",
+          "word": "respiration",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "12217",
+          "word": "spirituel",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "859",
+          "word": "aspirateur",
+          "pos": "NOM",
+          "level": "B1"
+        },
+        {
+          "id": "6857",
+          "word": "inspiration",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "11060",
+          "word": "respiratoire",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "12216",
+          "word": "spiritualité",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "phon",
+      "root": "phon-",
+      "origin": "greek",
+      "meaning_zh": "声音",
+      "meaning_fr": "voix, son",
+      "member_count": 10,
+      "members": [
+        {
+          "id": "13245",
+          "word": "téléphone",
+          "pos": "NOM",
+          "level": "A1"
+        },
+        {
+          "id": "13246",
+          "word": "téléphoner",
+          "pos": "VER",
+          "level": "A1"
+        },
+        {
+          "id": "5491",
+          "word": "francophone",
+          "pos": "ADJ",
+          "level": "A1"
+        },
+        {
+          "id": "13248",
+          "word": "téléphonique",
+          "pos": "ADJ",
+          "level": "B1"
+        },
+        {
+          "id": "5492",
+          "word": "francophone",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "9538",
+          "word": "phonétique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "13247",
+          "word": "téléphonie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "568",
+          "word": "anglophone",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "9537",
+          "word": "phonétique",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "12536",
+          "word": "symphonie",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "bio",
+      "root": "bio-",
+      "origin": "greek",
+      "meaning_zh": "生命",
+      "meaning_fr": "vie",
+      "member_count": 6,
+      "members": [
+        {
+          "id": "1421",
+          "word": "biodiversité",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "617",
+          "word": "antibiotique",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "616",
+          "word": "antibiotique",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "1420",
+          "word": "bioclimatique",
+          "pos": "ADJ",
+          "level": "C1"
+        },
+        {
+          "id": "1434",
+          "word": "biotope",
+          "pos": "NOM",
+          "level": "C1"
+        },
+        {
+          "id": "8063",
+          "word": "microbe",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "chron",
+      "root": "chron-",
+      "origin": "greek",
+      "meaning_zh": "时间",
+      "meaning_fr": "temps",
+      "member_count": 4,
+      "members": [
+        {
+          "id": "2353",
+          "word": "chronique",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "2352",
+          "word": "chronique",
+          "pos": "ADJ",
+          "level": "B2"
+        },
+        {
+          "id": "12545",
+          "word": "synchroniser",
+          "pos": "VER",
+          "level": "B2"
+        },
+        {
+          "id": "12544",
+          "word": "synchronisation",
+          "pos": "NOM",
+          "level": "C1"
+        }
+      ],
+      "exclude_patterns": [],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    },
+    {
+      "id": "geo",
+      "root": "géo-",
+      "origin": "greek",
+      "meaning_zh": "大地、地球",
+      "meaning_fr": "terre",
+      "member_count": 2,
+      "members": [
+        {
+          "id": "6037",
+          "word": "géométrie",
+          "pos": "NOM",
+          "level": "B2"
+        },
+        {
+          "id": "6038",
+          "word": "géométrique",
+          "pos": "ADJ",
+          "level": "B2"
+        }
+      ],
+      "exclude_patterns": [],
+      "exclude_word_pos": [],
+      "verification_source": "CNRTL/TLFi etymology + Démonette 2.0 + DBnary homograph POS disambiguation"
+    }
+  ]
+}

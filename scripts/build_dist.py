@@ -11,9 +11,11 @@ DIST = ROOT / "dist"
 
 RUNTIME_FILES = (
     "index.html",
+    "lang-init.js",
     "app.js",
     "styles.css",
     "graph-core.js",
+    "graph-core.json",
     "learner-content.js",
     "learner-sense-content.js",
     "manifest.webmanifest",

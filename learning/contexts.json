@@ -997,11 +997,11 @@
           "biblScope"
         ]
       ],
-      "zh": "岁，年",
-      "fr": "Une durée de douze mois.",
-      "note": "说年龄常用 avoir … ans。",
+      "zh": "岁（表示年龄）",
+      "fr": "Unité d’une année servant à indiquer l’âge.",
+      "note": "说年龄常用 avoir … ans；介词 à + 年龄 + ans 表示“在……岁时”。",
       "pattern": "à + âge + ans",
-      "note_fr": "Pour indiquer l’âge, le français emploie « avoir … ans » (et non « être »)."
+      "note_fr": "Pour indiquer l’âge, le français emploie « avoir … ans » ; « à + âge + ans » signifie « à cet âge-là »."
     }
   ],
   "5859": [
@@ -1168,7 +1168,7 @@
       "rl": 29734,
       "lex": "I.1",
       "bel": 19633,
-      "example": "trouve un trésor",
+      "example": "que je trouve un trésor",
       "source": [
         [
           "Les mots pour le dire",
@@ -1189,8 +1189,8 @@
       ],
       "zh": "找到",
       "fr": "Découvrir ce que l’on cherchait.",
-      "note": "chercher 表示寻找，trouver 表示找到。",
-      "note_fr": "« Chercher » exprime la tentative ; « trouver » exprime le résultat obtenu."
+      "note": "chercher 表示寻找，trouver 表示找到；原文接在 il fallait que 后，故用虚拟式 que je trouve。",
+      "note_fr": "« Chercher » exprime la tentative, « trouver » le résultat (ici au subjonctif après « il fallait que »)."
     }
   ],
   "5089": [
@@ -1223,7 +1223,7 @@
       "fr": "Il est nécessaire de faire quelque chose.",
       "note": "falloir 常用非人称形式 il faut。",
       "pattern": "il faut + infinitif",
-      "note_fr": "« Falloir » s’emploie uniquement à la forme impersonnelle « il faut »."
+      "note_fr": "« Falloir » s’emploie uniquement à la forme impersonnelle (il faut, il fallait…)."
     }
   ],
   "8039": [
@@ -1629,8 +1629,8 @@
           "ref"
         ]
       ],
-      "zh": "独自",
-      "fr": "Sans compagnie."
+      "zh": "孤单的，单身的",
+      "fr": "Sans compagnie, sans partenaire."
     }
   ],
   "11499": [
@@ -2528,11 +2528,11 @@
           "biblScope"
         ]
       ],
-      "zh": "返回",
-      "fr": "Retourner à l’endroit d’où l’on est parti.",
-      "note": "revenir par 引出返回的路线。",
+      "zh": "返回，回来",
+      "fr": "Venir de nouveau au lieu d’où l’on était parti (ou vers celui qui parle).",
+      "note": "revenir par 引出返回的路线；习语 le chemin des écoliers 指“绕远路、悠闲漫游的路线”。",
       "pattern": "revenir par + itinéraire",
-      "note_fr": "« Revenir par » introduit l’itinéraire emprunté au retour."
+      "note_fr": "« Revenir par » introduit l’itinéraire du retour ; « le chemin des écoliers » désigne le trajet le plus long et flâneur."
     }
   ],
   "9442": [

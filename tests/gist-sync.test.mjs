@@ -128,4 +128,24 @@ describe('gist-sync', () => {
       })
     ).rejects.toMatchObject({ status: 404 });
   });
+
+  test('validates token/gistId against injection and supports persistToken: false', async () => {
+    const storage = makeMemoryStorage();
+    const saved = saveGistConfig(storage, {
+      token: 'ghp_secret123',
+      gistId: 'gist-1',
+      persistToken: false,
+    });
+    expect(saved.token).toBe('');
+    expect(loadGistConfig(storage).token).toBe('');
+    expect(loadGistConfig(storage).gistId).toBe('gist-1');
+
+    const store = createStudyStore(storage);
+    await expect(
+      pushGistSync({ token: 'bad\ntoken', store, fetchImpl: async () => ({ ok: true }) })
+    ).rejects.toMatchObject({ status: 400 });
+    await expect(
+      pullGistSync({ token: 'tok', gistId: '../etc/passwd', store, fetchImpl: async () => ({ ok: true }) })
+    ).rejects.toMatchObject({ status: 400 });
+  });
 });

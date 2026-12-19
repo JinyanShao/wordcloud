@@ -18,12 +18,14 @@ const mime = {
 };
 const files = [
   'index.html',
+  'lang-init.js',
   'app.js',
   'styles.css',
   'learner-content.js',
   'learner-sense-content.js',
   'sw.js',
   'manifest.webmanifest',
+  'icons/icon.svg',
   'NOTICE.md',
   'LICENSE',
   'learning/study.mjs',
@@ -31,6 +33,7 @@ const files = [
   'learning/gist-sync.mjs',
   'learning/root-galaxies.mjs',
   'learning/reader.mjs',
+  'learning/lexical-policy.mjs',
   'learning/patterns.mjs',
   'learning/i18n.mjs',
   'learning/speech.mjs',
@@ -42,7 +45,7 @@ const files = [
 ].filter((name) => existsSync(resolve(root, name)));
 try {
   const shards = readdirSync(resolve(root, 'graph-senses')).filter((name) => /^\d+-[0-9a-f]{16}\.json$/.test(name));
-  files.push('graph-core.js', ...shards.map((name) => 'graph-senses/' + name));
+  files.push('graph-core.js', 'graph-core.json', ...shards.map((name) => 'graph-senses/' + name));
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }

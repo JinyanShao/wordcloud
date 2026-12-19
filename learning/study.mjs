@@ -2,6 +2,56 @@ import {createStudyStore, studyKey} from './study-store.mjs';
 import {clearGistConfig, loadGistConfig, pullGistSync, pushGistSync, saveGistConfig} from './gist-sync.mjs';
 import {getMessages} from './i18n.mjs?v=learning-21';
 
+export const STUDY_PREFS_KEY = 'wordcloud.studyPrefs.v1';
+const GIST_SESSION_TOKEN_KEY = 'wordcloud.gistSessionToken.v1';
+const GIST_SESSION_ONLY_KEY = 'wordcloud.gistSessionOnly.v1';
+
+export function loadStudyPrefs(storage = globalThis.localStorage) {
+  try {
+    const raw = storage?.getItem(STUDY_PREFS_KEY);
+    if (!raw) return { autoAdvance: false };
+    const parsed = JSON.parse(raw);
+    return { autoAdvance: Boolean(parsed?.autoAdvance) };
+  } catch (_) {
+    return { autoAdvance: false };
+  }
+}
+
+export function saveStudyPrefs(storage = globalThis.localStorage, prefs = {}) {
+  const clean = { autoAdvance: Boolean(prefs?.autoAdvance) };
+  try {
+    storage?.setItem(STUDY_PREFS_KEY, JSON.stringify(clean));
+  } catch (_) {
+    // Ignore storage quota / private-mode errors
+  }
+  return clean;
+}
+
+function readSessionItem(key, storage = globalThis.sessionStorage) {
+  try {
+    return storage?.getItem(key) || '';
+  } catch (_) {
+    return '';
+  }
+}
+
+function writeSessionItem(key, value, storage = globalThis.sessionStorage) {
+  try {
+    if (value) storage?.setItem(key, value);
+    else storage?.removeItem(key);
+  } catch (_) {
+    // Ignore sessionStorage errors
+  }
+}
+
+function removeSessionItem(key, storage = globalThis.sessionStorage) {
+  try {
+    storage?.removeItem(key);
+  } catch (_) {
+    // Ignore sessionStorage errors
+  }
+}
+
 const button = (text,action,className = 'word-action') => {
   const el = document.createElement('button');
   el.type = 'button';
@@ -17,12 +67,76 @@ const paragraph = (text,className) => {
   return el;
 };
 
-function normalizeFold(text) {
+const DIACRITIC_MINIMAL_WORDS = new Set([
+  'a', 'à', 'ou', 'où', 'la', 'là', 'du', 'dû', 'des', 'dès', 'mais', 'maïs',
+  'sur', 'sûr', 'mur', 'mûr', 'tache', 'tâche', 'jeune', 'jeûne',
+  'pécheur', 'pêcheur', 'cote', 'côte', 'côté', 'pate', 'pâte', 'pâté',
+  'cru', 'crû', 'foret', 'forêt', 'boite', 'boîte', 'haler', 'hâler',
+  'matin', 'mâtin', 'pres', 'près', 'pret', 'prêt', 'roder', 'rôder',
+  'male', 'mâle', 'pale', 'pâle', 'chomer', 'chômer',
+]);
+
+function normalizeLigatures(text) {
   return String(text || '')
+    .replace(/œ/g, 'oe')
+    .replace(/Œ/g, 'OE')
+    .replace(/æ/g, 'ae')
+    .replace(/Æ/g, 'AE')
+    .replace(/[’ʼ]/g, "'");
+}
+
+function normalizeFold(text) {
+  return normalizeLigatures(text)
     .trim()
     .toLocaleLowerCase('fr')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
+}
+
+function stripLearnerPrefix(raw, targetWord, pos) {
+  const cleaned = String(raw || '').trim().replace(/\s+/g, ' ');
+  const lower = cleaned.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
+  const targetLower = String(targetWord || '').trim().toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
+  if (!cleaned || lower === targetLower) return cleaned;
+  if (pos === 'NOM') {
+    for (const p of ['le ', 'la ', 'les ', 'un ', 'une ', 'des ', 'du ', "l'"]) {
+      if (lower.startsWith(p) && !targetLower.startsWith(p)) {
+        return cleaned.slice(p.length).trim();
+      }
+    }
+  } else if (pos === 'VER') {
+    for (const p of ['se ', "s'"]) {
+      if (lower.startsWith(p) && !targetLower.startsWith(p)) {
+        return cleaned.slice(p.length).trim();
+      }
+    }
+  }
+  return cleaned;
+}
+
+export function evaluateClozeInput(rawTyped, node, knownLowerWords = null) {
+  const target = String(node?.word || '').trim();
+  const raw = String(rawTyped || '').trim();
+  if (!raw) return { kind: 'empty', typed: '', target };
+  const stripped = stripLearnerPrefix(raw, target, node?.pos);
+  const typedLower = stripped.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
+  const targetLower = target.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");
+  if (typedLower === targetLower) {
+    return { kind: 'exact', typed: stripped, target };
+  }
+  if (normalizeLigatures(typedLower) === normalizeLigatures(targetLower)) {
+    return { kind: 'ligature', typed: stripped, target };
+  }
+  if (normalizeFold(stripped) === normalizeFold(target)) {
+    const isOtherRealWord = DIACRITIC_MINIMAL_WORDS.has(typedLower)
+      || (knownLowerWords instanceof Set && knownLowerWords.has(typedLower));
+    return {
+      kind: isOtherRealWord ? 'accent_collision' : 'accent',
+      typed: stripped,
+      target,
+    };
+  }
+  return { kind: 'wrong', typed: raw, target };
 }
 
 function escapeRegExp(text) {
@@ -73,6 +187,7 @@ export function setupStudy({
   const store = createStudyStore(localStorage,{officialIds:new Set(nodes.map(node=>node.id))});
   let byKey = new Map();
   let quality = new Map();
+  let knownLowerWords = new Set();
   const dialog = document.querySelector('#study-dialog');
   const body = dialog.querySelector('[data-study-body]');
   const status = dialog.querySelector('[data-study-status]');
@@ -83,12 +198,35 @@ export function setupStudy({
   let mode = 'home';
   let schedulerModule;
   let archived = false;
+  let studyPrefs = loadStudyPrefs(localStorage);
+  let sessionGistToken = readSessionItem(GIST_SESSION_TOKEN_KEY);
+  let gistSessionOnly = readSessionItem(GIST_SESSION_ONLY_KEY) === '1'
+    || (Boolean(sessionGistToken) && !loadGistConfig(localStorage).token);
+
+  function createAutoAdvanceToggle(t) {
+    const label = document.createElement('label');
+    label.className = 'study-pref-toggle';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = Boolean(studyPrefs.autoAdvance);
+    input.onchange = () => {
+      studyPrefs = saveStudyPrefs(localStorage, { ...studyPrefs, autoAdvance: input.checked });
+    };
+    const span = document.createElement('span');
+    span.textContent = t.autoAdvanceLabel;
+    label.append(input, span);
+    return label;
+  }
   let filterText = '';
 
   function syncNodes(nextNodes = nodes) {
     byKey = new Map();
     quality = new Map();
+    knownLowerWords = new Set();
     for (const node of nextNodes) {
+      if (node?.word && !node.personal && node.status !== 'sample') {
+        knownLowerWords.add(node.word.toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'"));
+      }
       const key = studyKey(node);
       if (!key) continue;
       byKey.set(key, node);
@@ -238,6 +376,9 @@ export function setupStudy({
     const tabs = document.createElement('div');
     tabs.className = 'study-actions';
     tabs.append(start,map,button(t.backupBtn,showBackup));
+    const prefsRow = document.createElement('div');
+    prefsRow.className = 'study-prefs';
+    prefsRow.append(createAutoAdvanceToggle(t));
 
     const summary = metricStrip([
       t.summaryDue(s.due),
@@ -251,7 +392,7 @@ export function setupStudy({
       ...Object.entries(s.cefr).map(([lv, v]) => `${lv} ${v.touched}/${v.total}`),
     ], 'candidate-note study-metric-strip');
 
-    const children = [summary, cefrSummary, tabs];
+    const children = [summary, cefrSummary, tabs, prefsRow];
     if (overlay) children.push(paragraph(t.overlayNote,'candidate-note'));
 
     const savedHeading = document.createElement('h3');
@@ -321,10 +462,10 @@ export function setupStudy({
     return schedulerModule;
   }
 
-  function openReview(node, practiceMode = 'recall') {
+  function openReview(node, practiceMode = 'recall', options = {}) {
     const t = st();
     const u = ui();
-    status.textContent = '';
+    status.textContent = options?.statusMessage || '';
     if (!dialog.open) dialog.showModal();
     if (!node || !studyKey(node)) {
       showHome();
@@ -340,7 +481,7 @@ export function setupStudy({
     const modeBtn = button(practiceMode === 'cloze' ? t.modeRecall : t.modeCloze, () => {
       openReview(node, practiceMode === 'cloze' ? 'recall' : 'cloze');
     });
-    topRow.append(backBtn, mapBtn, modeBtn);
+    topRow.append(backBtn, mapBtn, modeBtn, createAutoAdvanceToggle(t));
 
     const headerRow = document.createElement('div');
     headerRow.className = 'study-term-row';
@@ -376,13 +517,36 @@ export function setupStudy({
       clozeInput.spellcheck = false;
       clozeInput.className = 'study-filter';
       clozeInput.placeholder = t.clozePh;
-      promptSlot.append(hintLine, sentenceLine, clozeInput);
+      const accentBar = document.createElement('div');
+      accentBar.className = 'cloze-accents';
+      for (const ch of ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'ù', 'ô', 'î', 'ï', 'œ']) {
+        const keyBtn = document.createElement('button');
+        keyBtn.type = 'button';
+        keyBtn.className = 'cloze-accent-btn';
+        keyBtn.textContent = ch;
+        keyBtn.setAttribute('aria-label', ch);
+        keyBtn.onclick = () => {
+          if (clozeInput.disabled) return;
+          const start = clozeInput.selectionStart ?? clozeInput.value.length;
+          const end = clozeInput.selectionEnd ?? clozeInput.value.length;
+          clozeInput.value = `${clozeInput.value.slice(0, start)}${ch}${clozeInput.value.slice(end)}`;
+          clozeInput.focus();
+          clozeInput.setSelectionRange(start + ch.length, start + ch.length);
+        };
+        accentBar.append(keyBtn);
+      }
+      promptSlot.append(hintLine, sentenceLine, clozeInput, accentBar);
       answer(node).then((details) => {
         if (active !== session || !sentenceLine.isConnected) return;
         const masked = details.exampleFr ? maskWordInSentence(details.exampleFr, node.word) : null;
         if (masked) {
           sentenceLine.lang = 'fr';
           sentenceLine.textContent = masked;
+          if (!gloss(node) && details.definitions?.[0]) {
+            const defHint = paragraph(t.clozeDefFallback(details.definitions[0]), 'candidate-note');
+            defHint.lang = 'fr';
+            sentenceLine.after(defHint);
+          }
         } else {
           sentenceLine.textContent = details.definitions?.[0] ? t.clozeDefFallback(details.definitions[0]) : t.clozeNoSentence;
         }
@@ -405,24 +569,30 @@ export function setupStudy({
         box.className = 'study-answer';
 
         if (practiceMode === 'cloze' && clozeInput) {
-          const typed = clozeInput.value.trim();
+          const verdict = evaluateClozeInput(clozeInput.value, node, knownLowerWords);
           const check = document.createElement('p');
-          if (!typed) {
+          if (verdict.kind === 'empty') {
             check.textContent = tNow.checkEmpty(node.word);
-          } else if (typed.toLocaleLowerCase('fr') === node.word.toLocaleLowerCase('fr')) {
+          } else if (verdict.kind === 'exact') {
             check.textContent = tNow.checkExact(node.word);
-          } else if (normalizeFold(typed) === normalizeFold(node.word)) {
-            check.textContent = tNow.checkAccent(typed, node.word);
+          } else if (verdict.kind === 'ligature') {
+            check.textContent = (tNow.checkLigature || tNow.checkExact)(verdict.typed, node.word);
+          } else if (verdict.kind === 'accent_collision') {
+            check.textContent = (tNow.checkAccentCollision || tNow.checkAccent)(verdict.typed, node.word);
+          } else if (verdict.kind === 'accent') {
+            check.textContent = tNow.checkAccent(verdict.typed, node.word);
           } else {
-            check.textContent = tNow.checkWrong(typed, node.word);
+            check.textContent = tNow.checkWrong(verdict.typed, node.word);
           }
           check.className = 'study-gloss';
           box.append(check);
           clozeInput.disabled = true;
         }
 
-        if (details.gloss || tNow.noGloss) {
-          const meaning = paragraph(details.gloss || tNow.noGloss, 'study-gloss');
+        if (details.gloss || tNow.noGloss || details.gender) {
+          if (details.gloss && details.glossLabel) box.append(paragraph(details.glossLabel, 'candidate-note'));
+          const genderLabel = details.gender && u.gender?.[details.gender] ? `${u.gender[details.gender]} · ` : '';
+          const meaning = paragraph(`${genderLabel}${details.gloss || tNow.noGloss || ''}`, 'study-gloss');
           box.append(meaning);
         }
 
@@ -532,6 +702,12 @@ export function setupStudy({
       store.recordReview(now);
       sync();
       const next = chooseNext();
+      if (studyPrefs.autoAdvance && next) {
+        openReview(next, session.practiceMode, {
+          statusMessage: t.savedPrevNext(session.node.word, formatDate(card.due)),
+        });
+        return;
+      }
       status.textContent = t.savedNext(formatDate(card.due));
       const doneActions = document.createElement('div');
       doneActions.className = 'study-actions';
@@ -664,7 +840,7 @@ export function setupStudy({
     tokenInput.autocomplete = 'off';
     tokenInput.spellcheck = false;
     tokenInput.placeholder = t.gistTokenPh;
-    tokenInput.value = gistCfg.token;
+    tokenInput.value = gistSessionOnly ? (sessionGistToken || gistCfg.token) : (gistCfg.token || sessionGistToken);
     tokenLabel.append(tokenSpan, tokenInput);
 
     const idLabel = document.createElement('label');
@@ -680,6 +856,44 @@ export function setupStudy({
     idLabel.append(idSpan, idInput);
 
     fields.append(tokenLabel, idLabel);
+
+    const sessionOnlyLabel = document.createElement('label');
+    sessionOnlyLabel.className = 'backup-gist-session-toggle';
+    const sessionOnlyCheckbox = document.createElement('input');
+    sessionOnlyCheckbox.type = 'checkbox';
+    sessionOnlyCheckbox.checked = gistSessionOnly;
+    const sessionOnlySpan = document.createElement('span');
+    sessionOnlySpan.textContent = t.gistSessionOnlyLabel;
+    sessionOnlyLabel.append(sessionOnlyCheckbox, sessionOnlySpan);
+    const sessionOnlyNote = paragraph(t.gistSessionNote, 'candidate-note');
+
+    sessionOnlyCheckbox.onchange = () => {
+      gistSessionOnly = sessionOnlyCheckbox.checked;
+      writeSessionItem(GIST_SESSION_ONLY_KEY, gistSessionOnly ? '1' : '');
+      const currentToken = tokenInput.value.trim();
+      if (gistSessionOnly) {
+        sessionGistToken = currentToken;
+        writeSessionItem(GIST_SESSION_TOKEN_KEY, currentToken);
+        const latestCfg = loadGistConfig(localStorage);
+        saveGistConfig(localStorage, { ...latestCfg, token: '', persistToken: false });
+      } else {
+        sessionGistToken = '';
+        removeSessionItem(GIST_SESSION_TOKEN_KEY);
+      }
+    };
+
+    const persistGistConfig = (token, gistIdValue, syncedAt) => {
+      const persistToken = !sessionOnlyCheckbox.checked;
+      if (persistToken) {
+        sessionGistToken = '';
+        removeSessionItem(GIST_SESSION_TOKEN_KEY);
+      } else {
+        sessionGistToken = token;
+        writeSessionItem(GIST_SESSION_TOKEN_KEY, token);
+        writeSessionItem(GIST_SESSION_ONLY_KEY, '1');
+      }
+      saveGistConfig(localStorage, { token, gistId: gistIdValue, lastSyncedAt: syncedAt, persistToken });
+    };
 
     const lastSyncedEl = paragraph(
       gistCfg.lastSyncedAt ? t.gistLastSynced(formatDate(gistCfg.lastSyncedAt)) : '',
@@ -715,7 +929,7 @@ export function setupStudy({
       try {
         const res = await pushGistSync({ token, gistId, store });
         idInput.value = res.gistId;
-        saveGistConfig(localStorage, { token, gistId: res.gistId, lastSyncedAt: res.syncedAt });
+        persistGistConfig(token, res.gistId, res.syncedAt);
         lastSyncedEl.textContent = tNow.gistLastSynced(formatDate(res.syncedAt));
         lastSyncedEl.classList.remove('hidden');
         if (res.merged) { restorePersonal(); sync(); }
@@ -737,7 +951,7 @@ export function setupStudy({
       status.textContent = tNow.gistSyncing;
       try {
         const res = await pullGistSync({ token, gistId, store });
-        saveGistConfig(localStorage, { token, gistId: res.gistId, lastSyncedAt: res.syncedAt });
+        persistGistConfig(token, res.gistId, res.syncedAt);
         lastSyncedEl.textContent = tNow.gistLastSynced(formatDate(res.syncedAt));
         lastSyncedEl.classList.remove('hidden');
         restorePersonal();
@@ -752,6 +966,11 @@ export function setupStudy({
 
     gistClearBtn.onclick = () => {
       clearGistConfig(localStorage);
+      sessionGistToken = '';
+      gistSessionOnly = false;
+      removeSessionItem(GIST_SESSION_TOKEN_KEY);
+      removeSessionItem(GIST_SESSION_ONLY_KEY);
+      sessionOnlyCheckbox.checked = false;
       tokenInput.value = '';
       idInput.value = '';
       lastSyncedEl.textContent = '';
@@ -759,7 +978,7 @@ export function setupStudy({
       status.textContent = st().gistCleared;
     };
 
-    gistBox.append(gistTitle, gistIntro, fields, lastSyncedEl, gistActions);
+    gistBox.append(gistTitle, gistIntro, fields, sessionOnlyLabel, sessionOnlyNote, lastSyncedEl, gistActions);
 
     body.replaceChildren(
       button(t.backStudy,showHome),

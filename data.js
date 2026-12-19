@@ -243,7 +243,6 @@ const EDGES = [
   { a: "briser",      b: "fracasser",   type: "axis",  label: "程度递增" },
   { a: "baisser",     b: "tomber",      type: "axis",  label: "受控 → 失控" },
   { a: "tomber",      b: "s'effondrer", type: "axis",  label: "失控 → 崩解" },
-  { a: "établir",     b: "effondrer",   type: "ant",   label: "立 ↔ 塌" },
   { a: "fondre",      b: "effondrer",   type: "trap",  label: "词源无关！" },
   { a: "fondre",      b: "fond",        type: "trap",  label: "形近" },
   { a: "fondre",      b: "fondant",     type: "fam",   label: "现在分词" },
@@ -291,7 +290,6 @@ const EDGES = [
   { a: "regarder",    b: "surveiller",  type: "axis",  label: "看 → 警惕" },
   { a: "surveiller",  b: "guetter",     type: "syn",   label: "监视 ↔ 守候" },
   { a: "voir",        b: "apercevoir",  type: "syn",   label: "无意一瞥" },
-  { a: "apercevoir",  b: "percevoir",   type: "fam",   label: "ap- 前缀" },
   { a: "apercevoir",  b: "remarquer",   type: "syn",   label: "瞥见 ↔ 注意到" },
   { a: "voir",        b: "entrevoir",   type: "fam",   label: "entre- 前缀" },
   { a: "voir",        b: "prévoir",     type: "fam",   label: "pré- 前缀" },
@@ -329,7 +327,6 @@ const EDGES = [
   { a: "marcher",     b: "démarche",    type: "drift", label: "步态 → 举措" },
   { a: "marcher",     b: "marché",      type: "trap",  label: "词源无关！" },
   { a: "marché",      b: "marchand",    type: "fam" },
-  { a: "marcher",     b: "pas",         type: "syn",   label: "走 ↔ 脚步" },
 
   /* 「离开」场内部 */
   { a: "partir",      b: "s'en aller",  type: "syn",   label: "语域：口语" },
@@ -338,7 +335,6 @@ const EDGES = [
   { a: "partir",      b: "filer",       type: "axis",  label: "走 → 溜" },
   { a: "filer",       b: "décamper",    type: "syn",   label: "溜走" },
   { a: "décamper",    b: "déguerpir",   type: "axis",  label: "溜 → 狼狈逃" },
-  { a: "partir",      b: "échapper",    type: "syn",   label: "逃脱" },
   { a: "partir",      b: "départ",      type: "fam" },
   { a: "partir",      b: "repartir",    type: "fam",   label: "re- 前缀" },
   { a: "partir",      b: "partager",    type: "drift", label: "同源「分」" }

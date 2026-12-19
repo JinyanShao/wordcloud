@@ -22,7 +22,7 @@ mkdirSync(shotsDir, {recursive: true});
 const url = process.env.WORDCLOUD_URL || 'http://127.0.0.1:8877/';
 const browser = await chromium.launch({
   headless: process.env.HEADED !== '1',
-  ...(process.env.CI ? {} : {channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome'}),
+  ...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : process.env.CI ? {} : {channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome'}),
 });
 const report = {url, checks: {}, axe: {}, screenshots: []};
 
@@ -66,6 +66,7 @@ try {
   );
   const allowedBootLearning = new Set([
     '/learning/i18n.mjs',
+    '/learning/lexical-policy.mjs',
     '/learning/core-relations.json',
     '/learning/gloss-overrides.json',
   ]);
@@ -81,11 +82,12 @@ try {
   // Curated theme entry -> aller + bilingual core-relation explanation + French context note parity
   await page.locator('[data-curated-id="406"]').click();
   await page.locator('.word-title').filter({hasText: 'aller'}).waitFor();
-  assert.match(await page.locator('#panel').innerText(), /aller（去，远离说话者）/);
+  await page.locator('[data-comparisons]').waitFor();
+  assert.match(await page.locator('[data-comparisons]').textContent(), /aller 表示前往目的地/);
   await page.locator('#lang-toggle').click();
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr');
   const frAllerText = await page.locator('#panel').innerText();
-  assert.match(frAllerText, /mouvement vers un lieu éloigné/);
+  assert.match(await page.locator('[data-comparisons]').textContent(), /vers ici, vers l’interlocuteur/);
   assert.equal(/[\u4e00-\u9fff]/.test(frAllerText), false, `CJK leaked in FR panel: ${frAllerText}`);
   await page.locator('[data-context-jump]').waitFor({state: 'visible'});
   await page.locator('[data-context-jump]').click();
@@ -96,11 +98,10 @@ try {
   await page.locator('[data-map-filter="level:A1"]').click();
   await page.locator('#stats').filter({hasText: /Niveau A1 · 1[\s.,]?093 mots/}).waitFor();
   await shot(page, 'desktop-filter-a1.png');
-  await page.locator('[data-map-filter="curated"]').click();
-  await page.locator('#stats').filter({hasText: /Nuances & notes d’usage/}).waitFor();
+  assert.equal(await page.locator('[data-map-filter="curated"], [data-map-filter="roots"]').count(), 0);
   await page.locator('#lang-toggle').click();
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
-  await page.locator('#stats').filter({hasText: /精选辨析与精编词/}).waitFor();
+  assert.equal(await page.locator('[data-map-filter="curated"], [data-map-filter="roots"]').count(), 0);
   await page.locator('#reset').click();
   await page.locator('#stats').filter({hasText: '9,046'}).waitFor();
   report.checks.curatedEntriesAndExplanations = true;
@@ -296,7 +297,7 @@ try {
   await page.locator('#study-dialog input[lang="fr"]').fill('musique');
   await page.locator('#study-dialog button', {hasText: '核对拼写并显示答案'}).click();
   await page.locator('.study-ratings button').first().waitFor();
-  assert.match(await page.locator('.study-answer').innerText(), /拼写完全正确/);
+  assert.match(await page.locator('#study-dialog .study-answer').innerText(), /拼写完全正确/);
   const ratingLabels = await page.locator('.study-ratings button').allInnerTexts();
   assert.equal(ratingLabels.length, 4);
   assert(ratingLabels[0].includes('忘记') && ratingLabels[3].includes('轻松'), JSON.stringify(ratingLabels));

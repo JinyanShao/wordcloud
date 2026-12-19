@@ -3,7 +3,7 @@ import {createStudyStore, studyKey} from '../learning/study-store.mjs';
 import {ELISION_PREFIXES, extractSentences, FUNCTION_WORDS, inferContextPosHint, isAfterAuxiliary, normalizeFrench, rankResolvedCandidates, tokenizeFrench} from '../learning/reader.mjs';
 import {pickBestFrenchVoice, pickBestNativeAudio} from '../learning/speech.mjs';
 import {getMessages, hasCjk, nextLang, resolveInitialLang, SUPPORTED_LANGS, translateFormTag, translateMorphChip, translateMorphLabel} from '../learning/i18n.mjs';
-import {PATTERN_CATEGORIES} from '../learning/patterns.mjs';
+import {PATTERN_CATEGORIES, patternNodeIdsForRule} from '../learning/patterns.mjs';
 import {createEmptyCard, fsrs, Rating} from '../learning/vendor/ts-fsrs.mjs';
 
 function makeStorage(initial = {}) {
@@ -294,5 +294,446 @@ describe('bilingual UI i18n (zh / fr)', () => {
         expect(hasCjk(rule.cautionFr)).toBe(false);
       }
     }
+    const rlNotice = msg.noticeItems.find((item) => item.name.includes('RL-fr'));
+    expect(rlNotice?.desc).toContain('œuvres citées');
+  });
+
+  it('synthesizes ADJ->ADV -ment pairs and filters noisy suffix pairs like cape->capable', () => {
+    const nodeById = new Map([
+      ['1', { id: '1', word: 'lent', pos: 'ADJ' }],
+      ['2', { id: '2', word: 'lentement', pos: 'ADV' }],
+      ['3', { id: '3', word: 'évident', pos: 'ADJ' }],
+      ['4', { id: '4', word: 'évidemment', pos: 'ADV' }],
+      ['5', { id: '5', word: 'cape', pos: 'NOM' }],
+      ['6', { id: '6', word: 'capable', pos: 'ADJ' }],
+      ['7', { id: '7', word: 'accepter', pos: 'VER' }],
+      ['8', { id: '8', word: 'acceptable', pos: 'ADJ' }],
+      ['9', { id: '9', word: 'blesser', pos: 'VER' }],
+      ['10', { id: '10', word: 'vulnérable', pos: 'ADJ' }],
+      ['11', { id: '11', word: 'boire', pos: 'VER' }],
+      ['12', { id: '12', word: 'potable', pos: 'ADJ' }],
+      ['13', { id: '13', word: 'action', pos: 'NOM' }],
+      ['14', { id: '14', word: 'actionnaire', pos: 'NOM' }],
+      ['15', { id: '15', word: 'nation', pos: 'NOM' }],
+      ['16', { id: '16', word: 'national', pos: 'ADJ' }],
+      ['17', { id: '17', word: 'cour', pos: 'NOM' }],
+      ['18', { id: '18', word: 'courtiser', pos: 'VER' }],
+      ['19', { id: '19', word: 'moderne', pos: 'ADJ' }],
+      ['20', { id: '20', word: 'moderniser', pos: 'VER' }],
+    ]);
+    const edges = [
+      { a: '5', b: '6', relation: 'fam', label: '后缀 · -able', direction: '5->6' },
+      { a: '7', b: '8', relation: 'fam', label: '后缀 · -able', direction: '7->8' },
+      { a: '9', b: '10', relation: 'fam', label: '异形词族 · -able', direction: '9->10' },
+      { a: '11', b: '12', relation: 'fam', label: '异形词族 · -able', direction: '11->12' },
+      { a: '13', b: '14', relation: 'fam', label: '后缀 · -aire', direction: '13->14' },
+      { a: '15', b: '16', relation: 'fam', label: '后缀 · -al', direction: '15->16' },
+      { a: '17', b: '18', relation: 'fam', label: '后缀 · -iser', direction: '17->18' },
+      { a: '19', b: '20', relation: 'fam', label: '后缀 · -iser', direction: '19->20' },
+    ];
+    const mentIds = patternNodeIdsForRule('suffix:-ment-adv', { edges, nodeById });
+    expect(mentIds).toEqual(new Set(['1', '2', '3', '4']));
+    const ableIds = patternNodeIdsForRule('suffix:-able', { edges, nodeById });
+    expect(ableIds).toEqual(new Set(['7', '8']));
+    const relIds = patternNodeIdsForRule('suffix:-rel', { edges, nodeById });
+    expect(relIds).toEqual(new Set(['15', '16']));
+    const iserIds = patternNodeIdsForRule('suffix:-iser', { edges, nodeById });
+    expect(iserIds).toEqual(new Set(['19', '20']));
+  });
+});
+
+describe('cloze grading linguistic rules & Service Worker cache upgrade', () => {
+  it('evaluateClozeInput distinguishes exact, ligature, article/reflexive prefix, benign accent, and semantic accent collisions', async () => {
+    const { evaluateClozeInput } = await import('../learning/study.mjs');
+    const known = new Set(['sur', 'sûr', 'mur', 'mûr', 'tache', 'tâche', 'jeune', 'jeûne', 'maison', 'école', 'sœur', 'dépêcher', 'où', 'ou']);
+
+    // Exact & case-insensitive
+    expect(evaluateClozeInput('sûr', { word: 'sûr', pos: 'ADJ' }, known).kind).toBe('exact');
+    expect(evaluateClozeInput('Maison', { word: 'maison', pos: 'NOM' }, known).kind).toBe('exact');
+
+    // Optional article on NOM and reflexive pronoun on VER
+    expect(evaluateClozeInput('la maison', { word: 'maison', pos: 'NOM' }, known).kind).toBe('exact');
+    expect(evaluateClozeInput("l'école", { word: 'école', pos: 'NOM' }, known).kind).toBe('exact');
+    expect(evaluateClozeInput('se dépêcher', { word: 'dépêcher', pos: 'VER' }, known).kind).toBe('exact');
+
+    // Keyboard oe/ae ligature equivalence
+    expect(evaluateClozeInput('soeur', { word: 'sœur', pos: 'NOM' }, known).kind).toBe('ligature');
+    expect(evaluateClozeInput('une soeur', { word: 'sœur', pos: 'NOM' }, known).kind).toBe('ligature');
+
+    // Diacritic minimal-pair semantic collisions (must warn learner that accent changes meaning!)
+    expect(evaluateClozeInput('sur', { word: 'sûr', pos: 'ADJ' }, known).kind).toBe('accent_collision');
+    expect(evaluateClozeInput('mur', { word: 'mûr', pos: 'ADJ' }, known).kind).toBe('accent_collision');
+    expect(evaluateClozeInput('tache', { word: 'tâche', pos: 'NOM' }, known).kind).toBe('accent_collision');
+    expect(evaluateClozeInput('jeune', { word: 'jeûne', pos: 'NOM' }, known).kind).toBe('accent_collision');
+    expect(evaluateClozeInput('pecheur', { word: 'pêcheur', pos: 'NOM' }, new Set(['pécheur', 'pêcheur'])).kind).toBe('accent');
+    expect(evaluateClozeInput('pécheur', { word: 'pêcheur', pos: 'NOM' }, new Set(['pécheur', 'pêcheur'])).kind).toBe('accent_collision');
+    expect(evaluateClozeInput('ou', { word: 'où', pos: 'ADV' }, known).kind).toBe('accent_collision');
+
+    // Benign missing accent where unaccented string is NOT another French word
+    expect(evaluateClozeInput('ecole', { word: 'école', pos: 'NOM' }, known).kind).toBe('accent');
+
+    // Inflected plural or wrong lemma rejected
+    expect(evaluateClozeInput('maisons', { word: 'maison', pos: 'NOM' }, known).kind).toBe('wrong');
+    expect(evaluateClozeInput('', { word: 'maison', pos: 'NOM' }, known).kind).toBe('empty');
+  });
+
+  it('Service Worker upgrade purges older caches and includes the current homepage app and serves fresh knowledge assets without version mixing', async () => {
+    const fs = await import('node:fs');
+    const swSource = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+
+    const store = new Map();
+    const makeCache = (name) => {
+      if (!store.has(name)) store.set(name, new Map());
+      const map = store.get(name);
+      return {
+        async addAll(urls) { for (const u of urls) map.set(new URL(u, 'https://example.test/').href, `precached:${u}`); },
+        async match(req) { const k = typeof req === 'string' ? new URL(req, 'https://example.test/').href : req.url; return map.get(k) || undefined; },
+        async put(req, res) { const k = typeof req === 'string' ? new URL(req, 'https://example.test/').href : req.url; map.set(k, res); },
+        async keys() { return Array.from(map.keys()).map((url) => ({ url })); },
+        async delete(req) { const k = typeof req === 'string' ? req : req.url; return map.delete(k); },
+      };
+    };
+
+    // Seed legacy caches from previous deployments with stale knowledge payload
+    await (await makeCache('wordcloud-v2')).put('https://example.test/learning/gloss-overrides.json', { body: 'STALE_V2', ok: true, clone() { return this; } });
+    await (await makeCache('wordcloud-v3')).put('https://example.test/learning/gloss-overrides.json', { body: 'STALE_V3', ok: true, clone() { return this; } });
+    await (await makeCache('wordcloud-v4')).put('https://example.test/learning/gloss-overrides.json', { body: 'STALE_V4', ok: true, clone() { return this; } });
+    await (await makeCache('wordcloud-v5-lexical')).put('https://example.test/learning/gloss-overrides.json', { body: 'STALE_V5', ok: true, clone() { return this; } });
+    await (await makeCache('wordcloud-shards-v1')).put('https://example.test/learning/meta/0.json', { body: 'SHARD_OK', ok: true, clone() { return this; } });
+
+    const listeners = {};
+    let skippedWaiting = false;
+    let claimedClients = false;
+    const selfMock = {
+      location: new URL('https://example.test/sw.js'),
+      skipWaiting: async () => { skippedWaiting = true; },
+      clients: { claim: async () => { claimedClients = true; } },
+      addEventListener(type, fn) { listeners[type] = fn; },
+    };
+    const cachesMock = {
+      open: async (name) => makeCache(name),
+      keys: async () => Array.from(store.keys()),
+      delete: async (name) => store.delete(name),
+      match: async (req) => {
+        for (const c of store.values()) {
+          const hit = c.get(typeof req === 'string' ? req : req.url);
+          if (hit) return hit;
+        }
+        return undefined;
+      },
+    };
+    const fetchMock = async (req) => ({
+      ok: true,
+      body: `FRESH_NETWORK:${req.url}`,
+      clone() { return { ...this }; },
+    });
+
+    new Function('self', 'caches', 'fetch', 'URL', swSource)(selfMock, cachesMock, fetchMock, URL);
+
+    // 1. Run install
+    let installPromise;
+    listeners.install({ waitUntil(p) { installPromise = p; } });
+    await installPromise;
+    expect(skippedWaiting).toBe(true);
+    expect(store.get('wordcloud-v6-home')?.has('https://example.test/app.js?v=home-2')).toBe(true);
+    expect(store.has('wordcloud-v6-home')).toBe(true);
+
+    // 2. Run activate -> must purge previous homepage caches
+    let activatePromise;
+    listeners.activate({ waitUntil(p) { activatePromise = p; } });
+    await activatePromise;
+    expect(claimedClients).toBe(true);
+    expect(store.has('wordcloud-v2')).toBe(false);
+    expect(store.has('wordcloud-v3')).toBe(false);
+    expect(store.has('wordcloud-v4')).toBe(false);
+    expect(store.has('wordcloud-v5-lexical')).toBe(false);
+    expect(store.has('wordcloud-v6-home')).toBe(true);
+    expect(store.has('wordcloud-shards-v1')).toBe(true);
+
+    // 3. Fetch gloss-overrides.json -> must hit fresh network and never return a stale earlier payload
+    let responsePromise;
+    listeners.fetch({
+      request: { method: 'GET', mode: 'cors', url: 'https://example.test/learning/gloss-overrides.json' },
+      respondWith(p) { responsePromise = p; },
+    });
+    const res = await responsePromise;
+    expect(res.body).toBe('FRESH_NETWORK:https://example.test/learning/gloss-overrides.json');
+  });
+
+  it('rejects oversized backup payloads and ignores prototype-polluting keys', () => {
+    const store = createStudyStore(makeStorage());
+    const huge = JSON.stringify({
+      app: 'wordcloud',
+      version: 1,
+      study: { padding: 'x'.repeat(5 * 1024 * 1024 + 1024) },
+      personal: { nodes: [], edges: [], notes: {} },
+    });
+    expect(() => store.prepareBackup(huge)).toThrow(/too large/);
+
+    const protoPayload = '{"app":"wordcloud","version":1,"study":{"__proto__":{"favorite":true,"mastery":"known"},"aller|VER":{"favorite":true,"mastery":"learning"}},"personal":{"nodes":[],"edges":[],"notes":{"__proto__":"pwned"}}}';
+    const res = store.restoreBackup(protoPayload);
+    expect(res.studyCount).toBe(1);
+    expect(({}).favorite).toBeUndefined();
+    expect(store.get('aller|VER')?.mastery).toBe('learning');
+  });
+});
+
+describe('P1 study prefs, session-only Gist token, and reader polysemy', () => {
+  it('persists studyPrefs.autoAdvance under wordcloud.studyPrefs.v1 and defaults to false', async () => {
+    const { STUDY_PREFS_KEY, loadStudyPrefs, saveStudyPrefs } = await import('../learning/study.mjs');
+    const storage = makeStorage();
+    expect(loadStudyPrefs(storage)).toEqual({ autoAdvance: false });
+
+    saveStudyPrefs(storage, { autoAdvance: true });
+    expect(JSON.parse(storage.getItem(STUDY_PREFS_KEY))).toEqual({ autoAdvance: true });
+    expect(loadStudyPrefs(storage)).toEqual({ autoAdvance: true });
+
+    storage.setItem(STUDY_PREFS_KEY, '{bad json');
+    expect(loadStudyPrefs(storage)).toEqual({ autoAdvance: false });
+  });
+
+  it('auto-advances to next due card after rating when enabled and shows summary when done', async () => {
+    const prevDoc = globalThis.document;
+    const prevLocal = globalThis.localStorage;
+    const prevSession = globalThis.sessionStorage;
+
+    const makeEl = (tag) => {
+      const el = {
+        tagName: tag.toUpperCase(),
+        children: [],
+        className: '',
+        textContent: '',
+        value: '',
+        type: '',
+        checked: false,
+        disabled: false,
+        open: false,
+        classList: {
+          _set: new Set(),
+          add(c) { this._set.add(c); },
+          remove(c) { this._set.delete(c); },
+          contains(c) { return this._set.has(c); },
+        },
+        setAttribute() {},
+        addEventListener() {},
+        querySelector(sel) {
+          if (sel === '[data-study-body]') return bodyEl;
+          if (sel === '[data-study-status]') return statusEl;
+          if (sel === '[data-study-close]') return closeBtn;
+          return null;
+        },
+        append(...nodes) {
+          nodes.forEach((n) => { if (n && typeof n === 'object') n._parent = this; });
+          this.children.push(...nodes);
+        },
+        replaceChildren(...nodes) {
+          nodes.forEach((n) => { if (n && typeof n === 'object') n._parent = this; });
+          this.children = [...nodes];
+        },
+        replaceWith(...nodes) {
+          if (this._parent) {
+            nodes.forEach((n) => { if (n && typeof n === 'object') n._parent = this._parent; });
+            const idx = this._parent.children.indexOf(this);
+            if (idx >= 0) this._parent.children.splice(idx, 1, ...nodes);
+          }
+        },
+        focus() {},
+        showModal() { this.open = true; },
+        close() { this.open = false; },
+        get firstElementChild() { return this.children[0] || null; },
+      };
+      return el;
+    };
+    const bodyEl = makeEl('div');
+    const statusEl = makeEl('p');
+    const closeBtn = makeEl('button');
+    const dialogEl = makeEl('dialog');
+
+    globalThis.document = {
+      createElement: (tag) => {
+        const el = makeEl(tag);
+        const origAppend = el.append.bind(el);
+        el.append = (...nodes) => {
+          nodes.forEach((n) => { if (n && typeof n === 'object') n._parent = el; });
+          origAppend(...nodes);
+        };
+        const origReplace = el.replaceChildren.bind(el);
+        el.replaceChildren = (...nodes) => {
+          nodes.forEach((n) => { if (n && typeof n === 'object') n._parent = el; });
+          origReplace(...nodes);
+        };
+        return el;
+      },
+      createDocumentFragment: () => makeEl('fragment'),
+      querySelector: (sel) => (sel === '#study-dialog' ? dialogEl : null),
+    };
+    const local = makeStorage();
+    const session = makeStorage();
+    globalThis.localStorage = local;
+    globalThis.sessionStorage = session;
+
+    try {
+      const { setupStudy, STUDY_PREFS_KEY } = await import('../learning/study.mjs');
+      const nodes = [
+        { id: '1', word: 'aller', pos: 'VER', level: 'A1', freq: 100 },
+        { id: '2', word: 'venir', pos: 'VER', level: 'A1', freq: 90 },
+      ];
+      const study = setupStudy({
+        nodes,
+        neighbors: () => [],
+        selected: () => nodes[0],
+        go: () => {},
+        home: () => {},
+        redraw: () => {},
+        gloss: (n) => n.word,
+        answer: async (n) => ({ gloss: n.word, definitions: [], exampleFr: '' }),
+        restorePersonal: () => {},
+        getUi: () => getMessages('zh'),
+      });
+      study.setQuickFavorite(nodes[0], true);
+      study.setQuickFavorite(nodes[1], true);
+
+      // Enable auto-advance via the home toggle
+      study.open();
+      const prefsRow = bodyEl.children.find((c) => c.className === 'study-prefs');
+      const toggle = prefsRow.children[0].children[0];
+      expect(toggle.checked).toBe(false);
+      toggle.checked = true;
+      toggle.onchange();
+      expect(JSON.parse(local.getItem(STUDY_PREFS_KEY)).autoAdvance).toBe(true);
+
+      // Open first due card, reveal, and click rating 3 ("记得")
+      study.openReview(nodes[0]);
+      const revealBtn = bodyEl.children[bodyEl.children.length - 1];
+      await revealBtn.onclick();
+      const ratingsDiv = bodyEl.children.find((c) => c.className.includes('study-ratings'));
+      await ratingsDiv.children[2].onclick();
+
+      // Should have auto-advanced to nodes[1] with brief saved status of nodes[0]
+      expect(statusEl.textContent).toContain('aller');
+      const heading = bodyEl.children.find((c) => c.className === 'study-term-row')?.children[0];
+      expect(heading?.textContent).toBe('venir');
+
+      // Grade the last due card -> should show completion summary
+      const revealBtn2 = bodyEl.children[bodyEl.children.length - 1];
+      await revealBtn2.onclick();
+      const ratingsDiv2 = bodyEl.children.find((c) => c.className.includes('study-ratings'));
+      await ratingsDiv2.children[2].onclick();
+      expect(bodyEl.children.some((c) => c.textContent === getMessages('zh').study.allDone)).toBe(true);
+
+      // Verify Gist session-only checkbox clears persisted token in localStorage while keeping session token
+      local.setItem('wordcloud.gistSync.v1', JSON.stringify({ token: 'ghp_persisted12345', gistId: 'gist42', lastSyncedAt: '' }));
+      study.open();
+      const homeTabs = bodyEl.children.find((c) => c.className === 'study-actions');
+      homeTabs.children[2].onclick(); // showBackup()
+      const gistBox = bodyEl.children.find((c) => c.className === 'backup-gist-box');
+      const sessionToggleLabel = gistBox.children.find((c) => c.className === 'backup-gist-session-toggle');
+      const sessionCheckbox = sessionToggleLabel.children[0];
+      sessionCheckbox.checked = true;
+      sessionCheckbox.onchange();
+      expect(JSON.parse(local.getItem('wordcloud.gistSync.v1')).token).toBe('');
+      expect(session.getItem('wordcloud.gistSessionToken.v1')).toBe('ghp_persisted12345');
+    } finally {
+      globalThis.document = prevDoc;
+      globalThis.localStorage = prevLocal;
+      globalThis.sessionStorage = prevSession;
+    }
+  });
+
+  it('disambiguates polysemous French words (plus, bien, encore, même, tout) by grammatical context', async () => {
+    const { tokenizeFrench, resolveTokenDecision, FUNCTION_WORDS } = await import('../learning/reader.mjs');
+
+    expect(FUNCTION_WORDS.bien).toBeDefined();
+    expect(FUNCTION_WORDS.même).toBeDefined();
+    expect(FUNCTION_WORDS.tout).toBeDefined();
+
+    // 1. ne ... plus -> grammatical adverb, NOT plaire (VER)
+    const tokPlusNeg = tokenizeFrench("Il n'a plus de temps.");
+    const idxPlusNeg = tokPlusNeg.findIndex((t) => t.raw === 'plus');
+    const decPlusNeg = resolveTokenDecision(tokPlusNeg, idxPlusNeg, [
+      { node: { id: 'plaire', word: 'plaire', pos: 'VER' }, form: 'plus' },
+      { node: { id: 'grammar-plus', word: 'plus', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decPlusNeg.index).toBe(1);
+
+    // 2. plus + ADJ -> grammatical adverb
+    const tokPlusAdj = tokenizeFrench("C'est plus grand.");
+    const idxPlusAdj = tokPlusAdj.findIndex((t) => t.raw === 'plus');
+    const decPlusAdj = resolveTokenDecision(tokPlusAdj, idxPlusAdj, [
+      { node: { id: 'plaire', word: 'plaire', pos: 'VER' }, form: 'plus' },
+      { node: { id: 'grammar-plus', word: 'plus', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decPlusAdj.index).toBe(1);
+
+    // 3. un plus -> NOM
+    const tokPlusNom = tokenizeFrench("C'est un plus.");
+    const idxPlusNom = tokPlusNom.findIndex((t) => t.raw === 'plus');
+    const decPlusNom = resolveTokenDecision(tokPlusNom, idxPlusNom, [
+      { node: { id: 'plus-nom', word: 'plus', pos: 'NOM' } },
+      { node: { id: 'grammar-plus', word: 'plus', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decPlusNom.index).toBe(0);
+
+    // 4. bien que -> grammatical, le bien -> NOM
+    const tokBienQue = tokenizeFrench("Bien qu'il pleuve, je sors.");
+    const idxBienQue = tokBienQue.findIndex((t) => t.raw.toLowerCase() === 'bien');
+    const decBienQue = resolveTokenDecision(tokBienQue, idxBienQue, [
+      { node: { id: 'bien-nom', word: 'bien', pos: 'NOM' } },
+      { node: { id: 'grammar-bien', word: 'bien', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decBienQue.index).toBe(1);
+
+    const tokLeBien = tokenizeFrench('Le bien commun.');
+    const idxLeBien = tokLeBien.findIndex((t) => t.raw === 'bien');
+    const decLeBien = resolveTokenDecision(tokLeBien, idxLeBien, [
+      { node: { id: 'bien-nom', word: 'bien', pos: 'NOM' } },
+      { node: { id: 'grammar-bien', word: 'bien', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decLeBien.index).toBe(0);
+
+    // 5. le même (ADJ) vs même si (GRAM)
+    const tokLeMeme = tokenizeFrench("C'est le même livre.");
+    const idxLeMeme = tokLeMeme.findIndex((t) => t.raw === 'même');
+    const decLeMeme = resolveTokenDecision(tokLeMeme, idxLeMeme, [
+      { node: { id: 'meme-adj', word: 'même', pos: 'ADJ' } },
+      { node: { id: 'grammar-même', word: 'même', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decLeMeme.index).toBe(0);
+
+    const tokMemeSi = tokenizeFrench("Même s'il vient, je pars.");
+    const idxMemeSi = tokMemeSi.findIndex((t) => t.raw.toLowerCase() === 'même');
+    const decMemeSi = resolveTokenDecision(tokMemeSi, idxMemeSi, [
+      { node: { id: 'meme-adj', word: 'même', pos: 'ADJ' } },
+      { node: { id: 'grammar-même', word: 'même', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decMemeSi.index).toBe(1);
+
+    // 6. tout le monde (ADJ/DET) vs un tout (NOM) vs tout va bien (GRAM)
+    const tokToutMonde = tokenizeFrench('Tout le monde vient.');
+    const idxToutMonde = tokToutMonde.findIndex((t) => t.raw.toLowerCase() === 'tout');
+    const decToutMonde = resolveTokenDecision(tokToutMonde, idxToutMonde, [
+      { node: { id: 'tout-adj', word: 'tout', pos: 'ADJ' } },
+      { node: { id: 'tout-nom', word: 'tout', pos: 'NOM' } },
+      { node: { id: 'grammar-tout', word: 'tout', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decToutMonde.index).toBe(0);
+
+    const tokUnTout = tokenizeFrench("C'est un tout.");
+    const idxUnTout = tokUnTout.findIndex((t) => t.raw === 'tout');
+    const decUnTout = resolveTokenDecision(tokUnTout, idxUnTout, [
+      { node: { id: 'tout-adj', word: 'tout', pos: 'ADJ' } },
+      { node: { id: 'tout-nom', word: 'tout', pos: 'NOM' } },
+      { node: { id: 'grammar-tout', word: 'tout', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decUnTout.index).toBe(1);
+
+    const tokToutVa = tokenizeFrench('Tout va bien.');
+    const idxToutVa = tokToutVa.findIndex((t) => t.raw.toLowerCase() === 'tout');
+    const decToutVa = resolveTokenDecision(tokToutVa, idxToutVa, [
+      { node: { id: 'tout-adj', word: 'tout', pos: 'ADJ' } },
+      { node: { id: 'tout-nom', word: 'tout', pos: 'NOM' } },
+      { node: { id: 'grammar-tout', word: 'tout', pos: 'GRAM' }, grammatical: true },
+    ]);
+    expect(decToutVa.index).toBe(2);
   });
 });

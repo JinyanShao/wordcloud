@@ -1,10 +1,22 @@
-const BLOCKED_LEMMAS = new Set(['con', 'connerie', 'merde', 'putain', 'salaud', 'cul']);
+const BLOCKED_LEMMAS = new Set(['con', 'connerie', 'merde', 'putain', 'salaud', 'cul', 'anus']);
 const NOISY_PAIR_KEYS = new Set([
   'lire|lion', 'faire|faction', 'passer|passion', 'porter|portion',
   'mener|mention', 'venir|version', 'voir|vision', 'mettre|mission',
   'tendre|tension', 'tenir|teneur', 'sentir|sentence',
   'parler|parlement', 'ouvrir|ouvrage', 'gros|grossesse', 'petit|petitesse',
   'sûr|sûreté', 'autre|altérité', 'aller|allée', 'voir|vue',
+  'cape|capable', 'couper|coupable', 'grève|gravier', 'fournir|prestation',
+  'blesser|vulnérable', 'boire|potable', 'cour|courtiser',
+  // Suppletive or strongly shifted Démonette pairs excluded from productive suffix rules
+  'faute|coupable', 'toucher|tangible', 'compter|comptable', 'aimer|aimable',
+  'publier|publicité', 'aveugle|cécité', 'vide|vacuité', 'égal|équité',
+  'accepter|acception', 'peupler|population', 'aimer|amateur', 'abîme|abîmer',
+  'altérer|désaltérer', 'brouiller|débrouiller', 'poudre|pulvériser',
+  // Semantic-drift -ment adverbs excluded from transparent manner-adverb synthesis
+  'actuel|actuellement', 'juste|justement', 'carré|carrément', 'forcé|forcément',
+  'décidé|décidément', 'sensible|sensiblement', 'pratique|pratiquement',
+  'propre|proprement', 'singulier|singulièrement', 'présent|présentement',
+  'dernier|dernièrement', 'cher|chèrement',
 ]);
 
 const CEFR_RANK = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 };
@@ -41,8 +53,9 @@ export const PATTERN_CATEGORIES = [
         plainFr: 'Transforme un verbe en nom féminin exprimant l’action ou son résultat (le plus souvent avec « -tion », « -ation » ou « -sion »).',
         cautionZh: '注意：部分词根会在加 -tion 前微调（如 expliquer → explication、réduire → réduction），只用来认词和串联，不要生拼词尾。',
         cautionFr: 'Le radical subit parfois une légère modification (ex. réduire → réduction). Utile pour reconnaître le lien, pas pour inventer un nom.',
-        matchEdge: (e, _from, to) => e.relation === 'fam'
+        matchEdge: (e, from, to) => e.relation === 'fam'
           && (e.label === '后缀 · -ion' || e.label === '异形词族 · -ion')
+          && from?.pos === 'VER' && to?.pos === 'NOM'
           && /(?:tion|sion|xion)$/.test(to?.word || ''),
       },
       {
@@ -55,7 +68,7 @@ export const PATTERN_CATEGORIES = [
         plainFr: 'Point clé : ajouté à un verbe, « -ment » forme un nom masculin (changement), contrairement aux adverbes formés sur un adjectif.',
         cautionZh: '凡是动词 + -ment 变出的名词几乎全是阳性（le）。',
         cautionFr: 'Ces noms déverbaux en « -ment » sont presque toujours masculins.',
-        matchEdge: (e, from, to) => e.relation === 'fam' && e.label === '后缀 · -ment' && to?.pos === 'NOM',
+        matchEdge: (e, from, to) => e.relation === 'fam' && e.label === '后缀 · -ment' && from?.pos === 'VER' && to?.pos === 'NOM',
       },
       {
         id: 'suffix:-age',
@@ -66,7 +79,9 @@ export const PATTERN_CATEGORIES = [
         plainFr: 'Forme un nom masculin désignant l’action concrète, la technique ou son résultat.',
         cautionZh: '同样绝大多数为阳性名词（le passage、le message）。',
         cautionFr: 'Les noms formés en « -age » sont presque tous masculins (sauf quelques exceptions comme plage, page, image).',
-        matchEdge: (e) => e.relation === 'fam' && (e.label === '后缀 · -age' || e.label === '异形词族 · -age'),
+        matchEdge: (e, from, to) => e.relation === 'fam'
+          && (e.label === '后缀 · -age' || e.label === '异形词族 · -age')
+          && from?.pos === 'VER' && to?.pos === 'NOM',
       },
     ],
   },
@@ -113,7 +128,9 @@ export const PATTERN_CATEGORIES = [
         plainFr: 'L’un des suffixes les plus réguliers : exprime la possibilité ou le caractère digne d’être fait (accepter → acceptable).',
         cautionZh: '常和否定前缀 in-/im- 连用成对出现：acceptable ↔ inacceptable、possible ↔ impossible。',
         cautionFr: 'Se combine très souvent avec « in-/im- » pour former l’antonyme (inacceptable, impossible).',
-        matchEdge: (e) => e.relation === 'fam' && ['后缀 · -able', '异形词族 · -able', '异形词族 · -ible'].includes(e.label),
+        matchEdge: (e, from, to) => e.relation === 'fam'
+          && ['后缀 · -able', '异形词族 · -able', '异形词族 · -ible'].includes(e.label)
+          && from?.pos === 'VER' && to?.pos === 'ADJ',
       },
       {
         id: 'suffix:-eux',
@@ -131,11 +148,13 @@ export const PATTERN_CATEGORIES = [
         badge: '-ique / -al / -el',
         zh: '“与……相关的 / 属于……领域的”',
         fr: 'Adjectifs relationnels (-ique / -al / -el)',
-        plainZh: '把具体或学科名词变成形容词，用来修饰主题、属性或领域（profession → professionnel、nature → naturel）。',
-        plainFr: 'Permet de qualifier ce qui se rapporte au nom de base (profession → professionnel, musique → musical).',
+        plainZh: '把名词（或部分动词，常接 -if）变成关系/属性形容词，用来修饰主题、性质或领域（profession → professionnel、nature → naturel、agir → actif）。',
+        plainFr: 'Permet de qualifier ce qui se rapporte au nom ou à l’action de base (profession → professionnel, musique → musical, agir → actif).',
         cautionZh: '-ique 男女同形；-al 阳性复数常变为 -aux（如 national → nationaux）。',
         cautionFr: '« -ique » est épicène ; les adjectifs en « -al » font généralement leur pluriel masculin en « -aux ».',
-        matchEdge: (e) => e.relation === 'fam' && ['后缀 · -ique', '后缀 · -al', '后缀 · -el', '后缀 · -aire', '后缀 · -if'].includes(e.label),
+        matchEdge: (e, from, to) => e.relation === 'fam'
+          && ['后缀 · -ique', '后缀 · -al', '后缀 · -el', '后缀 · -aire', '后缀 · -if'].includes(e.label)
+          && (to?.pos === 'ADJ' || from?.pos === 'ADJ'),
       },
     ],
   },
@@ -153,7 +172,9 @@ export const PATTERN_CATEGORIES = [
         plainFr: 'Transforme un adjectif en nom féminin abstrait exprimant cette qualité (libre → liberté, possible → possibilité).',
         cautionZh: '留心少数字词义已经窄化或漂移（如 public「公开的」→ publicité 多指「广告」）。',
         cautionFr: 'Attention à certains glissements de sens : « publicité » désigne aujourd’hui surtout la réclame.',
-        matchEdge: (e) => e.relation === 'fam' && ['后缀 · -ité', '后缀 · -té', '异形词族 · -ité'].includes(e.label),
+        matchEdge: (e, from, to) => e.relation === 'fam'
+          && ['后缀 · -ité', '后缀 · -té', '异形词族 · -ité'].includes(e.label)
+          && from?.pos === 'ADJ' && to?.pos === 'NOM',
       },
       {
         id: 'suffix:-esse',
@@ -164,7 +185,9 @@ export const PATTERN_CATEGORIES = [
         plainFr: 'Quelques adjectifs courants forment leur nom abstrait féminin avec « -esse » (richesse) ou « -eur » (grandeur, lenteur).',
         cautionZh: '不要与动词 + -eur（表示人或机器）混淆：grandeur 是性质（阴性），travailleur 是人（阳性）。',
         cautionFr: 'Ces noms dérivés d’adjectifs sont féminins (la lenteur), contrairement aux noms d’agents dérivés de verbes.',
-        matchEdge: (e, from) => e.relation === 'fam' && (e.label === '后缀 · -esse' || (e.label === '后缀 · -eur' && from?.pos === 'ADJ')),
+        matchEdge: (e, from, to) => e.relation === 'fam'
+          && (e.label === '后缀 · -esse' || e.label === '后缀 · -eur')
+          && from?.pos === 'ADJ' && to?.pos === 'NOM',
       },
     ],
   },
@@ -186,7 +209,7 @@ export const PATTERN_CATEGORIES = [
         matchEdge: (e, from, to) => {
           if (e.relation !== 'fam' || !from || !to) return false;
           if (from.word === to.word) return false;
-          const isConv = ['词性转换', '-ier / 变动词', '名词 ↔ 动词', '同源名词与动词'].includes(e.label) || e.subtype === 'conversion';
+          const isConv = ['词性转换', '名词 → -er 动词', '缩写与同族动词', '-ier / 变动词', '名词 ↔ 动词', '同源名词与动词'].includes(e.label) || e.subtype === 'conversion';
           if (!isConv) return false;
           const ver = from.pos === 'VER' ? from : (to.pos === 'VER' ? to : null);
           const nom = from.pos === 'NOM' ? from : (to.pos === 'NOM' ? to : null);
@@ -262,7 +285,7 @@ export const PATTERN_CATEGORIES = [
         badgeFr: '⚠ Pièges',
         zh: '长相很像但意思已经跑偏（不可硬套）',
         fr: 'Même famille, sens glissé ou opaque',
-        plainZh: '学构词最怕“见尾瞎猜”：这里集中列出已经审校过的 13 组词义偏移/不可直推词对，帮你提前把坑踩明。',
+        plainZh: '学构词最怕“见尾瞎猜”：这里集中列出已经审校过的词义偏移与不可直推同源词对，帮你提前把坑踩明。',
         plainFr: 'Regroupe les paires issues de la même racine dont le sens moderne a glissé ou s’est spécialisé : à mémoriser sans deviner.',
         cautionZh: '这类词看清历史/构词桥梁后单独记忆最稳。',
         cautionFr: 'Comprendre le pont historique aide à retenir ces glissements sans faire de contresens.',
@@ -277,6 +300,55 @@ export const ALL_PATTERN_RULES = PATTERN_CATEGORIES.flatMap((c) => c.rules);
 
 export function findPatternRule(ruleId) {
   return ALL_PATTERN_RULES.find((r) => r.id === ruleId) || null;
+}
+
+function findAdjForMentAdv(advWord, adjByWord) {
+  if (!advWord.endsWith('ment') || advWord.length < 6) return null;
+  const stem = advWord.slice(0, -4);
+  const candidates = [];
+  if (stem.endsWith('e')) {
+    candidates.push(stem);
+    const base = stem.slice(0, -1);
+    candidates.push(base);
+    if (base.endsWith('ll') || base.endsWith('nn') || base.endsWith('tt') || base.endsWith('ss')) {
+      candidates.push(base.slice(0, -1));
+    }
+    if (base.endsWith('s')) candidates.push(`${base.slice(0, -1)}x`);
+    if (base.endsWith('v')) candidates.push(`${base.slice(0, -1)}f`);
+    if (base.endsWith('qu')) candidates.push(`${base.slice(0, -2)}c`);
+    if (base.endsWith('ch')) candidates.push(base.slice(0, -1));
+    if (base.endsWith('èr')) candidates.push(`${base.slice(0, -2)}er`);
+    if (base.endsWith('èt')) candidates.push(`${base.slice(0, -2)}et`);
+    if (base.endsWith('c')) candidates.push(`${base.slice(0, -1)}x`);
+  } else {
+    candidates.push(stem);
+    if (stem.endsWith('am')) candidates.push(`${stem.slice(0, -2)}ant`);
+    if (stem.endsWith('em')) candidates.push(`${stem.slice(0, -2)}ent`);
+    if (stem.endsWith('é')) candidates.push(`${stem.slice(0, -1)}e`);
+  }
+  for (const c of candidates) {
+    if (adjByWord.has(c)) return adjByWord.get(c);
+  }
+  return null;
+}
+
+function synthesizedMentAdvPairs(nodeById) {
+  if (!nodeById) return [];
+  const adjByWord = new Map();
+  const advNodes = [];
+  for (const node of nodeById.values()) {
+    if (!node || BLOCKED_LEMMAS.has(node.word)) continue;
+    if (node.pos === 'ADJ' && !adjByWord.has(node.word)) adjByWord.set(node.word, node);
+    else if (node.pos === 'ADV' && node.word.endsWith('ment')) advNodes.push(node);
+  }
+  const pairs = [];
+  for (const adv of advNodes) {
+    const adj = findAdjForMentAdv(adv.word, adjByWord);
+    if (adj && adj.word !== adv.word) {
+      pairs.push({ from: adj, to: adv, directed: true, edge: null });
+    }
+  }
+  return pairs;
 }
 
 export function patternNodeIdsForRule(ruleId, { edges, nodeById, familyInsights }) {
@@ -296,7 +368,25 @@ export function patternNodeIdsForRule(ruleId, { edges, nodeById, familyInsights 
     const [from, to] = cleanPairOrder(e, nodeById);
     if (!from || !to || from.word === to.word) continue;
     if (BLOCKED_LEMMAS.has(from.word) || BLOCKED_LEMMAS.has(to.word)) continue;
+    if (NOISY_PAIR_KEYS.has(`${from.word}|${to.word}`) || NOISY_PAIR_KEYS.has(`${to.word}|${from.word}`)) continue;
     if (rule.matchEdge(e, from, to)) {
+      ids.add(from.id);
+      ids.add(to.id);
+    }
+  }
+  if (rule.id === 'suffix:-ment-adv') {
+    const shiftKeys = new Set(
+      (familyInsights || [])
+        .filter((x) => x.alignment === 'shifted' || x.alignment === 'opaque')
+        .flatMap((x) => {
+          const a = nodeById.get(String(x.a))?.word;
+          const b = nodeById.get(String(x.b))?.word;
+          return a && b ? [`${a}|${b}`, `${b}|${a}`] : [];
+        })
+    );
+    for (const { from, to } of synthesizedMentAdvPairs(nodeById)) {
+      if (NOISY_PAIR_KEYS.has(`${from.word}|${to.word}`) || NOISY_PAIR_KEYS.has(`${to.word}|${from.word}`)) continue;
+      if (shiftKeys.has(`${from.word}|${to.word}`)) continue;
       ids.add(from.id);
       ids.add(to.id);
     }
@@ -355,20 +445,28 @@ export function setupPatternsExplorer({
     const shiftKeys = insightShiftSet();
     const seen = new Set();
     const out = [];
+    const candidates = [];
     for (const e of currentEdges()) {
       const [from, to, directed] = cleanPairOrder(e, nodeById);
       if (!from || !to || from.word === to.word) continue;
+      if (!rule.matchEdge(e, from, to)) continue;
+      candidates.push({ from, to, directed, edge: e });
+    }
+    if (rule.id === 'suffix:-ment-adv') {
+      candidates.push(...synthesizedMentAdvPairs(nodeById));
+    }
+    for (const { from, to, directed, edge: e } of candidates) {
       if (BLOCKED_LEMMAS.has(from.word) || BLOCKED_LEMMAS.has(to.word)) continue;
       if (NOISY_PAIR_KEYS.has(`${from.word}|${to.word}`) || NOISY_PAIR_KEYS.has(`${to.word}|${from.word}`)) continue;
       if (shiftKeys.has(`${from.word}|${to.word}`)) continue;
-      if (!rule.matchEdge(e, from, to)) continue;
       const key = `${from.word}|${to.word}`;
       if (seen.has(key)) continue;
       seen.add(key);
       const rFrom = CEFR_RANK[from.level] ?? 4;
       const rTo = CEFR_RANK[to.level] ?? 4;
       const hasBothGloss = Number(Boolean(gloss(from) && gloss(to)));
-      const score = (hasBothGloss * 25) + (20 - Math.max(rFrom, rTo) * 4 - Math.min(rFrom, rTo)) + Math.log10(((from.freq || 1) + (to.freq || 1)) + 1);
+      const featuredMent = rule.id === 'suffix:-ment-adv' && (key === 'lent|lentement' || key === 'rapide|rapidement') ? 50 : 0;
+      const score = featuredMent + (hasBothGloss * 25) + (20 - Math.max(rFrom, rTo) * 4 - Math.min(rFrom, rTo)) + Math.log10(((from.freq || 1) + (to.freq || 1)) + 1);
       out.push({ from, to, directed, score, edge: e });
     }
     out.sort((a, b) => b.score - a.score || a.from.word.localeCompare(b.from.word, 'fr'));

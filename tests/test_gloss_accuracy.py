@@ -48,13 +48,13 @@ class GlossAccuracyTests(unittest.TestCase):
             )
             self.assertTrue(entry["zh"].strip(), f"Empty override gloss for {nid}")
 
-    def test_zero_missing_glosses_for_all_a1_a2_and_b1_words(self) -> None:
+    def test_zero_missing_glosses_for_all_a1_to_b2_words(self) -> None:
         missing = []
         for row in self.nodes:
             level = row[3]
-            if level in ("A1", "A2", "B1") and not self.effective_gloss(row).strip():
+            if level in ("A1", "A2", "B1", "B2") and not self.effective_gloss(row).strip():
                 missing.append((row[0], row[1], row[2], level))
-        self.assertEqual(missing, [], f"Missing A1/A2/B1 glosses: {missing[:10]}")
+        self.assertEqual(missing, [], f"Missing A1-B2 glosses: {missing[:10]}")
 
     def test_no_profanity_or_corrupted_strings_surface(self) -> None:
         leaked = []
@@ -146,6 +146,68 @@ class GlossAccuracyTests(unittest.TestCase):
                     if not note_fr.strip() or cjk_re.search(note_fr):
                         missing_ctx_fr.append((nid, idx))
         self.assertEqual(missing_ctx_fr, [], f"Invalid/missing context note_fr: {missing_ctx_fr}")
+
+    def test_no_rare_cjk_ext_a_or_corrupted_archaic_glosses(self) -> None:
+        ext_a_re = re.compile(r"[\u3400-\u4dbf]")
+        bad = []
+        for row in self.nodes:
+            if row[11] == "excluded":
+                continue
+            eff = self.effective_gloss(row)
+            if eff and ext_a_re.search(eff):
+                bad.append((row[0], row[1], row[3], eff))
+        self.assertEqual(bad, [], f"Rare CJK Ext-A characters in effective glosses: {bad}")
+
+        expected = {
+            "6230": "恐惧",
+            "8164": "混合",
+            "13501": "惹恼",
+            "11059": "呼吸",
+            "453": "随机",
+            "467": "雄心",
+            "2344": "极好",
+            "749": "彩虹",
+            "11951": "沉默",
+            "12615": "严肃",
+            "9932": "陶工",
+            "4876": "欣快",
+            "8671": "涂黑",
+            "9060": "侮辱",
+            "9367": "铺路",
+            "13210": "调皮",
+            "13800": "睁大",
+            "14038": "支持",
+        }
+        for nid, token in expected.items():
+            gloss = self.effective_gloss(self.nodes_by_id[nid])
+            self.assertIn(token, gloss, f"{nid} expected '{token}' in '{gloss}'")
+
+    def test_lexicon_meta_gender_and_plural_tags_clean(self) -> None:
+        meta = {}
+        for slot in range(64):
+            meta_path = ROOT / "learning" / "meta" / f"{slot}.json"
+            if meta_path.exists():
+                meta.update(json.loads(meta_path.read_text(encoding="utf-8")))
+        self.assertEqual(len(meta), 9058)
+        expected_genres = {
+            "749": "m",    # arc-en-ciel
+            "7647": "m",   # légume
+            "1077": "m",   # automne
+            "1241": "f",   # banane
+            "5457": "f",   # fourmilière
+            "12271": "f",  # station-service
+            "11697": "e",  # sans-abri
+        }
+        for nid, genre in expected_genres.items():
+            self.assertEqual(meta[nid][1], genre, f"Unexpected genre for {nid}")
+        bad_f_plurals = [
+            (nid, form)
+            for nid, entry in meta.items()
+            if self.nodes_by_id[nid][2] == "NOM" and entry[1] == "f"
+            for form in entry[2]
+            if "阳性" in form[1]
+        ]
+        self.assertEqual(bad_f_plurals, [], f"Feminine nouns with masculine form tags: {bad_f_plurals}")
 
 
 if __name__ == "__main__":

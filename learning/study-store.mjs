@@ -3,6 +3,10 @@ const PERSONAL_KEY = 'wordcloud.personal.v2';
 const ACTIVITY_KEY = 'wordcloud.study.activity.v1';
 const VALID_MASTERY = new Set(['new', 'learning', 'known']);
 const MASTERY_RANK = { new: 0, learning: 1, known: 2 };
+const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
+const MAX_PERSONAL_NODES = 5000;
+const MAX_PERSONAL_EDGES = 10000;
+const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 export function studyKey(node) {
   if (!node || typeof node !== 'object' || node.status === 'sample') return '';
@@ -16,7 +20,17 @@ function sanitizeCard(card) {
   if (typeof card !== 'object' || Array.isArray(card)) throw new Error('invalid card');
   const due = new Date(card.due);
   if (Number.isNaN(due.getTime())) throw new Error('invalid card due');
-  return { ...card, due: due.toISOString() };
+  const clean = { due: due.toISOString() };
+  const numFields = ['stability', 'difficulty', 'elapsed_days', 'scheduled_days', 'reps', 'lapses', 'state', 'learning_steps'];
+  for (const field of numFields) {
+    if (card[field] !== undefined && Number.isFinite(Number(card[field]))) {
+      clean[field] = Number(card[field]);
+    }
+  }
+  if (typeof card.last_review === 'string' && !Number.isNaN(Date.parse(card.last_review))) {
+    clean.last_review = card.last_review;
+  }
+  return clean;
 }
 
 function sanitizeRecord(raw) {
@@ -47,7 +61,7 @@ function readStudyMap(storage) {
     : {};
   const map = new Map();
   for (const [key, value] of Object.entries(source)) {
-    if (!key || key === 'version' || key === 'records') continue;
+    if (!key || key === 'version' || key === 'records' || DANGEROUS_KEYS.has(key)) continue;
     try {
       const clean = sanitizeRecord(value);
       if (clean.favorite || clean.mastery !== 'new' || clean.card) {
@@ -63,6 +77,9 @@ function readStudyMap(storage) {
 function sanitizePersonal(raw, officialIds) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('invalid personal data');
   if (!Array.isArray(raw.nodes) || !Array.isArray(raw.edges)) throw new Error('invalid personal arrays');
+  if (raw.nodes.length > MAX_PERSONAL_NODES || raw.edges.length > MAX_PERSONAL_EDGES) {
+    throw new Error('personal graph too large');
+  }
   const nodes = raw.nodes.map((node) => {
     if (!node || typeof node !== 'object' || !node.id || typeof node.word !== 'string' || !node.word.trim()) {
       throw new Error('invalid personal node');
@@ -93,11 +110,13 @@ function sanitizePersonal(raw, officialIds) {
       label: typeof edge.label === 'string' && edge.label.trim() ? edge.label.trim() : '我的联想',
     };
   });
-  const notes = {};
+  const notes = Object.create(null);
   if (raw.notes != null) {
     if (typeof raw.notes !== 'object' || Array.isArray(raw.notes)) throw new Error('invalid personal notes');
     for (const [k, v] of Object.entries(raw.notes)) {
-      if (k && typeof v === 'string' && v.trim()) notes[k] = v.trim();
+      if (k && !DANGEROUS_KEYS.has(k) && typeof v === 'string' && v.trim()) {
+        notes[k] = v.trim();
+      }
     }
   }
   return { nodes, edges, notes };
@@ -124,14 +143,22 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
   let records = readStudyMap(storage);
 
   function persist() {
-    const obj = {};
-    for (const [k, v] of records) obj[k] = v;
+    const obj = Object.create(null);
+    for (const [k, v] of records) {
+      if (!DANGEROUS_KEYS.has(k)) obj[k] = v;
+    }
     storage.setItem(STUDY_KEY, JSON.stringify({ version: 1, records: obj }));
   }
 
   function readActivity() {
     const raw = readJson(storage, ACTIVITY_KEY, {});
-    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    const clean = Object.create(null);
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      for (const [k, v] of Object.entries(raw)) {
+        if (!DANGEROUS_KEYS.has(k) && Number.isFinite(Number(v))) clean[k] = Number(v);
+      }
+    }
+    return clean;
   }
 
   return {
@@ -181,8 +208,10 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
       return this.get(key) || { favorite: false, mastery: 'new', card: null };
     },
     exportBackup() {
-      const study = {};
-      for (const [k, v] of records) study[k] = v;
+      const study = Object.create(null);
+      for (const [k, v] of records) {
+        if (!DANGEROUS_KEYS.has(k)) study[k] = v;
+      }
       const rawPersonal = readJson(storage, PERSONAL_KEY, { nodes: [], edges: [], notes: {} });
       const personal = sanitizePersonal({
         nodes: Array.isArray(rawPersonal?.nodes) ? rawPersonal.nodes : [],
@@ -199,6 +228,7 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
     },
     prepareBackup(json) {
       if (typeof json !== 'string' || !json.trim()) throw new Error('empty backup');
+      if (json.length > MAX_BACKUP_BYTES) throw new Error('backup too large');
       const parsed = JSON.parse(json);
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('invalid backup');
       if (parsed.app !== 'wordcloud' || parsed.version !== 1) throw new Error('incompatible version');
@@ -207,7 +237,7 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
       }
       const nextRecords = new Map();
       for (const [key, value] of Object.entries(parsed.study)) {
-        if (!key) continue;
+        if (!key || DANGEROUS_KEYS.has(key)) continue;
         const clean = sanitizeRecord(value);
         if (clean.favorite || clean.mastery !== 'new' || clean.card) {
           nextRecords.set(key, clean);
@@ -317,11 +347,11 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
         }
       }
 
-      const mergedNotes = { ...currentPersonal.notes };
+      const mergedNotes = Object.assign(Object.create(null), currentPersonal.notes);
       let addedNotes = 0;
       for (const [k, v] of Object.entries(prepared.personal.notes)) {
         const mappedKey = k.startsWith('mine:') ? `mine:${idRemap.get(k.slice(5)) || k.slice(5)}` : k;
-        if (!mergedNotes[mappedKey]) {
+        if (!DANGEROUS_KEYS.has(mappedKey) && !Object.hasOwn(mergedNotes, mappedKey)) {
           mergedNotes[mappedKey] = v;
           addedNotes += 1;
         }

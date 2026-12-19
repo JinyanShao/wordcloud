@@ -1,0 +1,32 @@
+{
+  "verified_at": "2026-12-10",
+  "core_relations_count": 218,
+  "family_insights_count": 28,
+  "suppressed_edge_pairs_count": 134,
+  "suppressed_typed_edges": [
+    [
+      3749,
+      9249,
+      "syn"
+    ],
+    [
+      3590,
+      13885,
+      "syn"
+    ],
+    [
+      7849,
+      10687,
+      "syn"
+    ]
+  ],
+  "fixes_applied": [
+    "Fixed #200 long(7527 NOM) -> long(7528 ADJ) <-> court(3274 ADJ) POS equivalence",
+    "Fixed #217 photo(9543) -> photographier(9547) misleading '-ier' suffix label -> '缩写与同族动词' + added photographie(9546)->photographier(9547)",
+    "Fixed #156 français(5501 ADJ) -> français(5500 NOM) <-> langue(7335 NOM) ('法语 vs 语言')",
+    "Reclassified cross-POS syn/ant pairs (falloir/besoin, près/côté, peut-être/possible, peut-être/sûr) as 'compare'",
+    "Removed 2 duplicate conflicting [cause] œil<->voir and œil<->regarder edges that collided with [compare]",
+    "Suppressed 3 false editorial 'syn' edges (dire/parler, demeure/édifice, marcher/randonner) and added curated [compare] dire<->parler",
+    "Added explicit morphological direction ('base->derived') on all directional 'fam' relations"
+  ]
+}
