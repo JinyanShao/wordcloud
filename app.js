@@ -1,4 +1,5 @@
 import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./learning/lexical-policy.mjs?v=lexical-1";
+import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
 
 (() => {
   "use strict";
@@ -14,6 +15,9 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
   const glossOverridesPromise = fetch("learning/gloss-overrides.json?v=lexical-1")
     .then((res) => (res.ok ? res.json() : null))
     .catch(() => null);
+  const curatedPrototypePromise = fetch("learning/decks/curated-prototype.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
 
   return (async () => {
 
@@ -23,6 +27,64 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
   const viewport = $("#viewport");
   const panel = $("#panel");
   const panelContent = $("#panel-content");
+  const panelResizer = $("#panel-resizer");
+  const PANEL_WIDTH_KEY = "wordcloud.panelWidth.v1";
+  function clampPanelWidth(px) {
+    const vw = window.innerWidth || 1280;
+    const minCanvas = vw >= 1100 ? 340 : 260;
+    const maxW = Math.max(360, vw - minCanvas - 36);
+    return Math.max(320, Math.min(maxW, Math.round(px)));
+  }
+  function applySavedPanelWidth() {
+    try {
+      const saved = Number(localStorage.getItem(PANEL_WIDTH_KEY));
+      if (Number.isFinite(saved) && saved >= 320) {
+        panel.style.setProperty("--panel-width", `${clampPanelWidth(saved)}px`);
+      }
+    } catch (_) {}
+  }
+  applySavedPanelWidth();
+  if (panelResizer) {
+    let dragStartX = 0;
+    let dragStartW = 420;
+    let dragging = false;
+    panelResizer.addEventListener("pointerdown", (e) => {
+      if (isMobileLayout() || e.button !== 0) return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartW = panel.getBoundingClientRect().width || 420;
+      panel.classList.add("is-resizing");
+      panelResizer.setPointerCapture?.(e.pointerId);
+      e.preventDefault();
+    });
+    panelResizer.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const nextW = clampPanelWidth(dragStartW + (dragStartX - e.clientX));
+      panel.style.setProperty("--panel-width", `${nextW}px`);
+    });
+    const finishResize = () => {
+      if (!dragging) return;
+      dragging = false;
+      panel.classList.remove("is-resizing");
+      const finalW = clampPanelWidth(panel.getBoundingClientRect().width || 420);
+      panel.style.setProperty("--panel-width", `${finalW}px`);
+      try { localStorage.setItem(PANEL_WIDTH_KEY, String(finalW)); } catch (_) {}
+      if (selected && !selected.startsWith("family-")) {
+        enterFocus(selected, { addTrail: false, preserveCenter: true });
+      }
+      requestDraw();
+    };
+    panelResizer.addEventListener("pointerup", finishResize);
+    panelResizer.addEventListener("pointercancel", finishResize);
+    panelResizer.addEventListener("dblclick", () => {
+      panel.style.removeProperty("--panel-width");
+      try { localStorage.removeItem(PANEL_WIDTH_KEY); } catch (_) {}
+      if (selected && !selected.startsWith("family-")) {
+        enterFocus(selected, { addTrail: false, preserveCenter: true });
+      }
+      requestDraw();
+    });
+  }
   const tooltip = $("#tooltip");
   const search = $("#search");
   const searchResults = $("#search-results");
@@ -293,6 +355,8 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     }
     setText("#patterns-open", uiMsg.navPatterns);
     setText("#reader-open", uiMsg.navReader);
+    setText("#daily-list-open-label", uiMsg.navDailyList);
+    setAttr("#daily-list-card", "aria-label", uiMsg.dailyListAria);
     setText("#study-open-label", uiMsg.navStudy);
     syncResetButton();
     const langBtn = $("#lang-toggle");
@@ -342,6 +406,13 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
       legendSpans[2].textContent = uiMsg.legendOfficial;
       legendSpans[3].textContent = uiMsg.legendPersonal;
       legendSpans[4].innerHTML = `${escapeHtml(uiMsg.legendStudy)}<br><small>${escapeHtml(uiMsg.legendStudySub)}</small>`;
+    }
+    setText("[data-legend-trace-key]", uiMsg.legendTraceKey);
+    setText("[data-trace-show-label]", uiMsg.legendShowTraces);
+    setText("[data-trace-lookup-label]", uiMsg.legendRecordLookup);
+    const clearBtn = $("#trace-clear-btn");
+    if (clearBtn && clearBtn.dataset.armed !== "1") {
+      clearBtn.textContent = uiMsg.legendClearTraces || "清除探索痕迹";
     }
     const flKeys = ["syn", "fam", "compare", "drift", "trap", "ant", "cause"];
     const flSpans = document.querySelectorAll("#focus-legend > span");
@@ -413,6 +484,10 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
       applyUiLanguage(initial);
     syncViewportTop();
       openInitialWordFromUrl();
+      try {
+        const savedDaily = JSON.parse(localStorage.getItem("wordcloud.dailySession.v1") || "null");
+        if (savedDaily?.active) getStudy().then((s) => s.restoreDailySession?.());
+      } catch (_) {}
       $("#lang-toggle")?.addEventListener("click", () => {
         const next = mod.nextLang(uiLang);
         mod.saveLang(next);
@@ -628,6 +703,35 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
   let galaxyHitBoxes = [];
   let hoveredGalaxyId = null;
   let mapFilter = "all";
+
+  const curatedByNodeId = new Map();
+  const curatedByKey = new Map();
+  curatedPrototypePromise.then((data) => {
+    if (!data || !Array.isArray(data.items)) return;
+    for (const item of data.items) {
+      if (item?.id != null) curatedByNodeId.set(String(item.id), item);
+      if (item?.key) curatedByKey.set(item.key, item);
+    }
+    if (selected && nodeById.has(selected)) renderPanel(nodeById.get(selected), { preserveScroll: true });
+  }).catch(() => {});
+
+  function syncTraceControls() {
+    const s = traceStore?.getSettings?.();
+    if (!s) return;
+    const showEl = $("#trace-show-toggle");
+    const lookupEl = $("#trace-lookup-toggle");
+    if (showEl) showEl.checked = Boolean(s.showTraces);
+    if (lookupEl) lookupEl.checked = Boolean(s.recordLookup);
+  }
+
+  const traceStore = createTraceStore({
+    onChange: () => {
+      syncTraceControls();
+      if (!selected && mapFilter === "traced") updateStats();
+      requestDraw();
+    },
+  });
+  syncTraceControls();
 
   function loadPersonal() {
     try {
@@ -858,6 +962,7 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
       ? computeFilteredView("roots")
       : homeView;
     if (animate) animateView(targetView, 520); else view = { ...targetView };
+    studyApi?.onFocusNodeChange?.(null);
     requestDraw();
   }
 
@@ -977,6 +1082,85 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     return selected;
   }
 
+  function studyConnectionsFor(node, studyState) {
+    const id = String(node.id);
+    const byNeighbor = new Map();
+    const officialByNeighbor = new Map();
+    for (const edge of officialAdj.get(id) || []) {
+      if (isEdgeSuppressed(id, edge.other, edge.relation)) continue;
+      if (BLOCKED_WORDS.has(nodeById.get(edge.other)?.word)) continue;
+      if (!officialByNeighbor.has(edge.other)) officialByNeighbor.set(edge.other, []);
+      officialByNeighbor.get(edge.other).push({ ...edge, kind: "official" });
+    }
+    for (const [other, relations] of officialByNeighbor) {
+      relations.sort((a, b) => Number(isProjectReviewed(b)) - Number(isProjectReviewed(a)) || relationRank(a) - relationRank(b));
+      byNeighbor.set(other, { ...relations[0], relations });
+    }
+    for (const edge of personalFor(id)) {
+      if (!nodeById.has(edge.other) || edge.other === id) continue;
+      if (BLOCKED_WORDS.has(nodeById.get(edge.other)?.word)) continue;
+      if (!byNeighbor.has(edge.other)) byNeighbor.set(edge.other, edge);
+    }
+
+    const pool = [...byNeighbor.values()].sort((a, b) => {
+      const pa = a.kind === "official" ? 2 : 1;
+      const pb = b.kind === "official" ? 2 : 1;
+      if (pa !== pb) return pb - pa;
+      const revDiff = Number(isProjectReviewed(b)) - Number(isProjectReviewed(a));
+      if (revDiff) return revDiff;
+      const ra = relationRank(a), rb = relationRank(b);
+      if (ra !== rb) return ra - rb;
+      return (nodeById.get(b.other)?.freq || 0) - (nodeById.get(a.other)?.freq || 0);
+    });
+
+    if (studyState.type === "review" && !studyState.revealed && !studyState.roaming) {
+      if (!studyState.hintShown) return [];
+      const antOrContrast = pool.find((e) => e.relation === "ant" || e.relation === "compare" || e.relation === "trap");
+      if (antOrContrast) return [antOrContrast];
+      const cues = getStudyCues(node);
+      const nonFamCue = cues.find((c) => c.category !== "family") || cues[0];
+      if (nonFamCue) {
+        const hit = byNeighbor.get(String(nonFamCue.other.id));
+        if (hit) return [hit];
+        return [{ a: id, b: String(nonFamCue.other.id), other: String(nonFamCue.other.id), kind: "official", relation: nonFamCue.relation || "compare" }];
+      }
+      return pool.slice(0, 1);
+    }
+
+    const picked = [];
+    const seen = new Set();
+    for (const cue of getStudyCues(node).slice(0, 2)) {
+      const oid = String(cue.other.id);
+      if (seen.has(oid) || oid === id) continue;
+      seen.add(oid);
+      const hit = byNeighbor.get(oid);
+      picked.push(hit || { a: id, b: oid, other: oid, kind: "official", relation: cue.relation || "compare" });
+    }
+
+    let anchorCount = 0;
+    const masteryScore = (edge) => {
+      const m = studyApi?.getRecord?.(nodeById.get(edge.other))?.mastery;
+      return m === "known" ? 2 : m === "learning" ? 1 : 0;
+    };
+    const anchors = pool
+      .filter((e) => !seen.has(String(e.other)) && masteryScore(e) > 0)
+      .sort((a, b) => masteryScore(b) - masteryScore(a));
+    for (const edge of anchors) {
+      if (picked.length >= 5 || anchorCount >= 3) break;
+      seen.add(String(edge.other));
+      picked.push(edge);
+      anchorCount += 1;
+    }
+
+    for (const edge of pool) {
+      if (picked.length >= 5) break;
+      if (seen.has(String(edge.other))) continue;
+      seen.add(String(edge.other));
+      picked.push(edge);
+    }
+    return picked;
+  }
+
   function mobileBand() {
     const topSafe = 62;
     const panelVisible = !panel.classList.contains("hidden");
@@ -1065,7 +1249,10 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
       panel.dataset.sheet = "half";
       syncSheetLabels();
     }
-    focusConnections = connectionsFor(node.id, isMobileLayout() ? 8 : 16);
+    const studyState = studyApi?.getSessionState?.();
+    focusConnections = studyState?.active
+      ? studyConnectionsFor(node, studyState)
+      : connectionsFor(node.id, isMobileLayout() ? 8 : 16);
     const focusScale = focusScaleFor(focusConnections.length);
 
     for (const item of allNodes) {
@@ -1076,14 +1263,17 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     node.targetX = center.x; node.targetY = center.y;
     node.targetAlpha = 1; node.focusRole = "center"; node.focusColor = "#2c2e2a";
 
+    const showPanel = options.showPanel !== false;
     if (focusConnections.length <= 10) {
       if (isMobileLayout()) {
-        const mobileAvail = Math.max(140, height - 62 - (Math.round(height * 0.42) + 12));
+        const mobileAvail = showPanel
+          ? Math.max(140, height - 62 - (Math.round(height * 0.42) + 12))
+          : Math.max(180, height - 120);
         const rx = Math.max(88, Math.min(width * .285, 128));
         const ry = Math.max(80, Math.min(width * .30, (mobileAvail - 34) * .42));
         positionRing(focusConnections, center, rx / focusScale, -Math.PI / 2, ry / focusScale);
       } else {
-        const availW = Math.max(320, width - desktopPanelReserve(true));
+        const availW = Math.max(320, width - desktopPanelReserve(showPanel));
         const availH = Math.max(320, height - 130);
         const radiusScreen = width <= 900
           ? Math.min(215, availW * .30, availH * .32)
@@ -1091,7 +1281,7 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
         positionRing(focusConnections, center, radiusScreen / focusScale);
       }
     } else {
-      const availW = Math.max(320, width - desktopPanelReserve(true));
+      const availW = Math.max(320, width - desktopPanelReserve(showPanel));
       const availH = Math.max(320, height - 130);
       const outerScreen = Math.min(300, availW * .38, availH * .38);
       const innerScreen = Math.min(178, outerScreen * .6);
@@ -1104,7 +1294,7 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
       ...edge, from: node.id, to: edge.other, satellite: false, delay: 100 + index * 86,
     }));
 
-    if (!isMobileLayout() && focusConnections.length && focusConnections.length <= 12) {
+    if (!isMobileLayout() && !studyState?.active && focusConnections.length && focusConnections.length <= 12) {
       const directIds = new Set([node.id, ...focusConnections.map((edge) => edge.other)]);
       const usedSatellites = new Set();
       let satelliteIndex = 0;
@@ -1141,18 +1331,30 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     }
     focusStarted = performance.now();
     renderTrail();
-    renderPanel(node, options);
-    viewport.classList.add("is-focused", "panel-open");
+    if (showPanel) {
+      renderPanel(node, options);
+      viewport.classList.add("is-focused", "panel-open");
+    } else {
+      panel.classList.add("hidden");
+      viewport.classList.add("is-focused");
+      viewport.classList.remove("panel-open");
+    }
     $("#map-copy").classList.add("quiet");
-    focusBar.classList.remove("hidden");
-    focusLegend.classList.remove("hidden");
+    if (studyState?.active) {
+      focusBar.classList.add("hidden");
+      focusLegend.classList.add("hidden");
+    } else {
+      focusBar.classList.remove("hidden");
+      focusLegend.classList.remove("hidden");
+    }
     $("#legend").classList.add("focus-hidden");
     syncResetButton();
     searchResults.classList.add("hidden");
     search.blur();
     updateStats();
     if (!node.personal && node.status !== "sample") syncUrlState({ word: node.word, pos: officialBySpelling.get(node.word.toLocaleLowerCase("fr"))?.length > 1 ? node.pos : "" });
-    animateView(focusViewTarget(center, focusScale, true), 560);
+    animateView(focusViewTarget(center, focusScale, showPanel), 560);
+    studyApi?.onFocusNodeChange?.(node, options);
     requestDraw();
   }
 
@@ -1310,10 +1512,14 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     const mobile = isMobileLayout();
     const compactMobile = mobile && height < 620;
     const center = node.focusRole === "center";
+    const studyState = studyApi?.getSessionState?.();
+    const maskWord = center && studyState?.active && studyState.type === "review"
+      && studyState.practiceMode === "cloze" && !studyState.revealed && !studyState.roaming;
+    const displayWord = maskWord ? "_____" : node.word;
     const wordFont = `650 ${center ? (compactMobile ? 14.5 : mobile ? 16 : 15) : (compactMobile ? 12.5 : mobile ? 13.5 : 12.5)}px ${CANVAS_FONT}`;
     const posFont = `550 ${compactMobile ? 8.5 : mobile ? 9.5 : 9}px ${CANVAS_FONT}`;
     ctx.font = wordFont;
-    const wordWidth = ctx.measureText(node.word).width;
+    const wordWidth = ctx.measureText(displayWord).width;
     ctx.font = posFont;
     const posWidth = ctx.measureText(node.pos).width;
     const leftPad = compactMobile ? 11 : mobile ? 14 : 12;
@@ -1334,11 +1540,36 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     ctx.font = wordFont;
     ctx.fillStyle = center ? "#fbfaf7" : "#252622";
     ctx.textBaseline = "middle"; ctx.textAlign = "left";
-    ctx.fillText(node.word, x + leftPad, point.y + .3);
+    ctx.fillText(displayWord, x + leftPad, point.y + .3);
     ctx.font = posFont;
     ctx.fillStyle = center ? "rgba(251,250,247,.7)" : "#74756e";
     ctx.fillText(node.pos, x + leftPad + wordWidth + gap, point.y + .3);
     ctx.textBaseline = "alphabetic";
+    const qMarks = studyApi?.queueMarks?.();
+    if (qMarks) {
+      const nid = String(node.id);
+      if (qMarks.currentId === nid && !center) {
+        ctx.save();
+        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = "#1f6b51";
+        ctx.lineWidth = 2;
+        roundedRect(x - 3, y - 3, w + 6, h + 6, (h + 6) / 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (qMarks.doneIds?.has(nid)) {
+        ctx.save();
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = "#1f6b51";
+        ctx.beginPath(); ctx.arc(x + w - 2, y + 2, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else if (qMarks.pendingIds?.has(nid)) {
+        ctx.save();
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = "#c07a22";
+        ctx.beginPath(); ctx.arc(x + w - 2, y + 2, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
     const hitPadding = isCoarsePointer() ? 7 : 3;
     hitBoxes.set(node.id, { x: x - hitPadding, y: y - hitPadding, w: w + hitPadding * 2, h: h + hitPadding * 2 });
   }
@@ -1382,6 +1613,7 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     if (node.status === "sample") return false;
     if (mapFilter === "roots") return Boolean(rootGalaxyState?.nodePositions.has(node.id));
     if (mapFilter === "mine") return Boolean(node.personal || studyApi?.isTracked?.(node));
+    if (mapFilter === "traced") return Boolean(traceStore?.getTrace(lexemeKey(node)));
     if (mapFilter === "curated") return curatedNodeIds.has(node.id);
     if (mapFilter.startsWith("pattern:")) return Boolean(activePatternRule?.id === mapFilter.slice(8) && activePatternRule.nodeIds.has(node.id));
     if (mapFilter.startsWith("level:")) return node.status !== "support" && node.level === mapFilter.slice(6);
@@ -1504,6 +1736,8 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     const hasFilter = mapFilter !== "all";
     const filterRoots = mapFilter === "roots" && Boolean(rootGalaxyState);
     const filterMine = mapFilter === "mine";
+    const filterTraced = mapFilter === "traced";
+    const showTraces = Boolean(traceStore?.getSettings?.().showTraces);
     const isMineNode = (node) => Boolean(node.personal || studyApi?.isTracked?.(node));
     if (filterRoots) {
       for (const g of rootGalaxyState.galaxies) {
@@ -1550,11 +1784,11 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
         const a = edge.a, b = edge.b;
         const aHit = !hasFilter || matchesMapFilter(a);
         const bHit = !hasFilter || matchesMapFilter(b);
-        if (filterMine && !aHit && !bHit) continue;
+        if ((filterMine || filterTraced) && !aHit && !bHit) continue;
         const pa = screen(a), pb = screen(b);
         if (!visible(pa, 30) && !visible(pb, 30)) continue;
         ctx.globalAlpha = hasFilter
-          ? ((aHit && bHit) ? .15 : (aHit || bHit ? .04 : .015))
+          ? ((aHit && bHit) ? (filterTraced ? .24 : .15) : (aHit || bHit ? .04 : .015))
           : (baseAlpha + edge.weight * weightAlpha);
         ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
       }
@@ -1584,14 +1818,51 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
         ? Math.max(1.8, Math.min(4.4, rawRadius * .85))
         : hasFilter && !filterMine ? Math.max(1.15, Math.min(3.2, rawRadius * .68)) : rawRadius;
       const studyState = studyApi?.mark(node.id) || (filterMine && studyApi?.isTracked?.(node) ? (studyApi.getRecord(node)?.mastery === "known" ? "known" : "learning") : undefined);
+      const trace = (showTraces || filterTraced) ? traceStore?.getTrace(lexemeKey(node)) : null;
+      const traceColor = trace?.state === "core" ? "#1f6b51" : (trace?.state === "discovered" ? "#b8864b" : null);
+      const drawRadius = trace?.state === "core"
+        ? Math.max(radius + 0.8, 3.0)
+        : trace?.state === "discovered"
+          ? Math.max(radius + 0.3, 2.4)
+          : (studyState === "known" ? Math.max(radius, 2.5) : radius);
       ctx.globalAlpha = filterRoots ? node.alpha : hasFilter ? (hit ? .82 : .11) : node.alpha;
-      ctx.fillStyle = studyState === "known" ? "#2664a8" : node.personal ? RELATION_STYLE.personal.color : (filterRoots && node.galaxyColor ? node.galaxyColor : (hasFilter && hit ? filterDotColor : "#686963"));
-      ctx.beginPath(); ctx.arc(p.x, p.y, studyState === "known" ? Math.max(radius, 2.5) : radius, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = studyState === "known"
+        ? "#2664a8"
+        : (traceColor && (!hasFilter || hit)
+          ? traceColor
+          : (node.personal ? RELATION_STYLE.personal.color : (filterRoots && node.galaxyColor ? node.galaxyColor : (hasFilter && hit ? filterDotColor : "#686963"))));
+      ctx.beginPath(); ctx.arc(p.x, p.y, drawRadius, 0, Math.PI * 2); ctx.fill();
+      if (trace && trace.revisitCount > 0 && (showTraces || filterTraced) && (!hasFilter || hit)) {
+        ctx.globalAlpha = Math.min(1, node.alpha * .92);
+        ctx.strokeStyle = "#b96d22";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.arc(p.x, p.y, drawRadius + 2.6, 0, Math.PI * 2); ctx.stroke();
+      }
       if (studyState === "learning" && (!hasFilter || hit)) {
         ctx.globalAlpha = Math.min(1, node.alpha * .92);
         ctx.strokeStyle = "#3477b8";
         ctx.lineWidth = 1.35;
         ctx.beginPath(); ctx.arc(p.x, p.y, radius + 2.4, 0, Math.PI * 2); ctx.stroke();
+      }
+      const qMarks = studyApi?.queueMarks?.();
+      if (qMarks && (!hasFilter || hit)) {
+        const nid = String(node.id);
+        if (qMarks.currentId === nid) {
+          ctx.globalAlpha = 0.9;
+          ctx.strokeStyle = "#1f6b51";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(p.x, p.y, radius + 4.2, 0, Math.PI * 2); ctx.stroke();
+        } else if (qMarks.doneIds?.has(nid)) {
+          ctx.globalAlpha = 0.8;
+          ctx.strokeStyle = "#1f6b51";
+          ctx.lineWidth = 1.25;
+          ctx.beginPath(); ctx.arc(p.x, p.y, radius + 2.8, 0, Math.PI * 2); ctx.stroke();
+        } else if (qMarks.pendingIds?.has(nid)) {
+          ctx.globalAlpha = 0.55;
+          ctx.strokeStyle = "#c07a22";
+          ctx.lineWidth = 1.25;
+          ctx.beginPath(); ctx.arc(p.x, p.y, radius + 2.6, 0, Math.PI * 2); ctx.stroke();
+        }
       }
       const isDefaultLandmark = !hasFilter && view.scale <= 1.18 && globalLandmarkIds.has(node.id);
       const isFilteredLandmark = hasFilter && !filterMine && hit && view.scale <= 3.6 && node.status !== "sample";
@@ -1739,7 +2010,8 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     const center = nodeById.get(selected);
     if (center) drawFocusNode(center);
 
-    if (!focusConnections.length && center) {
+    const studyState = studyApi?.getSessionState?.();
+    if (!focusConnections.length && center && !(studyState?.active && studyState.type === "review" && !studyState.revealed)) {
       const p = screen(center);
       ctx.globalAlpha = .76; ctx.fillStyle = "#686963"; ctx.font = `550 11.5px ${CANVAS_FONT}`; ctx.textAlign = "center";
       ctx.fillText(tr("emptyCanvasTitle", "暂无可展示的可信关系"), p.x, p.y + 44);
@@ -1939,6 +2211,7 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
   }
 
   function loadSenses(node, container) {
+    if (!container) return;
     const id = Number(node.id);
     if (!Number.isSafeInteger(id) || id < 0 || !(senseMask.charCodeAt(Math.floor(id / 8)) & (1 << (id % 8)))) {
       container.innerHTML = renderSenseGroups(node, []);
@@ -1947,7 +2220,7 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     const file = GRAPH_SENSE_FILES[id % GRAPH_SENSE_BUCKETS];
     const cached = senseCache.get(file);
     function display(groups) {
-      if (!container.isConnected) return;
+      if (!container?.isConnected) return;
       container.innerHTML = renderSenseGroups(node, groups);
       bindInlineSpeech(container);
       if (!contexts) getContexts().then(data => {
@@ -2232,6 +2505,144 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     </section>`;
   }
 
+  function renderCuratedPanelHtml(curated) {
+    if (!curated) return "";
+    const cLabels = uiMsg?.study?.curated || {};
+    const dlLabels = uiMsg?.study?.dailyList || {};
+    const isZh = uiLang === "zh";
+    const speakAria = tr("speakExampleAria", "朗读例句");
+    const sections = [];
+
+    if (Array.isArray(curated.senses) && curated.senses.length) {
+      sections.push(`
+        <section class="panel-section curated-card">
+          <h2>${escapeHtml(cLabels.senses || "常见含义与用法")}</h2>
+          <div class="curated-sense-list">
+            ${curated.senses.map((s) => `
+              <div class="curated-sense-item">
+                ${isZh && s.zh ? `<div class="curated-sense-zh">${escapeHtml(s.zh)}</div>` : ""}
+                ${s.fr ? `<div class="curated-sense-ex"><span lang="fr">${escapeHtml(s.fr)}</span><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(s.fr)}" aria-label="${escapeHtml(speakAria)}">▷</button></div>` : ""}
+                ${isZh && s.exZh ? `<div class="curated-sense-exzh">${escapeHtml(s.exZh)}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `);
+    }
+
+    if (Array.isArray(curated.family) && curated.family.length) {
+      sections.push(`
+        <section class="panel-section curated-card">
+          <h2>${escapeHtml(cLabels.family || "同族词及含义")}</h2>
+          <div class="relation-list">
+            ${curated.family.map((m) => {
+              const targetNode = nodeById.get(String(m.id)) || (m.key ? allNodes.find((n) => lexemeKey(n) === m.key) : null);
+              const wordLabel = targetNode?.word || (m.key ? m.key.split("|")[0] : "");
+              const targetId = targetNode?.id ?? m.id;
+              return `<button class="relation-item" type="button" data-curated-jump="${escapeHtml(targetId)}" style="--relation-color:#3477b8"><strong><span lang="fr">${escapeHtml(wordLabel)}</span></strong>${m.level ? `<em>${escapeHtml(m.level)}</em>` : ""}${isZh && m.zh ? `<small>${escapeHtml(m.zh)}</small>` : ""}${m.ex ? `<span class="relation-explain" lang="fr">${escapeHtml(m.ex)}</span>` : ""}</button>`;
+            }).join("")}
+          </div>
+        </section>
+      `);
+    }
+
+    if (Array.isArray(curated.collocations) && curated.collocations.length) {
+      sections.push(`
+        <section class="panel-section curated-card">
+          <h2>${escapeHtml(cLabels.collocations || "高频固定搭配")}</h2>
+          <div class="curated-colloc-list">
+            ${curated.collocations.map((c) => `
+              <div class="curated-colloc-item">
+                <div class="curated-colloc-head">
+                  <strong lang="fr">${escapeHtml(c.fr)}</strong>
+                  ${isZh && c.zh ? `<span>${escapeHtml(c.zh)}</span>` : ""}
+                </div>
+                ${c.ex ? `<div class="curated-sense-ex"><span lang="fr">${escapeHtml(c.ex)}</span><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(c.ex)}" aria-label="${escapeHtml(speakAria)}">▷</button></div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `);
+    }
+
+    if (curated.scenario?.dialogue) {
+      sections.push(`
+        <section class="panel-section curated-card curated-scenario">
+          <h2>${escapeHtml(cLabels.scenario || "真实生活场景")}${isZh && curated.scenario.title ? ` · ${escapeHtml(curated.scenario.title)}` : ""}</h2>
+          <p class="curated-dialogue" lang="fr">${escapeHtml(curated.scenario.dialogue)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(curated.scenario.dialogue)}" aria-label="${escapeHtml(speakAria)}">▷</button></p>
+        </section>
+      `);
+    }
+
+    if (curated.pitfall) {
+      const wrongText = isZh ? curated.pitfall.wrong : curated.pitfall.wrong.replace(/（[^）]*[\u4e00-\u9fff][^）]*）/g, "").trim();
+      const rightText = isZh ? curated.pitfall.right : curated.pitfall.right.replace(/（[^）]*[\u4e00-\u9fff][^）]*）/g, "").trim();
+      sections.push(`
+        <section class="panel-section curated-card curated-pitfall">
+          <h2>${escapeHtml(cLabels.pitfall || "常见错误与正确表达")}</h2>
+          ${wrongText ? `<p class="curated-pitfall-wrong" lang="fr">✕ ${escapeHtml(wrongText)}</p>` : ""}
+          ${rightText ? `<p class="curated-pitfall-right" lang="fr">✓ ${escapeHtml(rightText)}</p>` : ""}
+          ${isZh && curated.pitfall.tip ? `<p class="candidate-note">${escapeHtml(curated.pitfall.tip)}</p>` : ""}
+        </section>
+      `);
+    }
+
+    if (curated.pattern) {
+      sections.push(`
+        <section class="panel-section curated-card curated-pattern">
+          <h2>${escapeHtml(cLabels.pattern || "可靠语言学规律")}</h2>
+          ${curated.pattern.badge ? `<span class="curated-pattern-badge" lang="fr">${escapeHtml(curated.pattern.badge)}</span>` : ""}
+          ${isZh && curated.pattern.zh ? `<p class="curated-pattern-zh">${escapeHtml(curated.pattern.zh)}</p>` : ""}
+          ${isZh && curated.pattern.note ? `<p class="candidate-note">${escapeHtml(curated.pattern.note)}</p>` : ""}
+        </section>
+      `);
+    }
+
+    if (Array.isArray(curated.reencounters) && curated.reencounters.length) {
+      const chips = curated.reencounters.map((reKey) => {
+        const reItem = curatedByKey.get(reKey);
+        const reNode = reItem ? nodeById.get(String(reItem.id)) : allNodes.find((n) => lexemeKey(n) === reKey);
+        if (!reNode) return "";
+        const isLit = Boolean(traceStore?.getTrace(reKey));
+        return `<button class="word-action curated-reencounter-chip${isLit ? " is-lit" : ""}" type="button" data-reencounter-key="${escapeHtml(reKey)}" data-reencounter-id="${escapeHtml(reNode.id)}" lang="fr">${escapeHtml(reNode.word)}${isLit ? " ↺" : ""}</button>`;
+      }).filter(Boolean).join("");
+      if (chips) {
+        sections.push(`
+          <section class="panel-section curated-card curated-reencounters">
+            <h2>${escapeHtml(cLabels.reencounters || "自然重逢 · 点击重温")}</h2>
+            <div class="curated-chip-row">${chips}</div>
+          </section>
+        `);
+      }
+    }
+
+    return sections.join("");
+  }
+
+  function renderDailyHarvestHtml(harvest) {
+    const dl = uiMsg?.study?.dailyList || {};
+    const isZh = uiLang === "zh";
+    return `
+      <section class="panel-section curated-harvest">
+        <div class="curated-harvest-eyebrow">${escapeHtml(dl.title || "今日学习")}</div>
+        <h1 class="word-title">${escapeHtml(dl.harvestTitle || "今日知识收获")}</h1>
+        <div class="curated-harvest-stats">
+          <div class="curated-harvest-stat is-core"><strong>${harvest.coreCount}</strong><span>${escapeHtml((dl.harvestCore ? dl.harvestCore(harvest.coreCount) : `点亮核心词 ${harvest.coreCount} 个`).replace(String(harvest.coreCount), "").trim())}</span></div>
+          <div class="curated-harvest-stat is-disc"><strong>${harvest.discoveredCount}</strong><span>${escapeHtml((dl.harvestDiscovered ? dl.harvestDiscovered(harvest.discoveredCount) : `顺带发现关联词 ${harvest.discoveredCount} 个`).replace(String(harvest.discoveredCount), "").trim())}</span></div>
+        </div>
+        ${isZh && harvest.highlights?.length ? `
+          <div class="curated-harvest-highlights">
+            <h2>${escapeHtml(dl.harvestHighlights || "本组重点提炼")}</h2>
+            <ul>${harvest.highlights.map((h) => `<li><strong lang="fr">${escapeHtml(h.word)}</strong>：${escapeHtml(h.text)}</li>`).join("")}</ul>
+          </div>
+        ` : ""}
+        <div class="study-actions curated-harvest-actions">
+          <button class="primary-button" type="button" data-harvest-view-map>${escapeHtml(dl.harvestViewMap || "在全图看我的点亮范围")}</button>
+        </div>
+      </section>
+    `;
+  }
+
   function renderPanel(node, options = {}) {
     activeSpeech?.stop();
     const isSameNode = lastRenderedNodeId === node.id;
@@ -2310,20 +2721,17 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     const moreToolsSummary = uiMsg?.panelMoreToolsFold
       ? uiMsg.panelMoreToolsFold(notesAndLinksCount, autoCluesCount)
       : "记笔记、建连接与自动线索";
-    panelContent.innerHTML = `
-      <h1 class="word-title" lang="fr">${escapeHtml(node.word)}</h1>
-      <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakBtnHtml}<button class="word-action" type="button" data-context-jump hidden></button></div>
-      <div class="panel-study-actions" data-study-actions></div>
-      ${mobileLegendHtml}
-      <p class="candidate-note speech-status" data-speech-status role="status"></p>
-      ${formNote}
-      ${passageHtml}
-      ${sameSpellingHtml}
-      ${primaryGlossHtml}
-      ${safeNodeNote}
+
+    const studyState = studyApi?.getSessionState?.();
+    const dailyState = studyApi?.getDailySessionState?.();
+    const isStudyPanel = Boolean(studyState?.active && (studyState.targetId === String(node.id) || studyState.roaming));
+    const curatedItem = curatedByNodeId.get(String(node.id)) || null;
+    const isDailyCuratedPanel = Boolean(dailyState?.active && curatedItem && !isStudyPanel);
+
+    const dictSectionsHtml = `
       ${renderComparisonCards(node, activeComparisonWith)}
       ${renderFamily(node)}
-      ${renderLearnerSense(node)}
+      ${(isStudyPanel || isDailyCuratedPanel) ? "" : renderLearnerSense(node)}
       <div data-sense-slot></div>
       ${rawMeaningHtml}
       <details class="forms-fold hidden" data-forms-fold>
@@ -2369,9 +2777,121 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
         ${nearby.length ? `<details class="panel-section candidate-details"><summary>${escapeHtml(tr("panelAutoDetails", "查看自动候选"))}</summary><p class="candidate-note">${escapeHtml(tr("panelAutoDetailsNote", "这些词只保留为自动候选，不进入中心发散图，也不影响大词网位置。"))}</p><div class="relation-list">${nearby.map(({ edge, node: other }) => relationButton(other, { ...edge, kind: "structural", relation: "syn", label: signals(edge.mask) })).join("")}</div></details>` : ""}
       </details>
     `;
+
+    if (dailyState?.harvestOpen) {
+      const harvest = studyApi.getDailyHarvestData();
+      panelContent.innerHTML = renderDailyHarvestHtml(harvest);
+    } else if (isDailyCuratedPanel) {
+      const dlLabels = uiMsg?.study?.dailyList || {};
+      const cLabels = uiMsg?.study?.curated || {};
+      const dictFoldLabel = cLabels.dictDeepDive || "词典深究 · 义项、词形、笔记与 FSRS";
+      panelContent.innerHTML = `
+        <h1 class="word-title" lang="fr">${escapeHtml(node.word)}</h1>
+        <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span>${node.level ? `<span>${escapeHtml(node.level)}</span>` : ""}<span data-meta-slot></span>${speakBtnHtml}<button class="word-action" type="button" data-context-jump hidden></button></div>
+        <p class="candidate-note speech-status" data-speech-status role="status"></p>
+        ${formNote}
+        ${passageHtml}
+        ${sameSpellingHtml}
+        ${renderCuratedPanelHtml(curatedItem)}
+        <details class="panel-dict-fold">
+          <summary>${escapeHtml(dictFoldLabel)}</summary>
+          <div class="panel-study-actions" data-study-actions></div>
+          ${primaryGlossHtml}
+          ${safeNodeNote}
+          ${dictSectionsHtml}
+        </details>
+      `;
+    } else if (isStudyPanel) {
+      const learner = learnerSenseByLexeme.get(String(node.id));
+      const coreGlossText = uiLang === "zh"
+        ? (learner?.gloss_zh_short || meaning?.text || "")
+        : (meaning?.text || "");
+      const studyGlossHtml = coreGlossText
+        ? `<p class="word-gloss study-core-gloss">${escapeHtml(coreGlossText)}</p>`
+        : uiLang === "zh" && !node.personal && !rawMeaning
+          ? `<p class="word-gloss study-core-gloss candidate-note">${escapeHtml(tr("panelPendingGloss", "中文释义待复核"))}</p>`
+          : "";
+      const speakAria = tr("speakExampleAria", "朗读例句");
+      const readBtn = tr("readSentenceBtn", "拆解");
+      const readAria = tr("readSentenceAria", "在阅读器中拆解此句");
+      const usageNote = uiLang === "zh" ? (learner?.usage_note_zh || "") : (learner?.usage_note_fr || "");
+      const studyExampleHtml = learner?.example_fr
+        ? `<p class="learner-example study-core-example"><span lang="fr">${escapeHtml(learner.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(learner.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(learner.example_fr)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></span>${uiLang === "zh" && learner.example_zh ? `<small>${escapeHtml(learner.example_zh)}</small>` : ""}</p>${usageNote ? `<p class="word-note">${escapeHtml(usageNote)}</p>` : ""}`
+        : `<div data-study-fallback-ex></div>`;
+
+      const cues = getStudyCues(node).slice(0, 2);
+      const stDict = uiMsg?.study || {};
+      const cuesHtml = cues.length ? `<section class="panel-section study-cues-section"><h2>${escapeHtml(stDict.panelCuesTitle || "词网助记")}</h2><div class="relation-list">${cues.map((cue) => {
+        const rec = studyApi?.getRecord?.(cue.other);
+        const isLearned = Boolean(rec && (rec.mastery === "known" || rec.mastery === "learning"));
+        const learnedBadge = isLearned ? `<span class="study-cue-learned">${escapeHtml(stDict.cueLearned || "✓ 已学过")}</span>` : "";
+        let tagLabel = stDict.cueSemantic || "核心关联";
+        if (cue.category === "compare") tagLabel = stDict.cueCompare || "易混对比";
+        else if (cue.category === "collocation") tagLabel = stDict.cueColloc || "个人联想";
+        else if (cue.category === "family") tagLabel = cue.note ? `${stDict.cueFamily || "词族迁移"} · ${cue.note}` : (stDict.cueFamily || "词族迁移");
+        else if (cue.relation === "ant") tagLabel = stDict.cueAnt || "反义参照";
+        else if (cue.relation === "syn") tagLabel = stDict.cueSyn || "近义关联";
+        const color = RELATION_STYLE[cue.relation]?.color || "#3477b8";
+        const explainText = cue.category !== "family" && cue.note ? `<span class="relation-explain">${escapeHtml(cue.note)}</span>` : "";
+        return `<button class="relation-item" style="--relation-color:${color}" data-node="${escapeHtml(cue.other.id)}"><strong><span lang="fr">${escapeHtml(cue.other.word)}</span> ${learnedBadge}</strong><em>${escapeHtml(posNames[cue.other.pos] || cue.other.pos)}</em><small>${escapeHtml(tagLabel)}</small>${glossPreview(cue.other)}${explainText}</button>`;
+      }).join("")}</div></section>` : "";
+
+      const dictFoldLabel = stDict.panelDictFold || "词典深究 · 义项、词形与完整词族";
+      panelContent.innerHTML = `
+        <h1 class="word-title" lang="fr">${escapeHtml(node.word)}</h1>
+        <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span data-meta-slot></span>${speakBtnHtml}</div>
+        <p class="candidate-note speech-status" data-speech-status role="status"></p>
+        ${formNote}
+        ${passageHtml}
+        ${sameSpellingHtml}
+        ${studyGlossHtml}
+        ${studyExampleHtml}
+        ${safeNodeNote}
+        ${cuesHtml}
+        <details class="panel-dict-fold">
+          <summary>${escapeHtml(dictFoldLabel)}</summary>
+          ${dictSectionsHtml}
+        </details>
+      `;
+    } else {
+      panelContent.innerHTML = `
+        <h1 class="word-title" lang="fr">${escapeHtml(node.word)}</h1>
+        <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakBtnHtml}<button class="word-action" type="button" data-context-jump hidden></button></div>
+        <div class="panel-study-actions" data-study-actions></div>
+        ${mobileLegendHtml}
+        <p class="candidate-note speech-status" data-speech-status role="status"></p>
+        ${formNote}
+        ${passageHtml}
+        ${sameSpellingHtml}
+        ${primaryGlossHtml}
+        ${safeNodeNote}
+        ${dictSectionsHtml}
+      `;
+    }
     panel.classList.remove("hidden");
     if (!isSameNode && !options.preserveScroll) panel.scrollTop = 0;
     bindPronunciation(node);
+    bindInlineSpeech(panelContent);
+    panelContent.querySelectorAll("[data-curated-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.curatedJump;
+        if (!targetId) return;
+        enterFocus(targetId);
+      });
+    });
+    panelContent.querySelectorAll("[data-reencounter-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const reKey = btn.dataset.reencounterKey;
+        const targetId = btn.dataset.reencounterId;
+        if (reKey) traceStore.markRevisit(reKey, "reencounter");
+        if (targetId) enterFocus(targetId);
+      });
+    });
+    panelContent.querySelector("[data-harvest-view-map]")?.addEventListener("click", () => {
+      traceStore.updateSettings({ showTraces: true });
+      fitHome();
+      setMapFilter("traced", { force: true });
+    });
     panelContent.querySelector("[data-study-family]")?.addEventListener("click", (event) => {
       const btn = event.currentTarget;
       const memberIds = familyGroups.get(node.id) || [];
@@ -2394,6 +2914,20 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     });
     getSpeaker().then((speaker) => speaker.prefetch?.(node.word)).catch(() => {});
     loadSenses(node, panelContent.querySelector("[data-sense-slot]"));
+    const fallbackExSlot = panelContent.querySelector("[data-study-fallback-ex]");
+    if (fallbackExSlot) {
+      fetchSensesFor(node).then((groups) => {
+        if (!fallbackExSlot.isConnected) return;
+        const flat = flattenAndSortSenses(node, groups);
+        const ex = flat.flatMap((s) => s.examples || []).find((txt) => txt && txt.length <= 140);
+        if (!ex) return;
+        const speakAria = tr("speakExampleAria", "朗读例句");
+        const readBtn = tr("readSentenceBtn", "拆解");
+        const readAria = tr("readSentenceAria", "在阅读器中拆解此句");
+        fallbackExSlot.innerHTML = `<p class="learner-example study-core-example"><span lang="fr">${escapeHtml(ex)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(ex)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></span></p>`;
+        bindInlineSpeech(fallbackExSlot);
+      }).catch(() => {});
+    }
     loadMeta(node).then((meta) => {
       const slot = panelContent.querySelector("[data-meta-slot]");
       if (slot && slot.isConnected && meta) {
@@ -2501,12 +3035,19 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
   function updateStats() {
     if (!selected) {
       if (mapFilter !== "all") {
-        const count = allNodes.filter((n) => n.status !== "sample" && (mapFilter === "mine" ? matchesMapFilter(n) : (n.status !== "support" && matchesMapFilter(n)))).length;
+        const count = allNodes.filter((n) => n.status !== "sample" && ((mapFilter === "mine" || mapFilter === "traced") ? matchesMapFilter(n) : (n.status !== "support" && matchesMapFilter(n)))).length;
         if (mapFilter === "roots" && rootGalaxyState) {
           const gCount = rootGalaxyState.galaxies.length;
           $("#stats").textContent = uiMsg?.statsRoots
             ? uiMsg.statsRoots(gCount, count)
             : `词根星系 · ${gCount} 个拉丁/希腊词根星云 · ${count} 词`;
+          return;
+        }
+        if (mapFilter === "traced") {
+          const ts = traceStore?.stats?.() || { total: count, core: 0, discovered: 0 };
+          $("#stats").textContent = uiMsg?.statsTraced
+            ? uiMsg.statsTraced(count, ts.core, ts.discovered)
+            : `已点亮 ${count.toLocaleString()} 词 · 核心 ${ts.core} · 关联 ${ts.discovered}`;
           return;
         }
         if (mapFilter === "mine") {
@@ -2829,7 +3370,14 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     searchRevision++;
     searchPending = false;
     if (button.dataset.familyResult) openFamily(button.dataset.familyResult);
-    else if (button.dataset.node) enterFocus(button.dataset.node, { resetTrail: true, form: button.dataset.form, detail: button.dataset.detail });
+    else if (button.dataset.node) {
+      const searchedNode = nodeById.get(String(button.dataset.node));
+      if (searchedNode) {
+        const k = lexemeKey(searchedNode);
+        if (k) traceStore.markDiscovered(k, "lookup");
+      }
+      enterFocus(button.dataset.node, { resetTrail: true, source: "lookup", form: button.dataset.form, detail: button.dataset.detail });
+    }
   });
   searchResults.addEventListener("keydown", event => {
     const buttons = [...searchResults.querySelectorAll("button")];
@@ -2898,6 +3446,97 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
   }
   syncStudyBadgeFromStorage();
 
+  function syncDailyListBadgeFromStorage() {
+    const badge = $("#daily-list-badge");
+    if (!badge) return;
+    try {
+      const today = new Date().toISOString().slice(0, 10);
+      const prefs = JSON.parse(localStorage.getItem("wordcloud.decks.proto.v1") || "{}");
+      const limit = [5, 10, 15, 20].includes(Number(prefs.dailyNewLimit)) ? Number(prefs.dailyNewLimit) : (prefs.onboarded ? 10 : 15);
+      const batch = JSON.parse(localStorage.getItem("wordcloud.dailyList.v1") || "{}");
+      if (batch?.date === today && Array.isArray(batch.keys) && batch.keys.length) {
+        const studyRaw = JSON.parse(localStorage.getItem("wordcloud.study.v1") || "{}");
+        const records = studyRaw.records && typeof studyRaw.records === "object" ? studyRaw.records : {};
+        const done = batch.keys.filter((k) => {
+          if (traceStore?.getTrace?.(k)?.state === "core") return true;
+          const m = records[k]?.mastery;
+          return m === "known" || m === "ignored";
+        }).length;
+        badge.textContent = `${done}/${batch.keys.length}`;
+      } else {
+        badge.textContent = `0/${limit}`;
+      }
+    } catch (_) {
+      badge.textContent = "0/15";
+    }
+  }
+  syncDailyListBadgeFromStorage();
+
+  function getStudyCues(node) {
+    if (!node) return [];
+    const id = String(node.id);
+    const cues = [];
+    const seen = new Set();
+    const cards = comparisonCardsByNode.get(id) || [];
+    for (const card of cards) {
+      const otherId = String(card.a) === id ? String(card.b) : String(card.a);
+      const other = nodeById.get(otherId);
+      if (!other || seen.has(otherId)) continue;
+      seen.add(otherId);
+      const note = uiLang === "fr"
+        ? (card.distinction_fr || card.explanation_fr || "")
+        : (card.distinction || card.explanation || "");
+      cues.push({ category: "compare", relation: card.relation || "compare", other, note });
+      if (cues.length >= 2) return cues;
+    }
+    const official = officialAdj.get(id) || [];
+    for (const edge of official) {
+      const otherId = String(edge.other);
+      const other = nodeById.get(otherId);
+      if (!other || seen.has(otherId)) continue;
+      if (edge.relation === "compare" || edge.relation === "trap") {
+        seen.add(otherId);
+        const note = uiLang === "fr" ? (edge.explanation_fr || edge.label_fr || "") : (edge.explanation || edge.label || "");
+        cues.push({ category: "compare", relation: edge.relation, other, note });
+        if (cues.length >= 2) return cues;
+      }
+    }
+    const mine = personalFor(id);
+    for (const edge of mine) {
+      const otherId = String(edge.other);
+      const other = nodeById.get(otherId);
+      if (!other || seen.has(otherId)) continue;
+      seen.add(otherId);
+      cues.push({ category: "collocation", relation: "personal", other, note: edge.reason || "" });
+      if (cues.length >= 2) return cues;
+    }
+    for (const edge of official) {
+      const otherId = String(edge.other);
+      const other = nodeById.get(otherId);
+      if (!other || seen.has(otherId)) continue;
+      if (edge.relation === "fam") {
+        const insight = familyInsightsByPair.get(pairKey(String(edge.a), String(edge.b)));
+        if (insight && insight.alignment === "opaque") continue;
+        seen.add(otherId);
+        const note = formatMorph(edge.label, edge.subtype, other.pos);
+        cues.push({ category: "family", relation: "fam", other, note });
+        if (cues.length >= 2) return cues;
+      }
+    }
+    for (const edge of official) {
+      const otherId = String(edge.other);
+      const other = nodeById.get(otherId);
+      if (!other || seen.has(otherId)) continue;
+      if (edge.relation === "ant" || edge.relation === "syn") {
+        seen.add(otherId);
+        const note = uiLang === "fr" ? (edge.explanation_fr || edge.label_fr || "") : (edge.explanation || edge.label || "");
+        cues.push({ category: "semantic", relation: edge.relation, other, note });
+        if (cues.length >= 2) return cues;
+      }
+    }
+    return cues;
+  }
+
   function getStudy() {
     if (studyApi) return Promise.resolve(studyApi);
     if (!studyPromise) {
@@ -2906,13 +3545,31 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
           nodes: allNodes,
           neighbors: (id) => connectionsFor(String(id), 16).map((edge) => edge.other),
           selected: () => (selected ? nodeById.get(selected) : null),
-          go: (id, opts) => { search.value = ""; searchResults.classList.add("hidden"); enterFocus(id, { resetTrail: true, ...opts }); },
+          go: (id, opts) => { search.value = ""; searchResults.classList.add("hidden"); enterFocus(id, { resetTrail: true, source: "lookup", ...opts }); },
+          setStudyPanelOpen: (open) => {
+            if (!selected || !nodeById.has(selected)) return;
+            const node = nodeById.get(selected);
+            if (open) {
+              renderPanel(node, { preserveScroll: true });
+              viewport.classList.add("panel-open");
+              if (focusCenter) animateView(focusViewTarget(focusCenter, focusScaleFor(focusConnections.length), true), 320);
+            } else {
+              panel.classList.add("hidden");
+              viewport.classList.remove("panel-open");
+              activeSpeech?.stop();
+              if (focusCenter) animateView(focusViewTarget(focusCenter, focusScaleFor(focusConnections.length), false), 320);
+            }
+          },
+          getStudyCues,
           home: () => fitHome(),
           redraw: () => requestDraw(),
           gloss: (node) => previewGloss(node),
           getUi: () => uiMsg,
           answer: async (node) => {
-            const groups = await fetchSensesFor(node);
+            const [groups, meta] = await Promise.all([
+              fetchSensesFor(node),
+              loadMeta(node).catch(() => null),
+            ]);
             const learner = learnerSenseByLexeme.get(String(node.id));
             const definitions = listSourceSenses(groups, learner && { entry: learner.entry_rank, sense: learner.sense_number },
               sense => senseDisplayRank(sense, { entry: sense.entry }, learner));
@@ -2923,6 +3580,9 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
             return {
               gloss: !learner?.example_fr && fallbackExample ? "" : previewGloss(node),
               glossLabel: lexicalCopy(uiLang).learner,
+              ipa: meta?.ipa || "",
+              gender: meta?.genre || "",
+              genderLabel: meta?.genderLabel || "",
               definitions: aligned.map(s => s.definition),
               exampleFr: learner?.example_fr || fallbackExample,
               exampleZh: uiLang === "zh" ? (learner?.example_zh || "") : "",
@@ -2947,6 +3607,10 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
               return node ? { node, note } : null;
             }).filter(Boolean),
           }),
+          traceStore,
+          onDailyNavChange: () => {
+            if (selected && nodeById.has(selected)) renderPanel(nodeById.get(selected), { preserveScroll: true });
+          },
           onChange: (st) => { updateStudyBadge(st.due); syncMapFilterControl(st.saved); },
         });
         return studyApi;
@@ -2995,8 +3659,12 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
           gloss: (node) => previewGloss(node),
           posLabel: (pos) => posNames[pos] || pos,
           speak: (text, btn, feedbackEl) => speakText(text, btn, feedbackEl),
-          go: (id, opts) => { search.value = ""; searchResults.classList.add("hidden"); enterFocus(id, { resetTrail: true, ...opts }); },
+          go: (id, opts) => { search.value = ""; searchResults.classList.add("hidden"); enterFocus(id, { resetTrail: true, source: "lookup", ...opts }); },
           getStudy: () => studyApi,
+          onLookup: (node) => {
+            const k = lexemeKey(node);
+            if (k) traceStore.markDiscovered(k, "lookup");
+          },
           getUi: () => uiMsg,
           redraw: () => requestDraw(),
         });
@@ -3050,14 +3718,21 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
   }
   $("#patterns-open")?.addEventListener("click", () => {
     hideLegendPopover();
+    studyApi?.clearReturnContext?.();
     getPatterns().then((p) => p.open()).catch(() => {});
+  });
+  $("#daily-list-open")?.addEventListener("click", () => {
+    hideLegendPopover();
+    getStudy().then((study) => study.toggleDailyList?.()).catch(() => {});
   });
   $("#study-open").addEventListener("click", () => {
     hideLegendPopover();
+    studyApi?.clearReturnContext?.();
     getStudy().then((study) => study.open()).catch(() => {});
   });
   $("#reader-open").addEventListener("click", async () => {
     hideLegendPopover();
+    studyApi?.clearReturnContext?.();
     await getStudy().catch(() => null);
     const reader = await getReader().catch(() => null);
     reader?.open();
@@ -3133,6 +3808,7 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     panel.classList.add("hidden");
     viewport.classList.remove("panel-open");
     activeSpeech?.stop();
+    studyApi?.exitDailySession?.();
     if (selected && focusCenter) animateView(focusViewTarget(focusCenter, focusScaleFor(focusConnections.length), false), 320);
   });
   $("#reset").addEventListener("click", () => { setMapFilter("all", { force: true, draw: false }); fitHome(); });
@@ -3140,11 +3816,40 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
   $("#focus-back").addEventListener("click", () => fitHome());
   $("#legend-toggle").addEventListener("click", (event) => {
     const body = $("#legend-body"); body.classList.toggle("hidden"); event.currentTarget.setAttribute("aria-expanded", String(!body.classList.contains("hidden")));
+    const statusEl = $("#trace-clear-status");
+    if (statusEl) statusEl.textContent = "";
+    const clearBtn = $("#trace-clear-btn");
+    if (clearBtn) {
+      clearBtn.dataset.armed = "0";
+      clearBtn.textContent = uiMsg?.legendClearTraces || "清除探索痕迹";
+    }
+  });
+  $("#trace-show-toggle")?.addEventListener("change", (event) => {
+    traceStore.updateSettings({ showTraces: Boolean(event.currentTarget.checked) });
+  });
+  $("#trace-lookup-toggle")?.addEventListener("change", (event) => {
+    traceStore.updateSettings({ recordLookup: Boolean(event.currentTarget.checked) });
+  });
+  $("#trace-clear-btn")?.addEventListener("click", (event) => {
+    const btn = event.currentTarget;
+    const statusEl = $("#trace-clear-status");
+    if (btn.dataset.armed !== "1") {
+      btn.dataset.armed = "1";
+      btn.textContent = uiMsg?.legendClearConfirm || "确认清除？";
+      return;
+    }
+    btn.dataset.armed = "0";
+    btn.textContent = uiMsg?.legendClearTraces || "清除探索痕迹";
+    traceStore.clearTraces();
+    studyApi?.onTracesCleared?.();
+    if (statusEl) statusEl.textContent = uiMsg?.legendClearDone || "已清除探索痕迹（FSRS 与笔记不受影响）";
+    if (mapFilter === "traced") updateStats();
   });
   const noticeDialog = $("#notice-dialog");
   $("#notice-open")?.addEventListener("click", () => {
     $("#legend-body").classList.add("hidden");
     $("#legend-toggle").setAttribute("aria-expanded", "false");
+    studyApi?.clearReturnContext?.();
     noticeDialog?.showModal();
   });
   $("[data-notice-close]")?.addEventListener("click", () => noticeDialog?.close());
@@ -3160,7 +3865,7 @@ import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./lear
     $("#add-target-results")?.classList.add("hidden");
     if (wasOpen) $("#add-open")?.focus();
   }
-  $("#add-open").addEventListener("click", () => { hideLegendPopover(); pickedAddTarget = null; $("#add-dialog").classList.remove("hidden"); $("#add-word").focus(); });
+  $("#add-open").addEventListener("click", () => { hideLegendPopover(); studyApi?.clearReturnContext?.(); pickedAddTarget = null; $("#add-dialog").classList.remove("hidden"); $("#add-word").focus(); });
   $("#add-cancel").addEventListener("click", closeDialog);
   $("#add-close")?.addEventListener("click", closeDialog);
   $("#add-mask").addEventListener("click", closeDialog);

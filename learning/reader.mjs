@@ -544,6 +544,7 @@ export function setupReader({
   speak,
   go,
   getStudy,
+  onLookup,
   redraw,
   getUi,
 }) {
@@ -975,6 +976,7 @@ export function setupReader({
     }
     if (!chosen) return;
     const { node, form, detail, component } = chosen;
+    onLookup?.(node);
     const usage = decision.usage?.key === lexemeKey(node) ? decision.usage : null;
     const study = getStudy?.();
 

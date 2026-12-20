@@ -67,8 +67,10 @@ try {
   const allowedBootLearning = new Set([
     '/learning/i18n.mjs',
     '/learning/lexical-policy.mjs',
+    '/learning/trace-store.mjs',
     '/learning/core-relations.json',
     '/learning/gloss-overrides.json',
+    '/learning/decks/curated-prototype.json',
   ]);
   assert.equal(
     bootResources.some((p) => /graph-senses\//.test(p) || (/learning\//.test(p) && !allowedBootLearning.has(p))),
@@ -289,28 +291,35 @@ try {
   await page.locator('[data-link-form] [type="submit"]').click();
   assert.match(await page.locator('#panel').innerText(), /昼夜反义对比/);
 
-  // Study FSRS review on musique -> test Cloze spelling toggle + rate '3. 记得'
+  // Study in-canvas flow -> #study-open opens classic #study-dialog, then '开始到期复习' enters minimal HUD + anti-spoiler review prompt
   await page.locator('#study-open').click();
   await page.locator('#study-dialog').waitFor({state: 'visible'});
   await page.locator('#study-dialog button', {hasText: '开始到期复习'}).click();
-  await page.locator('#study-dialog button', {hasText: '切换：语境拼写'}).click();
-  await page.locator('#study-dialog input[lang="fr"]').fill('musique');
-  await page.locator('#study-dialog button', {hasText: '核对拼写并显示答案'}).click();
-  await page.locator('.study-ratings button').first().waitFor();
-  assert.match(await page.locator('#study-dialog .study-answer').innerText(), /拼写完全正确/);
-  const ratingLabels = await page.locator('.study-ratings button').allInnerTexts();
+  await page.locator('#study-hud').waitFor({state: 'visible'});
+  await page.locator('#study-review-prompt').waitFor({state: 'visible'});
+  await page.locator('#panel').waitFor({state: 'hidden'});
+  await page.locator('#study-review-prompt button', {hasText: '拼写练习'}).click();
+  await page.locator('#study-review-prompt input[lang="fr"]').fill('musique');
+  await page.locator('#study-review-prompt button', {hasText: '核对拼写'}).click();
+  await page.locator('#panel-study-dock .study-dock-rate').first().waitFor();
+  assert.match(await page.locator('#panel-study-dock .study-dock-verdict').innerText(), /拼写完全正确/);
+  await page.locator('#panel').waitFor({state: 'visible'});
+  await page.locator('#study-review-prompt').waitFor({state: 'hidden'});
+  const ratingLabels = await page.locator('#panel-study-dock .study-dock-rate').allInnerTexts();
   assert.equal(ratingLabels.length, 4);
   assert(ratingLabels[0].includes('忘记') && ratingLabels[3].includes('轻松'), JSON.stringify(ratingLabels));
   await shot(page, 'desktop-study-review.png');
-  report.axe.study = await runAxe(page);
 
-  await page.locator('.study-ratings button').nth(2).click();
+  await page.locator('#panel-study-dock .study-dock-rate').nth(2).click();
+  await page.locator('#study-dialog').waitFor({state: 'visible'});
   assert.match(await page.locator('[data-study-status]').innerText(), /已保存 · 下次/);
+  assert.match(await page.locator('[data-study-body]').innerText(), /今日已完成/);
+  report.axe.study = await runAxe(page);
   await page.locator('[data-study-close]').click();
 
   // Persistence check across full reload (also verifies ?word= deep link survives reload)
   await page.reload();
-  await page.locator('.word-title').filter({hasText: 'jour'}).waitFor();
+  await page.locator('.word-title').filter({hasText: 'musique'}).waitFor();
   await page.locator('#reset').click();
   await page.locator('#stats').filter({hasText: '9,046'}).waitFor();
   await page.locator('#search').fill('zzmotaccept');
@@ -325,12 +334,13 @@ try {
   assert.match(await page.locator('#panel').innerText(), /昼夜反义对比/);
 
   await page.locator('#study-open').click();
+  await page.locator('#study-dialog').waitFor({state: 'visible'});
   assert.match(await page.locator('[data-study-body]').innerText(), /musique/);
   assert.match(await page.locator('[data-study-body]').innerText(), /zzmotaccept/);
   report.checks.persistenceAfterReload = true;
 
   // Export, invalid-data rejection, overwrite guard, wipe & restore
-  await page.locator('#study-dialog button', {hasText: '备份与恢复'}).click();
+  await page.locator('#study-dialog .study-backup-details > summary').click();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.locator('#study-dialog button', {hasText: '导出备份'}).click(),
@@ -365,7 +375,8 @@ try {
   await cleanPage.goto(url);
   await cleanPage.locator('#stats').filter({hasText: '9,046'}).waitFor();
   await cleanPage.locator('#study-open').click();
-  await cleanPage.locator('#study-dialog button', {hasText: '备份与恢复'}).click();
+  await cleanPage.locator('#study-dialog').waitFor({state: 'visible'});
+  await cleanPage.locator('#study-dialog .study-backup-details > summary').click();
   const cleanInput = cleanPage.locator('#study-dialog input[type="file"]');
   const cleanRestore = cleanPage.locator('#study-dialog button', {hasText: '恢复此备份'});
   await cleanInput.setInputFiles(backupPath);
@@ -389,7 +400,6 @@ try {
   await cleanPage.locator('#study-dialog button', {hasText: '合并导入（保留双端进度）'}).click();
   await cleanPage.locator('[data-study-status]').filter({hasText: /已合并/}).waitFor();
 
-  await cleanPage.locator('#study-dialog button', {hasText: '返回我的学习'}).click();
   assert.match(await cleanPage.locator('[data-study-body]').innerText(), /musique/);
   assert.match(await cleanPage.locator('[data-study-body]').innerText(), /zzmotaccept/);
   await cleanPage.locator('#study-dialog button', {hasText: '在全图显示学习标记'}).click();
@@ -411,6 +421,33 @@ try {
   await cleanPage.locator('[data-study-family].is-active').waitFor();
   await cleanPage.locator('.speech-status').filter({hasText: /已将本族/}).waitFor();
   report.checks.backupExportRejectRestore = true;
+
+  // Unified Daily Learning (15-word curated prototype) + Personal Knowledge Map (trace-store)
+  await cleanPage.locator('#reset').click();
+  await cleanPage.locator('#daily-list-open').click();
+  await cleanPage.locator('#study-dialog').waitFor({state: 'visible'});
+  await cleanPage.locator('#study-dialog .primary-button', {hasText: '开始学习'}).click();
+  await cleanPage.locator('#study-dialog').waitFor({state: 'hidden'});
+  await cleanPage.locator('.word-title').filter({hasText: 'avoir'}).waitFor();
+  await cleanPage.locator('#panel-daily-nav .panel-daily-step').filter({hasText: /1\/15/}).waitFor();
+  await cleanPage.locator('#daily-list-card.is-collapsed .daily-list-pill-btn').waitFor({state: 'visible'});
+  assert.match(await cleanPage.locator('#panel').innerText(), /常见错误与正确表达/);
+  // Mark avoir done -> advances to aller (2/15) without forcing FSRS
+  await cleanPage.locator('#panel-daily-nav .panel-daily-done-btn').click();
+  await cleanPage.locator('.word-title').filter({hasText: 'aller'}).waitFor();
+  await cleanPage.locator('#panel-daily-nav .panel-daily-step').filter({hasText: /2\/15/}).waitFor();
+  // Return to global map and verify 已点亮 filter + trace controls in #legend-body
+  await cleanPage.locator('#reset').click();
+  await cleanPage.locator('[data-map-filter="traced"]').click();
+  await cleanPage.locator('#stats').filter({hasText: /已点亮 1 词/}).waitFor();
+  await cleanPage.locator('#legend-toggle').click();
+  await cleanPage.locator('#trace-show-toggle').waitFor({state: 'visible'});
+  await cleanPage.locator('#trace-lookup-toggle').waitFor({state: 'visible'});
+  await cleanPage.locator('#trace-clear-btn').click();
+  assert.match(await cleanPage.locator('#trace-clear-btn').innerText(), /确认清除/);
+  await cleanPage.locator('#trace-clear-btn').click();
+  await cleanPage.locator('#trace-clear-status').filter({hasText: /已清除探索痕迹/}).waitFor();
+  report.checks.unifiedDailyAndTraceMap = true;
 
   await cleanContext.close();
   await context.close();

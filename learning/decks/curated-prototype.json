@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "order": 1,
+      "id": 1157,
+      "word": "avoir",
+      "pos": "VER",
+      "key": "avoir|VER",
+      "level": "A1",
+      "category": "collocation",
+      "reencounters": [],
+      "senses": [
+        { "zh": "有；拥有", "fr": "J’ai deux frères.", "exZh": "我有两个兄弟。" },
+        { "zh": "作助动词，构成复合过去时", "fr": "J’ai fini mon travail.", "exZh": "我完成了工作。" }
+      ],
+      "collocations": [
+        { "fr": "avoir besoin de", "zh": "需要……", "ex": "J’ai besoin d’aide." },
+        { "fr": "avoir … ans", "zh": "……岁", "ex": "Elle a vingt ans." },
+        { "fr": "avoir raison / tort", "zh": "有理 / 错了", "ex": "Tu as raison." }
+      ],
+      "pitfall": {
+        "wrong": "*Je suis vingt ans. / *Je suis faim.",
+        "right": "J’ai vingt ans. / J’ai faim.",
+        "tip": "法语中年龄（avoir … ans）、饥渴冷暖等生理状态固定用 avoir，不用 être。"
+      }
+    },
+    {
+      "order": 2,
+      "id": 406,
+      "word": "aller",
+      "pos": "VER",
+      "key": "aller|VER",
+      "level": "A1",
+      "category": "scenario",
+      "reencounters": [],
+      "senses": [
+        { "zh": "去（前往某地）", "fr": "Nous allons au marché.", "exZh": "我们去市场。" },
+        { "zh": "进展；身体状况", "fr": "Comment ça va ?", "exZh": "最近怎么样？" },
+        { "zh": "（衣服/颜色）适合", "fr": "Cette veste te va très bien.", "exZh": "这件外套很适合你。" }
+      ],
+      "collocations": [
+        { "fr": "aller + inf. (最近将来时)", "zh": "将要去做某事", "ex": "Je vais partir." },
+        { "fr": "aller à + 地点（à + le → au）", "zh": "去某地", "ex": "On va à la gare ou au marché ?" }
+      ],
+      "scenario": {
+        "title": "日常出行与问候",
+        "dialogue": "— Salut, ça va ? Tu vas où ? — Ça va bien, merci ! Je vais au café."
+      },
+      "pitfall": {
+        "wrong": "*Tu vas chez moi ce soir ?（邀请对方来自己家）",
+        "right": "Tu viens chez moi ce soir ? / Je vais chez toi.",
+        "tip": "移动方向朝向说话者或听话者所在处用 venir（来），远离当前位置前往他处用 aller（去）。"
+      }
+    },
+    {
+      "order": 3,
+      "id": 5081,
+      "word": "faire",
+      "pos": "VER",
+      "key": "faire|VER",
+      "level": "A1",
+      "category": "polysemy",
+      "reencounters": ["avoir|VER"],
+      "senses": [
+        { "zh": "做；制造", "fr": "Je fais mes devoirs.", "exZh": "我在做作业。" },
+        { "zh": "从事（运动/活动/学科）", "fr": "Elle fait du sport.", "exZh": "她做运动。" },
+        { "zh": "（天气）处于……状态", "fr": "Il fait beau aujourd’hui.", "exZh": "今天天气很好。" }
+      ],
+      "collocations": [
+        { "fr": "faire attention (à)", "zh": "注意；小心", "ex": "Fais attention !" },
+        { "fr": "faire les courses", "zh": "采购日用品", "ex": "Je dois faire les courses." },
+        { "fr": "faire une pause / faire la cuisine", "zh": "休息一下 / 做饭", "ex": "J’ai besoin de faire une pause." }
+      ],
+      "pitfall": {
+        "wrong": "*Il est froid. / *Il a froid.（指天气时）",
+        "right": "Il fait froid.（天气用 faire）；J’ai froid.（人冷用 avoir）",
+        "tip": "描述天气固定用无人称 Il fait + 形容词；人感到冷热则用 avoir。"
+      }
+    },
+    {
+      "order": 4,
+      "id": 9997,
+      "word": "prendre",
+      "pos": "VER",
+      "key": "prendre|VER",
+      "level": "A1",
+      "category": "polysemy",
+      "reencounters": ["aller|VER", "faire|VER"],
+      "senses": [
+        { "zh": "拿；取", "fr": "Prends ce livre.", "exZh": "拿这本书。" },
+        { "zh": "乘坐（交通工具）", "fr": "Je prends le train pour aller à Lyon.", "exZh": "我坐火车去里昂。" },
+        { "zh": "点（餐/饮品）；吃喝", "fr": "Je vais prendre un café.", "exZh": "我要点一杯咖啡。" }
+      ],
+      "collocations": [
+        { "fr": "prendre un billet", "zh": "买票", "ex": "Il prend un billet de train." },
+        { "fr": "prendre le temps de faire qc", "zh": "花时间做某事", "ex": "Prends le temps de lire." },
+        { "fr": "prendre une décision", "zh": "做决定", "ex": "Elle a pris une bonne décision." }
+      ],
+      "scenario": {
+        "title": "咖啡馆点单",
+        "dialogue": "— Qu’est-ce que vous prenez ? — Je prends un café et un croissant, s’il vous plaît."
+      }
+    },
+    {
+      "order": 5,
+      "id": 3902,
+      "word": "donner",
+      "pos": "VER",
+      "key": "donner|VER",
+      "level": "A1",
+      "category": "collocation",
+      "reencounters": ["avoir|VER", "prendre|VER"],
+      "senses": [
+        { "zh": "给；赠送（与 prendre 构成给与拿反义对）", "fr": "Elle a donné son vélo à son frère.", "exZh": "她把自行车送给了弟弟。" },
+        { "zh": "朝向（房间/窗户）", "fr": "Ma chambre donne sur le jardin.", "exZh": "我的房间朝向花园。" }
+      ],
+      "collocations": [
+        { "fr": "donner un cadeau", "zh": "送礼物", "ex": "Je lui donne un cadeau." },
+        { "fr": "donner / se donner rendez-vous", "zh": "约见面 / 互相约定时间地点", "ex": "On se donne rendez-vous à midi." },
+        { "fr": "donner un coup de main (à qn)", "zh": "帮一把", "ex": "Tu peux me donner un coup de main ?" }
+      ],
+      "pitfall": {
+        "wrong": "*donner une décision（直译“给出决定”）",
+        "right": "prendre une décision",
+        "tip": "“做决定”固定搭配 prendre，不用 donner。"
+      }
+    },
+    {
+      "order": 6,
+      "id": 9311,
+      "word": "passer",
+      "pos": "VER",
+      "key": "passer|VER",
+      "level": "A1",
+      "category": "polysemy",
+      "reencounters": ["avoir|VER", "faire|VER", "prendre|VER"],
+      "senses": [
+        { "zh": "经过；路过", "fr": "Le bus passe devant l’école.", "exZh": "公交车经过学校门前。" },
+        { "zh": "度过（时间）", "fr": "Nous avons passé un bon week-end.", "exZh": "我们度过了一个愉快的周末。" },
+        { "zh": "参加（考试）", "fr": "Elle passe un examen demain.", "exZh": "她明天参加考试。" }
+      ],
+      "collocations": [
+        { "fr": "passer du temps à faire qc", "zh": "花时间做某事", "ex": "Il passe du temps à faire du sport." },
+        { "fr": "passer prendre qn", "zh": "顺路去接某人", "ex": "Je passe te prendre à huit heures." }
+      ],
+      "scenario": {
+        "title": "日常顺路与时间安排",
+        "dialogue": "J’ai le temps ce soir : je peux passer prendre les clés chez toi."
+      },
+      "pitfall": {
+        "wrong": "*J’ai passé mon examen !（想表达“我考过了！”）",
+        "right": "J’ai réussi mon examen ! / Je passe un examen.",
+        "tip": "passer un examen 只表示“参加考试”，并不保证通过；表示“考过、通过”要用 réussir。"
+      }
+    },
+    {
+      "order": 7,
+      "id": 13871,
+      "word": "écrire",
+      "pos": "VER",
+      "key": "écrire|VER",
+      "level": "A1",
+      "category": "family",
+      "reencounters": ["prendre|VER", "faire|VER"],
+      "senses": [
+        { "zh": "写；书写", "fr": "Elle écrit une lettre à sa sœur.", "exZh": "她给妹妹写信。" }
+      ],
+      "family": [
+        { "id": 13873, "key": "écriture|NOM", "level": "B1", "zh": "书写；字迹；文字系统", "ex": "Il a une belle écriture." },
+        { "id": 13874, "key": "écrivain|NOM", "level": "A1", "zh": "作家；作者", "ex": "C’est un écrivain célèbre." },
+        { "id": 11594, "key": "réécrire|VER", "level": "C1", "zh": "重写；改写", "ex": "Il doit réécrire ce texte." }
+      ],
+      "pattern": {
+        "badge": "-ure / -ain / re-",
+        "zh": "词根 écrit-/écriv- + 后缀变“文字/人”，前缀 re- 表“再次”",
+        "note": "动词 écrire 变为名词结果时常用 -ure（l’écriture，阴性），表示“作家”时词干变为 écriv-（un écrivain）；前缀 re-/ré- 表示“重新做”（réécrire）。写笔记也常搭配 prendre des notes 或 faire un résumé。"
+      }
+    },
+    {
+      "order": 8,
+      "id": 7388,
+      "word": "lent",
+      "pos": "ADJ",
+      "key": "lent|ADJ",
+      "level": "B1",
+      "category": "family",
+      "reencounters": ["aller|VER", "faire|VER"],
+      "senses": [
+        { "zh": "慢的；缓慢的（反义词：rapide）", "fr": "Ce train est très lent.", "exZh": "这趟火车很慢。" }
+      ],
+      "family": [
+        { "id": 7389, "key": "lentement|ADV", "level": "A1", "zh": "缓慢地；慢慢地", "ex": "La voiture va lentement." },
+        { "id": 7390, "key": "lenteur|NOM", "level": "B1", "zh": "缓慢；迟缓", "ex": "La lenteur du train m’agace." }
+      ],
+      "pattern": {
+        "badge": "ADJ(阴性) + -ment / + -eur",
+        "zh": "辅音结尾形容词先变阴性再加 -ment 构成副词，加 -eur 构成抽象阴性名词",
+        "note": "lent（阳性）→ lente（阴性）→ lentement（副词，修饰 aller / faire 等动作）；lent + -eur → la lenteur（阴性抽象名词）。日常口语中副词 lentement（A1）比形容词 lent（B1）更早高频使用。"
+      }
+    },
+    {
+      "order": 9,
+      "id": 3536,
+      "word": "d'abord",
+      "pos": "ADV",
+      "key": "d'abord|ADV",
+      "level": "A1",
+      "category": "connector",
+      "reencounters": ["prendre|VER", "aller|VER", "faire|VER"],
+      "senses": [
+        { "zh": "首先；起初（引导步骤或时间顺序的起点）", "fr": "D’abord, lis la question.", "exZh": "首先，读一下问题。" }
+      ],
+      "collocations": [
+        { "fr": "d’abord … ensuite / puis … finalement", "zh": "首先……接着……最后", "ex": "D’abord, lis le texte ; ensuite, prends des notes." }
+      ],
+      "scenario": {
+        "title": "说明步骤与先后顺序",
+        "dialogue": "D’abord, je vais faire les courses ; après, je prends le métro pour rentrer."
+      }
+    },
+    {
+      "order": 10,
+      "id": 9372,
+      "word": "payer",
+      "pos": "VER",
+      "key": "payer|VER",
+      "level": "A2",
+      "category": "scenario",
+      "reencounters": ["prendre|VER", "aller|VER", "d'abord|ADV"],
+      "senses": [
+        { "zh": "支付；付款", "fr": "Je paie le repas par carte.", "exZh": "我用银行卡支付这顿饭。" }
+      ],
+      "collocations": [
+        { "fr": "payer par carte / en espèces", "zh": "刷卡 / 付现金", "ex": "Vous payez par carte ?" },
+        { "fr": "aller payer à la caisse", "zh": "去收银台结账", "ex": "D’abord on prend un café, puis on va payer à la caisse." }
+      ],
+      "scenario": {
+        "title": "商店与餐厅结账",
+        "dialogue": "— Je peux payer par carte ? — Oui, bien sûr. Voici votre ticket."
+      },
+      "pitfall": {
+        "wrong": "*Je paie pour le café.",
+        "right": "Je paie le café.（payer 直接加所付物品，不加 pour）",
+        "tip": "英语 pay for sth 容易干扰：法语里“为某物付款”直接用 payer + 物品；对比主语为物时用 coûter（如 Le café coûte 3 euros.）。"
+      }
+    },
+    {
+      "order": 11,
+      "id": 11753,
+      "word": "savoir",
+      "pos": "VER",
+      "key": "savoir|VER",
+      "level": "A1",
+      "category": "pitfall",
+      "reencounters": ["faire|VER", "écrire|VER", "aller|VER"],
+      "senses": [
+        { "zh": "知道（事实/信息）", "fr": "Je sais la réponse.", "exZh": "我知道答案。" },
+        { "zh": "会（掌握某项技能）", "fr": "Il sait écrire en français.", "exZh": "他会用法语写作。" }
+      ],
+      "collocations": [
+        { "fr": "savoir faire qc", "zh": "会做某事", "ex": "Tu sais faire du vélo ?" },
+        { "fr": "savoir que + 从句", "zh": "知道……", "ex": "Je sais qu’il va venir." }
+      ],
+      "pitfall": {
+        "wrong": "*Je sais Paris. / *Je connais nager.",
+        "right": "Je connais Paris.（connaître）；Je sais nager.",
+        "tip": "savoir 接动词不定式或 que/où/comment 从句（会技能/知事实）；connaître 直接接人、地点、作品名词（认识/熟悉）。"
+      }
+    },
+    {
+      "order": 12,
+      "id": 2138,
+      "word": "cependant",
+      "pos": "ADV",
+      "key": "cependant|ADV",
+      "level": "A2",
+      "category": "connector",
+      "reencounters": ["d'abord|ADV", "faire|VER", "savoir|VER"],
+      "senses": [
+        { "zh": "然而；不过（书面与正式口语常用转折衔接）", "fr": "Il est fatigué ; cependant, il continue.", "exZh": "他很累，不过他继续。" }
+      ],
+      "pitfall": {
+        "wrong": "*Il veut sortir cependant il pleut.（无标点直接粘连两句）",
+        "right": "Il veut sortir ; cependant, il pleut. / Il veut sortir, mais il pleut.",
+        "tip": "cependant 是连接副词而非连词 mais：连接两个分句时，前面通常用分号或句号，后面常加逗号（也可放句中）。"
+      }
+    },
+    {
+      "order": 13,
+      "id": 689,
+      "word": "apporter",
+      "pos": "VER",
+      "key": "apporter|VER",
+      "level": "A1",
+      "category": "pitfall",
+      "reencounters": ["donner|VER", "prendre|VER", "aller|VER"],
+      "senses": [
+        { "zh": "带来；拿来（物品，朝向说话者或目的地）", "fr": "Peux-tu m’apporter un verre d’eau ?", "exZh": "你能给我拿一杯水来吗？" }
+      ],
+      "scenario": {
+        "title": "做客与日常帮忙",
+        "dialogue": "Je passe prendre un gâteau et je l’apporte chez Paul pour les invités."
+      },
+      "pitfall": {
+        "wrong": "*J’apporte mon ami à la fête.",
+        "right": "J’amène mon ami à la fête.（amener）",
+        "tip": "porter（扛/拿）→ apporter（带物）；mener（领/带）→ amener（带人或动物）。离开时“带走物”用 emporter，“带走人”用 emmener。"
+      }
+    },
+    {
+      "order": 14,
+      "id": 593,
+      "word": "année",
+      "pos": "NOM",
+      "key": "année|NOM",
+      "level": "A1",
+      "category": "pitfall",
+      "reencounters": ["avoir|VER", "passer|VER", "aller|VER"],
+      "senses": [
+        { "zh": "年；一年期间（强调时间长度或经历过程）", "fr": "Cette année, je voyage moins.", "exZh": "今年我旅行得更少。" }
+      ],
+      "collocations": [
+        { "fr": "Bonne année !", "zh": "新年快乐！", "ex": "Je vous souhaite une bonne année !" },
+        { "fr": "passer une bonne / belle année", "zh": "度过美好的一年", "ex": "Nous allons passer une belle année." }
+      ],
+      "pitfall": {
+        "wrong": "*J’ai vingt années. / *Bon an !",
+        "right": "J’ai vingt ans.（un an，阳性）；Bonne année !（une année，阴性）",
+        "tip": "an（阳性）侧重计数单位（数字 + ans）；année（阴性）侧重一整段时光、体验或搭配形容词（cette année, bonne année）。"
+      }
+    },
+    {
+      "order": 15,
+      "id": 5266,
+      "word": "finalement",
+      "pos": "ADV",
+      "key": "finalement|ADV",
+      "level": "A1",
+      "category": "connector",
+      "reencounters": ["d'abord|ADV", "cependant|ADV", "prendre|VER", "payer|VER"],
+      "senses": [
+        { "zh": "最终；终于（收束叙述结果）", "fr": "Finalement, nous avons trouvé une solution.", "exZh": "最终，我们找到了解决办法。" }
+      ],
+      "pattern": {
+        "badge": "ADJ(阴性) + -ment",
+        "zh": "形容词阴性 finale + -ment 构成副词",
+        "note": "同 lent → lente → lentement，final 变阴性 finale 后加 -ment 得到 finalement（侧重“经过一番过程后的最终结果”，区别于带如释重负语气的 enfin），常与 d’abord、cependant 组成完整叙事链。"
+      },
+      "scenario": {
+        "title": "完整叙事闭环（串联旧词）",
+        "dialogue": "D’abord, il voulait partir ; cependant, il est resté ; finalement, il a pris un billet et payé en ligne."
+      }
+    }
+  ]
+}

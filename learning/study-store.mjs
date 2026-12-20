@@ -1,8 +1,8 @@
 const STUDY_KEY = 'wordcloud.study.v1';
 const PERSONAL_KEY = 'wordcloud.personal.v2';
 const ACTIVITY_KEY = 'wordcloud.study.activity.v1';
-const VALID_MASTERY = new Set(['new', 'learning', 'known']);
-const MASTERY_RANK = { new: 0, learning: 1, known: 2 };
+const VALID_MASTERY = new Set(['new', 'learning', 'known', 'ignored']);
+const MASTERY_RANK = { new: 0, learning: 1, ignored: 2, known: 2 };
 const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 const MAX_PERSONAL_NODES = 5000;
 const MAX_PERSONAL_EDGES = 10000;

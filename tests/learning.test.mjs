@@ -479,9 +479,13 @@ describe('cloze grading linguistic rules & Service Worker cache upgrade', () => 
 });
 
 describe('P1 study prefs, session-only Gist token, and reader polysemy', () => {
-  it('persists studyPrefs.autoAdvance under wordcloud.studyPrefs.v1 and defaults to false', async () => {
+  it('persists studyPrefs.autoAdvance under wordcloud.studyPrefs.v1 and defaults to true', async () => {
     const { STUDY_PREFS_KEY, loadStudyPrefs, saveStudyPrefs } = await import('../learning/study.mjs');
     const storage = makeStorage();
+    expect(loadStudyPrefs(storage)).toEqual({ autoAdvance: true });
+
+    saveStudyPrefs(storage, { autoAdvance: false });
+    expect(JSON.parse(storage.getItem(STUDY_PREFS_KEY))).toEqual({ autoAdvance: false });
     expect(loadStudyPrefs(storage)).toEqual({ autoAdvance: false });
 
     saveStudyPrefs(storage, { autoAdvance: true });
@@ -489,7 +493,7 @@ describe('P1 study prefs, session-only Gist token, and reader polysemy', () => {
     expect(loadStudyPrefs(storage)).toEqual({ autoAdvance: true });
 
     storage.setItem(STUDY_PREFS_KEY, '{bad json');
-    expect(loadStudyPrefs(storage)).toEqual({ autoAdvance: false });
+    expect(loadStudyPrefs(storage)).toEqual({ autoAdvance: true });
   });
 
   it('auto-advances to next due card after rating when enabled and shows summary when done', async () => {
@@ -593,18 +597,12 @@ describe('P1 study prefs, session-only Gist token, and reader polysemy', () => {
       study.setQuickFavorite(nodes[0], true);
       study.setQuickFavorite(nodes[1], true);
 
-      // Enable auto-advance via the home toggle
-      study.open();
-      const prefsRow = bodyEl.children.find((c) => c.className === 'study-prefs');
-      const toggle = prefsRow.children[0].children[0];
-      expect(toggle.checked).toBe(false);
-      toggle.checked = true;
-      toggle.onchange();
-      expect(JSON.parse(local.getItem(STUDY_PREFS_KEY)).autoAdvance).toBe(true);
+      // Auto-advance is enabled by default; open first due card, reveal, and click rating 3 ("记得")
+      await study.open();
+      expect(JSON.parse(local.getItem(STUDY_PREFS_KEY) || '{}').autoAdvance ?? true).toBe(true);
 
-      // Open first due card, reveal, and click rating 3 ("记得")
       study.openReview(nodes[0]);
-      const revealBtn = bodyEl.children[bodyEl.children.length - 1];
+      const revealBtn = bodyEl.children.find((c) => c.tagName === 'BUTTON' && c.className === 'primary-button');
       await revealBtn.onclick();
       const ratingsDiv = bodyEl.children.find((c) => c.className.includes('study-ratings'));
       await ratingsDiv.children[2].onclick();
@@ -615,7 +613,7 @@ describe('P1 study prefs, session-only Gist token, and reader polysemy', () => {
       expect(heading?.textContent).toBe('venir');
 
       // Grade the last due card -> should show completion summary
-      const revealBtn2 = bodyEl.children[bodyEl.children.length - 1];
+      const revealBtn2 = bodyEl.children.find((c) => c.tagName === 'BUTTON' && c.className === 'primary-button');
       await revealBtn2.onclick();
       const ratingsDiv2 = bodyEl.children.find((c) => c.className.includes('study-ratings'));
       await ratingsDiv2.children[2].onclick();
@@ -623,10 +621,11 @@ describe('P1 study prefs, session-only Gist token, and reader polysemy', () => {
 
       // Verify Gist session-only checkbox clears persisted token in localStorage while keeping session token
       local.setItem('wordcloud.gistSync.v1', JSON.stringify({ token: 'ghp_persisted12345', gistId: 'gist42', lastSyncedAt: '' }));
-      study.open();
-      const homeTabs = bodyEl.children.find((c) => c.className === 'study-actions');
-      homeTabs.children[2].onclick(); // showBackup()
-      const gistBox = bodyEl.children.find((c) => c.className === 'backup-gist-box');
+      await study.open();
+      const footer = bodyEl.children.find((c) => c.className === 'study-footer');
+      footer.children[1].onclick(); // showSettings()
+      const backupDetails = bodyEl.children.find((c) => c.className === 'study-backup-details');
+      const gistBox = backupDetails.children.find((c) => c.className === 'backup-gist-box');
       const sessionToggleLabel = gistBox.children.find((c) => c.className === 'backup-gist-session-toggle');
       const sessionCheckbox = sessionToggleLabel.children[0];
       sessionCheckbox.checked = true;
@@ -735,5 +734,102 @@ describe('P1 study prefs, session-only Gist token, and reader polysemy', () => {
       { node: { id: 'grammar-tout', word: 'tout', pos: 'GRAM' }, grammatical: true },
     ]);
     expect(decToutVa.index).toBe(2);
+  });
+});
+
+describe('Phase 2 deck prefs, ignored mastery, and learn flow', () => {
+  it('persists ignored mastery in study-store v1 export/import/merge', () => {
+    const storage = makeStorage();
+    const store = createStudyStore(storage);
+    store.update('être|VER', { mastery: 'ignored', favorite: false });
+    expect(store.get('être|VER')?.mastery).toBe('ignored');
+    const backup = store.exportBackup();
+    const store2 = createStudyStore(makeStorage());
+    const merged = store2.mergeBackup(backup);
+    expect(merged.addedStudy).toBe(1);
+    expect(store2.get('être|VER')?.mastery).toBe('ignored');
+  });
+
+  it('persists deck prefs under wordcloud.decks.proto.v1 and resets dailyNewKeys on new day', async () => {
+    const { DECK_PREFS_KEY, loadDeckPrefs, saveDeckPrefs } = await import('../learning/study.mjs');
+    const storage = makeStorage();
+    const day1 = new Date('2026-12-20T10:00:00Z');
+    const day2 = new Date('2026-12-21T10:00:00Z');
+    expect(loadDeckPrefs(storage, day1)).toEqual({
+      activeBookId: 'A1',
+      dailyNewLimit: 10,
+      dailyNewDate: '2026-12-20',
+      dailyNewKeys: [],
+      onboarded: false,
+    });
+    saveDeckPrefs(storage, { activeBookId: 'C1-C2', dailyNewLimit: 15, dailyNewKeys: ['a|NOM'] }, day1);
+    expect(JSON.parse(storage.getItem(DECK_PREFS_KEY)).activeBookId).toBe('C1-C2');
+    expect(loadDeckPrefs(storage, day1).dailyNewKeys).toEqual(['a|NOM']);
+    expect(loadDeckPrefs(storage, day2).dailyNewKeys).toEqual([]);
+  });
+});
+
+describe('Personal knowledge map trace-store', () => {
+  it('distinguishes core, discovered, and revisit without downgrading core words', async () => {
+    const { createTraceStore, TRACE_KEY } = await import('../learning/trace-store.mjs');
+    const storage = makeStorage();
+    let clock = Date.parse('2026-12-20T09:00:00Z');
+    const store = createTraceStore({ storage, now: () => new Date(clock) });
+
+    const t1 = store.markCore('avoir|VER', 'learn');
+    expect(t1.state).toBe('core');
+    expect(t1.revisitCount).toBe(0);
+
+    // Consecutive markCore on same key does not inflate revisitCount
+    clock += 1000;
+    const t1Again = store.markCore('avoir|VER', 'learn');
+    expect(t1Again.revisitCount).toBe(0);
+
+    // Discovered word
+    clock += 5000;
+    const t2 = store.markDiscovered('aller|VER', 'explore');
+    expect(t2.state).toBe('discovered');
+    expect(t2.revisitCount).toBe(0);
+
+    // Returning to core word via explore does not downgrade core -> discovered, increments revisitCount
+    clock += 5000;
+    const t1Re = store.markDiscovered('avoir|VER', 'explore');
+    expect(t1Re.state).toBe('core');
+    expect(t1Re.revisitCount).toBe(1);
+
+    // Explicit reencounter revisit
+    clock += 5000;
+    const t1Re2 = store.markRevisit('avoir|VER', 'reencounter');
+    expect(t1Re2.revisitCount).toBe(2);
+
+    expect(store.stats()).toEqual({ total: 2, core: 1, discovered: 1, revisited: 1 });
+    expect(JSON.parse(storage.getItem(TRACE_KEY)).version).toBe(1);
+  });
+
+  it('respects recordLookup setting and keeps clearTraces isolated from study-store and personal notes', async () => {
+    const { createTraceStore } = await import('../learning/trace-store.mjs');
+    const storage = makeStorage();
+    const study = createStudyStore(storage);
+    study.update('avoir|VER', { mastery: 'learning', favorite: true });
+    storage.setItem('wordcloud.personal.v2', JSON.stringify({
+      nodes: [],
+      edges: [],
+      notes: { 'avoir|VER': '重要助动词' },
+    }));
+
+    const traces = createTraceStore({ storage });
+    // recordLookup defaults to false
+    expect(traces.markDiscovered('prendre|VER', 'lookup')).toBeNull();
+    traces.updateSettings({ recordLookup: true });
+    expect(traces.markDiscovered('prendre|VER', 'lookup')?.state).toBe('discovered');
+
+    traces.markCore('avoir|VER', 'learn');
+    expect(traces.stats().total).toBe(2);
+
+    traces.clearTraces();
+    expect(traces.stats()).toEqual({ total: 0, core: 0, discovered: 0, revisited: 0 });
+    // Study store FSRS record and personal note remain untouched
+    expect(study.get('avoir|VER')?.mastery).toBe('learning');
+    expect(JSON.parse(storage.getItem('wordcloud.personal.v2')).notes['avoir|VER']).toBe('重要助动词');
   });
 });
