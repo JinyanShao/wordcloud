@@ -809,16 +809,19 @@ html[data-i18n-pending="1"] .topbar, html[data-i18n-pending="1"] #viewport { opa
 .panel-dict-fold[open] > summary { margin-bottom: 10px; color: var(--ink); }
 
 .topbar-actions .nav-daily {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 0 11px; border-radius: 999px;
-  background: #1f6b51; color: #fbfaf7; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 14px; border-radius: 999px;
+  background: #1f6b51; color: #fbfaf7; font-size: 13.5px; font-weight: 600;
 }
 .topbar-actions .nav-daily:hover { background: #185741; color: #fff; }
 .topbar-actions .nav-daily .daily-badge {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 1px 6px; border-radius: 999px;
+  padding: 2px 7px; border-radius: 999px;
   background: #fbfaf7; color: #185741;
-  font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums;
+  font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.topbar-actions .nav-study {
+  height: 36px; padding: 0 11px; font-size: 13px;
 }
 .daily-list-card {
   position: absolute; z-index: 11; left: 20px; top: 62px;
@@ -926,8 +929,9 @@ html[data-i18n-pending="1"] .topbar, html[data-i18n-pending="1"] #viewport { opa
   .study-dock-learn-row .word-action,
   .study-dock-learn-row .primary-button,
   .study-dock-rate { min-height: 40px; }
-  .topbar-actions .quiet-button { padding: 0 6px; font-size: 11px; }
-  .topbar-actions .nav-daily { padding: 0 7px; gap: 3px; }
+  .topbar-actions .quiet-button { height: 34px; padding: 0 6px; font-size: 11.5px; }
+  .topbar-actions .nav-daily { height: 34px; padding: 0 8px; gap: 4px; font-size: 11.5px; }
+  .topbar-actions .nav-study { height: 34px; padding: 0 7px; font-size: 11.5px; }
   .daily-badge { padding: 1px 4px; font-size: 9.5px; }
   .daily-list-card {
     top: 52px; left: 10px; right: 10px; width: auto;

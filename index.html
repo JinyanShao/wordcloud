@@ -27,8 +27,8 @@
       <div id="search-results" class="search-results hidden" role="listbox"></div>
     </div>
     <div class="topbar-actions">
-      <button id="daily-list-open" class="quiet-button nav-link nav-daily" type="button" aria-expanded="false" aria-controls="daily-list-card"><span id="daily-list-open-label">今日学习</span><span id="daily-list-badge" class="daily-badge">0/15</span></button>
-      <button id="study-open" class="quiet-button nav-link nav-study" type="button"><span id="study-open-label">复习</span><span id="study-badge" class="study-badge hidden"></span></button>
+      <button id="daily-list-open" class="quiet-button nav-link nav-daily" type="button"><span id="daily-list-open-label">今日学习</span><span id="daily-list-badge" class="daily-badge">0/15</span></button>
+      <button id="study-open" class="quiet-button nav-link nav-study" type="button"><span id="study-open-label">我的词网</span><span id="study-badge" class="study-badge hidden"></span></button>
       <button id="reset" class="quiet-button nav-link hidden" type="button">全图</button>
       <span class="topbar-sep" aria-hidden="true"></span>
       <button id="lang-toggle" class="quiet-button lang-toggle" type="button" title="切换界面语言：中文 / Français">中文</button>
@@ -54,7 +54,7 @@
         <button class="filter-chip" type="button" data-map-filter="level:A2" aria-pressed="false">A2</button>
         <button class="filter-chip" type="button" data-map-filter="level:B1" aria-pressed="false">B1</button>
         <button class="filter-chip" type="button" data-map-filter="level:B2" aria-pressed="false">B2</button>
-        <button class="filter-chip" type="button" data-map-filter="traced" aria-pressed="false">已点亮</button>
+        <button class="filter-chip" type="button" data-map-filter="traced" aria-pressed="false">我点亮的词</button>
       </div>
     </div>
     <nav id="focus-bar" class="focus-bar hidden" aria-label="探索路径">
@@ -63,7 +63,6 @@
     </nav>
     <div id="study-hud" class="study-hud hidden" aria-live="polite"></div>
     <div id="study-review-prompt" class="study-review-prompt hidden" aria-live="polite"></div>
-    <aside id="daily-list-card" class="daily-list-card hidden" aria-label="今日词单"></aside>
     <div id="tooltip" class="tooltip hidden"></div>
     <div class="zoom-controls" aria-label="缩放词网">
       <button id="zoom-in" type="button" aria-label="放大词网" title="放大">+</button>
@@ -81,12 +80,6 @@
         <p><i class="line personal"></i><span>我的词与关系</span></p>
         <p><i class="study-key"></i><span>学习中（蓝圈）· 已掌握（蓝点）<br><small>可在“我的学习”切换显示</small></span></p>
         <p><i class="trace-key"></i><span data-legend-trace-key>核心学习（深绿）· 关联发现（暖琥珀）· 重温（橙环）</span></p>
-        <div class="legend-trace-controls" id="legend-trace-controls">
-          <label class="legend-trace-toggle"><input id="trace-show-toggle" type="checkbox" checked><span data-trace-show-label>在全图显示探索痕迹</span></label>
-          <label class="legend-trace-toggle"><input id="trace-lookup-toggle" type="checkbox"><span data-trace-lookup-label>将搜索查词记为探索痕迹</span></label>
-          <button id="trace-clear-btn" class="word-action legend-trace-clear" type="button">清除探索痕迹</button>
-          <p id="trace-clear-status" class="candidate-note" role="status"></p>
-        </div>
         <p class="source">FLELex · Lexique 4 · Démonette 2<br>Wiktionnaire / DBnary · CFDICT<br>RL-fr / BEL-RL-fr · ts-fsrs</p>
         <button id="notice-open" class="word-action" type="button">完整来源与许可</button>
       </div>

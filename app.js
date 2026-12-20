@@ -354,7 +354,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       search.setAttribute("aria-label", uiMsg.searchAria);
     }
     setText("#daily-list-open-label", uiMsg.navDailyList);
-    setAttr("#daily-list-card", "aria-label", uiMsg.dailyListAria);
     setText("#study-open-label", uiMsg.navStudy);
     syncResetButton();
     const langBtn = $("#lang-toggle");
@@ -406,12 +405,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       legendSpans[4].innerHTML = `${escapeHtml(uiMsg.legendStudy)}<br><small>${escapeHtml(uiMsg.legendStudySub)}</small>`;
     }
     setText("[data-legend-trace-key]", uiMsg.legendTraceKey);
-    setText("[data-trace-show-label]", uiMsg.legendShowTraces);
-    setText("[data-trace-lookup-label]", uiMsg.legendRecordLookup);
-    const clearBtn = $("#trace-clear-btn");
-    if (clearBtn && clearBtn.dataset.armed !== "1") {
-      clearBtn.textContent = uiMsg.legendClearTraces || "清除探索痕迹";
-    }
     const flKeys = ["syn", "fam", "compare", "drift", "trap", "ant", "cause"];
     const flSpans = document.querySelectorAll("#focus-legend > span");
     flSpans.forEach((span, i) => {
@@ -3042,9 +3035,10 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
         $("#stats").textContent = uiMsg?.statsFiltered ? uiMsg.statsFiltered(label, count) : `${label} · ${count.toLocaleString()} 词`;
         return;
       }
-      $("#stats").textContent = uiMsg
-        ? uiMsg.statsGlobal(GRAPH_META.eligible_count, GRAPH_META.support_node_count, GRAPH_META.edge_count)
-        : `${GRAPH_META.eligible_count.toLocaleString()} 主词 · ${GRAPH_META.support_node_count} 支撑词 · ${GRAPH_META.edge_count.toLocaleString()} 词群线索`;
+      const ts = traceStore?.stats?.() || { total: 0 };
+      $("#stats").textContent = uiLang === "fr"
+        ? `${ts.total.toLocaleString("fr-CH")} éclairés · ${GRAPH_META.eligible_count.toLocaleString("fr-CH")} mots`
+        : `已点亮 ${ts.total.toLocaleString()} 词 · 共 ${GRAPH_META.eligible_count.toLocaleString()} 词`;
       return;
     }
     if (selected.startsWith("family-")) { $("#stats").textContent = tr("statsFamily", "lent 词族 · 点击词语，沿着变化探索"); return; }
@@ -3715,34 +3709,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   $("#focus-back").addEventListener("click", () => fitHome());
   $("#legend-toggle").addEventListener("click", (event) => {
     const body = $("#legend-body"); body.classList.toggle("hidden"); event.currentTarget.setAttribute("aria-expanded", String(!body.classList.contains("hidden")));
-    const statusEl = $("#trace-clear-status");
-    if (statusEl) statusEl.textContent = "";
-    const clearBtn = $("#trace-clear-btn");
-    if (clearBtn) {
-      clearBtn.dataset.armed = "0";
-      clearBtn.textContent = uiMsg?.legendClearTraces || "清除探索痕迹";
-    }
-  });
-  $("#trace-show-toggle")?.addEventListener("change", (event) => {
-    traceStore.updateSettings({ showTraces: Boolean(event.currentTarget.checked) });
-  });
-  $("#trace-lookup-toggle")?.addEventListener("change", (event) => {
-    traceStore.updateSettings({ recordLookup: Boolean(event.currentTarget.checked) });
-  });
-  $("#trace-clear-btn")?.addEventListener("click", (event) => {
-    const btn = event.currentTarget;
-    const statusEl = $("#trace-clear-status");
-    if (btn.dataset.armed !== "1") {
-      btn.dataset.armed = "1";
-      btn.textContent = uiMsg?.legendClearConfirm || "确认清除？";
-      return;
-    }
-    btn.dataset.armed = "0";
-    btn.textContent = uiMsg?.legendClearTraces || "清除探索痕迹";
-    traceStore.clearTraces();
-    studyApi?.onTracesCleared?.();
-    if (statusEl) statusEl.textContent = uiMsg?.legendClearDone || "已清除探索痕迹（FSRS 与笔记不受影响）";
-    if (mapFilter === "traced") updateStats();
   });
   const noticeDialog = $("#notice-dialog");
   $("#notice-open")?.addEventListener("click", () => {

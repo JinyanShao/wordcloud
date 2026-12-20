@@ -622,8 +622,6 @@ describe('P1 study prefs, session-only Gist token, and reader polysemy', () => {
       // Verify Gist session-only checkbox clears persisted token in localStorage while keeping session token
       local.setItem('wordcloud.gistSync.v1', JSON.stringify({ token: 'ghp_persisted12345', gistId: 'gist42', lastSyncedAt: '' }));
       await study.open();
-      const footer = bodyEl.children.find((c) => c.className === 'study-footer');
-      footer.children[1].onclick(); // showSettings()
       const backupDetails = bodyEl.children.find((c) => c.className === 'study-backup-details');
       const gistBox = backupDetails.children.find((c) => c.className === 'backup-gist-box');
       const sessionToggleLabel = gistBox.children.find((c) => c.className === 'backup-gist-session-toggle');

@@ -396,6 +396,7 @@ export function setupStudy({
         if (typeof document !== 'undefined' && dialog.open) {
           if (mode === 'onboarding') showOnboarding();
           else if (mode === 'settings') showSettings();
+          else if (mode === 'home') showHome();
         }
         if (typeof document !== 'undefined') renderDailyList();
         return decksData;
@@ -406,6 +407,7 @@ export function setupStudy({
         if (typeof document !== 'undefined' && dialog.open) {
           if (mode === 'onboarding') showOnboarding();
           else if (mode === 'settings') showSettings();
+          else if (mode === 'home') showHome();
         }
         if (typeof document !== 'undefined') renderDailyList();
         return null;
@@ -979,11 +981,77 @@ export function setupStudy({
     if (options.statusText !== undefined) status.textContent = options.statusText;
     const t = st();
     const s = stats();
+    const prefs = refreshDeckPrefs();
+    if (!decksData) loadDecks();
+
+    const deckSection = document.createElement('section');
+    deckSection.className = 'study-settings-section';
+    const deckHead = document.createElement('h3');
+    deckHead.textContent = t.settingsDeckHeading;
+    deckSection.append(deckHead);
+
+    const limitRow = document.createElement('div');
+    limitRow.className = 'study-limit-row';
+    const limitLabel = document.createElement('span');
+    limitLabel.className = 'candidate-note';
+    limitLabel.textContent = t.dailyLimitLabel;
+    const limitGroup = document.createElement('div');
+    limitGroup.className = 'study-limit-group';
+    for (const count of DAILY_LIMIT_OPTIONS) {
+      const btn = button(String(count), () => {
+        updateDeckPrefs({ dailyNewLimit: count });
+        showHome();
+        renderDailyList();
+      }, `study-limit-btn${prefs.dailyNewLimit === count ? ' is-active' : ''}`);
+      btn.setAttribute('aria-pressed', String(prefs.dailyNewLimit === count));
+      limitGroup.append(btn);
+    }
+    limitRow.append(limitLabel, limitGroup);
+    deckSection.append(limitRow);
+
+    if (!decksData) {
+      deckSection.append(paragraph(decksLoadError ? t.decksUnavailable : t.decksLoading, 'candidate-note'));
+    } else {
+      const grid = document.createElement('div');
+      grid.className = 'study-onboard-decks';
+      for (const deck of decksData.decks) {
+        const isCurrent = deck.id === prefs.activeBookId;
+        const prog = deckProgress(deck);
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.className = `study-onboard-deck${isCurrent ? ' is-active' : ''}`;
+        cardBtn.setAttribute('aria-pressed', String(isCurrent));
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = ui().lang === 'fr' ? (deck.titleFr || deck.title) : deck.title;
+        const metaEl = document.createElement('span');
+        metaEl.textContent = `${deck.id === 'curated-15' ? '15' : deck.id} · ${t.deckProgress(prog.done, prog.total)}`;
+        const pct = prog.total > 0 ? Math.round((prog.done / prog.total) * 100) : 0;
+        const bar = document.createElement('div');
+        bar.className = 'study-progress-bar';
+        const fill = document.createElement('div');
+        fill.className = 'study-progress-fill';
+        if (fill.style) fill.style.width = `${pct}%`;
+        bar.append(fill);
+        cardBtn.append(titleEl, metaEl, bar);
+        cardBtn.onclick = () => {
+          updateDeckPrefs({ activeBookId: deck.id, onboarded: true });
+          showHome();
+          renderDailyList();
+        };
+        grid.append(cardBtn);
+      }
+      deckSection.append(grid);
+    }
 
     const actions = document.createElement('div');
     actions.className = 'study-actions';
+    actions.append(button(t.onboardStartBtn, () => {
+      updateDeckPrefs({ onboarded: true });
+      dialog.close();
+      startDailySession();
+    }, 'primary-button'));
     if (s.due > 0) {
-      actions.append(button(t.startReview(s.due), () => openReview(chooseNext()), 'primary-button'));
+      actions.append(button(t.startReview(s.due), () => openReview(chooseNext())));
     }
     const mapBtn = button(overlay ? t.overlayHide : t.overlayShow, () => {
       overlay = !overlay;
@@ -994,9 +1062,63 @@ export function setupStudy({
     });
     mapBtn.setAttribute('aria-pressed', String(overlay));
     actions.append(mapBtn);
+    deckSection.append(actions);
+    if (overlay) deckSection.append(paragraph(t.overlayNote, 'candidate-note'));
 
-    const lead = s.due > 0 ? null : paragraph(t.classicNoDue, 'candidate-note');
     const lexiqueSection = buildLexiqueSection(t, s);
+
+    const traceSection = document.createElement('section');
+    traceSection.className = 'study-settings-section';
+    const traceHead = document.createElement('h3');
+    traceHead.textContent = ui().lang === 'fr' ? 'Carte personnelle' : '个人知识地图设置';
+    const traceControls = document.createElement('div');
+    traceControls.className = 'legend-trace-controls';
+    traceControls.id = 'legend-trace-controls';
+    const ts = traceStore?.getSettings?.() || { showTraces: true, recordLookup: false };
+
+    const showLabel = document.createElement('label');
+    showLabel.className = 'legend-trace-toggle';
+    const showInput = document.createElement('input');
+    showInput.id = 'trace-show-toggle';
+    showInput.type = 'checkbox';
+    showInput.checked = Boolean(ts.showTraces);
+    showInput.onchange = () => traceStore?.updateSettings?.({ showTraces: Boolean(showInput.checked) });
+    const showSpan = document.createElement('span');
+    showSpan.textContent = ui().legendShowTraces || '在全图显示探索痕迹';
+    showLabel.append(showInput, showSpan);
+
+    const lookupLabel = document.createElement('label');
+    lookupLabel.className = 'legend-trace-toggle';
+    const lookupInput = document.createElement('input');
+    lookupInput.id = 'trace-lookup-toggle';
+    lookupInput.type = 'checkbox';
+    lookupInput.checked = Boolean(ts.recordLookup);
+    lookupInput.onchange = () => traceStore?.updateSettings?.({ recordLookup: Boolean(lookupInput.checked) });
+    const lookupSpan = document.createElement('span');
+    lookupSpan.textContent = ui().legendRecordLookup || '将搜索查词记为探索痕迹';
+    lookupLabel.append(lookupInput, lookupSpan);
+
+    const clearStatus = paragraph('', 'candidate-note');
+    clearStatus.id = 'trace-clear-status';
+    clearStatus.setAttribute('role', 'status');
+    const clearBtn = button(ui().legendClearTraces || '清除探索痕迹', () => {
+      if (clearBtn.dataset.armed !== '1') {
+        clearBtn.dataset.armed = '1';
+        clearBtn.textContent = ui().legendClearConfirm || '确认清除？';
+        return;
+      }
+      clearBtn.dataset.armed = '0';
+      clearBtn.textContent = ui().legendClearTraces || '清除探索痕迹';
+      traceStore?.clearTraces?.();
+      if (dailySession) dailySession.harvestOpen = false;
+      if (refreshDeckPrefs().activeBookId === 'curated-15') updateDeckPrefs({ dailyNewKeys: [] });
+      renderDailyList();
+      renderDailyNav();
+      clearStatus.textContent = ui().legendClearDone || '已清除探索痕迹（FSRS 与笔记不受影响）';
+    }, 'word-action legend-trace-clear');
+    clearBtn.id = 'trace-clear-btn';
+    traceControls.append(showLabel, lookupLabel, clearBtn, clearStatus);
+    traceSection.append(traceHead, traceControls);
 
     const backupDetails = document.createElement('details');
     backupDetails.className = 'study-backup-details';
@@ -1005,19 +1127,7 @@ export function setupStudy({
     backupSummary.textContent = t.settingsBackupSummary;
     backupDetails.append(backupSummary, ...buildBackupElements(t));
 
-    const footer = document.createElement('div');
-    footer.className = 'study-footer';
-    const info = document.createElement('span');
-    info.className = 'candidate-note';
-    info.textContent = t.footerClassic(s.due, s.known);
-    const settingsLink = button(t.footerSettingsBtn, () => showSettings(), 'study-link-btn');
-    footer.append(info, settingsLink);
-
-    const nodesToRender = [actions];
-    if (lead) nodesToRender.push(lead);
-    if (overlay) nodesToRender.push(paragraph(t.overlayNote, 'candidate-note'));
-    nodesToRender.push(lexiqueSection, backupDetails, footer);
-    body.replaceChildren(...nodesToRender);
+    body.replaceChildren(deckSection, lexiqueSection, traceSection, backupDetails);
   }
 
   function loadDailyBatch(storage = globalThis.localStorage, date = new Date()) {
@@ -1162,7 +1272,7 @@ export function setupStudy({
       return;
     }
     const t = st().dailyList;
-    const { items } = buildDailyBatchEntries();
+    const { prefs, items } = buildDailyBatchEntries();
     if (!items.length) {
       dailyNavEl.classList.add('hidden');
       dailyNavEl.replaceChildren();
@@ -1171,14 +1281,22 @@ export function setupStudy({
     const idx = Math.max(0, items.findIndex((it) => it.key === dailySession.targetKey));
     const currentItem = items[idx] || items[0];
     const total = items.length;
+    const bookLabel = prefs.activeBookId === 'curated-15' ? (t.curatedBookLabel || '15 词精选') : (prefs.activeBookId === 'C1-C2' ? 'C1–C2' : prefs.activeBookId);
     const stepText = t.stepOf ? t.stepOf(idx + 1, total) : `${idx + 1}/${total}`;
 
     const mainRow = document.createElement('div');
     mainRow.className = 'panel-daily-nav-row';
 
+    const stepWrap = document.createElement('div');
+    stepWrap.className = 'panel-daily-step-wrap';
     const stepBadge = document.createElement('span');
     stepBadge.className = 'panel-daily-step';
-    stepBadge.textContent = stepText;
+    stepBadge.textContent = `${bookLabel} · ${stepText}`;
+    const switchBtn = button(t.switchBookBtn || '换词书', () => {
+      if (!dialog.open) dialog.showModal();
+      showHome();
+    }, 'study-link-btn panel-daily-switch');
+    stepWrap.append(stepBadge, switchBtn);
 
     const controls = document.createElement('div');
     controls.className = 'panel-daily-actions';
@@ -1191,7 +1309,7 @@ export function setupStudy({
       `primary-button panel-daily-done-btn${currentItem.done ? ' is-done' : ''}`,
     );
     controls.append(prevBtn, nextBtn, markBtn);
-    mainRow.append(stepBadge, controls);
+    mainRow.append(stepWrap, controls);
 
     const nodesToShow = [mainRow];
     if (dailySession.exploringNode && String(dailySession.exploringNode.id) !== String(currentItem.node.id)) {
@@ -1313,203 +1431,16 @@ export function setupStudy({
   }
 
   function renderDailyList() {
-    const t = st().dailyList;
     const prefs = refreshDeckPrefs();
     if (!decksData) {
       const cached = loadDailyBatch(localStorage);
       const cachedTotal = cached?.keys?.length || prefs.dailyNewLimit;
       const cachedDone = cached ? cached.keys.filter((k) => isKeyDone(k)).length : 0;
       updateDailyBadge(cachedDone, cachedTotal);
-    }
-    if (!dailyListEl) return;
-    if (!dailyListState.open) {
-      dailyListEl.classList.add('hidden');
-      dailyListEl.classList.remove('is-collapsed');
       return;
     }
-    dailyListEl.classList.remove('hidden');
-
-    const data = decksData ? buildDailyBatchEntries() : null;
-    const done = data ? data.done : 0;
-    const total = data ? data.total : prefs.dailyNewLimit;
-    if (data) updateDailyBadge(done, total);
-
-    if (dailyListState.collapsed) {
-      dailyListEl.classList.add('is-collapsed');
-      const pillBtn = document.createElement('button');
-      pillBtn.type = 'button';
-      pillBtn.className = 'daily-list-pill-btn';
-      pillBtn.setAttribute('aria-label', t.expandAria);
-      const pillText = t.pillLabel ? t.pillLabel(done, total) : `${t.title} · ${done}/${total}`;
-      pillBtn.textContent = `${pillText}  ${t.listBtn || '▾'}`;
-      pillBtn.onclick = () => {
-        dailyListState.collapsed = false;
-        renderDailyList();
-      };
-      const closePill = button('×', () => {
-        dailyListState.open = false;
-        dailyListState.collapsed = false;
-        dailySession = null;
-        renderDailyList();
-        renderDailyNav();
-        updateDailyBadge(done, total);
-      }, 'daily-list-icon-btn');
-      closePill.setAttribute('aria-label', t.closeAria);
-      dailyListEl.replaceChildren(pillBtn, closePill);
-      return;
-    }
-
-    dailyListEl.classList.remove('is-collapsed');
-
-    const header = document.createElement('div');
-    header.className = 'daily-list-head';
-    const titleEl = document.createElement('strong');
-    titleEl.className = 'daily-list-title';
-    titleEl.textContent = `${t.title} · ${done}/${total}`;
-    const headActions = document.createElement('div');
-    headActions.className = 'daily-list-head-actions';
-    const collapseBtn = button('−', () => {
-      dailyListState.collapsed = true;
-      renderDailyList();
-    }, 'daily-list-icon-btn');
-    collapseBtn.title = t.collapseBtn;
-    collapseBtn.setAttribute('aria-label', t.collapseAria);
-    const closeBtnCard = button('×', () => {
-      dailyListState.open = false;
-      renderDailyList();
-      updateDailyBadge(done, total);
-    }, 'daily-list-icon-btn');
-    closeBtnCard.setAttribute('aria-label', t.closeAria);
-    headActions.append(collapseBtn, closeBtnCard);
-    header.append(titleEl, headActions);
-
-    const settingsRow = document.createElement('div');
-    settingsRow.className = 'daily-list-controls';
-
-    const bookSelect = document.createElement('select');
-    bookSelect.className = 'daily-list-select';
-    bookSelect.setAttribute('aria-label', t.bookAria);
-    for (const id of DECK_BOOK_IDS) {
-      const label = id === 'curated-15' ? (t.curatedBookLabel || '15 词精选体验') : (id === 'C1-C2' ? 'C1–C2' : id);
-      bookSelect.add(new Option(label, id));
-    }
-    bookSelect.value = prefs.activeBookId;
-    bookSelect.onchange = () => {
-      updateDeckPrefs({ activeBookId: bookSelect.value });
-      dailyListState.selectedKey = null;
-      dailyListState.exhausted = false;
-      renderDailyList();
-    };
-
-    const limitSelect = document.createElement('select');
-    limitSelect.className = 'daily-list-select';
-    limitSelect.setAttribute('aria-label', t.limitAria);
-    for (const count of DAILY_LIMIT_OPTIONS) {
-      limitSelect.add(new Option(String(count), String(count)));
-    }
-    limitSelect.value = String(prefs.dailyNewLimit);
-    limitSelect.onchange = () => {
-      updateDeckPrefs({ dailyNewLimit: Number(limitSelect.value) });
-      renderDailyList();
-    };
-
-    const progNote = document.createElement('span');
-    progNote.className = 'daily-list-progress';
-    progNote.textContent = data
-      ? t.bookProgress(prefs.activeBookId === 'C1-C2' ? 'C1–C2' : prefs.activeBookId, data.bookProgress.done, data.bookProgress.total)
-      : '';
-
-    settingsRow.append(bookSelect, limitSelect, progNote);
-
-    if (!decksData) {
-      const msg = paragraph(decksLoadError ? t.unavailable : t.loading, 'candidate-note daily-list-empty');
-      dailyListEl.replaceChildren(header, settingsRow, msg);
-      return;
-    }
-
-    const items = data.items;
-    const selectedItem = resolveSelectedDailyItem(items);
-    if (selectedItem && !dailyListState.selectedKey) {
-      dailyListState.selectedKey = selectedItem.key;
-    }
-
-    const listEl = document.createElement('ol');
-    listEl.className = 'daily-list-items';
-    const isZh = ui().lang === 'zh';
-    items.forEach((item, index) => {
-      const li = document.createElement('li');
-      const isSelected = selectedItem?.key === item.key;
-      const itemBtn = document.createElement('button');
-      itemBtn.type = 'button';
-      itemBtn.className = `daily-list-item${isSelected ? ' is-active' : ''}${item.done ? ' is-done' : ''}`;
-      itemBtn.dataset.dailyKey = item.key;
-
-      const numSpan = document.createElement('span');
-      numSpan.className = 'daily-list-num';
-      numSpan.textContent = `${index + 1}.`;
-
-      const wordSpan = document.createElement('span');
-      wordSpan.className = 'daily-list-word';
-      wordSpan.lang = 'fr';
-      wordSpan.textContent = item.node.word;
-
-      const glossSpan = document.createElement('span');
-      glossSpan.className = 'daily-list-gloss';
-      glossSpan.textContent = isZh
-        ? (item.entry.gloss || gloss(item.node) || posText(item.entry.pos))
-        : posText(item.entry.pos);
-
-      const checkSpan = document.createElement('span');
-      checkSpan.className = 'daily-list-check';
-      checkSpan.setAttribute('aria-hidden', 'true');
-      checkSpan.textContent = item.done ? '✓' : '';
-
-      itemBtn.append(numSpan, wordSpan, glossSpan, checkSpan);
-      itemBtn.onclick = () => {
-        dailyListState.collapsed = true;
-        setDailyTarget(item);
-      };
-      li.append(itemBtn);
-      listEl.append(li);
-    });
-
-    const parts = [header, settingsRow];
-    if (items.length) {
-      parts.push(listEl);
-    }
-
-    const allDone = items.length > 0 && done === items.length;
-    if (allDone || !items.length) {
-      const doneBox = document.createElement('div');
-      doneBox.className = 'daily-list-done';
-      if (dailyListState.exhausted || !items.length) {
-        doneBox.append(paragraph(t.deckExhausted, 'candidate-note'));
-      } else {
-        const doneTitle = document.createElement('strong');
-        doneTitle.textContent = t.allDoneTitle;
-        const doneDesc = document.createElement('p');
-        doneDesc.className = 'candidate-note';
-        doneDesc.textContent = t.allDoneDesc(items.length);
-        const anotherBtn = button(t.anotherBatch, loadNextDailyBatch, 'primary-button daily-list-another-btn');
-        doneBox.append(doneTitle, doneDesc, anotherBtn);
-      }
-      parts.push(doneBox);
-    }
-
-    if (items.length) {
-      const footer = document.createElement('div');
-      footer.className = 'daily-list-footer';
-      const markBtn = button(
-        selectedItem?.done ? t.alreadyDone : t.markDone,
-        markCurrentDailyWordDone,
-        `primary-button daily-list-mark-btn${selectedItem?.done ? ' is-done' : ''}`,
-      );
-      const nextBtn = button(t.nextBtn, goNextDailyWord, 'daily-list-next-btn');
-      footer.append(markBtn, nextBtn);
-      parts.push(footer);
-    }
-
-    dailyListEl.replaceChildren(...parts);
+    const data = buildDailyBatchEntries();
+    updateDailyBadge(data.done, data.total);
   }
 
   async function startDailySession() {
@@ -1540,11 +1471,6 @@ export function setupStudy({
   }
 
   function toggleDailyList() {
-    if (dailySession?.active && dailyListState.open) {
-      dailyListState.collapsed = !dailyListState.collapsed;
-      renderDailyList();
-      return;
-    }
     return startDailySession();
   }
 

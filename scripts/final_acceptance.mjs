@@ -369,23 +369,24 @@ try {
   await cleanPage.locator('#study-dialog').waitFor({state: 'hidden'});
   await cleanPage.locator('.word-title').filter({hasText: 'avoir'}).waitFor();
   await cleanPage.locator('#panel-daily-nav .panel-daily-step').filter({hasText: /1\/15/}).waitFor();
-  await cleanPage.locator('#daily-list-card.is-collapsed .daily-list-pill-btn').waitFor({state: 'visible'});
+  await cleanPage.locator('#panel-daily-nav .panel-daily-switch').waitFor({state: 'visible'});
   assert.match(await cleanPage.locator('#panel').innerText(), /常见错误与正确表达/);
   // Mark avoir done -> advances to aller (2/15) without forcing FSRS
   await cleanPage.locator('#panel-daily-nav .panel-daily-done-btn').click();
   await cleanPage.locator('.word-title').filter({hasText: 'aller'}).waitFor();
   await cleanPage.locator('#panel-daily-nav .panel-daily-step').filter({hasText: /2\/15/}).waitFor();
-  // Return to global map and verify 已点亮 filter + trace controls in #legend-body
+  // Return to global map and verify 我点亮的词 filter + trace controls in #study-dialog (我的词网)
   await cleanPage.locator('#reset').click();
   await cleanPage.locator('[data-map-filter="traced"]').click();
   await cleanPage.locator('#stats').filter({hasText: /已点亮 1 词/}).waitFor();
-  await cleanPage.locator('#legend-toggle').click();
+  await cleanPage.locator('#study-open').click();
   await cleanPage.locator('#trace-show-toggle').waitFor({state: 'visible'});
   await cleanPage.locator('#trace-lookup-toggle').waitFor({state: 'visible'});
   await cleanPage.locator('#trace-clear-btn').click();
   assert.match(await cleanPage.locator('#trace-clear-btn').innerText(), /确认清除/);
   await cleanPage.locator('#trace-clear-btn').click();
   await cleanPage.locator('#trace-clear-status').filter({hasText: /已清除探索痕迹/}).waitFor();
+  await cleanPage.locator('[data-study-close]').click();
   report.checks.unifiedDailyAndTraceMap = true;
 
   await cleanContext.close();
