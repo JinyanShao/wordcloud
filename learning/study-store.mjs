@@ -135,7 +135,10 @@ function pickMergedCard(aCard, bCard, aTime, bTime) {
 }
 
 function todayKey(date = new Date()) {
-  return date.toISOString().slice(0, 10);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
 export function createStudyStore(storage = globalThis.localStorage, options = {}) {
@@ -355,6 +358,10 @@ export function createStudyStore(storage = globalThis.localStorage, options = {}
           mergedNotes[mappedKey] = v;
           addedNotes += 1;
         }
+      }
+
+      if (nodeById.size > MAX_PERSONAL_NODES || mergedEdges.length > MAX_PERSONAL_EDGES) {
+        throw new Error('personal graph too large');
       }
 
       try {

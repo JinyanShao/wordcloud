@@ -1,6 +1,6 @@
 import {createStudyStore, studyKey} from './study-store.mjs';
 import {clearGistConfig, loadGistConfig, pullGistSync, pushGistSync, saveGistConfig} from './gist-sync.mjs';
-import {getMessages} from './i18n.mjs?v=learning-21';
+import {getMessages} from './i18n.mjs?v=panel-display-2';
 
 export const STUDY_PREFS_KEY = 'wordcloud.studyPrefs.v1';
 export const DECK_PREFS_KEY = 'wordcloud.decks.proto.v1';
@@ -12,7 +12,10 @@ const GIST_SESSION_ONLY_KEY = 'wordcloud.gistSessionOnly.v1';
 const DAILY_LIMIT_OPTIONS = [5, 10, 15];
 
 function localTodayStr(date = new Date()) {
-  return date.toISOString().slice(0, 10);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
 export function loadStudyPrefs(storage = globalThis.localStorage) {
@@ -193,11 +196,12 @@ function escapeRegExp(text) {
   return String(text || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function maskWordInSentence(sentence, word) {
+export function maskWordInSentence(sentence, word) {
   if (!sentence || !word) return null;
   const escaped = escapeRegExp(word);
-  const re = new RegExp(`(?<![A-Za-zÀ-ÖØ-öø-ÿŒœÆæ])${escaped}(?![A-Za-zÀ-ÖØ-öø-ÿŒœÆæ])`, 'i');
+  const re = new RegExp(`(?<![A-Za-zÀ-ÖØ-öø-ÿŒœÆæ])${escaped}(?![A-Za-zÀ-ÖØ-öø-ÿŒœÆæ])`, 'ig');
   if (!re.test(sentence)) return null;
+  re.lastIndex = 0;
   return sentence.replace(re, '_____');
 }
 
@@ -346,7 +350,6 @@ export function setupStudy({
 
   function loadDecks() {
     if (decksData) return Promise.resolve(decksData);
-    if (decksLoadError) return Promise.resolve(null);
     if (decksPromise) return decksPromise;
     if (typeof globalThis.fetch !== 'function') {
       decksLoadError = true;
@@ -448,6 +451,7 @@ export function setupStudy({
     const node = resolveEntryNode(entry);
     const key = studyKey(node);
     if (!key) return false;
+    if (traceStore?.getTrace?.(key)?.state === 'core') return true;
     const rec = store.get(key);
     return Boolean(rec && (rec.favorite || rec.mastery === 'learning' || rec.mastery === 'known' || rec.mastery === 'ignored'));
   }
@@ -512,7 +516,7 @@ export function setupStudy({
   const due = item => !item.card || new Date(item.card.due) <= new Date();
 
   function available() {
-    return entries().filter(([key,entry])=>byKey.has(key) && (entry.favorite || entry.mastery === 'learning' || entry.card))
+    return entries().filter(([key,entry])=>byKey.has(key) && entry.mastery !== 'ignored' && (entry.favorite || entry.mastery === 'learning' || entry.card))
       .sort((a,b)=>(new Date(a[1].card?.due || 0))-(new Date(b[1].card?.due || 0)));
   }
 
@@ -528,7 +532,7 @@ export function setupStudy({
     }
     return {
       due: list.filter(([,r])=>due(r)).length,
-      learning: all.filter(([,r])=>r.mastery === 'learning' || (r.favorite && r.mastery !== 'known')).length,
+      learning: all.filter(([,r])=>r.mastery === 'learning' || (r.favorite && r.mastery !== 'known' && r.mastery !== 'ignored')).length,
       known: all.filter(([,r])=>r.mastery === 'known').length,
       ignored: all.filter(([,r])=>r.mastery === 'ignored').length,
       saved: list.length,
@@ -542,7 +546,7 @@ export function setupStudy({
     mapState = new Map();
     for (const [key,rec] of entries()) {
       const node = byKey.get(key);
-      if (node) mapState.set(node.id,rec.mastery === 'known' ? 'known' : rec.favorite || rec.mastery === 'learning' ? 'learning' : 'new');
+      if (node) mapState.set(node.id,rec.mastery === 'known' ? 'known' : rec.mastery === 'ignored' ? 'new' : (rec.favorite || rec.mastery === 'learning') ? 'learning' : 'new');
     }
     onChange?.(stats());
     redraw();
@@ -560,14 +564,20 @@ export function setupStudy({
       const current = record(key);
       const star = button(current.favorite ? t.favOn : t.favOff, () => set({favorite:!current.favorite}));
       star.setAttribute('aria-pressed',String(current.favorite));
-      const select = document.createElement('select');
-      select.className = 'word-action';
-      select.setAttribute('aria-label', t.masteryAria);
-      for (const [value,label] of Object.entries(t.mastery)) select.add(new Option(label,value));
-      select.value = current.mastery;
-      select.onchange = () => set({mastery:select.value});
+      const masteryGroup = document.createElement('div');
+      masteryGroup.className = 'mastery-pills';
+      masteryGroup.setAttribute('role', 'group');
+      masteryGroup.setAttribute('aria-label', t.masteryAria);
+      for (const value of ['learning', 'known', 'ignored']) {
+        const label = t.mastery[value];
+        const isActive = current.mastery === value;
+        const pill = button(label, () => set({ mastery: isActive ? 'new' : value }), `mastery-pill${isActive ? ' is-active' : ''}`);
+        pill.dataset.mastery = value;
+        pill.setAttribute('aria-pressed', String(isActive));
+        masteryGroup.append(pill);
+      }
       const review = button(t.recallBtn, () => openReview(node));
-      container.replaceChildren(star,select,review,feedback);
+      container.replaceChildren(star, masteryGroup, review, feedback);
     };
     const set = patch => {
       try {
@@ -667,7 +677,7 @@ export function setupStudy({
     mode = 'onboarding';
     active = null;
     const t = st();
-    if (!decksData) loadDecks();
+    if (!decksData && !decksLoadError) loadDecks();
     const prefs = refreshDeckPrefs();
     let chosenBook = prefs.onboarded ? prefs.activeBookId : 'curated-15';
     let chosenLimit = prefs.onboarded ? prefs.dailyNewLimit : 15;
@@ -871,7 +881,7 @@ export function setupStudy({
     const t = st();
     const s = stats();
     const prefs = refreshDeckPrefs();
-    if (!decksData) loadDecks();
+    if (!decksData && !decksLoadError) loadDecks();
 
     const topBar = document.createElement('div');
     topBar.className = 'study-actions';
@@ -982,7 +992,7 @@ export function setupStudy({
     const t = st();
     const s = stats();
     const prefs = refreshDeckPrefs();
-    if (!decksData) loadDecks();
+    if (!decksData && !decksLoadError) loadDecks();
 
     const deckSection = document.createElement('section');
     deckSection.className = 'study-settings-section';
@@ -2869,6 +2879,7 @@ export function setupStudy({
     async open() {
       clearReturnContext();
       status.textContent = '';
+      if (!decksData && decksLoadError) decksLoadError = false;
       if (!dialog.open) dialog.showModal();
       showHome();
     },
@@ -2957,6 +2968,7 @@ export function setupStudy({
       renderDailyList();
       renderDailyNav();
     },
+    loadDecks,
     openDailyList,
     toggleDailyList,
     openLearn,

@@ -47,7 +47,19 @@ try {
     await page.locator('#stats').filter({hasText:'9,046'}).waitFor();
     const boot = await page.evaluate(()=>[performance.getEntriesByType('navigation')[0],...performance.getEntriesByType('resource')]
       .filter(asset=>asset.decodedBodySize).map(asset=>({path:new URL(asset.name).pathname,bytes:asset.transferSize})));
-    assert.equal(boot.some(asset=>/learning\/|graph-senses\//.test(asset.path)),false);
+    const allowedBootLearning = new Set([
+      '/learning/i18n.mjs',
+      '/learning/lexical-policy.mjs',
+      '/learning/trace-store.mjs',
+      '/learning/core-relations.json',
+      '/learning/gloss-overrides.json',
+      '/learning/decks/curated-prototype.json',
+    ]);
+    assert.equal(
+      boot.some(asset=>/graph-senses\//.test(asset.path) || (/learning\//.test(asset.path) && !allowedBootLearning.has(asset.path))),
+      false,
+      `Unexpected boot fetch: ${JSON.stringify(boot.map(a=>a.path))}`
+    );
     const overview = hash(await page.screenshot({path:join(evidence,profile+'-overview.png'),scale:'css'}));
     const results = {};
     for (const [word,lemmas] of Object.entries(cases)) {

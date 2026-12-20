@@ -435,8 +435,8 @@ describe('cloze grading linguistic rules & Service Worker cache upgrade', () => 
     listeners.install({ waitUntil(p) { installPromise = p; } });
     await installPromise;
     expect(skippedWaiting).toBe(true);
-    expect(store.get('wordcloud-v6-home')?.has('https://example.test/app.js?v=home-2')).toBe(true);
-    expect(store.has('wordcloud-v6-home')).toBe(true);
+    expect(store.get('wordcloud-v11-panel-display')?.has('https://example.test/app.js?v=panel-display-3')).toBe(true);
+    expect(store.has('wordcloud-v11-panel-display')).toBe(true);
 
     // 2. Run activate -> must purge previous homepage caches
     let activatePromise;
@@ -447,7 +447,12 @@ describe('cloze grading linguistic rules & Service Worker cache upgrade', () => 
     expect(store.has('wordcloud-v3')).toBe(false);
     expect(store.has('wordcloud-v4')).toBe(false);
     expect(store.has('wordcloud-v5-lexical')).toBe(false);
-    expect(store.has('wordcloud-v6-home')).toBe(true);
+    expect(store.has('wordcloud-v6-home')).toBe(false);
+    expect(store.has('wordcloud-v7-panel-display')).toBe(false);
+    expect(store.has('wordcloud-v8-panel-display')).toBe(false);
+    expect(store.has('wordcloud-v9-panel-display')).toBe(false);
+    expect(store.has('wordcloud-v10-panel-display')).toBe(false);
+    expect(store.has('wordcloud-v11-panel-display')).toBe(true);
     expect(store.has('wordcloud-shards-v1')).toBe(true);
 
     // 3. Fetch gloss-overrides.json -> must hit fresh network and never return a stale earlier payload
@@ -829,5 +834,251 @@ describe('Personal knowledge map trace-store', () => {
     // Study store FSRS record and personal note remain untouched
     expect(study.get('avoir|VER')?.mastery).toBe('learning');
     expect(JSON.parse(storage.getItem('wordcloud.personal.v2')).notes['avoir|VER']).toBe('重要助动词');
+  });
+});
+
+describe('Verified bug fixes: ignored mastery, loadDecks retry, maskWordInSentence, local date, and mergeBackup cap', () => {
+  it('excludes ignored words (even with card and favorite: true) from available, stats.due, stats.learning, chooseNext, and sync', async () => {
+    const prevDoc = globalThis.document;
+    const prevLocal = globalThis.localStorage;
+    const prevSession = globalThis.sessionStorage;
+
+    const makeEl = (tag) => ({
+      tagName: tag.toUpperCase(),
+      children: [],
+      className: '',
+      textContent: '',
+      value: '',
+      type: '',
+      checked: false,
+      disabled: false,
+      open: false,
+      classList: {
+        _set: new Set(),
+        add(c) { this._set.add(c); },
+        remove(c) { this._set.delete(c); },
+        contains(c) { return this._set.has(c); },
+      },
+      setAttribute() {},
+      addEventListener() {},
+      querySelector(sel) {
+        if (sel === '[data-study-body]') return bodyEl;
+        if (sel === '[data-study-status]') return statusEl;
+        if (sel === '[data-study-close]') return closeBtn;
+        return null;
+      },
+      append(...nodes) { this.children.push(...nodes); },
+      replaceChildren(...nodes) { this.children = [...nodes]; },
+      focus() {},
+      showModal() { this.open = true; },
+      close() { this.open = false; },
+    });
+    const bodyEl = makeEl('div');
+    const statusEl = makeEl('p');
+    const closeBtn = makeEl('button');
+    const dialogEl = makeEl('dialog');
+
+    globalThis.document = {
+      createElement: (tag) => makeEl(tag),
+      createDocumentFragment: () => makeEl('fragment'),
+      querySelector: (sel) => (sel === '#study-dialog' ? dialogEl : null),
+    };
+    const dueCard = createEmptyCard(new Date('2026-12-01T00:00:00Z'));
+    const local = makeStorage({
+      'wordcloud.study.v1': JSON.stringify({
+        version: 1,
+        records: {
+          'aller|VER': { favorite: true, mastery: 'ignored', card: dueCard },
+          'venir|VER': { favorite: false, mastery: 'learning', card: dueCard },
+        },
+      }),
+    });
+    globalThis.localStorage = local;
+    globalThis.sessionStorage = makeStorage();
+
+    try {
+      const { setupStudy } = await import('../learning/study.mjs');
+      const nodes = [
+        { id: '1', word: 'aller', pos: 'VER', level: 'A1', freq: 100 },
+        { id: '2', word: 'venir', pos: 'VER', level: 'A1', freq: 90 },
+      ];
+      let latestStats = null;
+      const study = setupStudy({
+        nodes,
+        neighbors: () => [],
+        selected: () => nodes[0],
+        go: () => {},
+        home: () => {},
+        redraw: () => {},
+        gloss: (n) => n.word,
+        answer: async (n) => ({ gloss: n.word, definitions: [], exampleFr: '' }),
+        restorePersonal: () => {},
+        onChange: (s) => { latestStats = s; },
+        getUi: () => getMessages('zh'),
+      });
+
+      // Enable map overlay in home view so study.mark(id) exposes sync() mapState
+      await study.open();
+      const findOverlayBtn = (el) => {
+        if (!el || typeof el !== 'object') return null;
+        if (el.tagName === 'BUTTON' && el.textContent === getMessages('zh').study.overlayShow) return el;
+        for (const ch of el.children || []) {
+          const hit = findOverlayBtn(ch);
+          if (hit) return hit;
+        }
+        return null;
+      };
+      findOverlayBtn(bodyEl)?.onclick?.();
+
+      // sync() should map ignored (even with favorite: true) to 'new', not 'learning'
+      expect(study.mark('1')).toBe('new');
+      expect(study.mark('2')).toBe('learning');
+
+      // stats() should exclude ignored from due, saved, and learning
+      expect(latestStats.ignored).toBe(1);
+      expect(latestStats.learning).toBe(1);
+      expect(latestStats.due).toBe(1);
+      expect(latestStats.saved).toBe(1);
+
+      // Start review from home -> uses chooseNext(available()) -> must pick 'venir', never 'aller'
+      const findBtnByText = (el, text) => {
+        if (!el || typeof el !== 'object') return null;
+        if (el.tagName === 'BUTTON' && el.textContent === text) return el;
+        for (const ch of el.children || []) {
+          const hit = findBtnByText(ch, text);
+          if (hit) return hit;
+        }
+        return null;
+      };
+      const startReviewBtn = findBtnByText(bodyEl, getMessages('zh').study.startReview(1));
+      expect(startReviewBtn).not.toBeNull();
+      startReviewBtn.onclick();
+      const heading = bodyEl.children.find((c) => c.className === 'study-term-row')?.children[0];
+      expect(heading?.textContent).toBe('venir');
+    } finally {
+      globalThis.document = prevDoc;
+      globalThis.localStorage = prevLocal;
+      globalThis.sessionStorage = prevSession;
+    }
+  });
+
+  it('retries loadDecks() after a failed fetch', async () => {
+    const prevDoc = globalThis.document;
+    const prevLocal = globalThis.localStorage;
+    const prevSession = globalThis.sessionStorage;
+    const prevFetch = globalThis.fetch;
+
+    const makeEl = (tag) => ({
+      tagName: tag.toUpperCase(),
+      children: [],
+      className: '',
+      textContent: '',
+      open: false,
+      classList: { add() {}, remove() {}, contains() { return false; } },
+      setAttribute() {},
+      addEventListener() {},
+      querySelector: () => makeEl('div'),
+      append(...nodes) { this.children.push(...nodes); },
+      replaceChildren(...nodes) { this.children = [...nodes]; },
+      showModal() { this.open = true; },
+      close() { this.open = false; },
+    });
+    globalThis.document = {
+      createElement: (tag) => makeEl(tag),
+      createDocumentFragment: () => makeEl('fragment'),
+      querySelector: () => makeEl('dialog'),
+    };
+    globalThis.localStorage = makeStorage();
+    globalThis.sessionStorage = makeStorage();
+
+    let attempt = 0;
+    globalThis.fetch = async (url) => {
+      attempt += 1;
+      if (attempt <= 2) {
+        return { ok: false, status: 503 };
+      }
+      if (String(url).includes('curated-prototype.json')) {
+        return { ok: true, json: async () => ({ items: [{ id: '1', word: 'aller', pos: 'VER', level: 'A1', key: 'aller|VER', senses: [{ zh: '去' }] }] }) };
+      }
+      return { ok: true, json: async () => ({ decks: [] }) };
+    };
+
+    try {
+      const { setupStudy } = await import('../learning/study.mjs');
+      const study = setupStudy({
+        nodes: [{ id: '1', word: 'aller', pos: 'VER', level: 'A1', freq: 100 }],
+        neighbors: () => [],
+        selected: () => null,
+        go: () => {},
+        home: () => {},
+        redraw: () => {},
+        gloss: (n) => n.word,
+        answer: async () => ({}),
+        restorePersonal: () => {},
+        getUi: () => getMessages('zh'),
+      });
+
+      const first = await study.loadDecks();
+      expect(first).toBeNull();
+
+      const second = await study.loadDecks();
+      expect(second).not.toBeNull();
+      expect(second.decks.some((d) => d.id === 'curated-15')).toBe(true);
+    } finally {
+      globalThis.document = prevDoc;
+      globalThis.localStorage = prevLocal;
+      globalThis.sessionStorage = prevSession;
+      globalThis.fetch = prevFetch;
+    }
+  });
+
+  it('masks all occurrences of a word in maskWordInSentence()', async () => {
+    const { maskWordInSentence } = await import('../learning/study.mjs');
+    expect(maskWordInSentence('Jour après jour, ce jour reste beau.', 'jour')).toBe('_____ après _____, ce _____ reste beau.');
+    expect(maskWordInSentence('Bonjour, journée!', 'jour')).toBeNull();
+  });
+
+  it('uses local calendar date in localTodayStr (loadDeckPrefs) and todayKey (study-store)', async () => {
+    const { loadDeckPrefs, saveDeckPrefs } = await import('../learning/study.mjs');
+    const storage = makeStorage();
+    const localMorning = new Date(2026, 11, 20, 0, 15, 0);
+    const localLateNight = new Date(2026, 11, 20, 23, 45, 0);
+
+    saveDeckPrefs(storage, { activeBookId: 'A1', dailyNewKeys: ['aller|VER'] }, localMorning);
+    const loadedSameDay = loadDeckPrefs(storage, localLateNight);
+    expect(loadedSameDay.dailyNewDate).toBe('2026-12-20');
+    expect(loadedSameDay.dailyNewKeys).toEqual(['aller|VER']);
+
+    const store = createStudyStore(makeStorage());
+    expect(store.recordReview(localMorning)).toBe(1);
+    expect(store.todayCount(localLateNight)).toBe(1);
+  });
+
+  it('rejects mergeBackup when merged personal graph exceeds MAX_PERSONAL_NODES', () => {
+    const makeNodes = (prefix, count) => Array.from({ length: count }, (_, i) => ({
+      id: `${prefix}-${i}`,
+      word: `${prefix}mot${i}`,
+      pos: '我的词',
+    }));
+    const storage = makeStorage({
+      'wordcloud.personal.v2': JSON.stringify({
+        nodes: makeNodes('a', 3000),
+        edges: [],
+        notes: {},
+      }),
+    });
+    const store = createStudyStore(storage);
+    const incomingBackup = JSON.stringify({
+      app: 'wordcloud',
+      version: 1,
+      study: {},
+      personal: {
+        nodes: makeNodes('b', 2001),
+        edges: [],
+        notes: {},
+      },
+    });
+    expect(() => store.mergeBackup(incomingBackup)).toThrow('personal graph too large');
+    expect(JSON.parse(storage.getItem('wordcloud.personal.v2')).nodes.length).toBe(3000);
   });
 });

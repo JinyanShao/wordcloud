@@ -12,6 +12,7 @@ const mime = {
   js: 'text/javascript',
   mjs: 'text/javascript',
   json: 'application/json',
+  svg: 'image/svg+xml',
   webmanifest: 'application/manifest+json',
   md: 'text/markdown',
   txt: 'text/plain',

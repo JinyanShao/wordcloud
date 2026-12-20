@@ -158,6 +158,7 @@ export function createFrenchSpeaker({ getMessages } = {}) {
 
     const finish = (message) => {
       if (runId !== seq) return;
+      seq += 1;
       clearTimeout(active?.timer);
       active = null;
       button?.removeAttribute('aria-busy');
@@ -176,7 +177,7 @@ export function createFrenchSpeaker({ getMessages } = {}) {
     };
 
     utterance.onstart = () => {
-      if (runId !== seq) return;
+      if (runId !== seq || !active) return;
       clearTimeout(active.timer);
       active.timer = setTimeout(() => {
         finish(msg().endTimeout);
@@ -199,8 +200,16 @@ export function createFrenchSpeaker({ getMessages } = {}) {
       const audio = new Audio(url);
       audio.preload = 'auto';
       const guard = setTimeout(() => {
+        audio.onplaying = null;
+        audio.onended = null;
+        audio.onerror = null;
         audio.pause();
-        resolve(false);
+        if (runId === seq) {
+          seq += 1;
+          resolve('timeout');
+        } else {
+          resolve(false);
+        }
       }, 6000);
       active = { audio, button, feedback, timer: guard, clearMessage: true };
       audio.onplaying = () => {
@@ -242,7 +251,7 @@ export function createFrenchSpeaker({ getMessages } = {}) {
     const text = String(rawText || '').trim();
     if (!text) return;
     stop();
-    const runId = seq;
+    let runId = seq;
     button?.setAttribute('aria-busy', 'true');
     if (feedback) feedback.textContent = msg().preparing;
 
@@ -258,7 +267,9 @@ export function createFrenchSpeaker({ getMessages } = {}) {
         const cached = nativeCache.get(key);
         if (cached?.url) {
           const played = await playNativeUrl(cached.url, cached.source, button, feedback, runId);
-          if (played || runId !== seq) return;
+          if (played === true) return;
+          if (played === 'timeout') runId = seq;
+          else if (runId !== seq) return;
         }
       } else {
         const controller = new AbortController();
@@ -270,7 +281,9 @@ export function createFrenchSpeaker({ getMessages } = {}) {
           if (runId !== seq) return;
           if (native?.url) {
             const played = await playNativeUrl(native.url, native.source, button, feedback, runId);
-            if (played || runId !== seq) return;
+            if (played === true) return;
+            if (played === 'timeout') runId = seq;
+            else if (runId !== seq) return;
           }
         } catch (_) {
           clearTimeout(timeout);

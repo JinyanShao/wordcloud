@@ -14,7 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23171816' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b96d22'/%3E%3C/svg%3E">
   <script src="lang-init.js"></script>
   <link rel="preload" as="fetch" href="graph-core.json?v=split-senses-1" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=learning-21">
+  <link rel="stylesheet" href="styles.css?v=panel-display-4">
 </head>
 <body>
   <header class="topbar">
@@ -105,9 +105,11 @@
         </button>
         <div class="panel-sheet-actions">
           <button id="panel-sheet-peek" class="sheet-peek-btn" type="button">收起看图</button>
+          <button id="panel-display-toggle" class="panel-display-toggle" type="button" aria-expanded="false" aria-controls="panel-display-popover" aria-label="调整字号与显示内容" title="字号与显示">Aa</button>
           <button id="panel-close" class="panel-close" type="button" aria-label="关闭详情">×</button>
         </div>
       </div>
+      <div id="panel-display-popover" class="panel-display-popover hidden" role="region" aria-label="字号与显示"></div>
       <div id="panel-daily-nav" class="panel-daily-nav hidden"></div>
       <div id="panel-content"></div>
       <div id="panel-study-dock" class="panel-study-dock hidden"></div>
@@ -183,6 +185,6 @@
   </dialog>
 
   <script defer src="learner-sense-content.js?v=learning-21"></script>
-  <script type="module" src="app.js?v=home-2"></script>
+  <script type="module" src="app.js?v=panel-display-3"></script>
 </body>
 </html>

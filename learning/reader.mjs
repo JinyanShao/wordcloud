@@ -1,5 +1,5 @@
 import { chooseCandidate, contextUsage, lexicalCopy, lexemeKey, listSourceSenses } from './lexical-policy.mjs?v=lexical-1';
-import { getMessages, translateFormTag } from './i18n.mjs?v=learning-21';
+import { getMessages, translateFormTag } from './i18n.mjs?v=panel-display-2';
 
 export function normalizeFrench(word) {
   return String(word || '')
@@ -1079,7 +1079,7 @@ export function setupReader({
         }).join(' · ')}`);
       }
       metaSlot.textContent = parts.join(' · ');
-    });
+    }).catch(() => {});
 
     loadSenses?.(node).then((groups) => {
       if (!defsSlot.isConnected) return;

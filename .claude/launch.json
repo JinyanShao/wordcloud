@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wordcloud-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8123"],
+      "port": 8123
+    },
+    {
+      "name": "lesson1-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8902", "--directory", "/private/tmp/claude-501/-Users-jinyanshao-Developer-wordcloud/49c119f1-3799-4e54-b99f-bd379da04e8a/scratchpad"],
+      "port": 8902
+    }
+  ]
+}
