@@ -177,15 +177,11 @@ try {
   await page.locator('[data-context-jump]').click();
   assert.match(await page.locator('.context-example[open]').innerText(), /appris à écrire/);
   assert.match(await page.locator('.context-example[open]').innerText(), /BEL-RL-fr 522/);
-  // Verify Lexique attested forms fold (collapsed by default) & sentence-to-reader jump
+  // Verify Lexique attested forms fold (collapsed by default)
   await page.locator('[data-forms-summary]').waitFor({state: 'visible'});
   await page.locator('[data-forms-summary]').click();
   await page.locator('[data-forms-slot] button').first().waitFor({state: 'visible'});
   assert.match(await page.locator('[data-forms-slot]').innerText(), /écrit/);
-  await page.locator('.learner-example [data-read-text]').first().click();
-  await page.locator('#reader-dialog').waitFor({state: 'visible'});
-  await page.locator('[data-reader-close]').click();
-  await page.locator('#reader-dialog').waitFor({state: 'hidden'});
   report.axe.panel = await runAxe(page);
 
   // Fix 3: #reset clears #search
@@ -194,78 +190,21 @@ try {
   assert.equal(await page.locator('#search-results').isVisible(), false);
   report.checks.fourFixes = {mapCopyHidden: true, contextJumpExact: contextJumpText.trim(), searchClearedOnReset: true};
 
-  // Wave 4: Reader-style Patterns Explorer (zh + fr 0-CJK), rule highlighting on global map, and family batch-study
-  await page.locator('#patterns-open').click();
-  await page.locator('#patterns-dialog').waitFor({state: 'visible'});
-  assert.match(await page.locator('#patterns-dialog').innerText(), /-tion/);
-  await shot(page, 'desktop-patterns.png');
-  report.axe.patterns = await runAxe(page);
-  await page.locator('#patterns-dialog .pattern-cats button', {hasText: '动与副词'}).click();
-  await page.locator('#patterns-dialog .pattern-pills button', {hasText: '形容词 + -ment'}).click();
-  assert.match(await page.locator('#patterns-dialog .pattern-vocab-grid').innerText(), /lent → lentement|rapide → rapidement/);
-  await page.locator('#patterns-dialog .pattern-cats button', {hasText: '前缀与避坑'}).click();
-  await page.locator('#patterns-dialog .pattern-pills button', {hasText: '⚠ 防猜错'}).click();
-  assert.match(await page.locator('#patterns-dialog').innerText(), /employer/);
-  await page.locator('#patterns-dialog .pattern-pills button', {hasText: 're-'}).click();
-  await page.locator('#patterns-dialog .pattern-card .primary-button').click();
-  await page.locator('#patterns-dialog').waitFor({state: 'hidden'});
-  await page.locator('#stats').filter({hasText: /规律 · re-/}).waitFor();
-  await page.locator('#lang-toggle').click();
-  await page.locator('#patterns-open').click();
-  await page.locator('#patterns-dialog').waitFor({state: 'visible'});
-  const frPatternsText = await page.locator('#patterns-dialog').innerText();
-  assert.equal(/[\u4e00-\u9fff]/.test(frPatternsText), false, `CJK leaked in FR patterns dialog: ${frPatternsText}`);
-  await page.locator('[data-patterns-close]').click();
-  await page.locator('#lang-toggle').click();
-  await page.locator('#reset').click();
+  // Family insights & favorite musique for FSRS review flow
   await page.locator('#search').fill('prendre');
   await page.waitForFunction(() => document.querySelector('#search-results')?.getAttribute('aria-busy') === 'false');
   await page.locator('#search-results [data-node="9997"]').click();
   await page.locator('.word-title').filter({hasText: 'prendre'}).waitFor();
   assert.match(await page.locator('.family-section').innerText(), /可按规律直推/);
   await page.locator('#reset').click();
-  report.checks.patternsExplorerAndInsights = true;
 
-  // Fix 4 & Complete Reading -> Lookup -> Favorite -> Open in Map flow
-  await page.locator('#reader-open').click();
-  await page.locator('#reader-dialog').waitFor({state: 'visible'});
-  await page.locator('#reader-samples button', {hasText: 'A1'}).click();
-  await page.locator('#reader-vocab .reader-vocab-item', {hasText: 'bus'}).waitFor();
-
-  // Verify clickable elision prefix (l')
-  await page.locator('#reader-passage .reader-token', {hasText: "l'"}).click();
-  assert.match(await page.locator('#reader-card').innerText(), /定冠词省音/);
-
-  const vocabText = await page.locator('#reader-vocab').innerText();
-  assert.match(vocabText, /\bbus\b/);
-  assert.doesNotMatch(vocabText, /boire/);
-  assert.doesNotMatch(vocabText, /maïs/);
-  assert.doesNotMatch(vocabText, /pendre/);
-
-  await page.locator('#reader-passage .reader-token', {hasText: 'mais'}).click();
-  assert.match(await page.locator('#reader-card').innerText(), /连词/);
-  assert.match(await page.locator('#reader-card').innerText(), /但是；可是/);
-
-  await page.locator('#reader-passage .reader-token', {hasText: 'pendant'}).click();
-  assert.match(await page.locator('#reader-card').innerText(), /介词/);
-  assert.match(await page.locator('#reader-card').innerText(), /在……期间/);
-
-  await page.locator('#reader-samples button', {hasText: 'A2'}).click();
-  await page.locator('#reader-vocab .reader-vocab-item', {hasText: 'musique'}).waitFor();
-  await page.locator('#reader-passage .reader-token', {hasText: 'puis'}).click();
-  assert.match(await page.locator('#reader-card').innerText(), /副词 \/ 连词/);
-  await page.locator('#reader-passage .reader-token', {hasText: 'musique'}).click();
-  await page.locator('#reader-card button', {hasText: '☆ 收藏学习'}).click();
-  assert.match(await page.locator('#reader-card').innerText(), /★ 已收藏/);
-  await shot(page, 'desktop-reader.png');
-  report.axe.reader = await runAxe(page);
-
-  await page.locator('#reader-card button', {hasText: '在词网中打开'}).click();
-  await page.locator('#reader-dialog').waitFor({state: 'hidden'});
+  await page.locator('#search').fill('musique');
+  await page.waitForFunction(() => document.querySelector('#search-results')?.getAttribute('aria-busy') === 'false');
+  await page.locator('#search-results button').first().click();
   await page.locator('.word-title').filter({hasText: 'musique'}).waitFor();
-  assert.equal(await page.locator('#search').inputValue(), '');
+  await page.locator('[data-study-actions] button', {hasText: '☆ 收藏'}).click();
   assert.match(await page.locator('[data-study-actions]').innerText(), /★ 已收藏/);
-  report.checks.readerDisambiguationAndFlow = true;
+  report.checks.favoriteForReview = true;
 
   // Personal knowledge map: add personal word, add personal note, add personal link
   await page.locator('#add-open').click();
@@ -608,18 +547,6 @@ try {
         assert.equal(/[\u4e00-\u9fff]/.test(panelTxt), false, `${vp.name}-${lang} CJK leaked in panel`);
       }
 
-      await mPage.locator('#reader-open').click();
-      await mPage.locator('#reader-vocab .reader-vocab-item').first().waitFor();
-      const readerOverflow = await mPage.evaluate(() => ({
-        scrollWidth: document.documentElement.scrollWidth,
-        innerWidth: window.innerWidth,
-        splitCols: getComputedStyle(document.querySelector('#reader-dialog .reader-split')).gridTemplateColumns,
-      }));
-      assert(readerOverflow.scrollWidth <= readerOverflow.innerWidth, `${vp.name}-${lang} reader overflow`);
-      assert.equal(readerOverflow.splitCols.split(/\s+/).length, 1, `${vp.name}-${lang} mobile reader not single-col`);
-      if (vp.width === 390 && lang === 'zh') await shot(mPage, 'mobile-reader.png');
-      await mPage.locator('[data-reader-close]').click();
-
       report.checks.mobileMatrix.push({profile: `${vp.name}-${lang}`, ok: true});
       await mobileCtx.close();
     }
@@ -672,16 +599,6 @@ try {
       assert(focus.panelClose.w >= 40 && focus.panelClose.h >= 40, `${vp.name}-${lang} panelClose too small: ${JSON.stringify(focus.panelClose)}`);
       assert(focus.addBtn.w >= 44 && focus.addBtn.h >= 44, `${vp.name}-${lang} addBtn too small: ${JSON.stringify(focus.addBtn)}`);
       if (lang === 'zh') await shot(tPage, `tablet-${vp.name}-focus.png`);
-
-      await tPage.locator('#reader-open').click();
-      await tPage.locator('#reader-vocab .reader-vocab-item').first().waitFor();
-      const splitCols = await tPage.evaluate(() => getComputedStyle(document.querySelector('#reader-dialog .reader-split')).gridTemplateColumns);
-      if (vp.portrait) {
-        assert.equal(splitCols.split(/\s+/).length, 1, `${vp.name}-${lang} portrait tablet reader should be 1 col, got ${splitCols}`);
-      } else {
-        assert.equal(splitCols.split(/\s+/).length, 2, `${vp.name}-${lang} landscape tablet reader should be 2 cols, got ${splitCols}`);
-      }
-      await tPage.locator('[data-reader-close]').click();
 
       report.checks.tabletMatrix.push({profile: `${vp.name}-${lang}`, zoomIn: `${focus.zoomIn.w}x${focus.zoomIn.h}`, ok: true});
       await tabletCtx.close();

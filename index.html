@@ -27,8 +27,6 @@
       <div id="search-results" class="search-results hidden" role="listbox"></div>
     </div>
     <div class="topbar-actions">
-      <button id="patterns-open" class="quiet-button nav-link" type="button">规律</button>
-      <button id="reader-open" class="quiet-button nav-link" type="button">阅读</button>
       <button id="daily-list-open" class="quiet-button nav-link nav-daily" type="button" aria-expanded="false" aria-controls="daily-list-card"><span id="daily-list-open-label">今日学习</span><span id="daily-list-badge" class="daily-badge">0/15</span></button>
       <button id="study-open" class="quiet-button nav-link nav-study" type="button"><span id="study-open-label">复习</span><span id="study-badge" class="study-badge hidden"></span></button>
       <button id="reset" class="quiet-button nav-link hidden" type="button">全图</button>
@@ -85,7 +83,7 @@
         <p><i class="trace-key"></i><span data-legend-trace-key>核心学习（深绿）· 关联发现（暖琥珀）· 重温（橙环）</span></p>
         <div class="legend-trace-controls" id="legend-trace-controls">
           <label class="legend-trace-toggle"><input id="trace-show-toggle" type="checkbox" checked><span data-trace-show-label>在全图显示探索痕迹</span></label>
-          <label class="legend-trace-toggle"><input id="trace-lookup-toggle" type="checkbox"><span data-trace-lookup-label>将搜索与阅读器查词记为探索痕迹</span></label>
+          <label class="legend-trace-toggle"><input id="trace-lookup-toggle" type="checkbox"><span data-trace-lookup-label>将搜索查词记为探索痕迹</span></label>
           <button id="trace-clear-btn" class="word-action legend-trace-clear" type="button">清除探索痕迹</button>
           <p id="trace-clear-status" class="candidate-note" role="status"></p>
         </div>
@@ -163,46 +161,6 @@
       </div>
       <p class="candidate-note" data-study-status role="status"></p>
       <div data-study-body></div>
-    </div>
-  </dialog>
-
-  <dialog id="reader-dialog" class="modal-dialog reader-modal" aria-labelledby="reader-title">
-    <div class="modal-card reader-card-shell">
-      <div class="modal-head">
-        <div>
-          <div class="eyebrow">真实文本联动 · Lexique 4</div>
-          <h2 id="reader-title">阅读辅助</h2>
-        </div>
-        <button class="panel-close modal-close" type="button" data-reader-close aria-label="关闭阅读辅助">×</button>
-      </div>
-      <div class="reader-toolbar">
-        <div id="reader-samples" class="study-actions"></div>
-        <textarea id="reader-input" rows="4" lang="fr" spellcheck="false" placeholder="粘贴一段法语课文、新闻或句子，点击解析后即可逐词查义、听发音、加入词网复习…"></textarea>
-        <div class="study-actions">
-          <button id="reader-analyze" class="primary-button" type="button">解析文本</button>
-          <button id="reader-speak-all" class="word-action" type="button">▷ 朗读全段</button>
-        </div>
-        <p class="candidate-note" data-reader-status role="status"></p>
-      </div>
-      <div class="reader-split">
-        <div id="reader-passage" class="reader-passage" lang="fr"></div>
-        <div id="reader-card" class="reader-inspector"></div>
-      </div>
-      <div id="reader-vocab" class="reader-vocab"></div>
-    </div>
-  </dialog>
-
-  <dialog id="patterns-dialog" class="modal-dialog" aria-labelledby="patterns-title">
-    <div class="modal-card reader-card-shell">
-      <div class="modal-head">
-        <div>
-          <div class="eyebrow">构词规律与一词带一串 · Démonette 2</div>
-          <h2 id="patterns-title">法语构词规律</h2>
-        </div>
-        <button class="panel-close modal-close" type="button" data-patterns-close aria-label="关闭构词规律">×</button>
-      </div>
-      <p class="candidate-note" data-patterns-status role="status"></p>
-      <div data-patterns-body></div>
     </div>
   </dialog>
 

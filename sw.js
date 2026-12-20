@@ -17,8 +17,6 @@ const PRECACHE_URLS = [
   "./learning/study-store.mjs",
   "./learning/gist-sync.mjs",
   "./learning/root-galaxies.mjs",
-  "./learning/reader.mjs?v=lexical-1",
-  "./learning/patterns.mjs?v=learning-21",
   "./learning/vendor/ts-fsrs.mjs",
   "./learning/contexts.json",
   "./learning/lexical-policy.mjs?v=lexical-1",

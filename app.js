@@ -353,8 +353,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       search.placeholder = uiMsg.searchPlaceholder;
       search.setAttribute("aria-label", uiMsg.searchAria);
     }
-    setText("#patterns-open", uiMsg.navPatterns);
-    setText("#reader-open", uiMsg.navReader);
     setText("#daily-list-open-label", uiMsg.navDailyList);
     setAttr("#daily-list-card", "aria-label", uiMsg.dailyListAria);
     setText("#study-open-label", uiMsg.navStudy);
@@ -438,16 +436,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     setText("#add-form .primary-button", uiMsg.addSubmit);
     setText("#study-dialog .eyebrow", uiMsg.studyEyebrow);
     setText("#study-title", uiMsg.studyTitle);
-    setText("#reader-dialog .eyebrow", uiMsg.readerEyebrow);
-    setText("#reader-title", uiMsg.readerTitle);
-    const readerInput = $("#reader-input");
-    if (readerInput) readerInput.placeholder = uiMsg.readerPlaceholder;
-    setText("#reader-analyze", uiMsg.readerAnalyze);
-    setText("#reader-speak-all", uiMsg.readerSpeakAll);
-    if (uiMsg.patterns) {
-      setText("#patterns-dialog .eyebrow", uiMsg.patterns.eyebrow);
-      setText("#patterns-title", uiMsg.patterns.title);
-    }
     setText("#notice-dialog .eyebrow", uiMsg.noticeEyebrow);
     setText("#notice-title", uiMsg.noticeTitle);
     setText("#notice-dialog .study-summary", uiMsg.noticeIntro);
@@ -2310,7 +2298,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     const speakAria = tr("speakExampleAria", "朗读例句");
     const readBtn = tr("readSentenceBtn", "拆解");
     const readAria = tr("readSentenceAria", "在阅读器中拆解此句");
-    return `<details class="sense-usage"><summary>${escapeHtml(sum)}</summary>${examples.map((ex) => `<p lang="fr"><q>${escapeHtml(ex)}</q><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(ex)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></p>`).join("")}</details>`;
+    return `<details class="sense-usage"><summary>${escapeHtml(sum)}</summary>${examples.map((ex) => `<p lang="fr"><q>${escapeHtml(ex)}</q><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="${escapeHtml(speakAria)}">▷</button></p>`).join("")}</details>`;
   }
 
   const SENSE_ARCHAIC_TAG_RE = /^(?:vieilli|désuet|archaïque|rare|très rare|plus rare|peu usité)(?:\b|\s+ou\s+)/i;
@@ -2381,14 +2369,14 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       const senseRef = `${record.entry_rank > 1 ? `${record.entry_rank}.` : ""}${escapeHtml(record.sense_number)}`;
       return `<section class="panel-section learner-sense-section">
         <h2>Note d’usage · sens ${senseRef}</h2>
-        ${record.example_fr ? `<p class="learner-example"><span>Exemple en contexte</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></span></p>` : ""}
+        ${record.example_fr ? `<p class="learner-example"><span>Exemple en contexte</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button></span></p>` : ""}
         ${record.usage_note_fr ? `<p class="word-note">${escapeHtml(record.usage_note_fr)}</p>` : ""}
       </section>`;
     }
     return `<section class="panel-section learner-sense-section">
       <h2>学习提示 · 对应法语义项 ${record.entry_rank > 1 ? `${record.entry_rank}.` : ''}${escapeHtml(record.sense_number)}${record.content_status === 'reviewed' ? ' · 已审核' : ''}</h2>
       <p class="learner-gloss"><span>中文提示</span>${escapeHtml(record.gloss_zh_short)}</p>
-      <p class="learner-example"><span>例句 · ${record.example_source_type === "ai_generated" ? "AI 辅助" : "学习示例"}</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></span><small>${escapeHtml(record.example_zh)}</small></p>
+      <p class="learner-example"><span>例句 · ${record.example_source_type === "ai_generated" ? "AI 辅助" : "学习示例"}</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button></span><small>${escapeHtml(record.example_zh)}</small></p>
       ${record.usage_note_zh ? `<p class="word-note">${escapeHtml(record.usage_note_zh)}</p>` : ""}
       <p class="learner-boundary">法语义项保留为来源事实；中文提示与例句是学习辅助。</p>
     </section>`;
@@ -2421,16 +2409,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       btn.addEventListener("click", (event) => {
         event.stopPropagation();
         speakText(btn.dataset.speakText, btn, feedback);
-      });
-    });
-    root.querySelectorAll("[data-read-text]").forEach((btn) => {
-      if (btn.dataset.readBound) return;
-      btn.dataset.readBound = "1";
-      btn.addEventListener("click", async (event) => {
-        event.stopPropagation();
-        await getStudy().catch(() => null);
-        const reader = await getReader();
-        reader?.open(btn.dataset.readText);
       });
     });
   }
@@ -2816,7 +2794,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       const readAria = tr("readSentenceAria", "在阅读器中拆解此句");
       const usageNote = uiLang === "zh" ? (learner?.usage_note_zh || "") : (learner?.usage_note_fr || "");
       const studyExampleHtml = learner?.example_fr
-        ? `<p class="learner-example study-core-example"><span lang="fr">${escapeHtml(learner.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(learner.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(learner.example_fr)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></span>${uiLang === "zh" && learner.example_zh ? `<small>${escapeHtml(learner.example_zh)}</small>` : ""}</p>${usageNote ? `<p class="word-note">${escapeHtml(usageNote)}</p>` : ""}`
+        ? `<p class="learner-example study-core-example"><span lang="fr">${escapeHtml(learner.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(learner.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button></span>${uiLang === "zh" && learner.example_zh ? `<small>${escapeHtml(learner.example_zh)}</small>` : ""}</p>${usageNote ? `<p class="word-note">${escapeHtml(usageNote)}</p>` : ""}`
         : `<div data-study-fallback-ex></div>`;
 
       const cues = getStudyCues(node).slice(0, 2);
@@ -2924,7 +2902,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
         const speakAria = tr("speakExampleAria", "朗读例句");
         const readBtn = tr("readSentenceBtn", "拆解");
         const readAria = tr("readSentenceAria", "在阅读器中拆解此句");
-        fallbackExSlot.innerHTML = `<p class="learner-example study-core-example"><span lang="fr">${escapeHtml(ex)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="${escapeHtml(speakAria)}">▷</button><button class="word-action inline-speak" type="button" data-read-text="${escapeHtml(ex)}" aria-label="${escapeHtml(readAria)}">${escapeHtml(readBtn)}</button></span></p>`;
+        fallbackExSlot.innerHTML = `<p class="learner-example study-core-example"><span lang="fr">${escapeHtml(ex)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="${escapeHtml(speakAria)}">▷</button></span></p>`;
         bindInlineSpeech(fallbackExSlot);
       }).catch(() => {});
     }
@@ -3645,82 +3623,10 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     });
   });
 
-  function getReader() {
-    if (readerApi) return Promise.resolve(readerApi);
-    if (!readerPromise) {
-      readerPromise = import("./learning/reader.mjs?v=lexical-1").then(({ setupReader }) => {
-        readerApi = setupReader({
-          lookupExact: (key, id) => (id ? nodeById.get(id) : searchIndex.filter((item) => item.key === key).map((item) => item.node)),
-          lookupForms,
-          describeForm,
-          loadMeta,
-          loadSenses: fetchSensesFor,
-          senseRank: (node, sense) => senseDisplayRank(sense, { entry: sense.entry }, learnerSenseByLexeme.get(String(node.id))),
-          gloss: (node) => previewGloss(node),
-          posLabel: (pos) => posNames[pos] || pos,
-          speak: (text, btn, feedbackEl) => speakText(text, btn, feedbackEl),
-          go: (id, opts) => { search.value = ""; searchResults.classList.add("hidden"); enterFocus(id, { resetTrail: true, source: "lookup", ...opts }); },
-          getStudy: () => studyApi,
-          onLookup: (node) => {
-            const k = lexemeKey(node);
-            if (k) traceStore.markDiscovered(k, "lookup");
-          },
-          getUi: () => uiMsg,
-          redraw: () => requestDraw(),
-        });
-        return readerApi;
-      }).catch((err) => {
-        readerPromise = undefined;
-        throw err;
-      });
-    }
-    return readerPromise;
-  }
-
-  function getPatterns() {
-    if (patternsApi) return Promise.resolve(patternsApi);
-    if (!patternsPromise) {
-      patternsPromise = import("./learning/patterns.mjs?v=learning-21").then((mod) => {
-        patternsMod = mod;
-        patternsApi = mod.setupPatternsExplorer({
-          edges: officialEdges,
-          getEdges: () => [...officialEdges, ...coreCuratedEdges],
-          nodeById,
-          familyInsights: familyInsightsList,
-          getFamilyInsights: () => familyInsightsList,
-          gloss: (node) => previewGloss(node),
-          posLabel: (pos) => posNames[pos] || pos,
-          speak: (text, btn, feedbackEl) => speakText(text, btn, feedbackEl),
-          go: (id) => { search.value = ""; searchResults.classList.add("hidden"); enterFocus(id, { resetTrail: true }); },
-          highlightPattern: (ruleId, ruleLabel) => {
-            const nodeIds = mod.patternNodeIdsForRule(ruleId, {
-              edges: [...officialEdges, ...coreCuratedEdges],
-              nodeById,
-              familyInsights: familyInsightsList,
-            });
-            activePatternRule = { id: ruleId, label: ruleLabel, nodeIds };
-            setMapFilter(`pattern:${ruleId}`, { force: true });
-          },
-          getUi: () => uiMsg,
-        });
-        return patternsApi;
-      }).catch((err) => {
-        patternsPromise = undefined;
-        throw err;
-      });
-    }
-    return patternsPromise;
-  }
-
   function hideLegendPopover() {
     $("#legend-body")?.classList.add("hidden");
     $("#legend-toggle")?.setAttribute("aria-expanded", "false");
   }
-  $("#patterns-open")?.addEventListener("click", () => {
-    hideLegendPopover();
-    studyApi?.clearReturnContext?.();
-    getPatterns().then((p) => p.open()).catch(() => {});
-  });
   $("#daily-list-open")?.addEventListener("click", () => {
     hideLegendPopover();
     getStudy().then((study) => study.toggleDailyList?.()).catch(() => {});
@@ -3729,13 +3635,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     hideLegendPopover();
     studyApi?.clearReturnContext?.();
     getStudy().then((study) => study.open()).catch(() => {});
-  });
-  $("#reader-open").addEventListener("click", async () => {
-    hideLegendPopover();
-    studyApi?.clearReturnContext?.();
-    await getStudy().catch(() => null);
-    const reader = await getReader().catch(() => null);
-    reader?.open();
   });
 
   function zoomBy(factor) {
