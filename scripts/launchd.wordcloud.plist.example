@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.jinyanshao.wordcloud</string>
+  <string>com.example.wordcloud</string>
   <key>ProgramArguments</key>
   <array>
     <string>/opt/homebrew/bin/bun</string>
-    <string>/Users/jinyanshao/Developer/wordcloud-original-map/scripts/preview.mjs</string>
-    <string>/Users/jinyanshao/Developer/wordcloud-original-map</string>
+    <string>&lt;REPO_ROOT&gt;/scripts/preview.mjs</string>
+    <string>&lt;REPO_ROOT&gt;</string>
     <string>8877</string>
   </array>
   <key>RunAtLoad</key>
