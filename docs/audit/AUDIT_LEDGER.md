@@ -4,7 +4,7 @@
 - **当前状态**：**已按用户指令暂停全部后台任务（0 个运行中任务 / 0 个运行中子代理）**
 - **已落盘检查点（断点续跑零丢失）**：
   - 子系统 S1–S5、S8 的代码修复与验证文件已落盘（`contexts.json` ATILF 100/100 核对、`root-galaxies.mjs`、`patterns.mjs`、`core-relations.json`、`study.mjs`、`app.js`、`sw.js`、`scripts/audit_knowledge_gate.py`、`docs/audit/*.json`）。
-  - 102 个微批次审校已完成并落盘 **39 / 102 批**（位于 `/Users/jinyanshao/.gemini/antigravity/brain/a44fb96d-cde5-40c8-a7a4-e0e09c9402b6/scratch/micro_results/`）：其中 **`lsc_01..09`（754 / 754 条核心学习释义，100%）已全部完成**，**`lex_001..030`（2,700 / 8,313 条词表节点，涵盖全部 A1/A2/B1）已完成**，剩余 `lex_031..093`（63 批）待恢复后从断点自动接续（脚本内置幂等跳过已落盘批次）。
+  - 102 个微批次审校已完成并落盘 **39 / 102 批**（位于 `<LOCAL_SCRATCH>/micro_results/`）：其中 **`lsc_01..09`（754 / 754 条核心学习释义，100%）已全部完成**，**`lex_001..030`（2,700 / 8,313 条词表节点，涵盖全部 A1/A2/B1）已完成**，剩余 `lex_031..093`（63 批）待恢复后从断点自动接续（脚本内置幂等跳过已落盘批次）。
 - **恢复指引（跨窗口/压缩上下文后）**：
   1. 阅读本文件及同目录下的 JSON 验证记录（`docs/audit/*.json`）。
   2. 检查已修正知识资产：`learning/gloss-overrides.json`、`learning/pending-verification.json`、`learning/root-galaxies.mjs`、`learning/patterns.mjs`、`learning/core-relations.json`、`learning/contexts.json`、`learner-sense-content.js`。
