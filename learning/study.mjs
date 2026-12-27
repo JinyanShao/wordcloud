@@ -1,6 +1,6 @@
 import {createStudyStore, studyKey} from './study-store.mjs';
 import {clearGistConfig, loadGistConfig, pullGistSync, pushGistSync, saveGistConfig} from './gist-sync.mjs';
-import {getMessages} from './i18n.mjs?v=panel-display-2';
+import {getMessages} from './i18n.mjs?v=fr-default-1';
 
 export const STUDY_PREFS_KEY = 'wordcloud.studyPrefs.v1';
 export const DECK_PREFS_KEY = 'wordcloud.decks.proto.v1';
@@ -238,9 +238,9 @@ export function setupStudy({
   onChange,
   getUi,
 }) {
-  const ui = () => getUi?.() || getMessages('zh');
+  const ui = () => getUi?.() || getMessages('fr');
   const st = () => ui().study;
-  const formatDate = (d) => new Intl.DateTimeFormat(ui().locale || 'zh-Hans', {dateStyle:'short',timeStyle:'short'}).format(new Date(d));
+  const formatDate = (d) => new Intl.DateTimeFormat(ui().locale || 'fr-CH', {dateStyle:'short',timeStyle:'short'}).format(new Date(d));
   const posText = (pos) => ui().pos?.[pos] || pos;
 
   const store = createStudyStore(localStorage,{officialIds:new Set(nodes.map(node=>node.id))});
@@ -551,6 +551,7 @@ export function setupStudy({
     onChange?.(stats());
     redraw();
     renderDailyList();
+    renderDailyNav();
   }
 
   function panelActions(node,container) {
@@ -661,13 +662,15 @@ export function setupStudy({
     return card;
   }
 
-  function renderFooter(t) {
+  function renderFooter(t, overrides = null) {
     const prefs = refreshDeckPrefs();
+    const bookId = overrides?.bookId ?? prefs.activeBookId;
+    const limit = overrides?.limit ?? prefs.dailyNewLimit;
     const footer = document.createElement('div');
     footer.className = 'study-footer';
     const info = document.createElement('span');
     info.className = 'candidate-note';
-    info.textContent = t.footerSummary(prefs.activeBookId, prefs.dailyNewLimit);
+    info.textContent = t.footerSummary(bookId, limit);
     const settingsLink = button(t.footerSettingsBtn, () => showSettings(), 'study-link-btn');
     footer.append(info, settingsLink);
     return footer;
@@ -685,6 +688,12 @@ export function setupStudy({
     const lead = paragraph(t.dailyList?.setupDesc || t.onboardLead, 'study-onboard-lead');
     const deckGrid = document.createElement('div');
     deckGrid.className = 'study-onboard-decks';
+    const footer = renderFooter(t, { bookId: chosenBook, limit: chosenLimit });
+    const syncFooter = () => {
+      if (footer.children?.[0]) {
+        footer.children[0].textContent = t.footerSummary(chosenBook, chosenLimit);
+      }
+    };
 
     const renderDeckChoices = () => {
       if (!decksData) {
@@ -705,6 +714,7 @@ export function setupStudy({
         cardBtn.onclick = () => {
           chosenBook = deck.id;
           renderDeckChoices();
+          syncFooter();
         };
         return cardBtn;
       });
@@ -724,6 +734,7 @@ export function setupStudy({
         const btn = button(String(count), () => {
           chosenLimit = count;
           renderLimitChoices();
+          syncFooter();
         }, `study-limit-btn${chosenLimit === count ? ' is-active' : ''}`);
         btn.setAttribute('aria-pressed', String(chosenLimit === count));
         return btn;
@@ -742,7 +753,7 @@ export function setupStudy({
     actions.className = 'study-actions';
     actions.append(startBtn);
 
-    body.replaceChildren(lead, deckGrid, limitRow, actions, renderFooter(t));
+    body.replaceChildren(lead, deckGrid, limitRow, actions, footer);
     startBtn.focus();
   }
 
@@ -874,29 +885,7 @@ export function setupStudy({
     return section;
   }
 
-  function showSettings(options = {}) {
-    mode = 'settings';
-    active = null;
-    if (options.statusText !== undefined) status.textContent = options.statusText;
-    const t = st();
-    const s = stats();
-    const prefs = refreshDeckPrefs();
-    if (!decksData && !decksLoadError) loadDecks();
-
-    const topBar = document.createElement('div');
-    topBar.className = 'study-actions';
-    topBar.append(button(t.settingsBackBtn, () => {
-      if (hasCanvasUi && activeSession) {
-        if (dialog.open) dialog.close();
-        renderActiveStudySession();
-      } else {
-        open();
-      }
-    }, 'primary-button'));
-    if (s.due > 0) {
-      topBar.append(button(t.startReview(s.due), () => openReview(chooseNext())));
-    }
-
+  function buildDeckSection(t, s, prefs, { showStartActions = false, onRefresh }) {
     const deckSection = document.createElement('section');
     deckSection.className = 'study-settings-section';
     const deckHead = document.createElement('h3');
@@ -913,7 +902,8 @@ export function setupStudy({
     for (const count of DAILY_LIMIT_OPTIONS) {
       const btn = button(String(count), () => {
         updateDeckPrefs({ dailyNewLimit: count });
-        showSettings();
+        onRefresh();
+        renderDailyList();
       }, `study-limit-btn${prefs.dailyNewLimit === count ? ' is-active' : ''}`);
       btn.setAttribute('aria-pressed', String(prefs.dailyNewLimit === count));
       limitGroup.append(btn);
@@ -947,7 +937,7 @@ export function setupStudy({
         cardBtn.append(titleEl, metaEl, bar);
         cardBtn.onclick = () => {
           updateDeckPrefs({ activeBookId: deck.id, onboarded: true });
-          showSettings();
+          onRefresh();
           renderDailyList();
         };
         grid.append(cardBtn);
@@ -955,6 +945,23 @@ export function setupStudy({
       deckSection.append(grid);
     }
 
+    if (showStartActions) {
+      const actions = document.createElement('div');
+      actions.className = 'study-actions';
+      actions.append(button(t.onboardStartBtn, () => {
+        updateDeckPrefs({ onboarded: true });
+        dialog.close();
+        startDailySession();
+      }, 'primary-button'));
+      if (s.due > 0) {
+        actions.append(button(t.startReview(s.due), () => openReview(chooseNext())));
+      }
+      deckSection.append(actions);
+    }
+    return deckSection;
+  }
+
+  function buildPrefsSection(t) {
     const prefsSection = document.createElement('section');
     prefsSection.className = 'study-settings-section';
     const prefsHead = document.createElement('h3');
@@ -972,111 +979,10 @@ export function setupStudy({
     prefActions.append(mapBtn, createAutoAdvanceToggle(t));
     prefsSection.append(prefsHead, prefActions);
     if (overlay) prefsSection.append(paragraph(t.overlayNote, 'candidate-note'));
-
-    const lexiqueSection = buildLexiqueSection(t, s);
-
-    const backupDetails = document.createElement('details');
-    backupDetails.className = 'study-backup-details';
-    if (options.backupOpen) backupDetails.open = true;
-    const backupSummary = document.createElement('summary');
-    backupSummary.textContent = t.settingsBackupSummary;
-    backupDetails.append(backupSummary, ...buildBackupElements(t));
-
-    body.replaceChildren(topBar, deckSection, prefsSection, lexiqueSection, backupDetails);
+    return prefsSection;
   }
 
-  function showHome(options = {}) {
-    mode = 'home';
-    active = null;
-    if (options.statusText !== undefined) status.textContent = options.statusText;
-    const t = st();
-    const s = stats();
-    const prefs = refreshDeckPrefs();
-    if (!decksData && !decksLoadError) loadDecks();
-
-    const deckSection = document.createElement('section');
-    deckSection.className = 'study-settings-section';
-    const deckHead = document.createElement('h3');
-    deckHead.textContent = t.settingsDeckHeading;
-    deckSection.append(deckHead);
-
-    const limitRow = document.createElement('div');
-    limitRow.className = 'study-limit-row';
-    const limitLabel = document.createElement('span');
-    limitLabel.className = 'candidate-note';
-    limitLabel.textContent = t.dailyLimitLabel;
-    const limitGroup = document.createElement('div');
-    limitGroup.className = 'study-limit-group';
-    for (const count of DAILY_LIMIT_OPTIONS) {
-      const btn = button(String(count), () => {
-        updateDeckPrefs({ dailyNewLimit: count });
-        showHome();
-        renderDailyList();
-      }, `study-limit-btn${prefs.dailyNewLimit === count ? ' is-active' : ''}`);
-      btn.setAttribute('aria-pressed', String(prefs.dailyNewLimit === count));
-      limitGroup.append(btn);
-    }
-    limitRow.append(limitLabel, limitGroup);
-    deckSection.append(limitRow);
-
-    if (!decksData) {
-      deckSection.append(paragraph(decksLoadError ? t.decksUnavailable : t.decksLoading, 'candidate-note'));
-    } else {
-      const grid = document.createElement('div');
-      grid.className = 'study-onboard-decks';
-      for (const deck of decksData.decks) {
-        const isCurrent = deck.id === prefs.activeBookId;
-        const prog = deckProgress(deck);
-        const cardBtn = document.createElement('button');
-        cardBtn.type = 'button';
-        cardBtn.className = `study-onboard-deck${isCurrent ? ' is-active' : ''}`;
-        cardBtn.setAttribute('aria-pressed', String(isCurrent));
-        const titleEl = document.createElement('strong');
-        titleEl.textContent = ui().lang === 'fr' ? (deck.titleFr || deck.title) : deck.title;
-        const metaEl = document.createElement('span');
-        metaEl.textContent = `${deck.id === 'curated-15' ? '15' : deck.id} · ${t.deckProgress(prog.done, prog.total)}`;
-        const pct = prog.total > 0 ? Math.round((prog.done / prog.total) * 100) : 0;
-        const bar = document.createElement('div');
-        bar.className = 'study-progress-bar';
-        const fill = document.createElement('div');
-        fill.className = 'study-progress-fill';
-        if (fill.style) fill.style.width = `${pct}%`;
-        bar.append(fill);
-        cardBtn.append(titleEl, metaEl, bar);
-        cardBtn.onclick = () => {
-          updateDeckPrefs({ activeBookId: deck.id, onboarded: true });
-          showHome();
-          renderDailyList();
-        };
-        grid.append(cardBtn);
-      }
-      deckSection.append(grid);
-    }
-
-    const actions = document.createElement('div');
-    actions.className = 'study-actions';
-    actions.append(button(t.onboardStartBtn, () => {
-      updateDeckPrefs({ onboarded: true });
-      dialog.close();
-      startDailySession();
-    }, 'primary-button'));
-    if (s.due > 0) {
-      actions.append(button(t.startReview(s.due), () => openReview(chooseNext())));
-    }
-    const mapBtn = button(overlay ? t.overlayHide : t.overlayShow, () => {
-      overlay = !overlay;
-      dialog.close();
-      home();
-      redraw();
-      onChange?.(stats());
-    });
-    mapBtn.setAttribute('aria-pressed', String(overlay));
-    actions.append(mapBtn);
-    deckSection.append(actions);
-    if (overlay) deckSection.append(paragraph(t.overlayNote, 'candidate-note'));
-
-    const lexiqueSection = buildLexiqueSection(t, s);
-
+  function buildTraceSection() {
     const traceSection = document.createElement('section');
     traceSection.className = 'study-settings-section';
     const traceHead = document.createElement('h3');
@@ -1129,15 +1035,71 @@ export function setupStudy({
     clearBtn.id = 'trace-clear-btn';
     traceControls.append(showLabel, lookupLabel, clearBtn, clearStatus);
     traceSection.append(traceHead, traceControls);
+    return traceSection;
+  }
 
+  function buildBackupDetails(t, options = {}) {
     const backupDetails = document.createElement('details');
     backupDetails.className = 'study-backup-details';
     if (options.backupOpen) backupDetails.open = true;
     const backupSummary = document.createElement('summary');
     backupSummary.textContent = t.settingsBackupSummary;
-    backupDetails.append(backupSummary, ...buildBackupElements(t));
+    backupDetails.append(
+      backupSummary,
+      ...buildBackupElements(t, options.backupOpen ? (options.statusText || '') : ''),
+    );
+    return backupDetails;
+  }
 
-    body.replaceChildren(deckSection, lexiqueSection, traceSection, backupDetails);
+  function showSettings(options = {}) {
+    mode = 'settings';
+    active = null;
+    if (options.statusText !== undefined) status.textContent = options.statusText;
+    const t = st();
+    const s = stats();
+    const prefs = refreshDeckPrefs();
+    if (!decksData && !decksLoadError) loadDecks();
+
+    const topBar = document.createElement('div');
+    topBar.className = 'study-actions';
+    topBar.append(button(t.settingsBackBtn, () => {
+      if (hasCanvasUi && activeSession) {
+        if (dialog.open) dialog.close();
+        renderActiveStudySession();
+      } else {
+        open();
+      }
+    }, 'primary-button'));
+    if (s.due > 0) {
+      topBar.append(button(t.startReview(s.due), () => openReview(chooseNext())));
+    }
+
+    body.replaceChildren(
+      topBar,
+      buildDeckSection(t, s, prefs, { showStartActions: false, onRefresh: () => showSettings() }),
+      buildPrefsSection(t),
+      buildLexiqueSection(t, s),
+      buildTraceSection(),
+      buildBackupDetails(t, options),
+    );
+  }
+
+  function showHome(options = {}) {
+    mode = 'home';
+    active = null;
+    if (options.statusText !== undefined) status.textContent = options.statusText;
+    const t = st();
+    const s = stats();
+    const prefs = refreshDeckPrefs();
+    if (!decksData && !decksLoadError) loadDecks();
+
+    body.replaceChildren(
+      buildDeckSection(t, s, prefs, { showStartActions: true, onRefresh: () => showHome() }),
+      buildPrefsSection(t),
+      buildLexiqueSection(t, s),
+      buildTraceSection(),
+      buildBackupDetails(t, options),
+    );
   }
 
   function loadDailyBatch(storage = globalThis.localStorage, date = new Date()) {
@@ -1177,9 +1139,9 @@ export function setupStudy({
   function isKeyDone(key) {
     if (!key) return false;
     if (traceStore?.getTrace?.(key)?.state === 'core') return true;
-    if (refreshDeckPrefs().activeBookId === 'curated-15') return false;
-    const mastery = store.get(key)?.mastery;
-    return mastery === 'known' || mastery === 'ignored';
+    const rec = store.get(key);
+    if (!rec) return false;
+    return rec.mastery === 'known' || rec.mastery === 'ignored' || Boolean(rec.card);
   }
 
   function buildDailyBatchEntries() {
@@ -1297,16 +1259,27 @@ export function setupStudy({
     const mainRow = document.createElement('div');
     mainRow.className = 'panel-daily-nav-row';
 
+    const isExploring = Boolean(dailySession.exploringNode && String(dailySession.exploringNode.id) !== String(currentItem.node.id));
     const stepWrap = document.createElement('div');
     stepWrap.className = 'panel-daily-step-wrap';
     const stepBadge = document.createElement('span');
     stepBadge.className = 'panel-daily-step';
     stepBadge.textContent = `${bookLabel} · ${stepText}`;
+    const stepLinks = document.createElement('span');
+    stepLinks.className = 'panel-daily-step-meta';
     const switchBtn = button(t.switchBookBtn || '换词书', () => {
       if (!dialog.open) dialog.showModal();
       showHome();
     }, 'study-link-btn panel-daily-switch');
-    stepWrap.append(stepBadge, switchBtn);
+    const exitBtn = button(t.exitDaily || '退出今日', () => {
+      clearDailySession();
+      dailyListState.open = false;
+      dailyListState.collapsed = false;
+      renderDailyList();
+      renderDailyNav();
+    }, 'study-link-btn panel-daily-exit');
+    stepLinks.append(switchBtn, exitBtn);
+    stepWrap.append(stepBadge, stepLinks);
 
     const controls = document.createElement('div');
     controls.className = 'panel-daily-actions';
@@ -1314,15 +1287,18 @@ export function setupStudy({
     const prevBtn = button(t.prevBtn || '← 上一个', goPrevDailyWord, 'word-action panel-daily-btn');
     const nextBtn = button(t.nextBtn || '下一个 →', goNextDailyWord, 'word-action panel-daily-btn');
     const markBtn = button(
-      currentItem.done ? (t.alreadyLearned || t.alreadyDone) : (t.markLearned || t.markDone),
+      currentItem.done ? (t.alreadyDone || t.alreadyLearned) : (t.markLearned || t.markDone),
       markCurrentDailyWordDone,
       `primary-button panel-daily-done-btn${currentItem.done ? ' is-done' : ''}`,
     );
+    prevBtn.disabled = isExploring;
+    nextBtn.disabled = isExploring;
+    markBtn.disabled = Boolean(currentItem.done || isExploring);
     controls.append(prevBtn, nextBtn, markBtn);
     mainRow.append(stepWrap, controls);
 
     const nodesToShow = [mainRow];
-    if (dailySession.exploringNode && String(dailySession.exploringNode.id) !== String(currentItem.node.id)) {
+    if (isExploring) {
       const returnBtn = document.createElement('button');
       returnBtn.type = 'button';
       returnBtn.className = 'panel-daily-return-bar';
@@ -1367,6 +1343,7 @@ export function setupStudy({
   }
 
   function markCurrentDailyWordDone() {
+    if (dailySession?.exploringNode && String(dailySession.exploringNode.id) !== String(dailySession.targetId)) return;
     const { items } = buildDailyBatchEntries();
     const target = (dailySession?.targetKey && items.find((it) => it.key === dailySession.targetKey))
       || resolveSelectedDailyItem(items);
@@ -1398,6 +1375,7 @@ export function setupStudy({
   }
 
   function goPrevDailyWord() {
+    if (dailySession?.exploringNode && String(dailySession.exploringNode.id) !== String(dailySession.targetId)) return;
     const { items } = buildDailyBatchEntries();
     if (!items.length) return;
     const current = (dailySession?.targetKey && items.find((it) => it.key === dailySession.targetKey))
@@ -1409,6 +1387,7 @@ export function setupStudy({
   }
 
   function goNextDailyWord() {
+    if (dailySession?.exploringNode && String(dailySession.exploringNode.id) !== String(dailySession.targetId)) return;
     const { items } = buildDailyBatchEntries();
     if (!items.length) return;
     const current = (dailySession?.targetKey && items.find((it) => it.key === dailySession.targetKey))
@@ -1466,7 +1445,17 @@ export function setupStudy({
       await loadDecks();
     }
     const { items } = buildDailyBatchEntries();
-    const firstTarget = items.find((it) => !it.done) || items[0] || null;
+    let persisted = null;
+    if (!dailySession) {
+      try { persisted = JSON.parse(globalThis.localStorage?.getItem(DAILY_SESSION_KEY) || 'null'); } catch (_) {}
+    }
+    const resumeKey = (dailySession?.active && dailySession.targetKey)
+      || (persisted?.active && persisted.targetKey)
+      || null;
+    const savedTarget = resumeKey
+      ? items.find((it) => it.key === resumeKey) || null
+      : null;
+    const firstTarget = savedTarget || items.find((it) => !it.done) || items[0] || null;
     dailyListState.open = true;
     dailyListState.collapsed = true;
     if (firstTarget) {
@@ -1621,6 +1610,14 @@ export function setupStudy({
         });
         return;
       }
+      if (!next && dailySession?.active) {
+        endCanvasStudy();
+        const targetId = dailySession.exploringNode ? dailySession.exploringNode.id : dailySession.targetId;
+        if (targetId) go(targetId);
+        renderDailyList();
+        renderDailyNav();
+        return;
+      }
       endCanvasStudy();
       if (!dialog.open) dialog.showModal();
       const s = stats();
@@ -1687,9 +1684,9 @@ export function setupStudy({
       prog.textContent = session.progressText;
       pct = session.progressTotal > 0 ? Math.min(100, Math.round((session.progressCur / session.progressTotal) * 100)) : 0;
     } else {
-      prog.textContent = t.reviewRemaining(dueCount);
+      prog.textContent = dueCount === 0 ? (t.singleCardReview || '单卡练习') : t.reviewRemaining(dueCount);
       const total = Math.max(dueCount, session.reviewTotal || dueCount || 1);
-      pct = Math.min(100, Math.max(8, Math.round(((total - dueCount + 1) / total) * 100)));
+      pct = dueCount === 0 ? 100 : Math.min(100, Math.max(8, Math.round(((total - dueCount + 1) / total) * 100)));
     }
     const bar = document.createElement('div');
     bar.className = 'study-hud-bar';
@@ -1834,6 +1831,7 @@ export function setupStudy({
       }
 
       promptEl.replaceChildren(hintLine, sentenceLine, inputRow, accentBar, speakFeedback);
+      clozeInput.focus?.();
       return;
     }
 
@@ -2450,7 +2448,17 @@ export function setupStudy({
     }
   }
 
-  function buildBackupElements(t) {
+  function buildBackupElements(t, initialStatus = '') {
+    const backupStatus = paragraph(initialStatus, 'candidate-note speech-status');
+    backupStatus.setAttribute('role', 'status');
+    const gistStatus = paragraph('', 'candidate-note speech-status');
+    gistStatus.setAttribute('role', 'status');
+    const setBackupStatus = (msg, area = 'backup') => {
+      status.textContent = msg;
+      if (area === 'gist') gistStatus.textContent = msg;
+      else backupStatus.textContent = msg;
+    };
+
     const file = document.createElement('input');
     file.type='file'; file.accept='.json,application/json';
     file.className = 'sr-only-file';
@@ -2485,10 +2493,10 @@ export function setupStudy({
         if (file.files[0] !== selectedFile || (mode !== 'backup' && mode !== 'settings' && mode !== 'home')) return;
         const preview = store.prepareBackup(json);
         pendingJson = json;
-        status.textContent = tNow.backupValid(preview.records.size, preview.personal.nodes.length, preview.personal.edges.length);
+        setBackupStatus(tNow.backupValid(preview.records.size, preview.personal.nodes.length, preview.personal.edges.length));
         mergeBtn.disabled = false;
         restore.disabled = false;
-      } catch (_) { status.textContent = tNow.backupInvalid; }
+      } catch (_) { setBackupStatus(tNow.backupInvalid); }
     };
     mergeBtn.onclick = ()=>{
       const tNow = st();
@@ -2504,14 +2512,14 @@ export function setupStudy({
         const msg = tNow.backupMerged(res);
         if (mode === 'settings') showSettings({ backupOpen: true, statusText: msg });
         else if (mode === 'home') showHome({ backupOpen: true, statusText: msg });
-        else status.textContent = msg;
-      } catch (_) { status.textContent = tNow.backupMergeErr; }
+        else setBackupStatus(msg);
+      } catch (_) { setBackupStatus(tNow.backupMergeErr); }
     };
     restore.onclick = ()=>{
       const tNow = st();
       if (!pendingJson) return;
       if (!archived) {
-        status.textContent = tNow.backupNeedExport;
+        setBackupStatus(tNow.backupNeedExport);
         return;
       }
       try {
@@ -2526,8 +2534,8 @@ export function setupStudy({
         const msg = tNow.backupRestored;
         if (mode === 'settings') showSettings({ backupOpen: true, statusText: msg });
         else if (mode === 'home') showHome({ backupOpen: true, statusText: msg });
-        else status.textContent = msg;
-      } catch (_) { status.textContent = tNow.backupRestoreErr; }
+        else setBackupStatus(msg);
+      } catch (_) { setBackupStatus(tNow.backupRestoreErr); }
     };
     const download = button(t.backupExportBtn,()=>{
       const tNow = st();
@@ -2538,8 +2546,8 @@ export function setupStudy({
         anchor.click();
         setTimeout(()=>URL.revokeObjectURL(href),3000);
         archived = true;
-        status.textContent = tNow.backupExported;
-      } catch (_) { status.textContent = tNow.backupExportErr; }
+        setBackupStatus(tNow.backupExported);
+      } catch (_) { setBackupStatus(tNow.backupExportErr); }
     }, 'primary-button');
     const actions = document.createElement('div');
     actions.className = 'study-actions';
@@ -2638,18 +2646,18 @@ export function setupStudy({
       gistClearBtn.disabled = busy;
     };
     const handleGistError = (err, tNow) => {
-      if (err?.status === 401 || err?.status === 403) status.textContent = tNow.gistAuthErr;
-      else if (err?.status === 404) status.textContent = tNow.gistNotFoundErr;
-      else status.textContent = tNow.gistErr;
+      if (err?.status === 401 || err?.status === 403) setBackupStatus(tNow.gistAuthErr, 'gist');
+      else if (err?.status === 404) setBackupStatus(tNow.gistNotFoundErr, 'gist');
+      else setBackupStatus(tNow.gistErr, 'gist');
     };
 
     gistSyncBtn.onclick = async () => {
       const tNow = st();
       const token = tokenInput.value.trim();
       const gistId = idInput.value.trim();
-      if (!token) { status.textContent = tNow.gistNeedToken; tokenInput.focus(); return; }
+      if (!token) { setBackupStatus(tNow.gistNeedToken, 'gist'); tokenInput.focus(); return; }
       setGistBusy(true);
-      status.textContent = tNow.gistSyncing;
+      setBackupStatus(tNow.gistSyncing, 'gist');
       try {
         const res = await pushGistSync({ token, gistId, store });
         idInput.value = res.gistId;
@@ -2657,7 +2665,7 @@ export function setupStudy({
         lastSyncedEl.textContent = tNow.gistLastSynced(formatDate(res.syncedAt));
         lastSyncedEl.classList.remove('hidden');
         if (res.merged) { restorePersonal(); sync(); }
-        status.textContent = res.created ? tNow.gistCreated(res.gistId) : tNow.gistSynced(res.merged);
+        setBackupStatus(res.created ? tNow.gistCreated(res.gistId) : tNow.gistSynced(res.merged), 'gist');
       } catch (err) {
         handleGistError(err, tNow);
       } finally {
@@ -2669,10 +2677,10 @@ export function setupStudy({
       const tNow = st();
       const token = tokenInput.value.trim();
       const gistId = idInput.value.trim();
-      if (!token) { status.textContent = tNow.gistNeedToken; tokenInput.focus(); return; }
-      if (!gistId) { status.textContent = tNow.gistNeedId; idInput.focus(); return; }
+      if (!token) { setBackupStatus(tNow.gistNeedToken, 'gist'); tokenInput.focus(); return; }
+      if (!gistId) { setBackupStatus(tNow.gistNeedId, 'gist'); idInput.focus(); return; }
       setGistBusy(true);
-      status.textContent = tNow.gistSyncing;
+      setBackupStatus(tNow.gistSyncing, 'gist');
       try {
         const res = await pullGistSync({ token, gistId, store });
         persistGistConfig(token, res.gistId, res.syncedAt);
@@ -2680,7 +2688,7 @@ export function setupStudy({
         lastSyncedEl.classList.remove('hidden');
         restorePersonal();
         sync();
-        status.textContent = tNow.gistPulled(res.merged);
+        setBackupStatus(tNow.gistPulled(res.merged), 'gist');
       } catch (err) {
         handleGistError(err, tNow);
       } finally {
@@ -2699,14 +2707,15 @@ export function setupStudy({
       idInput.value = '';
       lastSyncedEl.textContent = '';
       lastSyncedEl.classList.add('hidden');
-      status.textContent = st().gistCleared;
+      setBackupStatus(st().gistCleared, 'gist');
     };
 
-    gistBox.append(gistTitle, gistIntro, fields, sessionOnlyLabel, sessionOnlyNote, lastSyncedEl, gistActions);
+    gistBox.append(gistTitle, gistIntro, fields, sessionOnlyLabel, sessionOnlyNote, lastSyncedEl, gistStatus, gistActions);
 
     return [
       paragraph(t.backupIntro),
       picker,
+      backupStatus,
       actions,
       gistBox,
     ];
@@ -2725,7 +2734,7 @@ export function setupStudy({
   document.addEventListener?.('keydown', (event) => {
     if (dialog.open || !activeSession || activeSession.type !== 'review' || activeSession.exploringNode) return;
     if (event.target?.tagName === 'INPUT' || event.target?.tagName === 'TEXTAREA' || event.target?.tagName === 'SELECT') return;
-    if (!activeSession.revealed && activeSession.practiceMode === 'recall' && event.key === ' ') {
+    if (!activeSession.revealed && activeSession.practiceMode === 'recall' && (event.key === ' ' || event.key === 'Enter')) {
       if (event.target?.tagName === 'BUTTON') return;
       event.preventDefault();
       revealCanvasReview(activeSession);
@@ -2772,12 +2781,9 @@ export function setupStudy({
     },
     onFocusNodeChange(focusedNode, options = {}) {
       if (!focusedNode) {
-        if (dailySession?.active) {
-          clearDailySession();
-          dailyListState.open = false;
-          dailyListState.collapsed = false;
-          renderDailyList();
-          renderDailyNav();
+        if (dailyNavEl) {
+          dailyNavEl.classList.add('hidden');
+          dailyNavEl.replaceChildren();
         }
       } else {
         if (dailyListState.open) {

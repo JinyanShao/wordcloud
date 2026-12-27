@@ -34,7 +34,7 @@ export const lexicalLabels = {
   },
 };
 
-export function lexicalCopy(lang) { return lexicalLabels[lang] || lexicalLabels.zh; }
+export function lexicalCopy(lang) { return lexicalLabels[lang] || lexicalLabels.fr; }
 
 const WORD = /^[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*$/u;
 const normalize = s => String(s).normalize('NFC').toLocaleLowerCase('fr').replace(/[’ʼ]/g, "'");

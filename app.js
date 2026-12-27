@@ -1,4 +1,4 @@
-import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./learning/lexical-policy.mjs?v=lexical-1";
+import { lexicalCopy, lexemeKey, listSourceSenses, previewMeaning } from "./learning/lexical-policy.mjs?v=fr-default-1";
 import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
 
 (() => {
@@ -11,7 +11,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   const coreRelationsPromise = fetch("learning/core-relations.json?v=lexical-1")
     .then((res) => (res.ok ? res.json() : null))
     .catch(() => null);
-  const i18nPromise = import("./learning/i18n.mjs?v=panel-display-2").catch(() => null);
+  const i18nPromise = import("./learning/i18n.mjs?v=fr-default-1").catch(() => null);
   const glossOverridesPromise = fetch("learning/gloss-overrides.json?v=lexical-1")
     .then((res) => (res.ok ? res.json() : null))
     .catch(() => null);
@@ -50,6 +50,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   const PANEL_FONT_MAX = 1.5;
   const PANEL_FONT_STEP = 0.05;
   const PANEL_BLOCK_KEYS = ["study", "family", "gloss", "learner", "senses", "forms", "sourced", "more"];
+  const PANEL_TOGGLE_KEYS = PANEL_BLOCK_KEYS.filter((k) => k !== "study");
   const panelDisplayToggle = $("#panel-display-toggle");
   const panelDisplayPopover = $("#panel-display-popover");
 
@@ -65,7 +66,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       const raw = JSON.parse(localStorage.getItem(PANEL_DISPLAY_KEY) || "null");
       if (!raw || typeof raw !== "object") return { fontScale: 1, hidden: [] };
       const fontScale = clampPanelFontScale(raw.fontScale ?? 1);
-      const validSet = new Set(PANEL_BLOCK_KEYS);
+      const validSet = new Set(PANEL_TOGGLE_KEYS);
       const hidden = Array.isArray(raw.hidden)
         ? [...new Set(raw.hidden.filter((key) => typeof key === "string" && validSet.has(key)))]
         : [];
@@ -111,12 +112,10 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     const fontLabel = tr("panelFontSizeLabel", "字号大小");
     const decLabel = tr("panelFontDecrease", "减小字号");
     const incLabel = tr("panelFontIncrease", "增大字号");
-    const resetLabel = tr("panelFontReset", "默认");
+    const resetLabel = uiLang === "fr" ? "Réinitialiser" : "恢复默认";
     const sectionsLabel = tr("panelSectionsLabel", "显示内容（取消勾选可隐藏）");
     const showAllLabel = tr("panelShowAll", "全部显示");
-    const saveLabel = tr("panelDisplaySave", "保存");
     const defaultLabels = {
-      study: "学习操作栏",
       family: "其他词性 / 词族",
       gloss: "中文释义",
       learner: "学习提示与例句",
@@ -130,11 +129,12 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     const pct = Math.round(panelDisplayState.fontScale * 100);
     const atMin = panelDisplayState.fontScale <= PANEL_FONT_MIN + 0.001;
     const atMax = panelDisplayState.fontScale >= PANEL_FONT_MAX - 0.001;
+    const isCustomized = panelDisplayState.fontScale !== 1 || panelDisplayState.hidden.length > 0;
 
     panelDisplayPopover.innerHTML = `
       <div class="panel-display-head">
         <strong>${escapeHtml(title)}</strong>
-        ${panelDisplayState.fontScale !== 1 ? `<button class="panel-display-reset" type="button" data-font-reset>${escapeHtml(resetLabel)}</button>` : ""}
+        ${isCustomized ? `<button class="panel-display-reset" type="button" data-font-reset>${escapeHtml(resetLabel)}</button>` : ""}
       </div>
       <div class="panel-display-font-row">
         <span class="panel-display-label">${escapeHtml(fontLabel)}</span>
@@ -151,16 +151,13 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
           ${panelDisplayState.hidden.length ? `<button class="panel-display-reset" type="button" data-show-all>${escapeHtml(showAllLabel)}</button>` : ""}
         </div>
         <div class="panel-display-checks">
-          ${PANEL_BLOCK_KEYS.map((key) => `
+          ${PANEL_TOGGLE_KEYS.map((key) => `
             <label class="panel-display-check">
               <input type="checkbox" data-panel-vis="${escapeHtml(key)}"${hiddenSet.has(key) ? "" : " checked"}>
               <span>${escapeHtml(labels[key] || defaultLabels[key] || key)}</span>
             </label>
           `).join("")}
         </div>
-      </div>
-      <div class="panel-display-actions">
-        <button class="primary-button panel-display-save" type="button" data-display-save>${escapeHtml(saveLabel)}</button>
       </div>
     `;
 
@@ -190,6 +187,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     });
     panelDisplayPopover.querySelector("[data-font-reset]")?.addEventListener("click", () => {
       panelDisplayState.fontScale = 1;
+      panelDisplayState.hidden = [];
       applyPanelDisplaySettings();
       savePanelDisplayState();
       renderPanelDisplayPopover();
@@ -206,16 +204,11 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
         const nextHidden = new Set(panelDisplayState.hidden);
         if (checkbox.checked) nextHidden.delete(key);
         else nextHidden.add(key);
-        panelDisplayState.hidden = PANEL_BLOCK_KEYS.filter((k) => nextHidden.has(k));
+        panelDisplayState.hidden = PANEL_TOGGLE_KEYS.filter((k) => nextHidden.has(k));
         applyPanelDisplaySettings();
         savePanelDisplayState();
         renderPanelDisplayPopover();
       });
-    });
-    panelDisplayPopover.querySelector("[data-display-save]")?.addEventListener("click", () => {
-      applyPanelDisplaySettings();
-      savePanelDisplayState();
-      closePanelDisplayPopover();
     });
   }
 
@@ -224,6 +217,10 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     if (!panelDisplayPopover) return;
     const willOpen = panelDisplayPopover.classList.contains("hidden");
     if (willOpen) {
+      if (isMobileLayout() && (sheetMode === "peek" || (window.innerHeight < 820 && sheetMode === "half"))) {
+        setSheetMode("expanded");
+      }
+      if (panel.scrollTop > 20) panel.scrollTop = 0;
       renderPanelDisplayPopover();
       panelDisplayPopover.classList.remove("hidden");
       panelDisplayToggle.setAttribute("aria-expanded", "true");
@@ -275,9 +272,23 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   const tooltip = $("#tooltip");
   const search = $("#search");
   const searchResults = $("#search-results");
+  function setActiveSearchOption(button) {
+    searchResults.querySelectorAll(".search-result.active").forEach((el) => {
+      el.classList.remove("active");
+      el.removeAttribute("aria-selected");
+    });
+    if (button && button.id) {
+      button.classList.add("active");
+      button.setAttribute("aria-selected", "true");
+      search?.setAttribute("aria-activedescendant", button.id);
+    } else {
+      search?.removeAttribute("aria-activedescendant");
+    }
+  }
   function setSearchResultsOpen(open) {
     searchResults.classList.toggle("hidden", !open);
     search?.setAttribute("aria-expanded", String(open));
+    if (!open) setActiveSearchOption(null);
   }
   const focusBar = $("#focus-bar");
   const trailEl = $("#trail");
@@ -289,8 +300,8 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   const CANVAS_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   const CANVAS_PIXEL_BUDGET = { mobile: 3600000, desktop: 9000000 };
 
-  const SIGNALS = [[1, "释义接近"], [2, "来源确认的派生"], [4, "拼写相似"], [8, "读音相似"], [16, "项目审校关系"], [32, "连通骨架"], [64, "Lexique 词形候选"]];
-  const RELATION_NAMES = { syn: "近义", compare: "对比", fam: "派生", drift: "语义漂移", trap: "易混", ant: "反义", cause: "因果" };
+  const SIGNALS = [[1, "Proximité sémantique"], [2, "Dérivation sourcée"], [4, "Proximité graphique"], [8, "Proximité phonétique"], [16, "Relation vérifiée"], [32, "Squelette de carte"], [64, "Piste morphologique Lexique"]];
+  const RELATION_NAMES = { syn: "Synonyme", compare: "Nuance", fam: "Dérivation", drift: "Glissement", trap: "Confusion", ant: "Antonyme", cause: "Cause" };
   const RELATION_ORDER = ["fam", "syn", "ant", "compare", "drift", "cause", "trap", "personal"];
   const FOCUS_LIMITS = { syn: 5, ant: 4, compare: 3, drift: 3, cause: 3, trap: 3, fam: 6, personal: 3 };
   const RELATION_STYLE = {
@@ -334,19 +345,19 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     officialBySpelling.get(key).push(node);
   }
   const familyWords = {
-    lent: ["形容词 · 阳性", "描述人或事物是慢的。", "Le bus est lent.", "公交车很慢。"],
-    lente: ["形容词 · 阴性", "lent 加 -e 变为 lente，配合阴性名词；这是同一个形容词的变化。", "La voiture est lente.", "这辆车很慢。"],
-    lentement: ["副词", "在阴性形式 lente 后加 -ment，描述动作进行得怎样。", "Le bus avance lentement.", "公交车缓慢地前进。"],
-    lenteur: ["名词 · 阴性（la lenteur）", "lent 加 -eur，把“慢”作为一种性质来谈论。这里的 -eur 不表示做事的人。", "La lenteur du bus me surprend.", "公交车的缓慢让我惊讶。"],
+    lent: ["Adjectif · masculin", "Qualifie une personne ou une chose qui se déplace ou agit sans rapidité.", "Le bus est lent.", ""],
+    lente: ["Adjectif · féminin", "Forme féminine de lent (+e), accordée avec un nom féminin ; c’est le même adjectif.", "La voiture est lente.", ""],
+    lentement: ["Adverbe", "Formé sur le féminin lente + -ment pour préciser la manière dont l’action se déroule.", "Le bus avance lentement.", ""],
+    lenteur: ["Nom · féminin (la lenteur)", "Formé de lent + -eur pour nommer la qualité elle-même (et non l’agent).", "La lenteur du bus me surprend.", ""],
   };
   const familyPosShort = { lent: "ADJ", lente: "ADJ", lentement: "ADV", lenteur: "NOM" };
   const familyNodes = Object.entries(familyWords).map(([word, detail]) => ({
-    id: `family-${word}`, word, pos: familyPosShort[word] || "ADJ", gloss: detail[1], status: "sample", level: "词族",
+    id: `family-${word}`, word, pos: familyPosShort[word] || "ADJ", gloss: detail[1], status: "sample", level: "Famille",
     x: 0, y: 0, homeX: 0, homeY: 0, drawX: 0, drawY: 0, targetX: 0, targetY: 0,
     size: 3.4, alpha: 0, targetAlpha: 0, focusRole: "background", personal: false,
   }));
   const familyEdges = [
-    ["lent", "lente", "阴性 +e"], ["lente", "lentement", "+ment · 副词"], ["lent", "lenteur", "+eur · 名词"],
+    ["lent", "lente", "féminin +e"], ["lente", "lentement", "+ment · adv."], ["lent", "lenteur", "+eur · nom"],
   ];
   const nodeById = new Map(officialNodes.map((node) => [node.id, node]));
   const baseLinks = GRAPH_LINKS.map((row) => ({ a: String(row[0]), b: String(row[1]), mask: row[2], weight: row[3] }));
@@ -447,7 +458,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     }
   }
   coreRelationsPromise.then((data) => mergeCoreRelations(data));
-  let uiLang = "zh";
+  let uiLang = "fr";
   let i18nMod = null;
   let uiMsg = null;
   let sheetMode = "half";
@@ -502,7 +513,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     try {
       const url = new URL(window.location.href);
       if (lang !== undefined) {
-        if (lang && lang !== "zh") url.searchParams.set("lang", lang);
+        if (lang && lang !== "fr") url.searchParams.set("lang", lang);
         else url.searchParams.delete("lang");
       }
       if (word !== undefined) {
@@ -568,6 +579,9 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     setAttr("#map-filter", "title", uiMsg.mapFilterAria);
     setText("#map-filter", uiMsg.mapFilterLabel);
     setAttr("#add-open", "aria-label", uiMsg.addOpenAria);
+    setAttr("#add-open", "title", uiMsg.addOpenAria);
+    setAttr("#panel-resizer", "aria-label", uiLang === "fr" ? "Redimensionner le panneau de détails" : "调整详情面板宽度");
+    setAttr("#panel-resizer", "title", uiLang === "fr" ? "Glisser pour ajuster la largeur (double-clic pour réinitialiser)" : "拖动调整宽度（双击恢复默认）");
     setAttr("#panel-close", "aria-label", uiMsg.panelCloseAria);
     setAttr("#panel-display-toggle", "aria-label", uiMsg.panelDisplayAria);
     setAttr("#panel-display-toggle", "title", uiMsg.panelDisplayTitle);
@@ -595,13 +609,19 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     });
     setText("#legend-toggle", uiMsg.legendToggle);
     setText("#notice-open", uiMsg.legendNoticeBtn);
-    const legendSpans = document.querySelectorAll("#legend-body > p > span");
+    const legendSpans = document.querySelectorAll("#legend-body > p:not([data-legend-form-row]) > span");
     if (legendSpans.length >= 5) {
       legendSpans[0].innerHTML = `${escapeHtml(uiMsg.legendRadial)}<br><small>${escapeHtml(uiMsg.legendRadialSub)}</small>`;
       legendSpans[1].innerHTML = `${escapeHtml(uiMsg.legendLayout)}<br><small>${escapeHtml(uiMsg.legendLayoutSub)}</small>`;
       legendSpans[2].textContent = uiMsg.legendOfficial;
       legendSpans[3].textContent = uiMsg.legendPersonal;
       legendSpans[4].innerHTML = `${escapeHtml(uiMsg.legendStudy)}<br><small>${escapeHtml(uiMsg.legendStudySub)}</small>`;
+    }
+    const formLegendSpan = document.querySelector("[data-legend-form-row] span");
+    if (formLegendSpan) {
+      const formLabel = tr("edgeFormChip", uiLang === "fr" ? "Forme ?" : "形近");
+      const formSub = uiLang === "fr" ? "Candidat automatique en pointillé" : "细虚线自动候选，非已确认关系";
+      formLegendSpan.innerHTML = `${escapeHtml(formLabel)}<br><small>${escapeHtml(formSub)}</small>`;
     }
     setText("[data-legend-trace-key]", uiMsg.legendTraceKey);
     const flKeys = ["syn", "fam", "compare", "drift", "trap", "ant", "cause"];
@@ -750,7 +770,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   // Only source-labelled morphology contributes to the learning family index.
   const sourcedFamilyEdges = officialEdges.filter(e => e.relation === "fam" && e.review === "sourced" && e.dimension === "derivational_morphology");
   const familyAdj = new Map(), familyGroups = new Map();
-  const posNames = { VER: "动词", NOM: "名词", ADJ: "形容词", ADV: "副词" };
+  const posNames = { VER: "Verbe", NOM: "Nom", ADJ: "Adjectif", ADV: "Adverbe" };
   function orientedPair(edge) {
     const ids = edge.direction.split("->");
     return ids.length === 2 && ids.includes(edge.a) && ids.includes(edge.b) ? ids : null;
@@ -797,7 +817,8 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       const insightNote = insight ? (uiLang === "fr" ? insight.note_fr : insight.note_zh) : "";
       const noteHtml = insightNote && (uiLang === "zh" || !hasCjkText(insightNote)) ? `<p class="family-insight-note">${escapeHtml(insightNote)}</p>` : "";
       const speakTitle = tr("speakClickTitle", "点击听发音");
-      return `<div class="family-row-item"><button class="relation-item official" style="--relation-color:#3477b8" data-node="${escapeHtml(other.id)}"><strong>${escapeHtml(other.word)}</strong><em>${escapeHtml(posNames[other.pos] || other.pos)}</em><small>${escapeHtml(direct.has(other.id) ? morphologyCaption(direct.get(other.id)) : tr("familyIndirect", "经其他成员相连 · 同词族"))}</small>${alignHtml}${glossPreview(other)}${noteHtml}</button><button class="family-spk-btn" type="button" lang="fr" data-speak-text="${escapeHtml(other.word)}" title="${escapeHtml(speakTitle)}" aria-label="${escapeHtml(other.word)}">▷</button></div>`;
+      const speakWordAria = uiLang === "fr" ? `Écouter : ${other.word}` : `听发音：${other.word}`;
+      return `<div class="family-row-item"><button class="relation-item official" style="--relation-color:#3477b8" data-node="${escapeHtml(other.id)}"><strong>${escapeHtml(other.word)}</strong><em>${escapeHtml(posNames[other.pos] || other.pos)}</em><small>${escapeHtml(direct.has(other.id) ? morphologyCaption(direct.get(other.id)) : tr("familyIndirect", "经其他成员相连 · 同词族"))}</small>${alignHtml}${glossPreview(other)}${noteHtml}</button><button class="family-spk-btn" type="button" lang="fr" data-speak-text="${escapeHtml(other.word)}" title="${escapeHtml(speakTitle)}" aria-label="${escapeHtml(speakWordAria)}">▷</button></div>`;
     }).join("");
     const blockedPatternWords = new Set(["con", "connerie", "merde", "putain", "salaud", "cul"]);
     if (!learnerContentData) {
@@ -1901,8 +1922,16 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     applyRootGalaxyTargets();
     if (!selected) updateStats();
     if (options.draw !== false) {
-      if (selected) fitHome();
-      else animateView(mapFilter === "all" ? homeView : computeFilteredView(mapFilter), 420);
+      if (selected) {
+        const selectedNode = nodeById.get(selected);
+        if (selectedNode && (mapFilter === "all" || matchesMapFilter(selectedNode))) {
+          requestDraw();
+        } else {
+          fitHome();
+        }
+      } else {
+        animateView(mapFilter === "all" ? homeView : computeFilteredView(mapFilter), 420);
+      }
     }
   }
 
@@ -2484,12 +2513,15 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     </details>`;
   }
 
+  function speakLabelFor(text) {
+    return uiLang === "fr" ? `Écouter : ${text}` : `听发音：${text}`;
+  }
+
   function renderSenseExamples(sense) {
     const examples = Array.isArray(sense.examples) ? sense.examples.filter(Boolean).slice(0, 3) : [];
     if (!examples.length) return "";
     const sum = uiMsg?.panelSenseExamples ? uiMsg.panelSenseExamples(examples.length) : `Wiktionnaire 例句 · ${examples.length}`;
-    const speakAria = tr("speakExampleAria", "朗读例句");
-    return `<details class="sense-usage"><summary>${escapeHtml(sum)}</summary>${examples.map((ex) => `<p lang="fr"><q>${escapeHtml(ex)}</q><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="${escapeHtml(speakAria)}">▷</button></p>`).join("")}</details>`;
+    return `<details class="sense-usage"><summary>${escapeHtml(sum)}</summary>${examples.map((ex) => `<p lang="fr"><q>${escapeHtml(ex)}</q><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(ex)}" aria-label="${escapeHtml(speakLabelFor(ex))}">▷</button></p>`).join("")}</details>`;
   }
 
   const SENSE_ARCHAIC_TAG_RE = /^(?:vieilli|désuet|archaïque|rare|très rare|plus rare|peu usité)(?:\b|\s+ou\s+)/i;
@@ -2549,25 +2581,24 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     </section>`;
   }
 
-  function renderLearnerSense(node) {
+  function renderLearnerSense(node, options = {}) {
     const record = learnerSenseByLexeme.get(String(node.id));
     if (!record) return "";
-    const speakAria = tr("speakExampleAria", "朗读例句");
     if (uiLang !== "zh") {
       if (!record.example_fr && !record.usage_note_fr) return "";
       const senseRef = `${record.entry_rank > 1 ? `${record.entry_rank}.` : ""}${escapeHtml(record.sense_number)}`;
       return `<section class="panel-section learner-sense-section" data-panel-block="learner">
         <h2>Note d’usage · sens ${senseRef}</h2>
-        ${record.example_fr ? `<p class="learner-example"><span>Exemple en contexte</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button></span></p>` : ""}
+        ${record.example_fr ? `<p class="learner-example"><span>Exemple en contexte</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakLabelFor(record.example_fr))}">▷</button></span></p>` : ""}
         ${record.usage_note_fr ? `<p class="word-note">${escapeHtml(record.usage_note_fr)}</p>` : ""}
       </section>`;
     }
     return `<section class="panel-section learner-sense-section" data-panel-block="learner">
       <h2>学习提示 · 对应法语义项 ${record.entry_rank > 1 ? `${record.entry_rank}.` : ''}${escapeHtml(record.sense_number)}${record.content_status === 'reviewed' ? ' · 已审核' : ''}</h2>
       <p class="learner-gloss"><span>中文提示</span>${escapeHtml(record.gloss_zh_short)}</p>
-      <p class="learner-example"><span>例句 · ${record.example_source_type === "ai_generated" ? "AI 辅助" : "学习示例"}</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakAria)}">▷</button></span><small>${escapeHtml(record.example_zh)}</small></p>
+      <p class="learner-example"><span>例句 · ${record.example_source_type === "ai_generated" ? "AI 辅助" : "学习示例"}</span><span lang="fr">${escapeHtml(record.example_fr)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(record.example_fr)}" aria-label="${escapeHtml(speakLabelFor(record.example_fr))}">▷</button></span><small>${escapeHtml(record.example_zh)}</small></p>
       ${record.usage_note_zh ? `<p class="word-note">${escapeHtml(record.usage_note_zh)}</p>` : ""}
-      <p class="learner-boundary">法语义项保留为来源事实；中文提示与例句是学习辅助。</p>
+      ${options.omitBoundary ? "" : `<p class="learner-boundary">法语义项保留为来源事实；中文提示与例句是学习辅助。</p>`}
     </section>`;
   }
 
@@ -2583,9 +2614,17 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     }
     return speechPromise;
   }
-  const activeSpeech = { stop: () => speechApi?.stop() };
+  function clearPlayingState() {
+    document.querySelectorAll(".is-playing").forEach((el) => el.classList.remove("is-playing"));
+  }
+  const activeSpeech = { stop: () => { clearPlayingState(); speechApi?.stop(); } };
   function speakText(text, button, feedback) {
-    getSpeaker().then((speaker) => speaker.speak(text, button, feedback)).catch(() => {
+    clearPlayingState();
+    button?.classList.add("is-playing");
+    getSpeaker().then((speaker) => speaker.speak(text, button, feedback)).then(() => {
+      button?.classList.remove("is-playing");
+    }).catch(() => {
+      button?.classList.remove("is-playing");
       if (feedback) feedback.textContent = tr("speakLoadErr", "发音模块加载失败，请刷新页面重试。");
     });
   }
@@ -2688,7 +2727,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
             ${curated.senses.map((s) => `
               <div class="curated-sense-item">
                 ${isZh && s.zh ? `<div class="curated-sense-zh">${escapeHtml(s.zh)}</div>` : ""}
-                ${s.fr ? `<div class="curated-sense-ex"><span lang="fr">${escapeHtml(s.fr)}</span><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(s.fr)}" aria-label="${escapeHtml(speakAria)}">▷</button></div>` : ""}
+                ${s.fr ? `<div class="curated-sense-ex"><span lang="fr">${escapeHtml(s.fr)}</span><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(s.fr)}" aria-label="${escapeHtml(speakLabelFor(s.fr))}">▷</button></div>` : ""}
                 ${isZh && s.exZh ? `<div class="curated-sense-exzh">${escapeHtml(s.exZh)}</div>` : ""}
               </div>
             `).join("")}
@@ -2724,7 +2763,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
                   <strong lang="fr">${escapeHtml(c.fr)}</strong>
                   ${isZh && c.zh ? `<span>${escapeHtml(c.zh)}</span>` : ""}
                 </div>
-                ${c.ex ? `<div class="curated-sense-ex"><span lang="fr">${escapeHtml(c.ex)}</span><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(c.ex)}" aria-label="${escapeHtml(speakAria)}">▷</button></div>` : ""}
+                ${c.ex ? `<div class="curated-sense-ex"><span lang="fr">${escapeHtml(c.ex)}</span><button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(c.ex)}" aria-label="${escapeHtml(speakLabelFor(c.ex))}">▷</button></div>` : ""}
               </div>
             `).join("")}
           </div>
@@ -2736,7 +2775,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       sections.push(`
         <section class="panel-section curated-card curated-scenario">
           <h2>${escapeHtml(cLabels.scenario || "真实生活场景")}${isZh && curated.scenario.title ? ` · ${escapeHtml(curated.scenario.title)}` : ""}</h2>
-          <p class="curated-dialogue" lang="fr">${escapeHtml(curated.scenario.dialogue)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(curated.scenario.dialogue)}" aria-label="${escapeHtml(speakAria)}">▷</button></p>
+          <p class="curated-dialogue" lang="fr">${escapeHtml(curated.scenario.dialogue)}<button class="word-action inline-speak" type="button" data-speak-text="${escapeHtml(curated.scenario.dialogue)}" aria-label="${escapeHtml(speakLabelFor(curated.scenario.dialogue))}">▷</button></p>
         </section>
       `);
     }
@@ -2896,11 +2935,11 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     const isDailyCuratedPanel = Boolean(dailyState?.active && curatedItem && !isStudyPanel);
 
     const dictSectionsHtml = `
-      ${renderComparisonCards(node, activeComparisonWith)}
-      ${renderFamily(node)}
       ${(isStudyPanel || isDailyCuratedPanel) ? "" : renderLearnerSense(node)}
       <div data-sense-slot data-panel-block="senses"></div>
       ${rawMeaningHtml}
+      ${renderComparisonCards(node, activeComparisonWith)}
+      ${renderFamily(node)}
       <details class="forms-fold hidden" data-forms-fold data-panel-block="forms">
         <summary data-forms-summary>${escapeHtml(uiMsg?.panelFormsToggle ? uiMsg.panelFormsToggle(0) : "查看常见词形变化")}</summary>
         <div class="forms-chip-row" data-forms-slot></div>
@@ -2955,12 +2994,12 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       panelContent.innerHTML = `
         <h1 class="word-title" lang="fr">${escapeHtml(node.word)}</h1>
         <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span>${node.level ? `<span>${escapeHtml(node.level)}</span>` : ""}<span data-meta-slot></span>${speakBtnHtml}<button class="word-action" type="button" data-context-jump hidden></button></div>
-        <div class="panel-study-actions" data-study-actions data-panel-block="study"></div>
         <p class="candidate-note speech-status" data-speech-status role="status"></p>
         ${formNote}
         ${passageHtml}
         ${sameSpellingHtml}
         ${renderCuratedPanelHtml(curatedItem)}
+        <div class="panel-study-actions" data-study-actions data-panel-block="study"></div>
         <details class="panel-dict-fold">
           <summary>${escapeHtml(dictFoldLabel)}</summary>
           ${primaryGlossHtml}
@@ -3022,14 +3061,14 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       panelContent.innerHTML = `
         <h1 class="word-title" lang="fr">${escapeHtml(node.word)}</h1>
         <div class="word-meta"><span>${escapeHtml(posNames[node.pos] || node.pos)}</span><span>${escapeHtml(badge)}</span><span data-meta-slot></span>${speakBtnHtml}<button class="word-action" type="button" data-context-jump hidden></button></div>
-        <div class="panel-study-actions" data-study-actions data-panel-block="study"></div>
-        ${mobileLegendHtml}
         <p class="candidate-note speech-status" data-speech-status role="status"></p>
         ${formNote}
         ${passageHtml}
         ${sameSpellingHtml}
         ${primaryGlossHtml}
         ${safeNodeNote}
+        <div class="panel-study-actions" data-study-actions data-panel-block="study"></div>
+        ${mobileLegendHtml}
         ${dictSectionsHtml}
       `;
     }
@@ -3204,37 +3243,37 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
           const gCount = rootGalaxyState.galaxies.length;
           $("#stats").textContent = uiMsg?.statsRoots
             ? uiMsg.statsRoots(gCount, count)
-            : `词根星系 · ${gCount} 个拉丁/希腊词根星云 · ${count} 词`;
+            : `Racines · ${gCount} nébuleuses · ${count} mots`;
           return;
         }
         if (mapFilter === "traced") {
           const ts = traceStore?.stats?.() || { total: count, core: 0, discovered: 0 };
           $("#stats").textContent = uiMsg?.statsTraced
             ? uiMsg.statsTraced(count, ts.core, ts.discovered)
-            : `已点亮 ${count.toLocaleString()} 词 · 核心 ${ts.core} · 关联 ${ts.discovered}`;
+            : `${count.toLocaleString("fr-CH")} éclairés · ${ts.core} clés · ${ts.discovered} associés`;
           return;
         }
         if (mapFilter === "mine") {
-          $("#stats").textContent = uiMsg?.statsMine ? uiMsg.statsMine(count) : `我的学习网 · ${count} 个词`;
+          $("#stats").textContent = uiMsg?.statsMine ? uiMsg.statsMine(count) : `Ma carte personnelle · ${count} mots`;
           return;
         }
         if (mapFilter.startsWith("pattern:") && activePatternRule) {
           $("#stats").textContent = uiMsg?.patterns?.statsFiltered
             ? uiMsg.patterns.statsFiltered(activePatternRule.label, count)
-            : `规律 · ${activePatternRule.label} · ${count.toLocaleString()} 词`;
+            : `Règle · ${activePatternRule.label} · ${count.toLocaleString("fr-CH")} mots`;
           return;
         }
         const label = uiMsg?.filterLabels?.[mapFilter] || mapFilter.replace(/^level:/, "");
-        $("#stats").textContent = uiMsg?.statsFiltered ? uiMsg.statsFiltered(label, count) : `${label} · ${count.toLocaleString()} 词`;
+        $("#stats").textContent = uiMsg?.statsFiltered ? uiMsg.statsFiltered(label, count) : `${label} · ${count.toLocaleString("fr-CH")} mots`;
         return;
       }
       const ts = traceStore?.stats?.() || { total: 0 };
-      $("#stats").textContent = uiLang === "fr"
-        ? `${ts.total.toLocaleString("fr-CH")} éclairés · ${GRAPH_META.eligible_count.toLocaleString("fr-CH")} mots`
-        : `已点亮 ${ts.total.toLocaleString()} 词 · 共 ${GRAPH_META.eligible_count.toLocaleString()} 词`;
+      $("#stats").textContent = uiLang === "zh"
+        ? `已点亮 ${ts.total.toLocaleString()} 词 · 共 ${GRAPH_META.eligible_count.toLocaleString()} 词`
+        : `${ts.total.toLocaleString("fr-CH")} éclairés · ${GRAPH_META.eligible_count.toLocaleString("fr-CH")} mots`;
       return;
     }
-    if (selected.startsWith("family-")) { $("#stats").textContent = tr("statsFamily", "lent 词族 · 点击词语，沿着变化探索"); return; }
+    if (selected.startsWith("family-")) { $("#stats").textContent = tr("statsFamily", "Famille « lent » · Cliquez sur un mot pour suivre ses dérivations"); return; }
     const officialCount = focusConnections
       .filter((edge) => edge.kind === "official")
       .reduce((total, edge) => total + (edge.relations?.length || 1), 0);
@@ -3244,7 +3283,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       const cur = nodeById.get(selected);
       $("#stats").textContent = uiMsg.statsFocused(cur?.word || "", focusConnections.length, officialCount, formCount + structuralCount);
     } else {
-      $("#stats").textContent = `${focusConnections.length} 个相关词 · ${officialCount} 条正式关系 · ${formCount + structuralCount} 自动线索`;
+      $("#stats").textContent = `${focusConnections.length} mots liés · ${officialCount} relations formelles · ${formCount + structuralCount} pistes auto`;
     }
   }
 
@@ -3508,10 +3547,14 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
         return `<button class="search-result" data-node="${escapeHtml(node.id)}" data-form="${escapeHtml(form || "")}" data-detail="${escapeHtml(detail || "")}" role="option"><strong>${escapeHtml(form ? form + " → " + node.word : node.word)}</strong><em>${escapeHtml(posNames[node.pos] || node.pos)}</em><small>${escapeHtml(sub)}</small></button>`;
       }).join(""));
       const formOnlyHint = uiLang === "fr"
-        ? "Forme fléchie uniquement (mot-outil ou absent du graphe) ; utilisez + pour l’ajouter."
-        : "仅匹配到词形/动词变位（未收录为独立词条）；可用右下角 + 添加";
-      if (status || (!results.length && !family) || possible > 1 || formOnlyMatch) {
-        searchResults.insertAdjacentHTML("beforeend", `<div class="search-result" role="status"><small>${escapeHtml(status || (possible > 1 ? tr("searchAmbiguous", "有多个原形或词性。请选择一项。") : formOnlyMatch ? formOnlyHint : tr("searchNotFound", "没有找到；你可以用右下角的 + 添加它。")))}</small></div>`);
+        ? "Forme fléchie uniquement (mot-outil ou absent du graphe) ; cliquez sur + en haut pour l’ajouter."
+        : "仅匹配到词形/动词变位（未收录为独立词条）；可点击顶部 + 添加";
+      if (!status && !results.length && !family && !formOnlyMatch) {
+        const addBtnLabel = uiLang === "fr" ? `+ Ajouter « ${query} » à mon réseau` : `+ 添加「${query}」到我的词网`;
+        const notFoundSub = tr("searchNotFound", "没有找到；点击添加到我的词网");
+        searchResults.insertAdjacentHTML("beforeend", `<button class="search-result search-result-add" type="button" data-add-word="${escapeHtml(query)}" role="option"><strong>${escapeHtml(addBtnLabel)}</strong><small>${escapeHtml(notFoundSub)}</small></button>`);
+      } else if (status || (!results.length && !family) || possible > 1 || formOnlyMatch) {
+        searchResults.insertAdjacentHTML("beforeend", `<div class="search-result" role="status"><small>${escapeHtml(status || (possible > 1 ? tr("searchAmbiguous", "有多个原形或词性。请选择一项。") : formOnlyMatch ? formOnlyHint : tr("searchNotFound", "没有找到；点击添加到我的词网")))}</small></div>`);
       }
       setSearchResultsOpen(true);
     }
@@ -3534,7 +3577,14 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     if (!button) return;
     searchRevision++;
     searchPending = false;
-    if (button.dataset.familyResult) openFamily(button.dataset.familyResult);
+    setSearchResultsOpen(false);
+    if (button.dataset.addWord) {
+      const prefillWord = button.dataset.addWord;
+      $("#add-dialog")?.classList.remove("hidden");
+      const addWordInput = $("#add-word");
+      if (addWordInput) addWordInput.value = prefillWord;
+      ($("#add-gloss") || addWordInput)?.focus();
+    } else if (button.dataset.familyResult) openFamily(button.dataset.familyResult);
     else if (button.dataset.node) {
       const searchedNode = nodeById.get(String(button.dataset.node));
       if (searchedNode) {
@@ -3708,7 +3758,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   function getStudy() {
     if (studyApi) return Promise.resolve(studyApi);
     if (!studyPromise) {
-      studyPromise = import("./learning/study.mjs?v=panel-display-1").then(({ setupStudy }) => {
+      studyPromise = import("./learning/study.mjs?v=fr-default-1").then(({ setupStudy }) => {
         studyApi = setupStudy({
           nodes: allNodes,
           neighbors: (id) => connectionsFor(String(id), 16).map((edge) => edge.other),
@@ -3898,7 +3948,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     panel.classList.add("hidden");
     viewport.classList.remove("panel-open");
     activeSpeech?.stop();
-    studyApi?.exitDailySession?.();
     if (selected && focusCenter) animateView(focusViewTarget(focusCenter, focusScaleFor(focusConnections.length), false), 320);
   });
   $("#reset").addEventListener("click", () => { setMapFilter("all", { force: true, draw: false }); fitHome(); });

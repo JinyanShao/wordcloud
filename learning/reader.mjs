@@ -1,5 +1,5 @@
-import { chooseCandidate, contextUsage, lexicalCopy, lexemeKey, listSourceSenses } from './lexical-policy.mjs?v=lexical-1';
-import { getMessages, translateFormTag } from './i18n.mjs?v=panel-display-2';
+import { chooseCandidate, contextUsage, lexicalCopy, lexemeKey, listSourceSenses } from './lexical-policy.mjs?v=fr-default-1';
+import { getMessages, translateFormTag } from './i18n.mjs?v=fr-default-1';
 
 export function normalizeFrench(word) {
   return String(word || '')
@@ -548,9 +548,9 @@ export function setupReader({
   redraw,
   getUi,
 }) {
-  const ui = () => getUi?.() || getMessages('zh');
+  const ui = () => getUi?.() || getMessages('fr');
   const rd = () => ui().reader;
-  const lang = () => ui().lang || 'zh';
+  const lang = () => ui().lang || 'fr';
 
   const dialog = document.querySelector('#reader-dialog');
   if (!dialog) return null;

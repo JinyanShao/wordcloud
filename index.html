@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://fr.wiktionary.org; media-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'">
-  <title>wordcloud · 法语词网</title>
-  <meta name="description" content="从疏密与连接中探索法语词汇。">
+  <title>wordcloud · Graphe lexical du français</title>
+  <meta name="description" content="Carte lexicale interactive du français.">
   <meta name="theme-color" content="#fbfaf7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,32 +14,33 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbfaf7'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23171816' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b96d22'/%3E%3C/svg%3E">
   <script src="lang-init.js"></script>
   <link rel="preload" as="fetch" href="graph-core.json?v=split-senses-1" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=panel-display-4">
+  <link rel="stylesheet" href="styles.css?v=panel-display-5">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" id="brand" aria-label="wordcloud 法语词网，返回全图">
+    <a class="brand" href="#" id="brand" aria-label="wordcloud Graphe lexical, revenir à la vue globale">
       <span>wordcloud</span>
-      <small>法语词网</small>
+      <small>Graphe lexical</small>
     </a>
     <div class="searchbox">
-      <input id="search" type="search" placeholder="搜索法语词或中文 (/)" autocomplete="off" spellcheck="false" aria-label="搜索法语词" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+      <input id="search" type="search" placeholder="Chercher un mot ou une forme (/)" autocomplete="off" spellcheck="false" aria-label="Rechercher un mot français" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
       <div id="search-results" class="search-results hidden" role="listbox"></div>
     </div>
     <div class="topbar-actions">
-      <button id="daily-list-open" class="quiet-button nav-link nav-daily" type="button"><span id="daily-list-open-label">今日学习</span><span id="daily-list-badge" class="daily-badge">0/15</span></button>
-      <button id="study-open" class="quiet-button nav-link nav-study" type="button"><span id="study-open-label">我的词网</span><span id="study-badge" class="study-badge hidden"></span></button>
-      <button id="reset" class="quiet-button nav-link hidden" type="button">全图</button>
+      <button id="daily-list-open" class="quiet-button nav-link nav-daily" type="button"><span id="daily-list-open-label">Étude du jour</span><span id="daily-list-badge" class="daily-badge">0/15</span></button>
+      <button id="study-open" class="quiet-button nav-link nav-study" type="button"><span id="study-open-label">Mon réseau</span><span id="study-badge" class="study-badge hidden"></span></button>
+      <button id="add-open" class="quiet-button nav-link nav-add" type="button" aria-label="Ajouter un mot personnel" title="Ajouter un mot personnel">+</button>
+      <button id="reset" class="quiet-button nav-link hidden" type="button">Vue globale</button>
       <span class="topbar-sep" aria-hidden="true"></span>
-      <button id="lang-toggle" class="quiet-button lang-toggle" type="button" title="切换界面语言：中文 / Français">中文</button>
+      <button id="lang-toggle" class="quiet-button lang-toggle" type="button" title="Langue de l’interface : Français / Chinois (ZH)">FR</button>
     </div>
   </header>
 
   <main id="viewport">
-    <canvas id="stage" aria-label="可缩放的法语词汇关系图"></canvas>
+    <canvas id="stage" aria-label="Carte lexicale interactive du français"></canvas>
     <div class="map-copy" id="map-copy">
       <div class="map-copy-lead">
-        <p id="map-intro">示例词族</p>
+        <p id="map-intro">Exemples</p>
         <div class="map-copy-actions">
           <button id="family-start" class="index-link" type="button">lent</button>
           <button class="index-link" type="button" data-curated-id="406">aller</button>
@@ -48,99 +49,98 @@
           <button class="index-link" type="button" data-curated-id="13871">écrire</button>
         </div>
       </div>
-      <div class="map-filter-strip" id="level-filter-strip" role="group" aria-label="按等级或内容筛选词网">
-        <button class="filter-chip is-active" type="button" data-map-filter="all" aria-pressed="true">全部</button>
+      <div class="map-filter-strip" id="level-filter-strip" role="group" aria-label="Filtrer la carte par niveau ou contenu">
+        <button class="filter-chip is-active" type="button" data-map-filter="all" aria-pressed="true">Tout</button>
         <button class="filter-chip" type="button" data-map-filter="level:A1" aria-pressed="false">A1</button>
         <button class="filter-chip" type="button" data-map-filter="level:A2" aria-pressed="false">A2</button>
         <button class="filter-chip" type="button" data-map-filter="level:B1" aria-pressed="false">B1</button>
         <button class="filter-chip" type="button" data-map-filter="level:B2" aria-pressed="false">B2</button>
-        <button class="filter-chip" type="button" data-map-filter="traced" aria-pressed="false">我点亮的词</button>
+        <button class="filter-chip" type="button" data-map-filter="traced" aria-pressed="false">Éclairés</button>
       </div>
     </div>
-    <nav id="focus-bar" class="focus-bar hidden" aria-label="探索路径">
-      <button id="focus-back" type="button" aria-label="wordcloud 法语词网，返回全图" title="返回全图">←</button>
+    <nav id="focus-bar" class="focus-bar hidden" aria-label="Fil d’exploration">
+      <button id="focus-back" type="button" aria-label="wordcloud Graphe lexical, revenir à la vue globale" title="Retour à la vue globale">←</button>
       <div id="trail"></div>
     </nav>
     <div id="study-hud" class="study-hud hidden" aria-live="polite"></div>
     <div id="study-review-prompt" class="study-review-prompt hidden" aria-live="polite"></div>
     <div id="tooltip" class="tooltip hidden"></div>
-    <div class="zoom-controls" aria-label="缩放词网">
-      <button id="zoom-in" type="button" aria-label="放大词网" title="放大">+</button>
-      <button id="zoom-out" type="button" aria-label="缩小词网" title="缩小">−</button>
-      <button id="map-filter" class="hidden" type="button" aria-pressed="false" aria-label="仅看我的学习网" title="仅看我的学习网">网</button>
+    <div class="zoom-controls" aria-label="Contrôles de zoom">
+      <button id="zoom-in" type="button" aria-label="Zoomer" title="Zoomer">+</button>
+      <button id="zoom-out" type="button" aria-label="Dézoomer" title="Dézoomer">−</button>
+      <button id="map-filter" class="hidden" type="button" aria-pressed="false" aria-label="Afficher uniquement ma carte d’étude" title="Afficher uniquement ma carte d’étude">Ma</button>
     </div>
     <div id="stats" class="stats"></div>
 
     <aside id="legend" class="legend">
-      <button id="legend-toggle" type="button" aria-expanded="false">图例</button>
+      <button id="legend-toggle" type="button" aria-expanded="false">Légende</button>
       <div id="legend-body" class="legend-body hidden">
-        <p><i class="radial-key"></i><span>中心常用 · 外围进阶<br><small>半径由等级与频率决定</small></span></p>
-        <p><i class="line layout"></i><span>词群线索<br><small>只影响角度，不等于正式关系</small></span></p>
-        <p><i class="line official"></i><span>来源确认 / 证据检查</span></p>
-        <p><i class="line personal"></i><span>我的词与关系</span></p>
-        <p><i class="study-key"></i><span>学习中（蓝圈）· 已掌握（蓝点）<br><small>可在“我的学习”切换显示</small></span></p>
-        <p><i class="trace-key"></i><span data-legend-trace-key>核心学习（深绿）· 关联发现（暖琥珀）· 重温（橙环）</span></p>
+        <p><i class="radial-key"></i><span>Centre fréquent · Périphérie avancée<br><small>Rayon basé sur le niveau CEFR et la fréquence</small></span></p>
+        <p><i class="line layout"></i><span>Indices de regroupement<br><small>Orientent l’angle uniquement, hors relations formelles</small></span></p>
+        <p><i class="line official"></i><span>Relations sourcées / vérifiées</span></p>
+        <p><i class="line personal"></i><span>Mes mots et liens</span></p>
+        <p data-legend-form-row><i class="line form"></i><span>Forme ?<br><small>Candidat automatique en pointillé</small></span></p>
+        <p><i class="study-key"></i><span>En cours (cercle bleu) · Maîtrisé (point bleu)<br><small>Activable dans « Mon réseau »</small></span></p>
+        <p><i class="trace-key"></i><span data-legend-trace-key>Clé (vert) · Associé (ambre) · Revu (anneau)</span></p>
         <p class="source">FLELex · Lexique 4 · Démonette 2<br>Wiktionnaire / DBnary · CFDICT<br>RL-fr / BEL-RL-fr · ts-fsrs</p>
-        <button id="notice-open" class="word-action" type="button">完整来源与许可</button>
+        <button id="notice-open" class="word-action" type="button">Sources &amp; Licences</button>
       </div>
     </aside>
 
-    <aside id="focus-legend" class="focus-legend hidden" aria-label="关系颜色图例">
-      <span><i style="--c:#7b8188"></i>近义</span>
-      <span><i style="--c:#3477b8"></i>派生</span>
-      <span><i style="--c:#c07a22"></i>对比</span>
-      <span><i style="--c:#7859a6"></i>漂移</span>
-      <span><i style="--c:#c7465d"></i>易混</span>
-      <span><i style="--c:#278867"></i>反义</span>
-      <span><i style="--c:#6f647d"></i>因果</span>
-      <small>细虚线＝自动候选 · 橙虚线＝我的关系</small>
+    <aside id="focus-legend" class="focus-legend hidden" aria-label="Légende des relations">
+      <span><i style="--c:#7b8188"></i>Syn.</span>
+      <span><i style="--c:#3477b8"></i>Dériv.</span>
+      <span><i style="--c:#c07a22"></i>Nuance</span>
+      <span><i style="--c:#7859a6"></i>Gliss.</span>
+      <span><i style="--c:#c7465d"></i>Faux ami</span>
+      <span><i style="--c:#278867"></i>Ant.</span>
+      <span><i style="--c:#6f647d"></i>Cause</span>
+      <small>Tiret fin = candidat auto · Orange = lien perso</small>
     </aside>
 
     <aside id="panel" class="panel hidden" aria-live="polite" data-sheet="half">
-      <div id="panel-resizer" class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="调整详情面板宽度" title="拖动调整宽度（双击恢复默认）"></div>
+      <div id="panel-resizer" class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Redimensionner le panneau de détails" title="Glisser pour ajuster la largeur (double-clic pour réinitialiser)"></div>
       <div class="panel-sheet-bar">
-        <button id="panel-sheet-toggle" class="sheet-toggle" type="button" aria-label="展开详情">
+        <button id="panel-sheet-toggle" class="sheet-toggle" type="button" aria-label="Agrandir">
           <span class="sheet-grip" aria-hidden="true"></span>
-          <span id="panel-sheet-label">展开详情</span>
+          <span id="panel-sheet-label">Agrandir</span>
         </button>
         <div class="panel-sheet-actions">
-          <button id="panel-sheet-peek" class="sheet-peek-btn" type="button">收起看图</button>
-          <button id="panel-display-toggle" class="panel-display-toggle" type="button" aria-expanded="false" aria-controls="panel-display-popover" aria-label="调整字号与显示内容" title="字号与显示">Aa</button>
-          <button id="panel-close" class="panel-close" type="button" aria-label="关闭详情">×</button>
+          <button id="panel-sheet-peek" class="sheet-peek-btn" type="button">Voir la carte</button>
+          <button id="panel-display-toggle" class="panel-display-toggle" type="button" aria-expanded="false" aria-controls="panel-display-popover" aria-label="Taille du texte et sections visibles" title="Affichage">Aa</button>
+          <button id="panel-close" class="panel-close" type="button" aria-label="Fermer la fiche">×</button>
         </div>
       </div>
-      <div id="panel-display-popover" class="panel-display-popover hidden" role="region" aria-label="字号与显示"></div>
+      <div id="panel-display-popover" class="panel-display-popover hidden" role="region" aria-label="Affichage"></div>
       <div id="panel-daily-nav" class="panel-daily-nav hidden"></div>
       <div id="panel-content"></div>
       <div id="panel-study-dock" class="panel-study-dock hidden"></div>
     </aside>
-
-    <button id="add-open" class="add-button" type="button" aria-label="添加自己的词">+</button>
   </main>
 
   <div id="add-dialog" class="dialog hidden" role="dialog" aria-modal="true" aria-labelledby="add-title">
-    <button class="dialog-mask" id="add-mask" type="button" aria-label="关闭"></button>
+    <button class="dialog-mask" id="add-mask" type="button" aria-label="Fermer"></button>
     <form class="dialog-card" id="add-form">
       <div class="modal-head">
         <div>
-          <div class="eyebrow">我的词网</div>
-          <h2 id="add-title">添加一个词</h2>
+          <div class="eyebrow">Ma carte</div>
+          <h2 id="add-title">Ajouter un mot</h2>
         </div>
-        <button class="panel-close modal-close" id="add-close" type="button" aria-label="关闭">×</button>
+        <button class="panel-close modal-close" id="add-close" type="button" aria-label="Fermer">×</button>
       </div>
-      <label><span data-add-label="word">法语词</span><input id="add-word" required autocomplete="off" spellcheck="false" placeholder="例如 approfondir"></label>
-      <label><span data-add-label="gloss">中文提示</span><input id="add-gloss" autocomplete="off" placeholder="用你自己的话"></label>
-      <label><span data-add-label="target">连接到</span>
+      <label><span data-add-label="word">Mot français</span><input id="add-word" required autocomplete="off" spellcheck="false" placeholder="ex. approfondir"></label>
+      <label><span data-add-label="gloss">Définition ou note courte</span><input id="add-gloss" autocomplete="off" placeholder="Avec vos propres mots"></label>
+      <label><span data-add-label="target">Relier à</span>
         <div class="target-picker">
-          <input id="add-target" autocomplete="off" spellcheck="false" placeholder="输入一个已有词（可选）">
+          <input id="add-target" autocomplete="off" spellcheck="false" placeholder="Saisir un mot existant (facultatif)">
           <div id="add-target-results" class="search-results hidden" role="listbox"></div>
         </div>
       </label>
-      <label><span data-add-label="reason">我为什么连接它们</span><input id="add-relation" autocomplete="off" placeholder="例如：总是一起想起"></label>
+      <label><span data-add-label="reason">Raison du lien</span><input id="add-relation" autocomplete="off" placeholder="ex. souvent associés ensemble"></label>
       <p id="add-error" class="form-error"></p>
       <div class="dialog-actions">
-        <button id="add-cancel" class="quiet-button" type="button">取消</button>
-        <button class="primary-button" type="submit">加入我的词网</button>
+        <button id="add-cancel" class="quiet-button" type="button">Annuler</button>
+        <button class="primary-button" type="submit">Ajouter à ma carte</button>
       </div>
     </form>
   </div>
@@ -149,10 +149,10 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="eyebrow">记忆与复习</div>
-          <h2 id="study-title">我的学习</h2>
+          <div class="eyebrow">Livrets · Carte · Repères</div>
+          <h2 id="study-title">Mon réseau</h2>
         </div>
-        <button class="panel-close modal-close" type="button" data-study-close aria-label="关闭学习面板">×</button>
+        <button class="panel-close modal-close" type="button" data-study-close aria-label="Fermer Mon réseau">×</button>
       </div>
       <p class="candidate-note" data-study-status role="status"></p>
       <div data-study-body></div>
@@ -163,28 +163,28 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="eyebrow">归属声明与许可边界</div>
-          <h2 id="notice-title">数据来源与许可</h2>
+          <div class="eyebrow">Attribution &amp; Licences</div>
+          <h2 id="notice-title">Sources &amp; Licences</h2>
         </div>
-        <button class="panel-close modal-close" type="button" data-notice-close aria-label="关闭来源说明">×</button>
+        <button class="panel-close modal-close" type="button" data-notice-close aria-label="Fermer Sources et licences">×</button>
       </div>
       <div class="notice-body">
-        <p class="study-summary">本软件自有代码采用 <strong>MIT 许可证</strong>；第三方语言学数据与语料摘录仍受各自上游许可约束，不转授为 MIT。</p>
+        <p class="study-summary">Le code applicatif est sous licence MIT. Les ressources linguistiques tierces conservent leurs licences d’origine (notamment FLELex CC BY-NC-SA 4.0, usage non commercial).</p>
         <ul class="study-defs">
-          <li><strong>FLELex / Beacco（CC BY-NC-SA 4.0）</strong>：François, Gala, Watrin &amp; Fairon (2014)；Pintard &amp; François (2020)，CENTAL / UCLouvain。提供 CEFR 分级与径向位置，<strong>限非商业用途</strong>。</li>
-          <li><strong>Lexique 4.00（CC BY-SA 4.0）</strong>：New, Pallier, Schalchli, Bourgin &amp; Gimenes (2026)。提供词形检索索引、IPA 音标、名词性别与语料词频。</li>
-          <li><strong>Démonette 2.0（CC BY-SA 4.0）</strong>：Namer et al. (2023), Lexique 33, DOI: 10.54563/lexique.1242。提供来源确认派生词族。</li>
-          <li><strong>DBnary / Wiktionnaire（CC BY-SA 3.0+）</strong>：Wiktionnaire 贡献者；GETALP / DBnary 2026-09-01 提取快照。提供法语义项、例句与明示同反义边。</li>
-          <li><strong>CFDICT（CC BY-SA 3.0）</strong>：CFDICT 贡献者（chine.in）。提供基础中文词义提示。</li>
-          <li><strong>RL-fr &amp; BEL-RL-fr v3.2（CC BY 4.0）</strong>：ATILF / CNRS（DOI: 10.82270/lexical-system-fr/v3.2 与 10.82270/examples-ls-fr/v3.2）。短语料摘录（最长 12 词），原引文作品保留各自独立版权。</li>
-          <li><strong>ts-fsrs（MIT）</strong>：open-spaced-repetition，本地 FSRS 间隔重复算法库。</li>
+          <li><strong>FLELex / Beacco (CC BY-NC-SA 4.0)</strong>: François, Gala, Watrin &amp; Fairon (2014) ; Pintard &amp; François (2020), CENTAL / UCLouvain. Niveaux CEFR et position radiale, usage non commercial uniquement.</li>
+          <li><strong>Lexique 4.00 (CC BY-SA 4.0)</strong>: New, Pallier, Schalchli, Bourgin &amp; Gimenes (2026). Index de formes fléchies, API, genre grammatical et fréquences.</li>
+          <li><strong>Démonette 2.0 (CC BY-SA 4.0)</strong>: Namer et al. (2023), Lexique 33, DOI : 10.54563/lexique.1242. Familles dérivationnelles attestées.</li>
+          <li><strong>DBnary / Wiktionnaire (CC BY-SA 3.0+)</strong>: Contributeurs Wiktionnaire ; extraction GETALP / DBnary 2026-09-01. Définitions françaises, exemples et synonymes/antonymes.</li>
+          <li><strong>CFDICT (CC BY-SA 3.0)</strong>: Contributeurs CFDICT (chine.in). Indices lexicaux bilingues (affichés en mode chinois).</li>
+          <li><strong>RL-fr &amp; BEL-RL-fr v3.2 (CC BY 4.0)</strong>: ATILF / CNRS (DOI : 10.82270/lexical-system-fr/v3.2 et 10.82270/examples-ls-fr/v3.2). Courts extraits attestés (12 mots max.), droits des œuvres citées réservés.</li>
+          <li><strong>ts-fsrs (MIT)</strong>: open-spaced-repetition. Algorithme local de répétition espacée FSRS.</li>
         </ul>
-        <p class="candidate-note">个人学习记录、自建词与笔记均保存在当前浏览器本地存储；跨设备迁移请通过“我的学习 → 备份与恢复”导出 JSON 文件。</p>
+        <p class="candidate-note">Toute votre progression (FSRS, mots personnels, notes) reste stockée localement dans votre navigateur ; exportez un fichier JSON pour synchroniser vos appareils.</p>
       </div>
     </div>
   </dialog>
 
   <script defer src="learner-sense-content.js?v=learning-21"></script>
-  <script type="module" src="app.js?v=panel-display-3"></script>
+  <script type="module" src="app.js?v=fr-default-1"></script>
 </body>
 </html>

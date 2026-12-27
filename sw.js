@@ -1,4 +1,4 @@
-const CACHE_NAME = "wordcloud-v11-panel-display";
+const CACHE_NAME = "wordcloud-v13-fr-default";
 const SHARD_CACHE_NAME = "wordcloud-shards-v1";
 const MAX_SHARD_ENTRIES = 220;
 
@@ -8,12 +8,12 @@ const PRECACHE_URLS = [
   "./lang-init.js",
   "./manifest.webmanifest",
   "./icons/icon.svg",
-  "./styles.css?v=panel-display-4",
-  "./app.js?v=panel-display-3",
+  "./styles.css?v=panel-display-5",
+  "./app.js?v=fr-default-1",
   "./graph-core.json?v=split-senses-1",
   "./learner-sense-content.js?v=learning-21",
-  "./learning/i18n.mjs?v=panel-display-2",
-  "./learning/study.mjs?v=panel-display-1",
+  "./learning/i18n.mjs?v=fr-default-1",
+  "./learning/study.mjs?v=fr-default-1",
   "./learning/study-store.mjs",
   "./learning/trace-store.mjs?v=trace-1",
   "./learning/speech.mjs?v=learning-21",
@@ -23,7 +23,7 @@ const PRECACHE_URLS = [
   "./learning/contexts.json?v=learning-21",
   "./learning/decks/curated-prototype.json",
   "./learning/decks/prototype-decks.json",
-  "./learning/lexical-policy.mjs?v=lexical-1",
+  "./learning/lexical-policy.mjs?v=fr-default-1",
   "./learning/core-relations.json?v=lexical-1",
   "./learning/gloss-overrides.json?v=lexical-1",
 ];

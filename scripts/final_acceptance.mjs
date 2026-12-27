@@ -59,7 +59,15 @@ try {
   });
 
   await page.goto(url);
-  await page.locator('#stats').filter({hasText: '9,046'}).waitFor();
+  await page.locator('#stats').filter({hasText: /9[\s.,’'\u202f]?046/}).waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr');
+  const defaultHomeText = await page.evaluate(() =>
+    document.title + ' ' +
+    (document.querySelector('#search')?.getAttribute('placeholder') || '') + ' ' +
+    document.body.innerText
+  );
+  assert.equal(/[\u4e00-\u9fff]/.test(defaultHomeText), false, `CJK leaked on default French homepage: ${defaultHomeText}`);
+  assert.equal(await page.locator('#lang-toggle').innerText(), 'FR');
 
   const bootResources = await page.evaluate(() =>
     performance.getEntriesByType('resource').map((r) => new URL(r.name).pathname)
@@ -81,13 +89,10 @@ try {
   await shot(page, 'desktop-home.png');
   report.axe.home = await runAxe(page);
 
-  // Curated theme entry -> aller + bilingual core-relation explanation + French context note parity
+  // Curated theme entry -> aller (default French) + bilingual core-relation explanation + Chinese toggle parity
   await page.locator('[data-curated-id="406"]').click();
   await page.locator('.word-title').filter({hasText: 'aller'}).waitFor();
   await page.locator('[data-comparisons]').waitFor();
-  assert.match(await page.locator('[data-comparisons]').textContent(), /aller 表示前往目的地/);
-  await page.locator('#lang-toggle').click();
-  assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr');
   const frAllerText = await page.locator('#panel').innerText();
   assert.match(await page.locator('[data-comparisons]').textContent(), /vers ici, vers l’interlocuteur/);
   assert.equal(/[\u4e00-\u9fff]/.test(frAllerText), false, `CJK leaked in FR panel: ${frAllerText}`);
@@ -96,16 +101,21 @@ try {
   assert.match(await page.locator('.context-example[open]').innerText(), /met la personne en valeur/);
   await page.locator('[data-curated-id="11753"]').waitFor({state: 'hidden'}).catch(() => {});
   await page.locator('#reset').click();
-  // Verify usage_note_fr on gens (5755) in FR mode and map filters
+  // Verify map filters in default FR mode, then toggle to Chinese
   await page.locator('[data-map-filter="level:A1"]').click();
-  await page.locator('#stats').filter({hasText: /Niveau A1 · 1[\s.,]?093 mots/}).waitFor();
+  await page.locator('#stats').filter({hasText: /Niveau A1 · 1[\s.,’'\u202f]?093 mots/}).waitFor();
   await shot(page, 'desktop-filter-a1.png');
   assert.equal(await page.locator('[data-map-filter="curated"], [data-map-filter="roots"]').count(), 0);
   await page.locator('#lang-toggle').click();
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
   assert.equal(await page.locator('[data-map-filter="curated"], [data-map-filter="roots"]').count(), 0);
   await page.locator('#reset').click();
-  await page.locator('#stats').filter({hasText: '9,046'}).waitFor();
+  await page.locator('#stats').filter({hasText: /9[\s.,’'\u202f]?046/}).waitFor();
+  await page.locator('[data-curated-id="406"]').click();
+  await page.locator('.word-title').filter({hasText: 'aller'}).waitFor();
+  await page.locator('[data-comparisons]').waitFor();
+  assert.match(await page.locator('[data-comparisons]').textContent(), /aller 表示前往目的地/);
+  await page.locator('#reset').click();
   report.checks.curatedEntriesAndExplanations = true;
 
   // Check usage_note_fr explicitly on gens in FR mode
@@ -311,8 +321,8 @@ try {
   const cleanContext = await browser.newContext({viewport: {width: 1440, height: 960}, reducedMotion: 'reduce', acceptDownloads: true});
   const cleanPage = await cleanContext.newPage();
   cleanPage.on('pageerror', (err) => pageErrors.push(err.message));
-  await cleanPage.goto(url);
-  await cleanPage.locator('#stats').filter({hasText: '9,046'}).waitFor();
+  await cleanPage.goto(new URL('?lang=zh', url).toString());
+  await cleanPage.locator('#stats').filter({hasText: /9[\s.,’'\u202f]?046/}).waitFor();
   await cleanPage.locator('#study-open').click();
   await cleanPage.locator('#study-dialog').waitFor({state: 'visible'});
   await cleanPage.locator('#study-dialog .study-backup-details > summary').click();
@@ -461,9 +471,9 @@ try {
       });
       const mPage = await mobileCtx.newPage();
       attachErrorListeners(mPage);
-      const targetUrl = new URL(lang === 'zh' ? '' : `?lang=${lang}`, url).toString();
+      const targetUrl = new URL(lang === 'fr' ? '' : `?lang=${lang}`, url).toString();
       await mPage.goto(targetUrl);
-      await mPage.locator('#stats').filter({hasText: /9[.,\s]?046/}).waitFor();
+      await mPage.locator('#stats').filter({hasText: /9[.,\s’'\u202f]?046/}).waitFor();
 
       const home = await inspectLayout(mPage);
       assert(home.scrollWidth <= home.innerWidth, `${vp.name}-${lang} home overflow: ${JSON.stringify(home)}`);
@@ -502,7 +512,7 @@ try {
       }
 
       // Open écrire focus via deep link & test sheet bar layout + 3-state transitions
-      const focusUrl = new URL(lang === 'zh' ? '?word=écrire' : `?lang=${lang}&word=écrire`, url).toString();
+      const focusUrl = new URL(lang === 'fr' ? '?word=écrire' : `?lang=${lang}&word=écrire`, url).toString();
       await mPage.goto(focusUrl);
       await mPage.locator('.word-title').filter({hasText: 'écrire'}).waitFor();
       await mPage.locator('.sense-section').waitFor();
@@ -571,16 +581,16 @@ try {
       const tPage = await tabletCtx.newPage();
       attachErrorListeners(tPage);
 
-      const homeUrl = new URL(lang === 'zh' ? '' : `?lang=${lang}`, url).toString();
+      const homeUrl = new URL(lang === 'fr' ? '' : `?lang=${lang}`, url).toString();
       await tPage.goto(homeUrl);
-      await tPage.locator('#stats').filter({hasText: /9[.,\s]?046/}).waitFor();
+      await tPage.locator('#stats').filter({hasText: /9[.,\s’'\u202f]?046/}).waitFor();
       const home = await inspectLayout(tPage);
       assert(home.scrollWidth <= home.innerWidth, `${vp.name}-${lang} tablet home overflow`);
       assert.equal(new Set(home.buttons.map((b) => b.top)).size, 1, `${vp.name}-${lang} tablet topbar wrapped`);
       assert(!rectsOverlap(home.brand, home.search), `${vp.name}-${lang} brand overlaps search`);
       assert(!rectsOverlap(home.search, home.actions), `${vp.name}-${lang} search overlaps actions`);
 
-      const focusUrl = new URL(lang === 'zh' ? '?word=écrire' : `?lang=${lang}&word=écrire`, url).toString();
+      const focusUrl = new URL(lang === 'fr' ? '?word=écrire' : `?lang=${lang}&word=écrire`, url).toString();
       await tPage.goto(focusUrl);
       await tPage.locator('.word-title').filter({hasText: 'écrire'}).waitFor();
       await tPage.locator('.sense-section').waitFor();

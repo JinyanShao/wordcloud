@@ -5,7 +5,7 @@
  */
 
 const STORAGE_KEY = 'wordcloud.ui.lang';
-export const SUPPORTED_LANGS = ['zh', 'fr'];
+export const SUPPORTED_LANGS = ['fr', 'zh'];
 
 const FORM_TAG_MAP = {
   zh: {
@@ -24,8 +24,8 @@ const FORM_TAG_MAP = {
   },
 };
 
-export function translateFormTag(tag, lang = 'zh') {
-  const dict = FORM_TAG_MAP[lang] || FORM_TAG_MAP.zh;
+export function translateFormTag(tag, lang = 'fr') {
+  const dict = FORM_TAG_MAP[lang] || FORM_TAG_MAP.fr;
   return dict[tag] || (lang === 'zh' ? tag : '');
 }
 
@@ -67,14 +67,14 @@ const MORPH_HINTS = {
 };
 
 function resolveMorphHint(token, lang, toPos) {
-  const table = MORPH_HINTS[lang] || MORPH_HINTS.zh;
+  const table = MORPH_HINTS[lang] || MORPH_HINTS.fr;
   const entry = table[token];
   if (!entry) return '';
   if (typeof entry === 'string') return entry;
   return entry[toPos] || entry.default || '';
 }
 
-export function translateMorphLabel(label, subtype, lang = 'zh', toPos = '') {
+export function translateMorphLabel(label, subtype, lang = 'fr', toPos = '') {
   const raw = String(label || '').trim();
   if (subtype === 'conversion' || raw === '词性转换' || raw === '分词') {
     if (lang === 'zh') return raw === '分词' ? '分词形容词化' : '直接词性转换';
@@ -148,14 +148,14 @@ const MORPH_CHIP_HINTS = {
 };
 
 function resolveMorphChip(token, lang, toPos) {
-  const table = MORPH_CHIP_HINTS[lang] || MORPH_CHIP_HINTS.zh;
+  const table = MORPH_CHIP_HINTS[lang] || MORPH_CHIP_HINTS.fr;
   const entry = table[token];
   if (!entry) return '';
   if (typeof entry === 'string') return entry;
   return entry[toPos] || entry.default || '';
 }
 
-export function translateMorphChip(label, subtype, lang = 'zh', toPos = '') {
+export function translateMorphChip(label, subtype, lang = 'fr', toPos = '') {
   const raw = String(label || '').trim();
   if (subtype === 'conversion' || raw === '词性转换' || raw === '分词') {
     if (lang === 'zh') return raw === '分词' ? '分词' : '转类';
@@ -257,6 +257,7 @@ const STRINGS = {
     rootOrigin: { latin: '拉丁', greek: '希腊' },
     statsFiltered: (label, c) => `${label} · ${c.toLocaleString()} 词`,
     addOpenAria: '添加自己的词',
+    panelResizerAria: '调整详情面板宽度',
     panelCloseAria: '关闭详情',
     panelExpandLabel: '展开详情',
     panelCollapseLabel: '收起看图',
@@ -281,7 +282,7 @@ const STRINGS = {
     legendOfficial: '来源确认 / 证据检查',
     legendPersonal: '我的词与关系',
     legendStudy: '学习中（蓝圈）· 已掌握（蓝点）',
-    legendStudySub: '可在“我的学习”切换显示',
+    legendStudySub: '可在“我的词网”切换显示',
     legendTraceKey: '核心学习（深绿）· 关联发现（暖琥珀）· 重温（橙环）',
     legendShowTraces: '在全图显示探索痕迹',
     legendRecordLookup: '将搜索查词记为探索痕迹',
@@ -342,7 +343,7 @@ const STRINGS = {
       { name: 'RL-fr & BEL-RL-fr v3.2（CC BY 4.0）', desc: 'ATILF / CNRS（DOI: 10.82270/lexical-system-fr/v3.2 与 10.82270/examples-ls-fr/v3.2）。短语料摘录（最长 12 词），原引文作品保留各自独立版权。' },
       { name: 'ts-fsrs（MIT）', desc: 'open-spaced-repetition，本地 FSRS 间隔重复算法库。' },
     ],
-    noticeFooter: '个人学习记录、自建词与笔记均保存在当前浏览器本地存储；跨设备迁移请通过“我的学习 → 备份与恢复”导出 JSON 文件。',
+    noticeFooter: '个人学习记录、自建词与笔记均保存在当前浏览器本地存储；跨设备迁移请通过“我的词网 → 备份与恢复”导出 JSON 文件。',
     speakBtn: '▷ 发音',
     speakBtnAria: '听法语发音',
     speakExampleAria: '朗读例句',
@@ -353,8 +354,8 @@ const STRINGS = {
     panelCoreGloss: '核心学习释义',
     panelCoreGlossReviewed: '核心学习释义 · 语料对照',
     panelCuratedGloss: '常用核心释义 · 词典对照',
-    panelPendingGloss: '中文释义待复核',
-    panelRawGloss: '中文提示 · CFDICT 候选',
+    panelPendingGloss: '参考释义',
+    panelRawGloss: '词典参考',
     panelSecondaryGloss: '词典扩展提示（CFDICT）：',
     panelNotesTitle: '我的笔记',
     panelNotesPlaceholder: '记录记忆法、易混提醒或课堂语境…',
@@ -374,7 +375,7 @@ const STRINGS = {
     panelSenseSource: 'Wiktionnaire 来源 ↗',
     panelLearnerMatch: '学习提示对应此义项',
     panelContextBtn: (n) => `语境 · ${n}`,
-    panelContextRewrite: '教学改写（AI 辅助）',
+    panelContextRewrite: '例句与解析',
     panelContextCorpus: '真实语料摘录',
     panelContextSourceFallback: '书目信息见 BEL-RL-fr',
     panelReviewedRel: '项目审校关系',
@@ -390,9 +391,9 @@ const STRINGS = {
     panelLinkErrMissing: '没有找到目标词，请从提示列表选择或输入完整词形。',
     panelLinkErrSelf: '不能连接到词条自身。',
     panelLinkErrDup: '这两个词之间已有你的个人连接。',
-    panelFormClues: '形音线索 · 自动候选',
+    panelFormClues: '相似词线索',
     panelFormCluesNote: '只显示同时形似且音近的少量词，虚线不代表已确认的易混关系。',
-    panelStructClues: '构词线索 · 待核准',
+    panelStructClues: '可能同源词',
     panelStructCluesNote: '来自 Lexique 形态结构，只在图中以蓝色虚线显示，不等同于审校后的教学关系。',
     panelAutoDetails: '查看自动候选',
     panelAutoDetailsNote: '这些词只保留为自动候选，不进入中心发散图，也不影响大词网位置。',
@@ -437,12 +438,12 @@ const STRINGS = {
     familySource: '构词来源：Démonette 2 · CC BY-SA 4.0 ↗',
     badgePersonal: '我的词',
     badgeEligible: (lvl) => `${lvl} 主词表`,
-    badgeSupport: '官方关系支撑词',
+    badgeSupport: '关联词',
     searchFamilyHint: '学习 lent 词族 · 词形、例句与构词规律',
     searchLookingForms: '正在查找词形…',
     searchFormsUnavailable: '词形索引暂不可用；可继续搜索原形。',
     searchAmbiguous: '有多个原形或词性。请选择一项。',
-    searchNotFound: '没有找到；你可以用右下角的 + 添加它。',
+    searchNotFound: '没有找到；点击添加到我的词网',
     sampleFamily: {
       level: '词族',
       words: {
@@ -499,6 +500,7 @@ const STRINGS = {
       learnProgress: (bookId, idx, total) => `${bookId} · 新词 ${idx} / ${total}`,
       viewInMapArrow: '词网 ↗',
       reviewRemaining: (n) => `复习 · 剩余 ${n}`,
+      singleCardReview: '单卡练习',
       learnNetworkSummary: (n) => `关联词网 (${n})`,
       learnNetworkEmpty: '暂无关联词。',
       learnBtnIgnore: '跳过',
@@ -532,7 +534,7 @@ const STRINGS = {
       todayOpenSettings: '打开词库与设置',
       footerSummary: (bookId, limit) => `${bookId} · 每日 ${limit} 词`,
       footerSettingsBtn: '设置与词库',
-      classicNoDue: '今天没有到期的复习卡片，可在词网中自由探索或打开「今日词单」。',
+      classicNoDue: '今天没有到期的复习卡片，可在词网中自由探索或打开「今日学习」。',
       footerClassic: (due, known) => `待复习 ${due} · 已掌握 ${known}`,
       dailyList: {
         title: '今日学习',
@@ -552,7 +554,8 @@ const STRINGS = {
         loading: '正在加载词单…',
         unavailable: '词单暂时不可用。',
         markDone: '✓ 已学完',
-        alreadyDone: '✓ 已学完',
+        alreadyDone: '✓ 今日已学完',
+        exitDaily: '退出今日',
         prevBtn: '← 上一个',
         nextBtn: '下一个 →',
         stepOf: (idx, total) => `第 ${idx}/${total} 词`,
@@ -614,7 +617,7 @@ const STRINGS = {
       notePrefix: (t) => `笔记：${t}`,
       exploreHeading: '值得探索',
       exploreEmpty: '当前没有建议。',
-      backHome: '我的学习',
+      backHome: '我的词网',
       viewInMap: '在词网中查看',
       modeRecall: '回忆 / 拼写',
       modeCloze: '拼写 / 回忆',
@@ -648,7 +651,7 @@ const STRINGS = {
       savedPrevNext: (word, dt) => `已保存「${word}」· 下次 ${dt}`,
       autoAdvanceLabel: '评分后自动跳转下一张',
       nextDue: '下一个到期词',
-      backStudy: '返回我的学习',
+      backStudy: '返回我的词网',
       moreDue: '还有到期词等待复习。',
       allDone: '当前到期复习已全部完成。',
       saveReviewErr: '复习未保存，请重试。',
@@ -662,7 +665,7 @@ const STRINGS = {
       backupMergeBtn: '合并导入（保留双端进度）',
       backupMerged: (res) => `已合并：新增 ${res.addedStudy} / 更新 ${res.updatedStudy} 条复习记录，新增 ${res.addedPersonalNodes} 个自建词、${res.addedPersonalEdges} 条连接、${res.addedNotes} 条笔记。`,
       backupMergeErr: '合并失败，原有数据已保留。',
-      backupRestoreBtn: '恢复此备份',
+      backupRestoreBtn: '恢复此备份（覆盖本地）',
       backupNeedExport: '为防误覆盖，请先点击“导出备份”保存当前数据，再确认恢复。',
       backupRestored: '已恢复备份。',
       backupRestoreErr: '恢复失败，原有数据已保留。',
@@ -794,11 +797,12 @@ const STRINGS = {
     rootOrigin: { latin: 'latin', greek: 'grec' },
     statsFiltered: (label, c) => `${label} · ${c.toLocaleString('fr-CH')} mots`,
     addOpenAria: 'Ajouter un mot personnel',
+    panelResizerAria: 'Redimensionner le panneau',
     panelCloseAria: 'Fermer la fiche',
     panelExpandLabel: 'Agrandir',
     panelCollapseLabel: 'Voir la carte',
     panelHalfLabel: 'Mi-écran',
-    studyCloseAria: 'Fermer Mon apprentissage',
+    studyCloseAria: 'Fermer Mon réseau',
     readerCloseAria: 'Fermer le lecteur',
     noticeCloseAria: 'Fermer Sources et licences',
     addMaskAria: 'Fermer',
@@ -818,7 +822,7 @@ const STRINGS = {
     legendOfficial: 'Relations sourcées / vérifiées',
     legendPersonal: 'Mes mots et liens',
     legendStudy: 'En cours (cercle bleu) · Maîtrisé (point bleu)',
-    legendStudySub: 'Activable dans « Mon apprentissage »',
+    legendStudySub: 'Activable dans « Mon réseau »',
     legendTraceKey: 'Clé (vert) · Associé (ambre) · Revu (anneau)',
     legendShowTraces: 'Afficher mes traces sur la carte',
     legendRecordLookup: 'Tracer les recherches',
@@ -890,7 +894,7 @@ const STRINGS = {
     panelCoreGloss: 'Note personnelle',
     panelCoreGlossReviewed: 'Note',
     panelCuratedGloss: 'Note',
-    panelPendingGloss: 'En attente de vérification',
+    panelPendingGloss: 'Note de référence',
     panelRawGloss: 'Note',
     panelSecondaryGloss: '',
     panelNotesTitle: 'Mes notes',
@@ -911,7 +915,7 @@ const STRINGS = {
     panelSenseSource: 'Source Wiktionnaire ↗',
     panelLearnerMatch: 'Sens principal mis en avant',
     panelContextBtn: (n) => `Contexte · ${n}`,
-    panelContextRewrite: 'Reformulation pédagogique',
+    panelContextRewrite: 'Exemple et note',
     panelContextCorpus: 'Extrait de corpus attesté',
     panelContextSourceFallback: 'Référence dans BEL-RL-fr',
     panelReviewedRel: 'Relations annotées',
@@ -927,9 +931,9 @@ const STRINGS = {
     panelLinkErrMissing: 'Mot cible introuvable ; choisissez-le dans la liste.',
     panelLinkErrSelf: 'Impossible de relier un mot à lui-même.',
     panelLinkErrDup: 'Ce lien personnel existe déjà.',
-    panelFormClues: 'Pistes formelles · Candidats auto',
+    panelFormClues: 'Mots proches',
     panelFormCluesNote: 'Mots proches par la forme et le son ; les tirets n’indiquent pas une relation validée.',
-    panelStructClues: 'Pistes morphologiques · À vérifier',
+    panelStructClues: 'Pistes de famille',
     panelStructCluesNote: 'Issues de la morphologie Lexique ; affichées en pointillés bleus uniquement.',
     panelAutoDetails: 'Voir les candidats automatiques',
     panelAutoDetailsNote: 'Conservés à titre indicatif uniquement, hors graphe principal.',
@@ -974,12 +978,12 @@ const STRINGS = {
     familySource: 'Source morphologique : Démonette 2 · CC BY-SA 4.0 ↗',
     badgePersonal: 'Mot personnel',
     badgeEligible: (lvl) => `Niveau ${lvl}`,
-    badgeSupport: 'Mot pivot',
+    badgeSupport: 'Mot lié',
     searchFamilyHint: 'Découvrir la famille « lent » · formes et exemples',
     searchLookingForms: 'Recherche des formes fléchies…',
     searchFormsUnavailable: 'Index des formes indisponible ; la recherche par lemme reste active.',
     searchAmbiguous: 'Plusieurs lemmes ou catégories possibles. Choisissez une entrée.',
-    searchNotFound: 'Aucun résultat ; ajoutez ce mot avec le bouton +.',
+    searchNotFound: 'Aucun résultat ; cliquez pour l’ajouter à votre réseau.',
     sampleFamily: {
       level: 'Famille',
       words: {
@@ -1036,6 +1040,7 @@ const STRINGS = {
       learnProgress: (bookId, idx, total) => `${bookId} · Nouveaux ${idx} / ${total}`,
       viewInMapArrow: 'Carte ↗',
       reviewRemaining: (n) => `Révision · ${n} restants`,
+      singleCardReview: 'Révision libre',
       learnNetworkSummary: (n) => `Mots liés (${n})`,
       learnNetworkEmpty: 'Aucun mot lié pour le moment.',
       learnBtnIgnore: 'Passer',
@@ -1069,7 +1074,7 @@ const STRINGS = {
       todayOpenSettings: 'Livrets & réglages',
       footerSummary: (bookId, limit) => `${bookId} · ${limit} / jour`,
       footerSettingsBtn: 'Réglages & lexique',
-      classicNoDue: 'Aucune révision due aujourd’hui. Explorez la carte ou ouvrez « Liste du jour ».',
+      classicNoDue: 'Aucune révision due aujourd’hui. Explorez la carte ou ouvrez « Étude du jour ».',
       footerClassic: (due, known) => `${due} à revoir · ${known} maîtrisés`,
       dailyList: {
         title: 'Étude du jour',
@@ -1088,8 +1093,9 @@ const STRINGS = {
         closeAria: 'Fermer l’étude du jour',
         loading: 'Chargement de la série…',
         unavailable: 'Série indisponible.',
-        markDone: '✓ Appris',
+        markDone: '✓ Valider',
         alreadyDone: '✓ Appris',
+        exitDaily: 'Quitter',
         prevBtn: '← Préc.',
         nextBtn: 'Suiv. →',
         stepOf: (idx, total) => `Mot ${idx}/${total}`,
@@ -1151,7 +1157,7 @@ const STRINGS = {
       notePrefix: (t) => `Note : ${t}`,
       exploreHeading: 'À découvrir ensuite',
       exploreEmpty: 'Aucune suggestion pour le moment.',
-      backHome: 'Mon apprentissage',
+      backHome: 'Mon réseau',
       viewInMap: 'Voir sur la carte',
       modeRecall: 'Rappel / Dictée',
       modeCloze: 'Dictée / Rappel',
@@ -1185,7 +1191,7 @@ const STRINGS = {
       savedPrevNext: (word, dt) => `Enregistré « ${word} » · prochaine révision : ${dt}`,
       autoAdvanceLabel: 'Passer automatiquement au mot suivant après évaluation',
       nextDue: 'Mot suivant',
-      backStudy: 'Retour à Mon apprentissage',
+      backStudy: 'Retour à Mon réseau',
       moreDue: 'D’autres mots attendent encore leur révision.',
       allDone: 'Toutes vos révisions du moment sont terminées.',
       saveReviewErr: 'Impossible d’enregistrer la révision.',
@@ -1281,7 +1287,7 @@ export function resolveInitialLang(searchStr = '', stored = '') {
   }
   const saved = String(stored || '').toLowerCase();
   if (SUPPORTED_LANGS.includes(saved)) return saved;
-  return 'zh';
+  return 'fr';
 }
 
 export function nextLang(current) {
@@ -1290,7 +1296,7 @@ export function nextLang(current) {
 }
 
 export function getMessages(lang) {
-  return STRINGS[lang] || STRINGS.zh;
+  return STRINGS[lang] || STRINGS.fr;
 }
 
 export function saveLang(lang) {

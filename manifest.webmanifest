@@ -1,7 +1,7 @@
 {
-  "name": "wordcloud · 法语词网",
+  "name": "wordcloud · Graphe lexical du français",
   "short_name": "wordcloud",
-  "description": "从疏密与连接中探索法语词汇 — Carte lexicale interactive du français",
+  "description": "Carte lexicale interactive du français.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -246,18 +246,34 @@ describe('speech voice and native audio selection', () => {
 });
 
 describe('bilingual UI i18n (zh / fr)', () => {
-  it('resolves URL query ?lang=fr ahead of stored preference and defaults unknown values to zh', () => {
+  it('resolves URL query ?lang= ahead of stored preference and defaults unknown values to fr', () => {
+    expect(resolveInitialLang('?lang=zh', 'fr')).toBe('zh');
     expect(resolveInitialLang('?lang=fr', 'zh')).toBe('fr');
     expect(resolveInitialLang('?lang=en', 'zh')).toBe('zh');
+    expect(resolveInitialLang('?lang=en', '')).toBe('fr');
+    expect(resolveInitialLang('', 'zh')).toBe('zh');
     expect(resolveInitialLang('', 'fr')).toBe('fr');
-    expect(resolveInitialLang('', '')).toBe('zh');
-    expect(nextLang('zh')).toBe('fr');
+    expect(resolveInitialLang('', '')).toBe('fr');
     expect(nextLang('fr')).toBe('zh');
+    expect(nextLang('zh')).toBe('fr');
     for (const lang of SUPPORTED_LANGS) {
       const msg = getMessages(lang);
       expect(msg.title.length).toBeGreaterThan(5);
       expect(msg.pos.VER.length).toBeGreaterThan(1);
     }
+  });
+
+  it('keeps initial static shell (index.html, lang-init.js, manifest.webmanifest) 100% French with zero CJK', async () => {
+    const {readFileSync} = await import('node:fs');
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const langInit = readFileSync(new URL('../lang-init.js', import.meta.url), 'utf8');
+    const manifest = readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8');
+    expect(html).toContain('<html lang="fr">');
+    expect(html).toContain('id="lang-toggle"');
+    expect(html).toContain('>FR</button>');
+    expect(hasCjk(html)).toBe(false);
+    expect(hasCjk(langInit)).toBe(false);
+    expect(hasCjk(manifest)).toBe(false);
   });
 
   it('enforces zero CJK characters across all fr (pure French) dictionaries and helpers', () => {
@@ -435,8 +451,8 @@ describe('cloze grading linguistic rules & Service Worker cache upgrade', () => 
     listeners.install({ waitUntil(p) { installPromise = p; } });
     await installPromise;
     expect(skippedWaiting).toBe(true);
-    expect(store.get('wordcloud-v11-panel-display')?.has('https://example.test/app.js?v=panel-display-3')).toBe(true);
-    expect(store.has('wordcloud-v11-panel-display')).toBe(true);
+    expect(store.get('wordcloud-v13-fr-default')?.has('https://example.test/app.js?v=fr-default-1')).toBe(true);
+    expect(store.has('wordcloud-v13-fr-default')).toBe(true);
 
     // 2. Run activate -> must purge previous homepage caches
     let activatePromise;
@@ -452,7 +468,9 @@ describe('cloze grading linguistic rules & Service Worker cache upgrade', () => 
     expect(store.has('wordcloud-v8-panel-display')).toBe(false);
     expect(store.has('wordcloud-v9-panel-display')).toBe(false);
     expect(store.has('wordcloud-v10-panel-display')).toBe(false);
-    expect(store.has('wordcloud-v11-panel-display')).toBe(true);
+    expect(store.has('wordcloud-v11-panel-display')).toBe(false);
+    expect(store.has('wordcloud-v12-panel-display')).toBe(false);
+    expect(store.has('wordcloud-v13-fr-default')).toBe(true);
     expect(store.has('wordcloud-shards-v1')).toBe(true);
 
     // 3. Fetch gloss-overrides.json -> must hit fresh network and never return a stale earlier payload
@@ -1080,5 +1098,86 @@ describe('Verified bug fixes: ignored mastery, loadDecks retry, maskWordInSenten
     });
     expect(() => store.mergeBackup(incomingBackup)).toThrow('personal graph too large');
     expect(JSON.parse(storage.getItem('wordcloud.personal.v2')).nodes.length).toBe(3000);
+  });
+
+  it('preserves current daily word position (e.g. word 4) when re-entering daily learning after closing panel', async () => {
+    const { saveDeckPrefs, setupStudy } = await import('../learning/study.mjs');
+    const words = ['avoir', 'etre', 'aller', 'faire', 'dire'].map((w, i) => ({
+      id: `n${i + 1}`,
+      word: w,
+      pos: 'VER',
+      level: 'A1',
+      status: 'eligible',
+    }));
+    const curatedPayload = {
+      items: words.map((n) => ({ id: n.id, key: `${n.word}|${n.pos}`, word: n.word, pos: n.pos, level: n.level, senses: [{ zh: n.word }] })),
+    };
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('curated-prototype.json')) {
+        return { ok: true, json: async () => curatedPayload };
+      }
+      if (String(url).includes('prototype-decks.json')) {
+        return { ok: true, json: async () => ({ decks: [] }) };
+      }
+      throw new Error(`unexpected fetch: ${url}`);
+    };
+    try {
+      const storage = makeStorage();
+      saveDeckPrefs(storage, { activeBookId: 'curated-15', dailyNewLimit: 5, onboarded: true });
+      const origLS = globalThis.localStorage;
+      const origDoc = globalThis.document;
+      const makeEl = () => ({
+        className: '', textContent: '', disabled: false, open: false,
+        classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+        setAttribute() {}, addEventListener() {}, append() {}, replaceChildren() {}, querySelector: () => makeEl(),
+        showModal() { this.open = true; }, close() { this.open = false; },
+      });
+      const dialogEl = makeEl();
+      globalThis.localStorage = storage;
+      globalThis.document = {
+        querySelector: (sel) => (sel === '#study-dialog' ? dialogEl : null),
+        createElement: () => makeEl(),
+        createDocumentFragment: () => makeEl(),
+      };
+      const visited = [];
+      try {
+        const baseOpts = {
+          nodes: words,
+          neighbors: () => [],
+          selected: () => null,
+          go: (id) => { visited.push(String(id)); },
+          home: () => {},
+          redraw: () => {},
+          gloss: (n) => n.word,
+          answer: async (n) => ({ gloss: n.word, definitions: [], exampleFr: '' }),
+          restorePersonal: () => {},
+          getUi: () => getMessages('zh'),
+        };
+        const study = setupStudy(baseOpts);
+        await study.openDailyList();
+        expect(visited.at(-1)).toBe('n1');
+        expect(study.getDailySessionState().targetId).toBe('n1');
+        // Simulate navigating to word 4, closing panel (focus cleared), and re-opening daily session
+        storage.setItem('wordcloud.dailySession.v1', JSON.stringify({
+          active: true,
+          targetKey: 'faire|VER',
+          targetId: 'n4',
+          exploringId: null,
+          exploringSource: null,
+          harvestOpen: false,
+        }));
+        const study2 = setupStudy(baseOpts);
+        study2.onFocusNodeChange(null);
+        await study2.openDailyList();
+        expect(visited.at(-1)).toBe('n4');
+        expect(study2.getDailySessionState().targetId).toBe('n4');
+      } finally {
+        globalThis.localStorage = origLS;
+        globalThis.document = origDoc;
+      }
+    } finally {
+      globalThis.fetch = origFetch;
+    }
   });
 });

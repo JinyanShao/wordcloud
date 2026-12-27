@@ -418,7 +418,7 @@ export function setupPatternsExplorer({
 
   const ui = () => getUi?.() || {};
   const pt = () => ui().patterns || {};
-  const lang = () => (ui().lang === 'fr' ? 'fr' : 'zh');
+  const lang = () => (ui().lang === 'zh' ? 'zh' : 'fr');
 
   function currentInsights() {
     return (typeof getFamilyInsights === 'function' ? getFamilyInsights() : familyInsights) || [];
