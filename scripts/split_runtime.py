@@ -14,6 +14,11 @@ from runtime_graph import RUNTIME_PATH, extract_const
 BUCKETS = 64
 
 
+def is_global_drawable_link(row: list) -> bool:
+    """Keep the first-paint payload limited to the links the global canvas can draw."""
+    return bool(row[2] & (1 | 2 | 16)) and row[3] >= 0.26
+
+
 def browser_assets(runtime_path: Path = RUNTIME_PATH) -> dict[Path, bytes]:
     core, separator, senses = runtime_path.read_text(encoding="utf-8").partition("\nconst GRAPH_SENSES=")
     if not separator:
@@ -45,19 +50,28 @@ def browser_assets(runtime_path: Path = RUNTIME_PATH) -> dict[Path, bytes]:
         f"{updated}\nconst GRAPH_SENSE_BUCKETS={BUCKETS};\n"
         f"const GRAPH_SENSE_FILES={manifest};\nconst GRAPH_SENSE_MASK={bitset};\n"
     ).encode("utf-8")
+    links = extract_const(core, "GRAPH_LINKS", "GRAPH_OFFICIAL_EDGES")
+    official_edges = json.loads(
+        core.partition("\nconst GRAPH_OFFICIAL_EDGES=")[2].strip().removesuffix(";")
+    )
     core_payload = {
         "meta": extract_const(core, "GRAPH_META", "GRAPH_NODES"),
         "nodes": extract_const(core, "GRAPH_NODES", "GRAPH_LINKS"),
-        "links": extract_const(core, "GRAPH_LINKS", "GRAPH_OFFICIAL_EDGES"),
-        "official_edges": json.loads(
-            core.partition("\nconst GRAPH_OFFICIAL_EDGES=")[2].strip().removesuffix(";")
-        ),
+        "links": [row for row in links if is_global_drawable_link(row)],
         "sense_buckets": BUCKETS,
         "sense_files": {str(k): v for k, v in lookup.items()},
         "sense_mask": base64.b64encode(mask).decode("ascii"),
     }
     assets[Path("graph-core.json")] = json.dumps(
         core_payload, ensure_ascii=False, separators=(",", ":")
+    ).encode("utf-8")
+    assets[Path("graph-details.json")] = json.dumps(
+        {
+            "links": [row for row in links if not is_global_drawable_link(row)],
+            "official_edges": official_edges,
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
     ).encode("utf-8")
     return assets
 

@@ -78,6 +78,9 @@ def main() -> None:
     for key, expected in meta_expected.items():
         if meta.get(key) != expected:
             fail(f"GRAPH_META.{key}={meta.get(key)!r}, expected {expected!r}")
+    for legacy_key in ("edge_count", "isolated_count"):
+        if legacy_key in meta:
+            fail(f"GRAPH_META.{legacy_key} is ambiguous; use the counts in data/build-summary.json")
     if computed != recorded:
         fail(f"{SUMMARY_PATH} does not match graph-data.js")
 

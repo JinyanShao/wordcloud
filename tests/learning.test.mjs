@@ -451,8 +451,9 @@ describe('cloze grading linguistic rules & Service Worker cache upgrade', () => 
     listeners.install({ waitUntil(p) { installPromise = p; } });
     await installPromise;
     expect(skippedWaiting).toBe(true);
-    expect(store.get('wordcloud-v13-fr-default')?.has('https://example.test/app.js?v=fr-default-1')).toBe(true);
-    expect(store.has('wordcloud-v13-fr-default')).toBe(true);
+    expect(store.get('wordcloud-v14-p1-data')?.has('https://example.test/app.js?v=fr-default-1')).toBe(true);
+    expect(store.get('wordcloud-v14-p1-data')?.has('https://example.test/graph-details.json?v=split-details-1')).toBe(true);
+    expect(store.has('wordcloud-v14-p1-data')).toBe(true);
 
     // 2. Run activate -> must purge previous homepage caches
     let activatePromise;
@@ -470,7 +471,8 @@ describe('cloze grading linguistic rules & Service Worker cache upgrade', () => 
     expect(store.has('wordcloud-v10-panel-display')).toBe(false);
     expect(store.has('wordcloud-v11-panel-display')).toBe(false);
     expect(store.has('wordcloud-v12-panel-display')).toBe(false);
-    expect(store.has('wordcloud-v13-fr-default')).toBe(true);
+    expect(store.has('wordcloud-v13-fr-default')).toBe(false);
+    expect(store.has('wordcloud-v14-p1-data')).toBe(true);
     expect(store.has('wordcloud-shards-v1')).toBe(true);
 
     // 3. Fetch gloss-overrides.json -> must hit fresh network and never return a stale earlier payload

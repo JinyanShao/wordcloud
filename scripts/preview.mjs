@@ -47,7 +47,7 @@ const files = [
 ].filter((name) => existsSync(resolve(root, name)));
 try {
   const shards = readdirSync(resolve(root, 'graph-senses')).filter((name) => /^\d+-[0-9a-f]{16}\.json$/.test(name));
-  files.push('graph-core.js', 'graph-core.json', ...shards.map((name) => 'graph-senses/' + name));
+  files.push('graph-core.js', 'graph-core.json', 'graph-details.json', ...shards.map((name) => 'graph-senses/' + name));
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }

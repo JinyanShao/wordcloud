@@ -8,16 +8,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     if (!res.ok) throw new Error(`graph-core.json ${res.status}`);
     return res.json();
   });
-  const coreRelationsPromise = fetch("learning/core-relations.json?v=lexical-1")
-    .then((res) => (res.ok ? res.json() : null))
-    .catch(() => null);
   const i18nPromise = import("./learning/i18n.mjs?v=fr-default-1").catch(() => null);
-  const glossOverridesPromise = fetch("learning/gloss-overrides.json?v=lexical-1")
-    .then((res) => (res.ok ? res.json() : null))
-    .catch(() => null);
-  const curatedPrototypePromise = fetch("learning/decks/curated-prototype.json")
-    .then((res) => (res.ok ? res.json() : null))
-    .catch(() => null);
 
   return (async () => {
 
@@ -368,16 +359,50 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     const b = nodeById.get(edge.b);
     if (a && b) globalDrawableLinks.push({ a, b, weight: edge.weight });
   }
-  const officialEdges = GRAPH_OFFICIAL_EDGES.map((row) => ({
-    a: String(row[0]), b: String(row[1]), relation: row[2], dimension: row[3], subtype: row[4], direction: row[5],
-    label: row[6], explanation: row[7], confidence: row[8], review: row[9], kind: "official",
-  }));
+  function normalizeOfficialEdge(row) {
+    return {
+      a: String(row[0]), b: String(row[1]), relation: row[2], dimension: row[3], subtype: row[4], direction: row[5],
+      label: row[6], explanation: row[7], confidence: row[8], review: row[9], kind: "official",
+    };
+  }
+  const officialEdges = (GRAPH_OFFICIAL_EDGES || []).map(normalizeOfficialEdge);
   const learnerRelationsByPair = new Map();
-  const senseRecords = typeof LEARNER_SENSE_CONTENT !== "undefined" && Array.isArray(LEARNER_SENSE_CONTENT?.records)
-    ? LEARNER_SENSE_CONTENT.records
-    : [];
-  const learnerSenseByLexeme = new Map(senseRecords.map((record) => [String(record.lexeme_id), record]));
-  const curatedNodeIds = new Set(senseRecords.map((record) => String(record.lexeme_id)));
+  const learnerSenseByLexeme = new Map();
+  const curatedNodeIds = new Set();
+  let learnerSensePromise = null;
+  function indexLearnerSenseContent(data) {
+    const records = Array.isArray(data?.records) ? data.records : [];
+    for (const record of records) {
+      learnerSenseByLexeme.set(String(record.lexeme_id), record);
+      curatedNodeIds.add(String(record.lexeme_id));
+    }
+  }
+  function loadLearnerSenseContent() {
+    if (learnerSensePromise) return learnerSensePromise;
+    if (typeof LEARNER_SENSE_CONTENT !== "undefined") {
+      indexLearnerSenseContent(LEARNER_SENSE_CONTENT);
+      return Promise.resolve();
+    }
+    learnerSensePromise = new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "learner-sense-content.js?v=learning-21";
+      script.async = true;
+      script.onload = () => {
+        if (typeof LEARNER_SENSE_CONTENT !== "undefined") indexLearnerSenseContent(LEARNER_SENSE_CONTENT);
+        if (selected && nodeById.has(selected)) renderPanel(nodeById.get(selected), { preserveScroll: true });
+        updateStats();
+        requestDraw();
+        resolve();
+      };
+      script.onerror = () => {
+        learnerSensePromise = null;
+        resolve();
+      };
+      document.head.appendChild(script);
+    });
+    return learnerSensePromise;
+  }
+  if (typeof LEARNER_SENSE_CONTENT !== "undefined") indexLearnerSenseContent(LEARNER_SENSE_CONTENT);
   const familyInsightsByPair = new Map();
   let familyInsightsList = [];
   let coreCuratedEdges = [];
@@ -457,7 +482,19 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       requestDraw();
     }
   }
-  coreRelationsPromise.then((data) => mergeCoreRelations(data));
+  let coreRelationsPromise = null;
+  function loadCoreRelations() {
+    if (!coreRelationsPromise) {
+      coreRelationsPromise = fetch("learning/core-relations.json?v=lexical-1")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null)
+        .then((data) => {
+          mergeCoreRelations(data);
+          return data;
+        });
+    }
+    return coreRelationsPromise;
+  }
   let uiLang = "fr";
   let i18nMod = null;
   let uiMsg = null;
@@ -698,15 +735,23 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       delete document.documentElement.dataset.i18nPending;
     });
 
-  glossOverridesPromise
-    .then((data) => {
-      if (!data || typeof data.overrides !== "object") return;
-      glossOverrides = data.overrides;
-      if (selected) {
-        const current = nodeById.get(selected);
-        if (current) renderPanel(current, { preserveScroll: true });
-      }
-    });
+  let glossOverridesPromise = null;
+  function loadGlossOverrides() {
+    if (!glossOverridesPromise) {
+      glossOverridesPromise = fetch("learning/gloss-overrides.json?v=lexical-1")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null)
+        .then((data) => {
+          if (!data || typeof data.overrides !== "object") return;
+          glossOverrides = data.overrides;
+          if (selected) {
+            const current = nodeById.get(selected);
+            if (current) renderPanel(current, { preserveScroll: true });
+          }
+        });
+    }
+    return glossOverridesPromise;
+  }
   let learnerContentData = typeof LEARNER_CONTENT !== "undefined" ? LEARNER_CONTENT : null;
   let learnerPatterns = learnerContentData?.observed_patterns || {};
   let learnerContentPromise = null;
@@ -787,6 +832,57 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       for (const edge of familyAdj.get(current) || []) if (!seen.has(edge.other)) { seen.add(edge.other); pending.push(edge.other); }
     }
     for (const member of group) familyGroups.set(member, group);
+  }
+
+  let graphDetailsPromise = null;
+  function indexDeferredGraphData(payload) {
+    if (!payload || typeof payload !== "object") return;
+    for (const row of payload.links || []) {
+      const edge = { a: String(row[0]), b: String(row[1]), mask: row[2], weight: row[3] };
+      baseLinks.push(edge);
+      addAdj(layoutAdj, edge.a, { ...edge, other: edge.b });
+      addAdj(layoutAdj, edge.b, { ...edge, other: edge.a });
+    }
+    const incomingOfficialEdges = (payload.official_edges || []).map(normalizeOfficialEdge);
+    officialEdges.push(...incomingOfficialEdges);
+    for (const edge of incomingOfficialEdges) {
+      addAdj(officialAdj, edge.a, { ...edge, other: edge.b });
+      addAdj(officialAdj, edge.b, { ...edge, other: edge.a });
+    }
+    sourcedFamilyEdges.length = 0;
+    sourcedFamilyEdges.push(...officialEdges.filter(e => e.relation === "fam" && e.review === "sourced" && e.dimension === "derivational_morphology"));
+    familyAdj.clear();
+    familyGroups.clear();
+    for (const edge of sourcedFamilyEdges) {
+      addAdj(familyAdj, edge.a, { ...edge, other: edge.b });
+      addAdj(familyAdj, edge.b, { ...edge, other: edge.a });
+    }
+    for (const id of familyAdj.keys()) {
+      if (familyGroups.has(id)) continue;
+      const group = [], pending = [id], seen = new Set([id]);
+      while (pending.length) {
+        const current = pending.pop(); group.push(current);
+        for (const edge of familyAdj.get(current) || []) if (!seen.has(edge.other)) { seen.add(edge.other); pending.push(edge.other); }
+      }
+      for (const member of group) familyGroups.set(member, group);
+    }
+    if (selected && !selected.startsWith("family-")) {
+      enterFocus(selected, { addTrail: false, preserveCenter: true });
+    } else {
+      requestDraw();
+    }
+  }
+  function loadGraphDetails() {
+    if (!graphDetailsPromise) {
+      graphDetailsPromise = fetch("graph-details.json?v=split-details-1")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null)
+        .then((payload) => {
+          indexDeferredGraphData(payload);
+          return payload;
+        });
+    }
+    return graphDetailsPromise;
   }
   function morphologyCaption(edge) {
     const pair = orientedPair(edge);
@@ -904,14 +1000,23 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
 
   const curatedByNodeId = new Map();
   const curatedByKey = new Map();
-  curatedPrototypePromise.then((data) => {
-    if (!data || !Array.isArray(data.items)) return;
-    for (const item of data.items) {
-      if (item?.id != null) curatedByNodeId.set(String(item.id), item);
-      if (item?.key) curatedByKey.set(item.key, item);
+  let curatedPrototypePromise = null;
+  function loadCuratedPrototype() {
+    if (!curatedPrototypePromise) {
+      curatedPrototypePromise = fetch("learning/decks/curated-prototype.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null)
+        .then((data) => {
+          if (!data || !Array.isArray(data.items)) return;
+          for (const item of data.items) {
+            if (item?.id != null) curatedByNodeId.set(String(item.id), item);
+            if (item?.key) curatedByKey.set(item.key, item);
+          }
+          if (selected && nodeById.has(selected)) renderPanel(nodeById.get(selected), { preserveScroll: true });
+        });
     }
-    if (selected && nodeById.has(selected)) renderPanel(nodeById.get(selected), { preserveScroll: true });
-  }).catch(() => {});
+    return curatedPrototypePromise;
+  }
 
   function syncTraceControls() {
     const s = traceStore?.getSettings?.();
@@ -1427,6 +1532,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   function enterFocus(id, options = {}) {
     const node = nodeById.get(String(id));
     if (!node) return;
+    void ensureDeferredData();
     hovered = null;
     hoveredGalaxyId = null;
     tooltip.classList.add("hidden");
@@ -1944,6 +2050,8 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     const filterTraced = mapFilter === "traced";
     const showTraces = Boolean(traceStore?.getSettings?.().showTraces);
     const isMineNode = (node) => Boolean(node.personal || studyApi?.isTracked?.(node));
+    // Filter checks can read study/trace state; resolve them once per frame instead of for every edge endpoint.
+    const filterHits = hasFilter ? new Set(allNodes.filter(matchesMapFilter).map((node) => node.id)) : null;
     if (filterRoots) {
       for (const g of rootGalaxyState.galaxies) {
         const centerPt = screen({ drawX: g.cx, drawY: g.cy });
@@ -1987,8 +2095,8 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       const weightAlpha = mobile ? .026 : .034;
       for (const edge of globalDrawableLinks) {
         const a = edge.a, b = edge.b;
-        const aHit = !hasFilter || matchesMapFilter(a);
-        const bHit = !hasFilter || matchesMapFilter(b);
+        const aHit = !hasFilter || filterHits.has(a.id);
+        const bHit = !hasFilter || filterHits.has(b.id);
         if ((filterMine || filterTraced) && !aHit && !bHit) continue;
         const pa = screen(a), pb = screen(b);
         if (!visible(pa, 30) && !visible(pb, 30)) continue;
@@ -2017,7 +2125,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
       const p = screen(node);
       if (!visible(p, 16)) continue;
       const mineFlag = isMineNode(node);
-      const hit = !hasFilter || matchesMapFilter(node);
+      const hit = !hasFilter || filterHits.has(node.id);
       const rawRadius = nodeRadius(node);
       const radius = filterRoots
         ? Math.max(1.8, Math.min(4.4, rawRadius * .85))
@@ -4051,6 +4159,29 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   window.addEventListener("resize", () => { resize(); syncVisualViewport(); });
   resize();
   syncVisualViewport();
+
+  let deferredDataPromise = null;
+  function ensureDeferredData() {
+    if (!deferredDataPromise) {
+      deferredDataPromise = Promise.allSettled([
+        loadGraphDetails().then(loadCoreRelations),
+        loadGlossOverrides(),
+        loadCuratedPrototype(),
+        loadLearnerSenseContent(),
+      ]);
+    }
+    return deferredDataPromise;
+  }
+  const scheduleDeferredData = () => {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => { void ensureDeferredData(); }, {timeout: 1200});
+    } else {
+      window.setTimeout(() => { void ensureDeferredData(); }, 0);
+    }
+  };
+  window.requestAnimationFrame(scheduleDeferredData);
+  window.addEventListener("pointerdown", () => { void ensureDeferredData(); }, {capture: true, once: true});
+  window.addEventListener("keydown", () => { void ensureDeferredData(); }, {capture: true, once: true});
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     const registerSw = () => {

@@ -16,6 +16,7 @@ RUNTIME_FILES = (
     "styles.css",
     "graph-core.js",
     "graph-core.json",
+    "graph-details.json",
     "learner-content.js",
     "learner-sense-content.js",
     "manifest.webmanifest",

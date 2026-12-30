@@ -1,6 +1,6 @@
 # wordcloud data pipeline
 
-The browser starts with `graph-core.js` and loads hashed JSON from `graph-senses/` when a node detail opens. Both are derived from the complete `graph-data.js` export. Serve the site over HTTP so the browser can fetch the JSON. Raw downloads, SQLite databases, intermediate JSON, and generated reports are intentionally not committed to keep the repository small.
+The browser starts with `graph-core.json`, then loads `graph-details.json` after first paint for official relations and the remaining layout links, and loads hashed JSON from `graph-senses/` when a node detail opens. These assets are derived from the complete `graph-data.js` export. Serve the site over HTTP so the browser can fetch the JSON. Raw downloads, SQLite databases, intermediate JSON, and generated reports are intentionally not committed to keep the repository small.
 
 ## Install build dependencies
 
@@ -72,7 +72,7 @@ Outputs:
 - `data/processed/graph-input.json`: combined layout graph
 - `data/processed/layout-positions.json`: deterministic browser coordinates
 - `graph-data.js`: complete reference runtime used by existing data validators
-- `graph-core.js` and `graph-senses/`: browser startup payload and on-demand senses. `python3 scripts/split_runtime.py` regenerates them from the current reference runtime without a database.
+- `graph-core.js`, `graph-core.json`, `graph-details.json` and `graph-senses/`: validation reference, minimal startup payload, deferred relations and on-demand senses. `python3 scripts/split_runtime.py` regenerates them from the current reference runtime without a database.
 - `data/build-summary.json`: checked public build manifest used by README and validation
 - `data/reports/build-validation.md`: build evidence and invariant checks
 
