@@ -402,6 +402,35 @@ try {
   await cleanContext.close();
   await context.close();
 
+  // Regression: study queue marks must be computed once per frame, not once per node.
+  const perfContext = await browser.newContext({viewport: {width: 1440, height: 960}, reducedMotion: 'reduce'});
+  const perfPage = await perfContext.newPage();
+  perfPage.on('pageerror', (err) => pageErrors.push(err.message));
+  await perfPage.goto(url);
+  await perfPage.locator('#stats').filter({hasText: /9[\s.,’'\u202f]?046/}).waitFor();
+  await perfPage.locator('#study-open').click();
+  await perfPage.locator('#study-dialog').waitFor({state: 'visible'});
+  await perfPage.locator('[data-study-close]').click();
+  await perfPage.locator('#study-dialog').waitFor({state: 'hidden'});
+  const drawStorageReads = await perfPage.evaluate(async () => {
+    const originalGetItem = Storage.prototype.getItem;
+    let reads = 0;
+    Storage.prototype.getItem = function (...args) {
+      reads += 1;
+      return originalGetItem.apply(this, args);
+    };
+    try {
+      window.dispatchEvent(new Event('resize'));
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return reads;
+    } finally {
+      Storage.prototype.getItem = originalGetItem;
+    }
+  });
+  assert.ok(drawStorageReads < 500, `Global redraw regressed: ${drawStorageReads} storage reads`);
+  report.checks.drawQueueMarks = {storageReads: drawStorageReads};
+  await perfContext.close();
+
   const rectsOverlap = (a, b, pad = 0) => Boolean(
     a && b && a.x < b.x + b.w - pad && a.x + a.w - pad > b.x && a.y < b.y + b.h - pad && a.y + a.h - pad > b.y
   );

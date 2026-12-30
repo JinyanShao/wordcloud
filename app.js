@@ -1706,7 +1706,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     }
   }
 
-  function drawFocusCard(node, point) {
+  function drawFocusCard(node, point, qMarks) {
     const mobile = isMobileLayout();
     const compactMobile = mobile && height < 620;
     const center = node.focusRole === "center";
@@ -1743,7 +1743,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     ctx.fillStyle = center ? "rgba(251,250,247,.7)" : "#74756e";
     ctx.fillText(node.pos, x + leftPad + wordWidth + gap, point.y + .3);
     ctx.textBaseline = "alphabetic";
-    const qMarks = studyApi?.queueMarks?.();
     if (qMarks) {
       const nid = String(node.id);
       if (qMarks.currentId === nid && !center) {
@@ -1772,11 +1771,11 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     hitBoxes.set(node.id, { x: x - hitPadding, y: y - hitPadding, w: w + hitPadding * 2, h: h + hitPadding * 2 });
   }
 
-  function drawFocusNode(node) {
+  function drawFocusNode(node, qMarks) {
     const p = screen(node);
     if (!visible(p, 50)) return;
     if (node.focusRole === "center" || node.focusRole === "direct") {
-      drawFocusCard(node, p);
+      drawFocusCard(node, p, qMarks);
       return;
     }
     if (node.focusRole === "satellite") {
@@ -1935,7 +1934,7 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     }
   }
 
-  function drawGlobal(now) {
+  function drawGlobal(now, qMarks) {
     ctx.lineCap = "round";
     galaxyHitBoxes = [];
     const mobile = isMobileLayout();
@@ -2050,7 +2049,6 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
         ctx.lineWidth = 1.35;
         ctx.beginPath(); ctx.arc(p.x, p.y, radius + 2.4, 0, Math.PI * 2); ctx.stroke();
       }
-      const qMarks = studyApi?.queueMarks?.();
       if (qMarks && (!hasFilter || hit)) {
         const nid = String(node.id);
         if (qMarks.currentId === nid) {
@@ -2202,19 +2200,19 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
     }
   }
 
-  function drawFocus(now) {
+  function drawFocus(now, qMarks) {
     for (const edge of focusEdges) drawFocusEdge(edge, now);
     for (const node of allNodes) {
-      if (node.focusRole === "background") drawFocusNode(node);
+      if (node.focusRole === "background") drawFocusNode(node, qMarks);
     }
     for (const node of allNodes) {
-      if (node.focusRole === "satellite") drawFocusNode(node);
+      if (node.focusRole === "satellite") drawFocusNode(node, qMarks);
     }
     for (const node of allNodes) {
-      if (node.focusRole === "direct") drawFocusNode(node);
+      if (node.focusRole === "direct") drawFocusNode(node, qMarks);
     }
     const center = nodeById.get(selected);
-    if (center) drawFocusNode(center);
+    if (center) drawFocusNode(center, qMarks);
 
     const studyState = studyApi?.getSessionState?.();
     if (!focusConnections.length && center && !(studyState?.active && studyState.type === "review" && !studyState.revealed)) {
@@ -2237,10 +2235,11 @@ import { createTraceStore } from "./learning/trace-store.mjs?v=trace-1";
   function draw(now = performance.now()) {
     framePending = false;
     const active = updateAnimations(now);
+    const qMarks = studyApi?.queueMarks?.();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#f7f6f2"; ctx.fillRect(0, 0, width, height);
     hitBoxes = new Map();
-    if (selected) drawFocus(now); else drawGlobal(now);
+    if (selected) drawFocus(now, qMarks); else drawGlobal(now, qMarks);
     ctx.globalAlpha = 1; ctx.setLineDash([]);
     if (active) requestDraw();
   }
